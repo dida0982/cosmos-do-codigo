@@ -1,29 +1,39 @@
 # 🌌 Cosmos do Código
 
-Uma viagem por um universo onde cada planeta é um assunto da computação. Animações explicativas em 3D, em português, inspiradas no formato do [Branch Education](https://www.youtube.com/@BranchEducation) e feitas só com ferramentas gratuitas.
+Um jogo 3D em português sobre computação, feito só com ferramentas gratuitas. Você pilota uma nave entre planetas. Cada planeta é um assunto, e dentro dele você vira parte da explicação: no planeta da Inteligência Artificial, você é a mensagem que atravessa um chatbot de ponta a ponta.
+
+## Como jogar
+
+Clique duas vezes em `jogar.bat` (precisa do [Node.js](https://nodejs.org/)). O jogo abre no navegador e funciona sem internet. Ele fica disponível enquanto a janela minimizada "Cosmos do Codigo" estiver aberta.
+
+| Onde | Teclas |
+|------|--------|
+| No espaço | `↑` acelera, `↓` freia, `←` `→` viram, `W` `S` sobem e descem, `Shift` é turbo, `Tab` troca o destino, `F` aponta para o destino, `Enter` entra no planeta |
+| Dentro do planeta | Segure `→` para avançar, `←` volta, `Espaço` repete a narração, `M` liga e desliga o som, arraste o mouse para olhar, `Esc` sai |
+
+## O que já existe
+
+- O Cosmos com os 14 planetas, para pilotar
+- Planeta **Inteligência Artificial**: a viagem de uma mensagem por um chatbot com RAG
+- Os outros 13 planetas aparecem no mapa, mas ainda não têm jornada
+
+## Documentos
 
 - **O mapa com os 14 planetas:** [universo/MAPA.md](universo/MAPA.md)
-- **Memória da série:** [universo/CANONE.md](universo/CANONE.md)
-- **Como um episódio é feito:** [docs/BIBLIA_DO_FORMATO.md](docs/BIBLIA_DO_FORMATO.md)
+- **Memória do universo:** [universo/CANONE.md](universo/CANONE.md)
+- **Como um planeta é feito:** [docs/BIBLIA_DO_FORMATO.md](docs/BIBLIA_DO_FORMATO.md)
 - **Pesquisa, ferramentas e licenças:** [docs/PESQUISA.md](docs/PESQUISA.md)
-
-## Como usar
-
-Abra esta pasta no VS Code, abra o Claude Code e digite:
-
-```text
-/novo-episodio Lógica de Programação
-```
-
-Vídeos de exemplo vão em `referencias/` e não são enviados ao GitHub.
 
 ## Estrutura
 
 ```text
+jogo/         o jogo: páginas, código, jornadas, áudio e o Three.js
 universo/     mapa, cânone e dados dos planetas
-episodios/    um diretório por episódio: roteiro, fontes, storyboard
-ferramentas/  scripts de voz e do Blender
-docs/         pesquisa, Bíblia do Formato e diário de trabalho
+ferramentas/  voz, testes automáticos e os scripts antigos do Blender
+docs/         pesquisa, Bíblia e diário de trabalho
+episodios/    testes da fase de vídeo, guardados como histórico
 referencias/  vídeos de exemplo (fora do Git)
-renders/      saída de vídeo (fora do Git)
+renders/      saída de vídeo da fase antiga (fora do Git)
 ```
+
+Para criar um planeta novo, abra o Claude Code nesta pasta e digite `/novo-planeta Python`.

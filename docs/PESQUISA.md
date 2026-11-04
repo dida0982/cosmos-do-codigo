@@ -1,5 +1,7 @@
 # Pesquisa e decisões (04/11/2026)
 
+> **Mudança:** o projeto virou um jogo. Veja "Decisão: jogo em Three.js", no fim. As seções sobre render e montagem de vídeo ficam como histórico. A parte de voz continua valendo.
+
 ## Dá para fazer de graça?
 
 **Sim.** Todas as ferramentas do projeto são gratuitas. O próprio [Branch Education informa que anima no Blender](https://www.branch.education/), que é gratuito e de código aberto. O que o dinheiro compra lá é tempo de equipe: mais de 1.100 horas por vídeo. Aqui, o Claude escreve os roteiros e os scripts das cenas, e o seu computador faz o render.
@@ -81,3 +83,17 @@ O [CS2023](https://csed.acm.org/knowledge-areas/) tem 17 áreas de conhecimento 
 - O YouTube não entrega o conteúdo dos vídeos às ferramentas de pesquisa. A descrição do estilo vem do site oficial e de resumos de terceiros. Os exemplos em `referencias/` vão corrigir isso.
 - Muitas comparações de ferramentas vêm de blogs, e não encontramos comparação de qualidade focada em pt-BR. Por isso as vozes foram testadas aqui.
 - Licenças mudam. Vale reconferir antes de monetizar. Isto não é aconselhamento jurídico.
+
+## Decisão: jogo em Three.js
+
+O Guilherme pediu um jogo, não vídeos, e escolheu pilotar.
+
+| Item | Escolha | Por quê |
+|------|---------|---------|
+| Motor 3D | [Three.js](https://threejs.org/) 0.187.0, licença MIT | Gratuito, roda no navegador e é a mesma tecnologia das desmontagens interativas do Branch Education |
+| Instalação | Copiado para `jogo/vendor/three`, só o necessário | Funciona sem internet e sem etapa de build |
+| Servidor | `jogo/servidor.mjs`, sem dependências, só em `127.0.0.1` | Navegadores bloqueiam módulos JavaScript abertos direto de um arquivo |
+| Teste | `playwright-core` com o Chrome instalado | Aperta teclas reais e captura a tela usando a GPU do computador |
+| Voz | Kokoro `pm_alex`, em MP3 por estação | Mantém a voz escolhida, e o áudio fica no repositório porque o jogo precisa dele |
+
+A engine Godot foi considerada apenas mentalmente, sem teste: exigiria instalar um editor e reconstruir o que já existe na web. Se o jogo crescer além do que o navegador aguenta, vale reavaliar.

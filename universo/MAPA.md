@@ -17,9 +17,9 @@
 | 11 | JS | Web | Mundo elétrico: raios dão vida às estruturas, em um laço de eventos | 3, 4, 5, 9, 10 | ⬜ A fazer |
 | 12 | Código Limpo | O Ofício | Jardim bem cuidado ao lado de uma selva de código abandonada | 7, 8, 13 | ⬜ A fazer |
 | 13 | Engenharia de Software | O Ofício | Estaleiro orbital: equipes, requisitos, testes e entregas construindo naves | 8, 12 | ⬜ A fazer |
-| 14 | Inteligência Artificial | Fronteira | Planeta de neurônios luminosos que aprende e muda de forma | 2, 5, 6, 7 | ⬜ A fazer |
+| 14 | Inteligência Artificial | Fronteira | Planeta de neurônios luminosos que aprende e muda de forma | 2, 5, 6, 7 | 🟨 Jogável, aguardando o Guilherme jogar |
 
-Status: ⬜ A fazer · 🟨 Em produção · ✅ Publicado
+Status: ⬜ A fazer · 🟨 Em produção · ✅ Concluído
 
 A ordem da tabela é só organização. **O Guilherme escolhe o assunto de cada dia.**
 
@@ -50,7 +50,7 @@ Conexões reais entre os conceitos, usadas nos momentos "lembra?":
 
 ## Estado atual
 
-- **04/11/2026:** infraestrutura pronta e teste completo de voz + 3D + vídeo funcionando. Nenhum episódio em produção.
-- **Voz da série:** Kokoro `pm_alex`, escolhida pelo Guilherme em 04/11/2026.
-- **Mergulho nos planetas:** pedido do Guilherme em 04/11/2026. Teste em `episodios/00-teste-mergulho`, aguardando a aprovação dele.
-- **Pendente do Guilherme:** avaliar o teste do mergulho; trazer vídeos de exemplo para `referencias/`; escolher o primeiro planeta.
+- **04/11/2026:** o projeto virou um **jogo 3D** (Three.js, no navegador), por decisão do Guilherme. Os testes em vídeo ficaram como histórico.
+- **Pronto:** o Cosmos com os 14 planetas para pilotar e a jornada do chatbot no planeta IA, com 11 estações e narração.
+- **Voz:** Kokoro `pm_alex`, escolhida pelo Guilherme em 04/11/2026.
+- **Pendente do Guilherme:** jogar, avaliar a sensação, a voz e a pronúncia; escolher o próximo planeta. O jogo já indica Python como próximo destino.

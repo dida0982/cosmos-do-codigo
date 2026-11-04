@@ -1,5 +1,7 @@
 # Análise do Branch Education (04/11/2026)
 
+> O projeto virou um jogo depois desta análise. O que vale aqui é o método de explicar: analogia, escada de abstração, cor com função, rigor e errata. O que fala de duração, canal e receita fica como referência.
+
 Tudo aqui vem de páginas públicas. O objetivo é aprender o método. Não copiamos cenas, textos, modelos ou o visual específico do canal.
 
 ## O que foi analisado
@@ -126,7 +128,7 @@ Isso é correlação, não causa: vídeos longos são mais recentes e chegam a u
 | Descrição com capítulos, fontes, errata e aviso de IA | Lição 7 | Desde o EP01 |
 | Cortes verticais de 30 a 60 s | Instagram | Depois dos primeiros episódios |
 | Circuitos reais gerados a partir de Verilog | Repositório de chip em 3D | Planeta Organização de Computadores |
-| Site com o universo navegável em Three.js | Lição 9 | Depois de 2 ou 3 episódios |
+| Site com o universo navegável em Three.js | Lição 9 | **Virou o projeto** (04/11/2026) |
 | Você aparecer pedindo temas à comunidade | Patreon | Se o canal crescer |
 
 ## Limites desta análise
