@@ -11,6 +11,7 @@ signal estacao_mudou(indice: int)
 signal pediu_saida
 signal desafio_mudou(texto: String)
 signal desafio_resolvido(texto: String)
+signal efeito_pedido(nome: String)
 
 const VELOCIDADE := 42.0
 
@@ -45,6 +46,8 @@ func _init(def: Dictionary, script_mundo: Script) -> void:
 	add_child(camera)
 	mundo = script_mundo.new(def)
 	add_child(mundo)
+	if mundo.has_signal("efeito"):
+		mundo.efeito.connect(func(nome: String): efeito_pedido.emit(nome))
 	curva = mundo.curva
 	total = curva.get_baked_length()
 	for e in mundo.estacoes:
@@ -71,11 +74,35 @@ func _chegar(i: int) -> void:
 		e["ao_chegar"].call()
 	mundo.jogador.mudar_forma(definicao["estacoes"][i]["forma"])
 	if em_desafio():
-		desafio_mudou.emit(mundo.estacoes[i]["desafio"]["instrucao"])
+		_avisar_desafio()
 	else:
 		desafio_mudou.emit("")
 	# Por último: quem ouve este sinal pode colocar algo novo na tela, como o quiz.
 	estacao_mudou.emit(i)
+
+
+## O mundo pode trocar o texto da instrução, por exemplo para mostrar a frase da vez.
+func _avisar_desafio() -> void:
+	var texto := ""
+	if mundo.has_method("texto_desafio"):
+		texto = mundo.texto_desafio(indice)
+	desafio_mudou.emit(texto if texto != "" else mundo.estacoes[indice]["desafio"]["instrucao"])
+
+
+func _resolver_desafio() -> void:
+	desafios_feitos[indice] = true
+	trava = true
+	desafio_resolvido.emit(mundo.estacoes[indice]["desafio"]["sucesso"])
+
+
+## Para desafios de escolha: o mundo recebe cada tecla apertada.
+func tecla_desafio(tecla: Key) -> void:
+	if not em_desafio() or not mundo.has_method("tecla_desafio"):
+		return
+	if mundo.tecla_desafio(tecla):
+		_resolver_desafio()
+	else:
+		_avisar_desafio()
 
 
 func em_desafio() -> bool:
@@ -117,9 +144,7 @@ func atualizar(dt: float, ativo: bool) -> void:
 		var direita := ativo and (Input.is_physical_key_pressed(KEY_RIGHT) or Input.is_physical_key_pressed(KEY_D))
 		var esquerda := ativo and (Input.is_physical_key_pressed(KEY_LEFT) or Input.is_physical_key_pressed(KEY_A))
 		if mundo.avancar_desafio(dt, float(direita) - float(esquerda)):
-			desafios_feitos[indice] = true
-			trava = true
-			desafio_resolvido.emit(mundo.estacoes[indice]["desafio"]["sucesso"])
+			_resolver_desafio()
 		frente = false
 		tras = false
 

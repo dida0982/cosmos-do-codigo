@@ -10,6 +10,7 @@ const PLANETAS_JOGAVEIS := {
 const MUNDOS := {
 	"ia-chatbot": preload("res://planetas/ia/mundo_chatbot.gd"),
 	"ia-rede-neural": preload("res://planetas/ia/mundo_rede_neural.gd"),
+	"livro-ia-01-introducao": preload("res://planetas/livro/mundo_introducao.gd"),
 }
 const VOLUME_MUSICA_DB := -3.0
 
@@ -213,6 +214,7 @@ func entrar_no_tema(tema: Dictionary, indice := 0) -> void:
 	jornada.pediu_saida.connect(func(): transicao(superficie.planeta["cor"], voltar_do_tema.bind(true)))
 	jornada.desafio_mudou.connect(func(texto: String): hud.mostrar_dica(texto))
 	jornada.desafio_resolvido.connect(_ao_resolver_desafio)
+	jornada.efeito_pedido.connect(tocar_efeito)
 	jornada.quiz_pendente = def.has("quiz")
 	quiz_tentados = []
 	mostrar_cena(jornada, jornada.camera)
@@ -372,6 +374,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		"jornada":
 			if tecla == KEY_ESCAPE:
 				transicao(superficie.planeta["cor"], voltar_do_tema.bind(false))
+			jornada.tecla_desafio(tecla)
 			if tecla == KEY_SPACE:
 				falar(jornada.definicao, jornada.indice)
 			if tecla >= KEY_1 and tecla <= KEY_9:

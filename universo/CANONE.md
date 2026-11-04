@@ -35,6 +35,14 @@ A memória da série. Atualize ao fechar cada episódio. É isto que permite con
 - Ativos reutilizáveis: celular, roteador, túnel de anéis, rack de servidor, banco de dados, chip com rede de neurônios.
 - Pontes prontas para usar: Redes (TLS, pacotes, TCP), Python (FastAPI, bibliotecas de IA), Estrutura de Dados (busca por vizinhos próximos), Organização de Computadores (o chip).
 
+### Planeta do livro, portal 1: o que é IA? (em teste)
+
+- O que foi ensinado: as quatro abordagens da IA, o teste de Turing, ciência cognitiva, lógica, agente racional, as oito áreas de fundamentos, a história da IA até cerca de 2009, explosão combinatória.
+- O jogador é: uma pergunta, que vira um agente com peças das oito áreas.
+- Interação: levar frases às salas certas, sentir a explosão combinatória e responder a um quiz.
+- "Lembra?": o sete da rede neural e o chip do chatbot voltam iguais.
+- Ativos reutilizáveis: o agente com 8 peças, as quatro salas, o trilho do entusiasmo, a árvore de combinações.
+
 ### Planeta IA, tema: como uma rede neural aprende (em teste)
 
 - O que foi ensinado: pixels como números, neurônios, pesos, camadas, palpite, função de perda, retropropagação, descida do gradiente, taxa de aprendizado, lotes e épocas.

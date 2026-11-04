@@ -24,9 +24,16 @@ O livro tem direitos autorais. Por isso:
 
 Os exemplos vão até por volta de 2009. Modelos como o do chatbot vieram depois. Quando um capítulo estiver defasado, o portal deve dizer isso e fazer a ponte com o planeta IA.
 
-## 3ª ou 4ª edição: pendente de decisão
+## Edição do livro: decidido
 
-O PDF é da 3ª edição, mas o livro físico do Guilherme é da 4ª. Os portais do jogo ainda seguem a 3ª. Comparação dos sumários, com o da 4ª vindo do [site oficial do livro](https://aima.cs.berkeley.edu/contents.html) (edição americana). **Mesmo título não garante mesmo conteúdo:** o texto da 4ª não foi comparado.
+**O Guilherme decidiu usar a edição do PDF, a 3ª, com 27 portais.** A condição é que cada portal seja **conferido com os dias de hoje**:
+
+1. Para cada afirmação marcante do capítulo, verificar se ela continua correta hoje.
+2. Se envelheceu, a narração diz o que mudou, com a fonte, e não repete o livro.
+3. A seção "Conferência de hoje" nas fontes do portal registra o que foi verificado, a data e o que mudou.
+4. A comparação abaixo com a 4ª edição serve de pista do que mudou. Seus 4 capítulos novos não viram portais próprios, mas podem aparecer como notas nos portais vizinhos, se o Guilherme quiser.
+
+O livro físico do Guilherme é da 4ª edição. Comparação dos sumários, com o da 4ª vindo do [site oficial do livro](https://aima.cs.berkeley.edu/contents.html) (edição americana). **Mesmo título não garante mesmo conteúdo:** o texto da 4ª não foi comparado.
 
 | 4ª edição | Capítulo | Na 3ª edição |
 |-----------|----------|--------------|
@@ -52,15 +59,13 @@ O PDF é da 3ª edição, mas o livro físico do Guilherme é da 4ª. Os portais
 
 O capítulo 19 da 3ª, Conhecimento em aprendizagem, não aparece como capítulo na 4ª.
 
-**Recomendação:** usar a 4ª como estrutura, com 28 portais, e a 3ª como apoio de leitura. Os capítulos novos dependem de páginas do livro físico ou de fontes originais.
-
 ## Os 27 portais
 
 "O jogador é" é só uma ideia inicial. **Só o capítulo 1 foi lido até agora**, e as demais serão revistas ao ler cada capítulo.
 
 | Portal | Capítulo | Parte | Páginas do PDF | O jogador é (ideia inicial) | Situação |
 |--------|----------|-------|----------------|-----------------------------|----------|
-| 1 | Introdução | I | 23-60 | A pergunta "o que é IA?", que vira um agente | Roteiro proposto |
+| 1 | Introdução | I | 23-60 | A pergunta "o que é IA?", que vira um agente | Pronto para jogar |
 | 2 | Agentes inteligentes | I | 61-94 | Uma percepção, que entra no agente e vira ação | A fazer |
 | 3 | Resolução de problemas por meio de busca | II | 96-157 | Um nó da árvore de busca | A fazer |
 | 4 | Além da busca clássica | II | 158-202 | Um estado subindo uma encosta | A fazer |
