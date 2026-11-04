@@ -1,0 +1,7 @@
+Bem-vindo ao Cosmos do Código.
+
+Neste universo, cada planeta guarda um assunto da computação. Da lógica de programação às redes de computadores, de Python à inteligência artificial.
+
+E aqui está o segredo: todos esses mundos estão conectados. O que você aprende em um planeta vira ferramenta para explorar o próximo.
+
+Vamos começar a viagem?

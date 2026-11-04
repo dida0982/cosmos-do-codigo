@@ -1,0 +1,54 @@
+# Mapa do Universo
+
+## Os 14 planetas
+
+| # | Planeta | Sistema | Como o mundo é (ideia visual) | Conecta com | Status |
+|---|---------|---------|-------------------------------|-------------|--------|
+| 1 | Lógica de Programação | Fundamentos | Trilhos que se bifurcam a cada "se/senão" e voltam em círculos a cada laço | 2, 5, 6, 7 | ⬜ A fazer |
+| 2 | Organização Estruturada de Computadores | Fundamentos | Planeta-chip: continentes são circuitos, rios são elétrons, e cada camada do solo é um nível da máquina | 1, 3, 5, 8, 14 | ⬜ A fazer |
+| 3 | Sistemas Operacionais | Infraestrutura | Metrópole com torre de controle: processos são trens que disputam trilhos e memória | 2, 4, 5, 8, 11 | ⬜ A fazer |
+| 4 | Redes de Computadores | Infraestrutura | Anéis de cabos e satélites, com pacotes viajando em camadas | 3, 9, 11 | ⬜ A fazer |
+| 5 | Estrutura de Dados | Ciência da Computação | Planeta-armazém: prateleiras, árvores e tabelas gigantes | 1, 2, 6, 7, 9, 11 | ⬜ A fazer |
+| 6 | Algoritmos | Ciência da Computação | Labirintos que se reorganizam, com exploradores competindo pela rota mais curta | 1, 5, 10, 14 | ⬜ A fazer |
+| 7 | Python | Linguagens | Selva viva e acolhedora, com ferramentas prontas em cada clareira | 1, 5, 12, 14 | ⬜ A fazer |
+| 8 | Java | Linguagens | Fábrica-ilha onde tudo é classe, e a JVM é a máquina que roda em qualquer mundo | 2, 3, 12, 13 | ⬜ A fazer |
+| 9 | HTML | Web | Mundo de andaimes: esqueletos de páginas que formam árvores | 4, 5, 10, 11 | ⬜ A fazer |
+| 10 | CSS | Web | O mesmo mundo recebendo cor, luz e forma em cascata | 6, 9, 11 | ⬜ A fazer |
+| 11 | JS | Web | Mundo elétrico: raios dão vida às estruturas, em um laço de eventos | 3, 4, 5, 9, 10 | ⬜ A fazer |
+| 12 | Código Limpo | O Ofício | Jardim bem cuidado ao lado de uma selva de código abandonada | 7, 8, 13 | ⬜ A fazer |
+| 13 | Engenharia de Software | O Ofício | Estaleiro orbital: equipes, requisitos, testes e entregas construindo naves | 8, 12 | ⬜ A fazer |
+| 14 | Inteligência Artificial | Fronteira | Planeta de neurônios luminosos que aprende e muda de forma | 2, 5, 6, 7 | ⬜ A fazer |
+
+Status: ⬜ A fazer · 🟨 Em produção · ✅ Publicado
+
+A ordem da tabela é só organização. **O Guilherme escolhe o assunto de cada dia.**
+
+## As pontes entre os mundos
+
+Conexões reais entre os conceitos, usadas nos momentos "lembra?":
+
+| De | Para | A ponte |
+|----|------|---------|
+| Lógica | Organização de Computadores | Um "se" acaba virando portas lógicas feitas de transistores |
+| Organização de Computadores | Estrutura de Dados | Vetores são rápidos porque ficam em memória contígua e aproveitam a cache |
+| Organização de Computadores | Sistemas Operacionais | Interrupções e modo privilegiado são a base do controle do SO |
+| Organização de Computadores | Java | A JVM é uma máquina virtual: mais um nível acima do hardware |
+| Organização de Computadores | IA | GPUs fazem contas com matrizes em paralelo |
+| Sistemas Operacionais | Redes | Sockets são a porta entre o programa, o sistema e a rede |
+| Sistemas Operacionais | Estrutura de Dados | O escalonador usa filas, e o sistema de arquivos costuma usar árvores |
+| Redes | HTML | Uma página chega ao navegador por HTTP, em pacotes |
+| Estrutura de Dados | Algoritmos | A estrutura escolhida define o custo do algoritmo |
+| Estrutura de Dados | Python | A `list` é um vetor dinâmico, e o `dict` é uma tabela hash |
+| Estrutura de Dados | HTML | O DOM é uma árvore |
+| Algoritmos | IA | Treinar uma rede é otimização: descer o gradiente passo a passo |
+| HTML | CSS | Seletores percorrem a árvore que o HTML construiu |
+| HTML | JS | O JS altera o DOM ao vivo |
+| JS | Sistemas Operacionais e Estrutura de Dados | O event loop consome filas de tarefas |
+| Python | IA | As principais bibliotecas de IA são usadas a partir do Python |
+| Código Limpo | Engenharia de Software | Código legível reduz o custo de manutenção do sistema |
+| Java | Engenharia de Software | Padrões de projeto e testes em sistemas grandes |
+
+## Estado atual
+
+- **04/11/2026:** infraestrutura pronta. Nenhum episódio em produção.
+- **Próximo passo:** o Guilherme traz vídeos de exemplo para `referencias/` e escolhe o primeiro planeta.
