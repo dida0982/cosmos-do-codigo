@@ -6,7 +6,7 @@ O Guilherme pediu a melhor forma gratuita de continuar um jogo grande, construí
 
 **Migrar para o Godot 4, com GDScript, renderizador Forward+ e foco em Windows no computador.**
 
-A migração ainda não foi feita. A versão em Three.js (`jogo/`) continua sendo a jogável até o Godot alcançá-la. A migração é barata agora, porque só existe um planeta.
+**Situação:** o Guilherme autorizou, e a migração foi feita em 04/11/2026 (`godot/`), usando GDScript. A versão em Three.js (`jogo/`) fica guardada até ele aprovar o Godot jogando.
 
 ## Comparação
 

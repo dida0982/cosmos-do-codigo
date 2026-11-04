@@ -50,9 +50,10 @@ Conexões reais entre os conceitos, usadas nos momentos "lembra?":
 
 ## Estado atual
 
-- **04/11/2026:** o projeto virou um **jogo 3D** (Three.js, no navegador), por decisão do Guilherme. Os testes em vídeo ficaram como histórico.
-- **Pronto:** o Cosmos com os 14 planetas para pilotar e música original; a superfície do planeta IA para andar a pé, com 5 portais; e o tema do chatbot, com 11 estações e narração.
-- **Temas do planeta IA:** os outros 4 (rede neural, visão, treino de modelos de linguagem, agentes) são propostas do Claude, marcadas como "em breve". O Guilherme pode trocá-las em `jogo/planetas/ia.json`.
-- **Motor:** decidido migrar para o Godot 4 com GDScript (veja [docs/DECISAO_MOTOR.md](../docs/DECISAO_MOTOR.md)). A migração ainda não começou, e a versão jogável segue em Three.js.
+- **04/11/2026:** o projeto virou um **jogo 3D** no **Godot 4**, por decisão do Guilherme. A versão em Three.js fica guardada até ele aprovar o Godot jogando. Os testes em vídeo ficaram como histórico.
+- **Pronto:** o Cosmos com os 14 planetas para pilotar e música original; a superfície do planeta IA para andar e pular, com 5 portais; e o tema do chatbot, com 11 estações e narração.
+- **Em proposta:** roteiro do tema da rede neural, em `godot/conteudo/jornadas/ia-rede-neural.json`, aguardando aprovação.
+- **Temas do planeta IA:** os outros 4 (rede neural, visão, treino de modelos de linguagem, agentes) são propostas do Claude, marcadas como "em breve". O Guilherme pode trocá-las em `godot/conteudo/planetas/ia.json`.
+- **Motor:** Godot 4 com GDScript (veja [docs/DECISAO_MOTOR.md](../docs/DECISAO_MOTOR.md)).
 - **Voz:** Kokoro `pm_alex`, escolhida pelo Guilherme em 04/11/2026.
-- **Pendente do Guilherme:** jogar e avaliar a caminhada, a música, a voz e a pronúncia; aprovar ou trocar os temas; autorizar a migração para o Godot; escolher o próximo tema ou planeta.
+- **Pendente do Guilherme:** jogar a versão em Godot; aprovar o roteiro da rede neural; decidir sobre as micro-interações sugeridas em [docs/RECURSOS_3D.md](../docs/RECURSOS_3D.md).

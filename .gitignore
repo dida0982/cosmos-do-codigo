@@ -24,3 +24,6 @@ ferramentas/voz/amostras/
 Thumbs.db
 desktop.ini
 .env
+
+# Cache do Godot
+godot/.godot/

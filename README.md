@@ -4,12 +4,12 @@ Um jogo 3D em português sobre computação, feito só com ferramentas gratuitas
 
 ## Como jogar
 
-Clique duas vezes em `jogar.bat` (precisa do [Node.js](https://nodejs.org/)). O jogo abre no navegador e funciona sem internet. Ele fica disponível enquanto a janela minimizada "Cosmos do Codigo" estiver aberta.
+Clique duas vezes em `jogar.bat`. Ele precisa do [Godot 4](https://godotengine.org/), que pode ser instalado com `winget install --id GodotEngine.GodotEngine`.
 
 | Onde | Teclas |
 |------|--------|
 | No espaço | `↑` acelera, `↓` freia, `←` `→` viram, `W` `S` sobem e descem, `Shift` é turbo, `Tab` troca o destino, `F` aponta para o destino, `Enter` pousa, `M` liga e desliga o som |
-| Na superfície | `↑` anda, `↓` recua, `←` `→` viram, `Shift` corre, `Tab` troca o destino, `F` olha para o destino, `Enter` entra no portal ou decola perto da nave, `Esc` decola |
+| Na superfície | `↑` anda, `↓` recua, `←` `→` viram, `Espaço` pula, `Shift` corre, `Tab` troca o destino, `F` olha para o destino, `Enter` entra no portal ou decola perto da nave, `Esc` decola |
 | Dentro de um tema | Segure `→` para avançar, `←` volta, `Espaço` repete a narração, `M` liga e desliga o som, arraste o mouse para olhar, `Esc` sai do tema |
 
 ## O que já existe
@@ -30,10 +30,11 @@ Clique duas vezes em `jogar.bat` (precisa do [Node.js](https://nodejs.org/)). O 
 ## Estrutura
 
 ```text
-jogo/         o jogo: páginas, código, planetas, jornadas, áudio e o Three.js
-universo/     mapa, cânone e dados dos planetas
-ferramentas/  voz, testes automáticos e os scripts antigos do Blender
-docs/         pesquisa, Bíblia e diário de trabalho
+godot/        o jogo: código, mundos, testes e conteúdo (planetas, jornadas, áudio, música)
+universo/     mapa e cânone
+ferramentas/  voz, música e testes. Também guarda os scripts antigos do Blender
+docs/         pesquisa, Bíblia, decisões e diário de trabalho
+jogo/         versão anterior em Three.js, guardada até o Godot ser aprovado
 episodios/    testes da fase de vídeo, guardados como histórico
 referencias/  vídeos de exemplo (fora do Git)
 renders/      saída de vídeo da fase antiga (fora do Git)

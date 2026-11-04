@@ -1,0 +1,363 @@
+extends Node
+## Liga tudo: teclado, som, progresso e os três níveis do jogo: Cosmos, superfície do planeta e tema.
+
+## Para adicionar um planeta: crie conteudo/planetas/<nome>.json com a lista de temas e registre aqui.
+const PLANETAS_JOGAVEIS := {14: "res://conteudo/planetas/ia.json"}
+## Para adicionar um tema: crie a jornada e o mundo, registre aqui e aponte para ela no JSON do planeta.
+const MUNDOS := {"ia-chatbot": preload("res://planetas/ia/mundo_chatbot.gd")}
+const VOLUME_MUSICA_DB := -3.0
+
+## O teste automático usa outro arquivo, para não mexer no progresso de quem joga.
+var arquivo_progresso := "user://progresso.json"
+var planetas: Array = []
+var construidos := {}
+var jornadas := {}
+var temas_feitos: Array = []
+var estado := "abertura" ## abertura, cosmos, superficie, jornada ou transicao
+var cosmos: Cosmos
+var superficie: Superficie
+var jornada: Jornada
+var cena_atual: Node
+var id_planeta_atual := -1
+var tema_atual: Dictionary = {}
+var som_ligado := true
+var hud := Hud.new()
+var narrador := AudioStreamPlayer.new()
+var musica := AudioStreamPlayer.new()
+var musica_tocando := false
+var tween_musica: Tween
+
+
+## Os níveis fora da tela não pertencem à árvore, então precisam ser liberados à mão ao fechar o jogo.
+func _exit_tree() -> void:
+	for nivel in [cosmos, superficie, jornada]:
+		if is_instance_valid(nivel) and not nivel.is_inside_tree():
+			nivel.free()
+
+
+func ler_json(caminho: String) -> Variant:
+	return JSON.parse_string(FileAccess.get_file_as_string(caminho))
+
+
+func _ready() -> void:
+	planetas = ler_json("res://conteudo/planetas.json")
+	for id in PLANETAS_JOGAVEIS:
+		var def: Dictionary = ler_json(PLANETAS_JOGAVEIS[id])
+		construidos[id] = def
+		for tema in def["temas"]:
+			if tema["jornada"] != null:
+				jornadas[tema["jornada"]] = ler_json("res://conteudo/jornadas/%s.json" % tema["jornada"])
+	carregar_progresso()
+
+	add_child(hud)
+	add_child(narrador)
+	add_child(musica)
+	var trilha: AudioStream = load("res://conteudo/musica/espaco.ogg")
+	trilha.loop = true
+	musica.stream = trilha
+	musica.volume_db = -60.0
+
+	cosmos = Cosmos.new(planetas, construidos)
+	cosmos.aplicar_progresso(planetas_concluidos())
+	cosmos.posicionar_perto(14)
+	mostrar_cena(cosmos, cosmos.camera)
+	hud.mostrar("abertura")
+	_tratar_argumentos()
+
+
+func _tratar_argumentos() -> void:
+	var args := {}
+	for a in OS.get_cmdline_user_args():
+		var partes := a.trim_prefix("--").split("=", true, 1)
+		args[partes[0]] = partes[1] if partes.size() > 1 else ""
+	if args.has("teste"):
+		arquivo_progresso = "user://progresso_teste.json"
+		temas_feitos = []
+		cosmos.aplicar_progresso(planetas_concluidos())
+	if args.has("jornada"):
+		for id in construidos:
+			for tema in construidos[id]["temas"]:
+				if tema["jornada"] == args["jornada"]:
+					pousar(cosmos.planeta_por_id(id))
+					entrar_no_tema(tema, int(args.get("estacao", "0")))
+	elif args.has("pousar"):
+		pousar(cosmos.planeta_por_id(int(args["pousar"])))
+	if args.has("teste"):
+		var teste: Node = load("res://testes/teste_jogo.gd").new()
+		teste.configurar(self, args["teste"], args.has("so-estacoes"))
+		add_child(teste)
+
+
+func carregar_progresso() -> void:
+	if not FileAccess.file_exists(arquivo_progresso):
+		return
+	var salvo = ler_json(arquivo_progresso)
+	if salvo is Dictionary and salvo.has("temas"):
+		temas_feitos = salvo["temas"]
+
+
+func salvar_progresso() -> void:
+	var f := FileAccess.open(arquivo_progresso, FileAccess.WRITE)
+	f.store_string(JSON.stringify({"versao": 1, "temas": temas_feitos}))
+
+
+func tema_feito(id_planeta: int, id_tema: String) -> bool:
+	return temas_feitos.has("%d:%s" % [id_planeta, id_tema])
+
+
+## Um planeta está concluído quando todos os temas já construídos nele foram concluídos.
+func planetas_concluidos() -> Array:
+	var lista := []
+	for id in construidos:
+		var todos := true
+		for tema in construidos[id]["temas"]:
+			if tema["jornada"] != null and not tema_feito(id, tema["id"]):
+				todos = false
+		if todos:
+			lista.append(id)
+	return lista
+
+
+func mostrar_cena(cena: Node, camera: Camera3D) -> void:
+	if cena_atual != null:
+		remove_child(cena_atual)
+	cena_atual = cena
+	add_child(cena)
+	move_child(cena, 0)
+	camera.make_current()
+
+
+func pousar(info: Dictionary) -> void:
+	id_planeta_atual = info["id"]
+	var id: int = info["id"]
+	superficie = Superficie.new(info, construidos[id], func(id_tema: String) -> bool: return tema_feito(id, id_tema))
+	mostrar_cena(superficie, superficie.camera)
+	hud.mostrar("superficie")
+	_montar_lista()
+	estado = "superficie"
+
+
+func _montar_lista() -> void:
+	var id := id_planeta_atual
+	hud.montar_lista(superficie.planeta["nome"], superficie.temas, superficie.i_alvo, func(id_tema: String) -> bool: return tema_feito(id, id_tema))
+
+
+func entrar_no_tema(tema: Dictionary, indice := 0) -> void:
+	var def: Dictionary = jornadas[tema["jornada"]]
+	tema_atual = tema
+	hud.montar_trilha(def["estacoes"].size())
+	jornada = Jornada.new(def, MUNDOS[tema["jornada"]])
+	jornada.estacao_mudou.connect(_ao_mudar_estacao)
+	jornada.pediu_saida.connect(func(): transicao(superficie.planeta["cor"], voltar_do_tema.bind(true)))
+	mostrar_cena(jornada, jornada.camera)
+	hud.mostrar("jornada")
+	estado = "jornada"
+	jornada.ir_para(indice)
+
+
+func _ao_mudar_estacao(indice: int) -> void:
+	var def: Dictionary = jornada.definicao
+	hud.mostrar_estacao(indice, def["estacoes"][indice])
+	falar(def, indice)
+
+
+func falar(def: Dictionary, indice: int) -> void:
+	narrador.stop()
+	if not som_ligado:
+		return
+	narrador.stream = load("res://conteudo/audio/%s/%s.mp3" % [def["id"], def["estacoes"][indice]["id"]])
+	narrador.play()
+
+
+func voltar_do_tema(terminou: bool) -> void:
+	narrador.stop()
+	var tema := tema_atual
+	if terminou:
+		var chave := "%d:%s" % [id_planeta_atual, tema["id"]]
+		if not temas_feitos.has(chave):
+			temas_feitos.append(chave)
+		salvar_progresso()
+		cosmos.aplicar_progresso(planetas_concluidos())
+	jornada.queue_free()
+	mostrar_cena(superficie, superficie.camera)
+	jornada = null
+	tema_atual = {}
+	superficie.voltar_do_tema(tema["id"])
+	hud.mostrar("superficie")
+	_montar_lista()
+	estado = "superficie"
+	if terminou:
+		hud.avisar("Tema concluído: %s. Escolha outro portal ou volte à nave." % tema["titulo"], 7.0)
+
+
+func decolar() -> void:
+	var id := id_planeta_atual
+	var def: Dictionary = construidos[id]
+	var proximo: int = int(def["saida"]["proximo"]) if planetas_concluidos().has(id) and def.has("saida") else -1
+	mostrar_cena(cosmos, cosmos.camera)
+	superficie.queue_free()
+	superficie = null
+	id_planeta_atual = -1
+	cosmos.posicionar_perto(id, proximo)
+	hud.mostrar("cosmos")
+	estado = "cosmos"
+	if proximo >= 0:
+		hud.avisar("A ponte até %s: %s" % [cosmos.planeta_por_id(proximo)["nome"], def["saida"]["ponte"]], 9.0)
+
+
+func transicao(cor: Color, meio: Callable) -> void:
+	estado = "transicao"
+	hud.transicao(cor, meio)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and jornada != null:
+		jornada.arrastando = event.pressed
+	if event is InputEventMouseMotion and jornada != null and jornada.arrastando:
+		jornada.olhar_yaw -= event.relative.x * 0.004
+		jornada.olhar_pitch = clampf(jornada.olhar_pitch - event.relative.y * 0.003, -0.6, 0.6)
+	if not (event is InputEventKey) or not event.pressed or event.echo:
+		return
+	var tecla: Key = event.physical_keycode
+	if estado == "abertura":
+		if tecla == KEY_ENTER or tecla == KEY_KP_ENTER:
+			hud.mostrar("cosmos")
+			estado = "cosmos"
+		return
+	if estado == "transicao":
+		return
+	if tecla == KEY_M:
+		som_ligado = not som_ligado
+		if not som_ligado:
+			narrador.stop()
+	match estado:
+		"cosmos":
+			if tecla == KEY_TAB:
+				cosmos.trocar_alvo(-1 if event.shift_pressed else 1)
+			if (tecla == KEY_ENTER or tecla == KEY_KP_ENTER) and cosmos.perto != null:
+				var p: Dictionary = cosmos.perto
+				if p["pronto"]:
+					transicao(p["cor"], pousar.bind(p))
+				else:
+					hud.avisar("%s ainda não foi construído. Escolha este assunto em uma próxima sessão." % p["nome"])
+		"superficie":
+			if tecla == KEY_TAB:
+				superficie.trocar_alvo(-1 if event.shift_pressed else 1)
+				_montar_lista()
+			if tecla == KEY_ENTER or tecla == KEY_KP_ENTER:
+				_interagir()
+			if tecla == KEY_ESCAPE:
+				transicao(Color("#05040c"), decolar)
+			if tecla == KEY_SPACE:
+				superficie.pular()
+		"jornada":
+			if tecla == KEY_ESCAPE:
+				transicao(superficie.planeta["cor"], voltar_do_tema.bind(false))
+			if tecla == KEY_SPACE:
+				falar(jornada.definicao, jornada.indice)
+
+
+func _interagir() -> void:
+	var alvo = superficie.perto
+	if alvo == null:
+		return
+	if alvo["id"] == "nave":
+		transicao(Color("#05040c"), decolar)
+	elif alvo["jornada"] != null:
+		transicao(superficie.planeta["cor"], entrar_no_tema.bind(alvo))
+	else:
+		hud.avisar("%s: este tema ainda vai ser construído." % alvo["titulo"])
+
+
+func _atualizar_musica() -> void:
+	# A música toca só no espaço. Ela some aos poucos ao pousar e volta ao decolar, de onde parou.
+	var deve := estado == "cosmos" and som_ligado
+	if deve == musica_tocando:
+		return
+	musica_tocando = deve
+	if tween_musica != null:
+		tween_musica.kill()
+	tween_musica = create_tween()
+	if deve:
+		if musica.playing:
+			musica.stream_paused = false
+		else:
+			musica.play()
+		tween_musica.tween_property(musica, "volume_db", VOLUME_MUSICA_DB, 1.6)
+	else:
+		tween_musica.tween_property(musica, "volume_db", -60.0, 0.9)
+		tween_musica.tween_callback(func(): musica.stream_paused = true)
+
+
+func _process(delta: float) -> void:
+	var dt := minf(delta, 0.05)
+	_atualizar_musica()
+	if jornada != null:
+		jornada.atualizar(dt, estado == "jornada")
+		hud.apagar_legenda(absf(jornada.v) > 2.0)
+	elif superficie != null:
+		superficie.atualizar(dt, estado == "superficie")
+		_hud_superficie()
+	else:
+		cosmos.atualizar(dt, estado == "cosmos")
+		if estado != "abertura":
+			_hud_cosmos()
+
+
+func _hud_cosmos() -> void:
+	var concluidos := planetas_concluidos()
+	hud.contagem.text = "%d de %d planetas concluídos" % [concluidos.size(), planetas.size()]
+	var alvo := cosmos.alvo()
+	var dist := roundi(cosmos.nave.position.distance_to(alvo["pos"]))
+	var situacao := "concluído" if concluidos.has(alvo["id"]) else ("pronto para pousar" if alvo["pronto"] else "ainda não construído")
+	hud.destino(alvo["nome"], "%d de distância · %s" % [dist, situacao])
+	hud.marcar(cosmos.camera, alvo["pos"], alvo["nome"])
+	var p = cosmos.perto
+	if p == null:
+		hud.aviso_de_lugar("")
+	elif p["pronto"]:
+		hud.aviso_de_lugar("Aperte Enter para pousar em %s" % p["nome"])
+	else:
+		hud.aviso_de_lugar("%s: ainda não construído" % p["nome"])
+
+
+func _hud_superficie() -> void:
+	var prontos := 0
+	var feitos := 0
+	for t in superficie.temas:
+		if t["jornada"] != null:
+			prontos += 1
+			if tema_feito(id_planeta_atual, t["id"]):
+				feitos += 1
+	hud.contagem.text = "%d de %d temas prontos concluídos · %d em breve" % [feitos, prontos, superficie.temas.size() - prontos]
+	var alvo := superficie.alvo()
+	hud.destino(alvo["titulo"], "para voltar ao espaço" if alvo["id"] == "nave" else alvo["subtitulo"])
+	hud.marcar(superficie.camera, alvo["pos"], alvo["titulo"])
+	var p = superficie.perto
+	if p == null:
+		hud.aviso_de_lugar("")
+	elif p["id"] == "nave":
+		hud.aviso_de_lugar("Aperte Enter para decolar")
+	elif p["jornada"] != null:
+		hud.aviso_de_lugar("Aperte Enter para entrar em: %s" % p["titulo"])
+	else:
+		hud.aviso_de_lugar("%s: em breve" % p["titulo"])
+
+
+## Usado pelo teste automático.
+func estado_do_jogo() -> Dictionary:
+	return {
+		"estado": estado,
+		"indice": jornada.indice if jornada != null else -1,
+		"v": jornada.v if jornada != null else 0.0,
+		"altura": superficie.altura if superficie != null else 0.0,
+		"alvo": cosmos.alvo()["nome"],
+		"perto": cosmos.perto["nome"] if cosmos.perto != null else "",
+		"distancia": cosmos.nave.position.distance_to(cosmos.alvo()["pos"]),
+		"concluidos": planetas_concluidos(),
+		"temas_feitos": temas_feitos,
+		"alvo_superficie": superficie.alvo()["id"] if superficie != null else "",
+		"perto_superficie": superficie.perto["id"] if superficie != null and superficie.perto != null else "",
+		"aviso": hud.texto_do_aviso(),
+		"musica": musica_tocando,
+	}

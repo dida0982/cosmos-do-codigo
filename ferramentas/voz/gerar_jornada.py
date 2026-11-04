@@ -1,9 +1,9 @@
 """Gera um áudio por estação de uma jornada do jogo, com a voz da série (Kokoro pm_alex).
 
 Uso, de dentro de ferramentas/voz:
-  uv run --no-project --python 3.11 --with "kokoro>=0.9" --with soundfile --with numpy python gerar_jornada.py ../../jogo/jornadas/ia-chatbot.json ../../jogo/audio/ia-chatbot
+  uv run --no-project --python 3.11 --with "kokoro>=0.9" --with soundfile --with numpy python gerar_jornada.py ../../godot/conteudo/jornadas/ia-chatbot.json ../../godot/conteudo/audio/ia-chatbot
 Para gerar só uma estação, acrescente o id dela como terceiro argumento.
-Cria <saida>/<id da estação>.wav. Depois, converta para MP3 com o ffmpeg (veja docs/BIBLIA_DO_FORMATO.md).
+Cria <saida>/<id da estação>.wav. Depois, converta para MP3 com o ffmpeg (veja CLAUDE.md).
 """
 import json
 import sys

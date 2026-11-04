@@ -1,0 +1,26 @@
+# Joga o Cosmos do Código no Godot com teclas simuladas e salva capturas de tela.
+# Uso: powershell -File ferramentas/teste/testar_godot.ps1 -Pasta <capturas> [-Estacoes] [-Limite 300]
+# O som vai para um dispositivo vazio, então o teste não toca nada nas caixas de som.
+param(
+    [Parameter(Mandatory = $true)][string]$Pasta,
+    [switch]$Estacoes,
+    [int]$Limite = 300
+)
+$raiz = Resolve-Path (Join-Path $PSScriptRoot '..\..')
+$pacote = Get-ChildItem "$env:LOCALAPPDATA\Microsoft\WinGet\Packages" -Directory -Filter 'GodotEngine*' | Select-Object -First 1
+$godot = (Get-ChildItem $pacote.FullName -Filter *console.exe -Recurse).FullName
+$pastaAbs = [IO.Path]::GetFullPath($Pasta)
+New-Item -ItemType Directory -Force $pastaAbs | Out-Null
+$saida = Join-Path $pastaAbs 'saida.txt'
+$erros = Join-Path $pastaAbs 'erros.txt'
+$argumentos = @('--path', "`"$raiz\godot`"", '--audio-driver', 'Dummy', '--resolution', '1600x900', '--', "--teste=`"$pastaAbs`"")
+if ($Estacoes) { $argumentos += @('--so-estacoes', '--jornada=ia-chatbot') }
+& $godot --headless --path "$raiz\godot" --import *> $null
+$p = Start-Process -FilePath $godot -ArgumentList $argumentos -RedirectStandardOutput $saida -RedirectStandardError $erros -PassThru -WindowStyle Hidden
+if (-not $p.WaitForExit($Limite * 1000)) {
+    Stop-Process -Id $p.Id -Force -Confirm:$false
+    Write-Output "TEMPO ESGOTADO depois de $Limite s"
+}
+Select-String -Path $saida -Pattern '^(ok   |FALHA|FALHAS=|tempo esgotado|não parou)|SCRIPT ERROR|Parse Error' | ForEach-Object { $_.Line }
+Select-String -Path $saida, $erros -Pattern 'ERROR' -Context 0, 1 | Select-Object -First 16 | ForEach-Object { $_.Line; $_.Context.PostContext }
+exit $p.ExitCode
