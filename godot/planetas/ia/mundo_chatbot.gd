@@ -13,21 +13,6 @@ const RESPOSTA := "Você pode trocar em até 30 dias, com a nota fiscal."
 const TOKENS: Array[String] = ["Você", "pode", "trocar", "em", "até", "30", "dias", ",", "com", "a", "nota", "fiscal", "."]
 const RAIO_ANEL := 245.0
 
-const SHADER_CHAO := """
-shader_type spatial;
-render_mode unshaded;
-uniform vec3 linha = vec3(0.5, 0.17, 0.26);
-varying vec3 mundo;
-void vertex() { mundo = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }
-void fragment() {
-	vec2 g = abs(fract(mundo.xz / 16.0 - 0.5) - 0.5) / fwidth(mundo.xz / 16.0);
-	float l = 1.0 - min(min(g.x, g.y), 1.0);
-	float d = smoothstep(900.0, 160.0, length(mundo - CAMERA_POSITION_WORLD));
-	ALBEDO = mix(vec3(0.012, 0.01, 0.02), linha, l * d);
-}
-"""
-
-
 ## O jogador: uma forma diferente para cada coisa em que a mensagem se transforma.
 class Jogador:
 	extends Node3D
@@ -196,7 +181,7 @@ var trechos: Array[Array] = []
 var total := 0.0
 var achados: Array[Dictionary] = []
 var secoes_rag: Array[Dictionary] = []
-var nos_rede: Array[MeshInstance3D] = []
+var chip: ChipRede
 var saida_tokens: Placa
 var tokens_mostrados := -1
 
@@ -204,13 +189,7 @@ var tokens_mostrados := -1
 func _init(def: Dictionary) -> void:
 	add_child(Kit.ambiente(COR, 0.13, 0.65))
 	add_child(Kit.sol(Vector3(-60, 25, 0), 1.3))
-	var chao_forma := PlaneMesh.new()
-	chao_forma.size = Vector2(3000, 3000)
-	var chao_shader := Shader.new()
-	chao_shader.code = SHADER_CHAO
-	var chao_material := ShaderMaterial.new()
-	chao_material.shader = chao_shader
-	add_child(Kit.malha(chao_forma, chao_material, Vector3(0, -48, 0)))
+	add_child(Kit.chao_em_grade(Vector3(0, -48, 0)))
 
 	# Um anel fechado: a viagem termina no mesmo celular em que começou.
 	var n: int = def["estacoes"].size() - 1
@@ -482,39 +461,8 @@ func _criar_rag() -> Node3D:
 
 func _criar_llm() -> Node3D:
 	var g := Node3D.new()
-	g.add_child(Kit.caixa(56, 3, 44, Kit.solido(Color("#12182a"), 0.12, 0.45, 0.35, COR), Vector3(0, -6, 14)))
-	var material_pino := Kit.solido(OURO, 0.35)
-	for i in 18:
-		for lado in [-1.0, 1.0]:
-			g.add_child(Kit.caixa(1.1, 0.7, 3, material_pino, Vector3(-25.5 + i * 3, -6, 14 + lado * 23.4)))
-	var camadas: Array[int] = [5, 7, 7, 5]
-	var posicoes_camadas: Array = []
-	var segmentos := PackedVector3Array()
-	for c in camadas.size():
-		var atuais: Array[Vector3] = []
-		for i in camadas[c]:
-			var p := Vector3(-21 + c * 14, 7 + (i - (camadas[c] - 1) / 2.0) * 2.6, 18)
-			var material := Kit.luz(COR, 1.4)
-			var no := Kit.esfera(0.8, material, p, 16)
-			no.set_meta("fase", c * 1.4 + i * 0.6)
-			g.add_child(no)
-			nos_rede.append(no)
-			atuais.append(p)
-			if c > 0:
-				for anterior in posicoes_camadas[c - 1]:
-					segmentos.append(anterior)
-					segmentos.append(p)
-		posicoes_camadas.append(atuais)
-	var arrays := []
-	arrays.resize(Mesh.ARRAY_MAX)
-	arrays[Mesh.ARRAY_VERTEX] = segmentos
-	var forma_linhas := ArrayMesh.new()
-	forma_linhas.add_surface_from_arrays(Mesh.PRIMITIVE_LINES, arrays)
-	var material_linhas := StandardMaterial3D.new()
-	material_linhas.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	material_linhas.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	material_linhas.albedo_color = Color(COR, 0.22)
-	g.add_child(Kit.malha(forma_linhas, material_linhas))
+	chip = ChipRede.new()
+	g.add_child(chip)
 	_titulo(g, "Modelo de linguagem", 27.0, Color("#ffd2da"), Vector3(0, 32, 14))
 	saida_tokens = _placa(g, [{"t": "Cada pedaço é um token", "cor": Color("#ffb3c1"), "tam": 42}], 33.0, Vector3(0, 24, 14), {"altura": 230})
 	return g
@@ -572,9 +520,7 @@ func atualizar(dt: float, t: float, jornada: Node) -> void:
 		s["placa"].modulate.a = k
 		s["placa"].visible = k > 0.01
 
-	for no in nos_rede:
-		var material: StandardMaterial3D = no.material_override
-		material.emission_energy_multiplier = 1.0 + 1.8 * maxf(0.0, sin(t * 4.0 - no.get_meta("fase")))
+	chip.animar(t)
 	var tempo_tokens: float = jornada.tempo_na_estacao if jornada.indice == 7 else (99.0 if jornada.indice > 7 else 0.0)
 	var n := mini(TOKENS.size(), int(maxf(tempo_tokens - 0.8, 0.0) / 0.42))
 	if n != tokens_mostrados:

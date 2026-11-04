@@ -4,10 +4,13 @@ extends Node3D
 ## O conteúdo de cada tema fica em planetas/<planeta>/. Este arquivo não sabe nada sobre chatbots.
 ##
 ## Um mundo precisa oferecer: curva (Curve3D fechada ou aberta), estacoes (Array de Dictionary com
-## s, vista, olhar e, se quiser, ao_chegar), jogador (com mudar_forma e atualizar) e atualizar(dt, t, jornada).
+## s, vista e olhar locais ou vista_abs e olhar_abs no mundo e, se quiser, ao_chegar e desafio), jogador
+## (com mudar_forma e atualizar) e atualizar(dt, t, jornada). Quem tem desafio oferece avancar_desafio(dt, direcao).
 
 signal estacao_mudou(indice: int)
 signal pediu_saida
+signal desafio_mudou(texto: String)
+signal desafio_resolvido(texto: String)
 
 const VELOCIDADE := 42.0
 
@@ -30,6 +33,9 @@ var alvo_olhar := Vector3.ZERO
 var olhar_yaw := 0.0
 var olhar_pitch := 0.0
 var arrastando := false
+var desafios_feitos := {}
+## Quando verdadeiro, a última estação ainda não deixa sair: falta responder ao quiz.
+var quiz_pendente := false
 
 
 func _init(def: Dictionary, script_mundo: Script) -> void:
@@ -65,12 +71,23 @@ func _chegar(i: int) -> void:
 		e["ao_chegar"].call()
 	mundo.jogador.mudar_forma(definicao["estacoes"][i]["forma"])
 	estacao_mudou.emit(i)
+	if em_desafio():
+		desafio_mudou.emit(mundo.estacoes[i]["desafio"]["instrucao"])
+	else:
+		desafio_mudou.emit("")
+
+
+func em_desafio() -> bool:
+	return mundo.estacoes[indice].has("desafio") and not desafios_feitos.has(indice) and absf(s - pontos[indice]) < 0.01
 
 
 func quadro_em(pos_s: float) -> Dictionary:
 	var pos := curva.sample_baked(clampf(pos_s, 0.0, total), true)
-	var a := curva.sample_baked(fposmod(pos_s + 0.6, total), true)
-	var b := curva.sample_baked(fposmod(pos_s - 0.6, total), true)
+	var a := curva.sample_baked(clampf(pos_s + 0.6, 0.0, total), true)
+	var b := curva.sample_baked(clampf(pos_s - 0.6, 0.0, total), true)
+	if curva.get_point_position(0).is_equal_approx(curva.get_point_position(curva.point_count - 1)):
+		a = curva.sample_baked(fposmod(pos_s + 0.6, total), true)
+		b = curva.sample_baked(fposmod(pos_s - 0.6, total), true)
 	return {"pos": pos, "tan": (a - b).normalized()}
 
 
@@ -94,8 +111,19 @@ func atualizar(dt: float, ativo: bool) -> void:
 	if not frente and not tras:
 		trava = false
 
+	if em_desafio():
+		# As setas movem o desafio em vez do jogador, até ele ser resolvido.
+		var direita := ativo and (Input.is_physical_key_pressed(KEY_RIGHT) or Input.is_physical_key_pressed(KEY_D))
+		var esquerda := ativo and (Input.is_physical_key_pressed(KEY_LEFT) or Input.is_physical_key_pressed(KEY_A))
+		if mundo.avancar_desafio(dt, float(direita) - float(esquerda)):
+			desafios_feitos[indice] = true
+			trava = true
+			desafio_resolvido.emit(mundo.estacoes[indice]["desafio"]["sucesso"])
+		frente = false
+		tras = false
+
 	var ultimo: float = pontos[pontos.size() - 1]
-	if ativo and not trava and frente and s >= ultimo - 0.001:
+	if ativo and not trava and frente and not quiz_pendente and s >= ultimo - 0.001:
 		trava = true
 		pediu_saida.emit()
 
@@ -167,8 +195,8 @@ func _calcular_alvos() -> void:
 	var e: Dictionary = mundo.estacoes[mais_perto]
 	var qe := quadro_em(pontos[mais_perto])
 	var base := Kit.base_olhando(qe["tan"])
-	var vista: Vector3 = qe["pos"] + base * (e["vista"] as Vector3)
-	var olhar: Vector3 = qe["pos"] + base * (e["olhar"] as Vector3)
+	var vista: Vector3 = e["vista_abs"] if e.has("vista_abs") else qe["pos"] + base * (e["vista"] as Vector3)
+	var olhar: Vector3 = e["olhar_abs"] if e.has("olhar_abs") else qe["pos"] + base * (e["olhar"] as Vector3)
 	var k := 1.0 - smoothstep(0.0, 1.0, menor / 34.0)
 	alvo_pos = viagem_pos.lerp(vista, k)
 	alvo_olhar = viagem_olhar.lerp(olhar, k)

@@ -179,6 +179,45 @@ static func linha(pontos: PackedVector3Array, cor: Color, alfa := 1.0) -> MeshIn
 	return l
 
 
+## Muitas linhas soltas: cada par de pontos é uma linha.
+static func segmentos(pontos: PackedVector3Array, cor: Color, alfa := 1.0) -> MeshInstance3D:
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = pontos
+	var forma := ArrayMesh.new()
+	forma.add_surface_from_arrays(Mesh.PRIMITIVE_LINES, arrays)
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.albedo_color = Color(cor.r, cor.g, cor.b, alfa)
+	var l := malha(forma, m)
+	l.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return l
+
+
+## Chão escuro com grade, usado dentro dos temas.
+static func chao_em_grade(pos: Vector3) -> MeshInstance3D:
+	var forma := PlaneMesh.new()
+	forma.size = Vector2(3000, 3000)
+	var shader := Shader.new()
+	shader.code = """
+shader_type spatial;
+render_mode unshaded;
+uniform vec3 linha = vec3(0.5, 0.17, 0.26);
+varying vec3 mundo;
+void vertex() { mundo = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }
+void fragment() {
+	vec2 g = abs(fract(mundo.xz / 16.0 - 0.5) - 0.5) / fwidth(mundo.xz / 16.0);
+	float l = 1.0 - min(min(g.x, g.y), 1.0);
+	float d = smoothstep(900.0, 160.0, length(mundo - CAMERA_POSITION_WORLD));
+	ALBEDO = mix(vec3(0.012, 0.01, 0.02), linha, l * d);
+}
+"""
+	var material := ShaderMaterial.new()
+	material.shader = shader
+	return malha(forma, material, pos)
+
+
 ## Tubo fino ao longo de pontos, para trilhos de luz.
 static func tubo(pontos: PackedVector3Array, raio: float, material: Material, lados := 6) -> MeshInstance3D:
 	var st := SurfaceTool.new()

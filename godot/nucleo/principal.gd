@@ -4,7 +4,10 @@ extends Node
 ## Para adicionar um planeta: crie conteudo/planetas/<nome>.json com a lista de temas e registre aqui.
 const PLANETAS_JOGAVEIS := {14: "res://conteudo/planetas/ia.json"}
 ## Para adicionar um tema: crie a jornada e o mundo, registre aqui e aponte para ela no JSON do planeta.
-const MUNDOS := {"ia-chatbot": preload("res://planetas/ia/mundo_chatbot.gd")}
+const MUNDOS := {
+	"ia-chatbot": preload("res://planetas/ia/mundo_chatbot.gd"),
+	"ia-rede-neural": preload("res://planetas/ia/mundo_rede_neural.gd"),
+}
 const VOLUME_MUSICA_DB := -3.0
 
 ## O teste automático usa outro arquivo, para não mexer no progresso de quem joga.
@@ -26,6 +29,8 @@ var narrador := AudioStreamPlayer.new()
 var musica := AudioStreamPlayer.new()
 var musica_tocando := false
 var tween_musica: Tween
+var efeitos := AudioStreamPlayer.new()
+var quiz_tentados: Array = []
 
 
 ## Os níveis fora da tela não pertencem à árvore, então precisam ser liberados à mão ao fechar o jogo.
@@ -52,6 +57,7 @@ func _ready() -> void:
 	add_child(hud)
 	add_child(narrador)
 	add_child(musica)
+	add_child(efeitos)
 	var trilha: AudioStream = load("res://conteudo/musica/espaco.ogg")
 	trilha.loop = true
 	musica.stream = trilha
@@ -149,6 +155,10 @@ func entrar_no_tema(tema: Dictionary, indice := 0) -> void:
 	jornada = Jornada.new(def, MUNDOS[tema["jornada"]])
 	jornada.estacao_mudou.connect(_ao_mudar_estacao)
 	jornada.pediu_saida.connect(func(): transicao(superficie.planeta["cor"], voltar_do_tema.bind(true)))
+	jornada.desafio_mudou.connect(func(texto: String): hud.mostrar_dica(texto))
+	jornada.desafio_resolvido.connect(_ao_resolver_desafio)
+	jornada.quiz_pendente = def.has("quiz")
+	quiz_tentados = []
 	mostrar_cena(jornada, jornada.camera)
 	hud.mostrar("jornada")
 	estado = "jornada"
@@ -159,6 +169,35 @@ func _ao_mudar_estacao(indice: int) -> void:
 	var def: Dictionary = jornada.definicao
 	hud.mostrar_estacao(indice, def["estacoes"][indice])
 	falar(def, indice)
+	if jornada.quiz_pendente and indice == def["estacoes"].size() - 1:
+		hud.mostrar_quiz(def["quiz"], "", Color.WHITE, quiz_tentados)
+
+
+func _ao_resolver_desafio(texto: String) -> void:
+	tocar_efeito("acerto")
+	hud.mostrar_dica(texto, Color("#9ff5c4"))
+
+
+func tocar_efeito(nome: String) -> void:
+	if not som_ligado:
+		return
+	efeitos.stream = load("res://conteudo/efeitos/%s.wav" % nome)
+	efeitos.play()
+
+
+func _responder_quiz(opcao: int) -> void:
+	var quiz: Dictionary = jornada.definicao["quiz"]
+	if opcao >= quiz["opcoes"].size():
+		return
+	if opcao == int(quiz["correta"]):
+		jornada.quiz_pendente = false
+		tocar_efeito("acerto")
+		hud.mostrar_dica(quiz["acerto"], Color("#9ff5c4"))
+	else:
+		if not quiz_tentados.has(opcao):
+			quiz_tentados.append(opcao)
+		tocar_efeito("erro")
+		hud.mostrar_quiz(quiz, quiz["erro"], Color("#ffb38a"), quiz_tentados)
 
 
 func falar(def: Dictionary, indice: int) -> void:
@@ -255,6 +294,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				transicao(superficie.planeta["cor"], voltar_do_tema.bind(false))
 			if tecla == KEY_SPACE:
 				falar(jornada.definicao, jornada.indice)
+			if jornada.quiz_pendente and jornada.indice == jornada.pontos.size() - 1 and tecla >= KEY_1 and tecla <= KEY_9:
+				_responder_quiz(tecla - KEY_1)
 
 
 func _interagir() -> void:
@@ -359,5 +400,8 @@ func estado_do_jogo() -> Dictionary:
 		"alvo_superficie": superficie.alvo()["id"] if superficie != null else "",
 		"perto_superficie": superficie.perto["id"] if superficie != null and superficie.perto != null else "",
 		"aviso": hud.texto_do_aviso(),
+		"quiz_pendente": jornada.quiz_pendente if jornada != null else false,
+		"em_desafio": jornada.em_desafio() if jornada != null else false,
+		"tema": tema_atual.get("id", ""),
 		"musica": musica_tocando,
 	}

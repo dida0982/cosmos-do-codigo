@@ -19,6 +19,10 @@ A memória da série. Atualize ao fechar cada episódio. É isto que permite con
 | Vetor, embeddings | Violeta `#B388FF` | Barras de alturas diferentes | IA (em teste) |
 | Trecho recuperado | Ouro `#F2C14E` | Ponto aceso com halo | IA (em teste) |
 | Token | Cor do planeta IA `#FF4D6D` | Cápsulas em fila | IA (em teste) |
+| Neurônio de rede oculta | Violeta `#B388FF` | Esfera ligada por linhas | IA (em teste) |
+| Peso positivo e negativo | Azul `#4CC9FF` e laranja `#FF8A3D` | Linhas entre neurônios | IA (em teste) |
+| Erro, sinal de volta | Laranja `#FF8A3D` | Esfera com anel, pulsos | IA (em teste) |
+| Erro menor | Verde `#3DDC84` | Fundo do vale | IA (em teste) |
 
 ## Planetas concluídos
 
@@ -30,6 +34,15 @@ A memória da série. Atualize ao fechar cada episódio. É isto que permite con
 - O jogador é: a mensagem do cliente, que se transforma até virar a resposta.
 - Ativos reutilizáveis: celular, roteador, túnel de anéis, rack de servidor, banco de dados, chip com rede de neurônios.
 - Pontes prontas para usar: Redes (TLS, pacotes, TCP), Python (FastAPI, bibliotecas de IA), Estrutura de Dados (busca por vizinhos próximos), Organização de Computadores (o chip).
+
+### Planeta IA, tema: como uma rede neural aprende (em teste)
+
+- O que foi ensinado: pixels como números, neurônios, pesos, camadas, palpite, função de perda, retropropagação, descida do gradiente, taxa de aprendizado, lotes e épocas.
+- O jogador é: a imagem de um 7 escrito à mão, que vira números, palpite e erro, e depois atravessa a rede já treinada.
+- Interação: levar um peso ao fundo do vale do erro e responder a um quiz.
+- "Lembra?": o chip do modelo de linguagem do tema do chatbot volta igual.
+- Ativos reutilizáveis: imagem do 7, camada de 784 neurônios, barras de saída, vale do erro.
+- Pontes prontas para usar: Algoritmos (descida do gradiente), Organização de Computadores (GPUs fazendo as contas), Python (bibliotecas de IA).
 
 Modelo:
 

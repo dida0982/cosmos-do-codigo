@@ -6,11 +6,11 @@ O Guilherme pediu a melhor forma gratuita de continuar um jogo grande, construí
 
 **Migrar para o Godot 4, com GDScript, renderizador Forward+ e foco em Windows no computador.**
 
-**Situação:** o Guilherme autorizou, e a migração foi feita em 04/11/2026 (`godot/`), usando GDScript. A versão em Three.js (`jogo/`) fica guardada até ele aprovar o Godot jogando.
+**Situação:** o Guilherme autorizou, e a migração foi feita em 04/11/2026 (`godot/`), usando GDScript. Ele aprovou jogando, e a versão em Three.js foi removida. Ela continua no histórico do Git.
 
 ## Comparação
 
-| Critério | Godot 4 | Three.js (atual) | Unity | Unreal |
+| Critério | Godot 4 | Three.js (versão anterior) | Unity | Unreal |
 |----------|---------|------------------|-------|--------|
 | Custo | Grátis, sem royalties | Grátis | Grátis até US$ 200 mil por ano | 5% da receita de cada jogo acima de US$ 1 milhão |
 | Risco de mudar a licença | Muito baixo: MIT e código aberto | Muito baixo: MIT | Já tentou cobrar por instalação em 2023 e cancelou | Termos da empresa |

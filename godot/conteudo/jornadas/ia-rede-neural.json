@@ -2,7 +2,6 @@
   "id": "ia-rede-neural",
   "planeta": 14,
   "titulo": "Como uma rede neural aprende",
-  "situacao": "Proposta: aguardando a aprovação do Guilherme. Ainda sem voz e sem mundo 3D.",
   "estacoes": [
     {
       "id": "imagem",
@@ -58,7 +57,11 @@
       "titulo": "Descida do gradiente",
       "forma": "erro",
       "voce": "um pequeno ajuste em cada peso",
-      "narracao": "Cada peso recebe um pequeno ajuste na direção que reduz o erro. É como descer um morro no escuro, sentindo a inclinação sob os pés. O tamanho de cada passo é a taxa de aprendizado."
+      "narracao": "Cada peso recebe um pequeno ajuste na direção que reduz o erro. É como descer um morro no escuro, sentindo a inclinação sob os pés. O tamanho de cada passo é a taxa de aprendizado. Agora é com você: use as setas para levar este peso até o ponto mais baixo.",
+      "desafio": {
+        "instrucao": "Use ← e → para levar o peso até o ponto mais baixo do vale.",
+        "sucesso": "Muito bem! O erro chegou perto do mínimo. Segure → para continuar."
+      }
     },
     {
       "id": "repeticao",
@@ -72,7 +75,18 @@
       "titulo": "De novo, agora treinada",
       "forma": "imagem",
       "voce": "o mesmo sete",
-      "narracao": "Você entra de novo. Os mesmos pixels atravessam os pesos ajustados, e agora o neurônio do sete é o mais ativo. Lembra do modelo de linguagem do chatbot? Ele também é feito de pesos ajustados assim, em uma escala muito maior. Segure a seta para a direita para voltar à superfície do planeta."
+      "narracao": "Você entra de novo. Os mesmos pixels atravessam os pesos ajustados, e agora o neurônio do sete é o mais ativo. Lembra do modelo de linguagem do chatbot? Ele também é feito de pesos ajustados assim, em uma escala muito maior. Antes de sair, responda à pergunta na tela."
     }
-  ]
+  ],
+  "quiz": {
+    "pergunta": "O que a retropropagação calcula?",
+    "opcoes": [
+      "Qual será a próxima imagem do treino",
+      "Quanto cada peso contribuiu para o erro",
+      "O palpite final da rede"
+    ],
+    "correta": 1,
+    "acerto": "Isso! Com essa informação, a descida do gradiente ajusta cada peso. Segure → para voltar à superfície.",
+    "erro": "Ainda não. Lembre-se do caminho de volta pela rede. Tente outra opção."
+  }
 }

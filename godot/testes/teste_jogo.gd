@@ -102,6 +102,75 @@ func _capturar_estacoes() -> void:
 			tecla(KEY_RIGHT, true)
 
 
+func _jogar_rede_neural() -> void:
+	tecla(KEY_F, true)
+	await espera(0.8)
+	tecla(KEY_F, false)
+	tecla(KEY_UP, true)
+	tecla(KEY_SHIFT, true)
+	var chegou := await ate_que(func(e): return e["perto_superficie"] == "rede-neural", 40.0)
+	tecla(KEY_SHIFT, false)
+	tecla(KEY_UP, false)
+	conferir(chegou, "o personagem chega ao portal da rede neural")
+	await espera(0.4)
+	await toque(KEY_ENTER)
+	conferir(await ate_que(func(e): return e["tema"] == "rede-neural" and e["estado"] == "jornada", 10.0), "o portal abre o tema da rede neural")
+	await espera(1.2)
+	await foto("r00")
+
+	# Avança até o desafio.
+	for i in range(1, 8):
+		tecla(KEY_RIGHT, true)
+		await ate_que(func(e): return e["indice"] == i, 40.0)
+		tecla(KEY_RIGHT, false)
+		await espera(1.6 if i != 7 else 0.8)
+		await foto("r%02d" % i)
+	conferir(jogo.estado_do_jogo()["em_desafio"], "o desafio começa na descida do gradiente")
+
+	# Empurrar para o lado errado não resolve nem deixa sair da estação.
+	tecla(KEY_LEFT, true)
+	await espera(0.6)
+	tecla(KEY_LEFT, false)
+	var e1: Dictionary = jogo.estado_do_jogo()
+	conferir(e1["indice"] == 7 and e1["em_desafio"], "a seta errada não resolve o desafio")
+
+	tecla(KEY_RIGHT, true)
+	var resolveu := await ate_que(func(e): return not e["em_desafio"], 12.0)
+	tecla(KEY_RIGHT, false)
+	conferir(resolveu and jogo.estado_do_jogo()["indice"] == 7, "levar o peso ao fundo do vale resolve o desafio")
+	await espera(0.35)
+	await foto("r07b_resolvido")
+	await espera(0.5)
+
+	for i in range(8, 10):
+		tecla(KEY_RIGHT, true)
+		await ate_que(func(e): return e["indice"] == i, 40.0)
+		tecla(KEY_RIGHT, false)
+		await espera(1.8)
+		await foto("r%02d" % i)
+	conferir(jogo.estado_do_jogo()["quiz_pendente"], "o quiz aparece na última estação")
+
+	# Sem responder, não sai. Resposta errada avisa e continua. A certa libera.
+	tecla(KEY_RIGHT, true)
+	await espera(1.0)
+	tecla(KEY_RIGHT, false)
+	conferir(jogo.estado_do_jogo()["estado"] == "jornada", "sem responder ao quiz, não dá para sair")
+	await toque(KEY_1)
+	await espera(0.2)
+	await foto("r10_quiz_errado")
+	conferir(jogo.estado_do_jogo()["quiz_pendente"], "a resposta errada mantém o quiz")
+	await toque(KEY_2)
+	await espera(0.2)
+	await foto("r11_quiz_certo")
+	conferir(not jogo.estado_do_jogo()["quiz_pendente"], "a resposta certa libera a saída")
+	await espera(0.3)
+	tecla(KEY_RIGHT, true)
+	var voltou := await ate_que(func(e): return e["estado"] == "superficie", 15.0)
+	tecla(KEY_RIGHT, false)
+	conferir(voltou and jogo.estado_do_jogo()["temas_feitos"].has("14:rede-neural"), "ao terminar, o tema da rede neural fica concluído")
+	await espera(1.0)
+
+
 func _medir_musica(segundos: float) -> float:
 	var maior := -200.0
 	var fim := Time.get_ticks_msec() + int(segundos * 1000)
@@ -208,17 +277,22 @@ func _jogar() -> void:
 	conferir(e2["temas_feitos"].has("14:chatbot"), "ao terminar, o tema fica concluído e você volta à superfície")
 	await foto("10_de_volta_a_superficie")
 
+	conferir(e2["alvo_superficie"] == "rede-neural", "o próximo destino a pé é o tema seguinte")
+	await _jogar_rede_neural()
+
+	e2 = jogo.estado_do_jogo()
 	conferir(e2["alvo_superficie"] == "nave", "sem outros temas prontos, o destino passa a ser a nave")
 	await toque(KEY_TAB)
 	conferir(jogo.estado_do_jogo()["alvo_superficie"] == "chatbot", "Tab troca o destino")
-	await toque(KEY_TAB)
-	conferir(jogo.estado_do_jogo()["alvo_superficie"] == "rede-neural", "Tab chega a um tema em breve")
+	for _i in 2:
+		await toque(KEY_TAB)
+	conferir(jogo.estado_do_jogo()["alvo_superficie"] == "visao", "Tab chega a um tema em breve")
 	tecla(KEY_F, true)
 	await espera(0.8)
 	tecla(KEY_F, false)
 	tecla(KEY_UP, true)
 	tecla(KEY_SHIFT, true)
-	var no_em_breve := await ate_que(func(e): return e["perto_superficie"] == "rede-neural", 40.0)
+	var no_em_breve := await ate_que(func(e): return e["perto_superficie"] == "visao", 40.0)
 	tecla(KEY_SHIFT, false)
 	tecla(KEY_UP, false)
 	conferir(no_em_breve, "o personagem chega ao portal de um tema em breve")
@@ -246,7 +320,7 @@ func _jogar() -> void:
 	await ate_que(func(e): return e["estado"] == "cosmos", 15.0)
 	await espera(1.5)
 	var fim: Dictionary = jogo.estado_do_jogo()
-	conferir(fim["concluidos"].has(14), "com todos os temas prontos feitos, o planeta conta como concluído")
+	conferir(fim["concluidos"].has(14), "com os dois temas prontos feitos, o planeta conta como concluído")
 	conferir(fim["alvo"] == "Python", "o próximo destino é Python (agora: %s)" % fim["alvo"])
 	conferir(fim["musica"], "a música volta ao decolar")
 	await foto("12_de_volta_ao_cosmos")
