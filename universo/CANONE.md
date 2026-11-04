@@ -43,6 +43,15 @@ A memória da série. Atualize ao fechar cada episódio. É isto que permite con
 - "Lembra?": o sete da rede neural e o chip do chatbot voltam iguais.
 - Ativos reutilizáveis: o agente com 8 peças, as quatro salas, o trilho do entusiasmo, a árvore de combinações.
 
+### Planeta do livro, portal 2: agentes inteligentes (em teste)
+
+- O que foi ensinado: agente, função e programa do agente, medida de desempenho, burlar a especificação, racionalidade, autonomia, PEAS, propriedades dos ambientes, os quatro tipos de agente, agentes com aprendizagem e as três representações.
+- O jogador é: a percepção de uma luz de freio, que vira regra e sai como o comando "frear".
+- Interação: preencher a tabela do aspirador, classificar o ambiente do táxi e responder a um quiz.
+- "Lembra?": o agente do portal 1 e a rede neural.
+- Ativos reutilizáveis: aspirador de dois quadrados, táxi, máquina que ganha peças, torre da tabela.
+- Sementes plantadas: encontrar sequências de ações é o assunto dos portais de busca.
+
 ### Planeta IA, tema: como uma rede neural aprende (em teste)
 
 - O que foi ensinado: pixels como números, neurônios, pesos, camadas, palpite, função de perda, retropropagação, descida do gradiente, taxa de aprendizado, lotes e épocas.
@@ -64,7 +73,7 @@ Modelo:
 
 ## Sementes abertas
 
-- Portal 1 do livro, depois de construído: "o que é exatamente um agente?" será respondido no portal 2.
+- Portal 2 do livro: encontrar sequências de ações será o assunto do portal 3.
 
 Promessas feitas ao jogador e ainda não cumpridas:
 

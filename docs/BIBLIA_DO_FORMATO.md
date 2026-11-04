@@ -62,7 +62,7 @@ Cada estação tem, em `godot/conteudo/jornadas/<jornada>.json`: título, forma 
 
 ## Uma cena por vez
 
-Quando uma jornada acontece em um só espaço, cada estação mostra apenas os seus objetos. Na rede neural, isso é a tabela `CENAS`.
+Quando uma jornada acontece em um só espaço, cada estação mostra apenas os seus objetos. Na rede neural, isso é a tabela `CENAS`. Mundos novos do planeta do livro estendem `godot/nucleo/mundo_estacoes.gd`, que já faz isso.
 
 ## Música
 

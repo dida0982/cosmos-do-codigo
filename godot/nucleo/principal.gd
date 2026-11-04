@@ -11,6 +11,7 @@ const MUNDOS := {
 	"ia-chatbot": preload("res://planetas/ia/mundo_chatbot.gd"),
 	"ia-rede-neural": preload("res://planetas/ia/mundo_rede_neural.gd"),
 	"livro-ia-01-introducao": preload("res://planetas/livro/mundo_introducao.gd"),
+	"livro-ia-02-agentes": preload("res://planetas/livro/mundo_agentes.gd"),
 }
 const VOLUME_MUSICA_DB := -3.0
 

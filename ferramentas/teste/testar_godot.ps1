@@ -17,9 +17,20 @@ $argumentos = @('--path', "`"$raiz\godot`"", '--audio-driver', 'Dummy', '--resol
 if ($Estacoes) { $argumentos += @('--so-estacoes', '--jornada=ia-chatbot') }
 & $godot --headless --path "$raiz\godot" --import *> $null
 $p = Start-Process -FilePath $godot -ArgumentList $argumentos -RedirectStandardOutput $saida -RedirectStandardError $erros -PassThru -WindowStyle Hidden
-if (-not $p.WaitForExit($Limite * 1000)) {
-    Stop-Process -Id $p.Id -Force -Confirm:$false
-    Write-Output "TEMPO ESGOTADO depois de $Limite s"
+# Com erro de compilacao o jogo nao termina sozinho: aborta em vez de esperar o limite.
+$inicio = Get-Date
+while (-not $p.WaitForExit(2000)) {
+    if (Select-String -Path $saida, $erros -Pattern 'Parse Error' -Quiet) {
+        Stop-Process -Id $p.Id -Force -Confirm:$false
+        Write-Output 'FALHA erro de compilacao, teste abortado'
+        Select-String -Path $saida, $erros -Pattern 'Parse Error' -Context 0, 1 | Select-Object -First 4 | ForEach-Object { $_.Line; $_.Context.PostContext }
+        exit 1
+    }
+    if (((Get-Date) - $inicio).TotalSeconds -gt $Limite) {
+        Stop-Process -Id $p.Id -Force -Confirm:$false
+        Write-Output "TEMPO ESGOTADO depois de $Limite s"
+        break
+    }
 }
 Select-String -Path $saida -Pattern '^(ok   |FALHA|FALHAS=|tempo esgotado|não parou)|SCRIPT ERROR|Parse Error' | ForEach-Object { $_.Line }
 Select-String -Path $saida, $erros -Pattern 'ERROR' -Context 0, 1 | Select-Object -First 16 | ForEach-Object { $_.Line; $_.Context.PostContext }
