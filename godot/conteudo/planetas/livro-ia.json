@@ -22,7 +22,7 @@
       "id": "cap02",
       "titulo": "2. Agentes inteligentes",
       "subtitulo": "Parte I do livro",
-      "jornada": null,
+      "jornada": "livro-ia-02-agentes",
       "azimute": 67.58,
       "distancia": 0.736,
       "cor": "#d8a76a"

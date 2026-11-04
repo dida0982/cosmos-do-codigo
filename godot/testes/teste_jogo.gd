@@ -321,6 +321,82 @@ func _jogar_portal_1() -> void:
 	await foto("l16_superficie")
 
 
+func _responder_desafio_portal_2(mundo: Node) -> void:
+	# Aperta a seta até a opção certa ficar selecionada e confirma.
+	for _i in 4:
+		if mundo.selecao_atual() == mundo.resposta_certa():
+			break
+		await toque(KEY_RIGHT)
+	await toque(KEY_ENTER)
+
+
+func _jogar_portal_2() -> void:
+	conferir(jogo.estado_do_jogo()["alvo_superficie"] == "cap02", "depois do portal 1, o destino é o portal 2")
+	tecla(KEY_F, true)
+	await espera(0.8)
+	tecla(KEY_F, false)
+	tecla(KEY_UP, true)
+	tecla(KEY_SHIFT, true)
+	var chegou := await ate_que(func(e): return e["perto_superficie"] == "cap02", 30.0)
+	tecla(KEY_SHIFT, false)
+	tecla(KEY_UP, false)
+	conferir(chegou, "seguindo a trilha, o personagem chega ao portal 2")
+	await espera(0.3)
+	await toque(KEY_ENTER)
+	conferir(await ate_que(func(e): return e["tema"] == "cap02" and e["estado"] == "jornada", 10.0), "o portal 2 abre o capítulo do livro")
+	await espera(1.5)
+	conferir(jogo.estado_do_jogo()["narrador_tocando"], "a narração do portal 2 toca")
+	await foto("m00")
+	var mundo: Node = jogo.jornada.mundo
+
+	tecla(KEY_RIGHT, true)
+	await ate_que(func(e): return e["indice"] == 1, 30.0)
+	tecla(KEY_RIGHT, false)
+	await espera(0.8)
+	conferir(jogo.estado_do_jogo()["em_desafio"] and "Linha 1" in jogo.estado_do_jogo()["dica"], "a tabela do aspirador aparece na tela")
+	await foto("m01")
+	if mundo.selecao_atual() == mundo.resposta_certa():
+		await toque(KEY_RIGHT)
+	await toque(KEY_ENTER)
+	conferir(mundo.linha_atual == 0 and "Ainda não" in jogo.estado_do_jogo()["dica"], "a ação errada não conta e mostra uma dica")
+	await foto("m01b_errada")
+	for _n in 4:
+		await _responder_desafio_portal_2(mundo)
+	conferir(not jogo.estado_do_jogo()["em_desafio"], "preencher as 4 linhas resolve o desafio do aspirador")
+	await espera(0.3)
+	await foto("m01c_resolvido")
+
+	for i in range(2, 15):
+		tecla(KEY_RIGHT, true)
+		await ate_que(func(e): return e["indice"] == i, 40.0)
+		tecla(KEY_RIGHT, false)
+		await espera(0.8)
+		if i == 6:
+			conferir(jogo.estado_do_jogo()["em_desafio"] and "táxi" in jogo.estado_do_jogo()["dica"], "as perguntas do ambiente aparecem na tela")
+			await foto("m06_inicio")
+			if mundo.selecao_atual() == mundo.resposta_certa():
+				await toque(KEY_LEFT)
+			await toque(KEY_ENTER)
+			conferir("Ainda não" in jogo.estado_do_jogo()["dica"], "a resposta errada sobre o ambiente mostra uma dica")
+			for _n in 6:
+				await _responder_desafio_portal_2(mundo)
+			conferir(not jogo.estado_do_jogo()["em_desafio"], "responder às 6 perguntas resolve o desafio do ambiente")
+			await espera(0.3)
+		await espera(0.8)
+		await foto("m%02d" % i)
+	conferir("cruzamento" in jogo.estado_do_jogo()["dica"] and jogo.estado_do_jogo()["quiz_pendente"], "o quiz do portal 2 aparece na tela")
+	await toque(KEY_1)
+	conferir(jogo.estado_do_jogo()["quiz_pendente"], "a resposta errada mantém o quiz do portal 2")
+	await toque(KEY_2)
+	conferir(not jogo.estado_do_jogo()["quiz_pendente"], "a resposta certa libera a saída do portal 2")
+	await espera(0.3)
+	tecla(KEY_RIGHT, true)
+	var voltou := await ate_que(func(e): return e["estado"] == "superficie", 15.0)
+	tecla(KEY_RIGHT, false)
+	conferir(voltou and jogo.estado_do_jogo()["temas_feitos"].has("15:cap02"), "ao terminar, o portal 2 fica concluído")
+	await espera(1.0)
+
+
 func _visitar_livro() -> void:
 	for _i in 15:
 		if "Livro" in jogo.estado_do_jogo()["alvo"]:
@@ -354,6 +430,7 @@ func _visitar_livro() -> void:
 	tecla(KEY_UP, false)
 	conferir(no_portal, "andando pela trilha, o personagem chega ao portal do capítulo 1")
 	await _jogar_portal_1()
+	await _jogar_portal_2()
 	await toque(KEY_ESCAPE)
 	conferir(await ate_que(func(e): return e["estado"] == "cosmos", 10.0), "Esc decola do planeta do livro")
 	await espera(0.5)

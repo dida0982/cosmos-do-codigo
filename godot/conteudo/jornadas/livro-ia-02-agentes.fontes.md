@@ -16,7 +16,8 @@ A narração é escrita com palavras próprias. As figuras do livro não entram 
 | A vespa Sphex repete o ritual dezenas de vezes e não aprende | **Contestada** | [Keijzer, 2013](https://gwern.net/doc/philosophy/mind/2013-keijzer.pdf): segundo o resumo, os registros são mais variados, e a repetição sem fim não é o padrão. Li o resumo e trechos, não o artigo inteiro. A narração avisa |
 | Medida de desempenho mal escolhida leva a comportamento ruim | Correta, e hoje tem nome | [DeepMind, 2020](https://deepmind.google/discover/blog/specification-gaming-the-flip-side-of-ai-ingenuity/): "specification gaming", com o exemplo do braço robótico e do bloco |
 | Definição de agente: percebe e age | Continua válida | [Anthropic, 2024](https://www.anthropic.com/engineering/building-effective-agents) descreve agentes como modelos de linguagem que usam ferramentas com retorno do ambiente, em um ciclo |
-| Tabela de xadrez com pelo menos 10^150 linhas e menos de 10^80 átomos no universo | Estimativas do livro | Mantidas como no livro. Conferir o 10^80 em outra fonte **antes de gravar a voz** |
+| Menos de 10^80 átomos no universo observável | **Firme demais** | As estimativas variam de cerca de [10^78 a 10^82 (Universe Today)](https://www.universetoday.com/36302/atoms-in-the-universe/), e [um cálculo de observatório](https://people.cs.umass.edu/%7Eimmerman/stanford/universe.html) chega perto de 10^79. A narração diz "estima-se" e "algo em torno de". Não encontrei fonte da NASA nem artigo revisado |
+| Tabela de xadrez com pelo menos 10^150 linhas | Estimativa do livro | Mantida. A conclusão não depende do valor exato |
 
 ## Simplificações
 

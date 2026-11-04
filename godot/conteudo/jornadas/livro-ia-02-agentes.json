@@ -2,7 +2,6 @@
   "id": "livro-ia-02-agentes",
   "planeta": 15,
   "titulo": "Capítulo 2: como um agente decide o que fazer?",
-  "situacao": "Proposta: aguardando a aprovação do Guilherme. Ainda sem voz e sem mundo 3D.",
   "estacoes": [
     {
       "id": "percepcao",
@@ -66,7 +65,7 @@
       "titulo": "A tabela que não cabe no universo",
       "forma": "percepcao",
       "voce": "uma percepção procurando uma linha",
-      "narracao": "Por que não escrever uma tabela com a ação para cada situação possível? No xadrez, ela teria pelo menos 10 elevado a 150 linhas, e o universo observável tem menos de 10 elevado a 80 átomos. No táxi, seria ainda muito pior. O grande desafio da IA é este: conseguir um comportamento racional a partir de um programa pequeno, e não de uma tabela gigante. Vamos ver quatro formas de fazer isso."
+      "narracao": "Por que não escrever uma tabela com a ação para cada situação possível? No xadrez, ela teria pelo menos 10 elevado a 150 linhas, e estima-se que o universo observável tenha algo em torno de 10 elevado a 80 átomos. No táxi, seria ainda muito pior. O grande desafio da IA é este: conseguir um comportamento racional a partir de um programa pequeno, e não de uma tabela gigante. Vamos ver quatro formas de fazer isso."
     },
     {
       "id": "reativo",
