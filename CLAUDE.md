@@ -21,9 +21,11 @@ O usuário é o Guilherme, brasileiro, programador (C#, .NET, Angular, PHP, Java
 4. [docs/ANALISE_BRANCH.md](docs/ANALISE_BRANCH.md): o que aprendemos com o Branch Education e as ideias para a série
    [docs/PESQUISA.md](docs/PESQUISA.md): decisões de ferramentas, licenças e fontes
 5. [docs/PEDIDO_ORIGINAL.md](docs/PEDIDO_ORIGINAL.md): o pedido do Guilherme, nas palavras dele
+6. [docs/DECISAO_MOTOR.md](docs/DECISAO_MOTOR.md): por que vamos migrar para o Godot 4 e como construir para durar
 
 ## Regras do projeto
 
+- **Só o Claude Code mexe neste projeto** (pedido do Guilherme, 04/11/2026). Dois agentes ao mesmo tempo dão conflito. Se aparecerem commits ou arquivos de outro agente, pare e avise antes de continuar.
 - **Continuidade é obrigatória.** Todo planeta novo se liga aos anteriores: tem ao menos um momento "lembra?" que reutiliza um objeto de um planeta já feito. Toda ponte vem de um conceito real, nunca forçado.
 - **Atualize o cânone ao fechar um planeta:** `universo/CANONE.md` (o que foi ensinado, sementes) e o status em `universo/MAPA.md`.
 - **Precisão acima de tudo.** Verifique afirmações técnicas em fontes primárias e liste as fontes em `jogo/jornadas/<jornada>.fontes.md`. Não invente dados. Exemplos fictícios precisam estar marcados como tais.

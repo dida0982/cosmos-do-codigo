@@ -52,5 +52,6 @@ Conexões reais entre os conceitos, usadas nos momentos "lembra?":
 
 - **04/11/2026:** o projeto virou um **jogo 3D** (Three.js, no navegador), por decisão do Guilherme. Os testes em vídeo ficaram como histórico.
 - **Pronto:** o Cosmos com os 14 planetas para pilotar e a jornada do chatbot no planeta IA, com 11 estações e narração.
+- **Motor:** decidido migrar para o Godot 4 com GDScript (veja [docs/DECISAO_MOTOR.md](../docs/DECISAO_MOTOR.md)). A migração ainda não começou, e a versão jogável segue em Three.js.
 - **Voz:** Kokoro `pm_alex`, escolhida pelo Guilherme em 04/11/2026.
-- **Pendente do Guilherme:** jogar, avaliar a sensação, a voz e a pronúncia; escolher o próximo planeta. O jogo já indica Python como próximo destino.
+- **Pendente do Guilherme:** jogar, avaliar a sensação, a voz e a pronúncia; autorizar a migração. Depois dela, escolher o próximo planeta. O jogo já indica Python como próximo destino.
