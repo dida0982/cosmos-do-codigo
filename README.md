@@ -1,6 +1,6 @@
 # 🌌 Cosmos do Código
 
-Um jogo 3D em português sobre computação, feito só com ferramentas gratuitas. Você pilota uma nave entre planetas. Cada planeta é um assunto, e dentro dele você vira parte da explicação: no planeta da Inteligência Artificial, você é a mensagem que atravessa um chatbot de ponta a ponta.
+Um jogo 3D em português sobre computação, feito só com ferramentas gratuitas. Você pilota uma nave entre planetas, pousa, anda a pé e escolhe um tema. Dentro do tema, você vira parte da explicação: no planeta da Inteligência Artificial, você pode ser a mensagem que atravessa um chatbot de ponta a ponta.
 
 ## Como jogar
 
@@ -8,14 +8,16 @@ Clique duas vezes em `jogar.bat` (precisa do [Node.js](https://nodejs.org/)). O 
 
 | Onde | Teclas |
 |------|--------|
-| No espaço | `↑` acelera, `↓` freia, `←` `→` viram, `W` `S` sobem e descem, `Shift` é turbo, `Tab` troca o destino, `F` aponta para o destino, `Enter` entra no planeta |
-| Dentro do planeta | Segure `→` para avançar, `←` volta, `Espaço` repete a narração, `M` liga e desliga o som, arraste o mouse para olhar, `Esc` sai |
+| No espaço | `↑` acelera, `↓` freia, `←` `→` viram, `W` `S` sobem e descem, `Shift` é turbo, `Tab` troca o destino, `F` aponta para o destino, `Enter` pousa, `M` liga e desliga o som |
+| Na superfície | `↑` anda, `↓` recua, `←` `→` viram, `Shift` corre, `Tab` troca o destino, `F` olha para o destino, `Enter` entra no portal ou decola perto da nave, `Esc` decola |
+| Dentro de um tema | Segure `→` para avançar, `←` volta, `Espaço` repete a narração, `M` liga e desliga o som, arraste o mouse para olhar, `Esc` sai do tema |
 
 ## O que já existe
 
-- O Cosmos com os 14 planetas, para pilotar
-- Planeta **Inteligência Artificial**: a viagem de uma mensagem por um chatbot com RAG
-- Os outros 13 planetas aparecem no mapa, mas ainda não têm jornada
+- O Cosmos com os 14 planetas, para pilotar, com música original
+- A superfície do planeta **Inteligência Artificial**, para andar a pé, com 5 portais
+- Um tema pronto: a viagem de uma mensagem por um chatbot com RAG. Os outros 4 são propostas, marcadas como "em breve"
+- Os outros 13 planetas aparecem no mapa, mas ainda não dá para pousar neles
 
 ## Documentos
 
@@ -23,11 +25,12 @@ Clique duas vezes em `jogar.bat` (precisa do [Node.js](https://nodejs.org/)). O 
 - **Memória do universo:** [universo/CANONE.md](universo/CANONE.md)
 - **Como um planeta é feito:** [docs/BIBLIA_DO_FORMATO.md](docs/BIBLIA_DO_FORMATO.md)
 - **Pesquisa, ferramentas e licenças:** [docs/PESQUISA.md](docs/PESQUISA.md)
+- **Modelos e texturas livres:** [docs/RECURSOS_3D.md](docs/RECURSOS_3D.md)
 
 ## Estrutura
 
 ```text
-jogo/         o jogo: páginas, código, jornadas, áudio e o Three.js
+jogo/         o jogo: páginas, código, planetas, jornadas, áudio e o Three.js
 universo/     mapa, cânone e dados dos planetas
 ferramentas/  voz, testes automáticos e os scripts antigos do Blender
 docs/         pesquisa, Bíblia e diário de trabalho
@@ -36,4 +39,4 @@ referencias/  vídeos de exemplo (fora do Git)
 renders/      saída de vídeo da fase antiga (fora do Git)
 ```
 
-Para criar um planeta novo, abra o Claude Code nesta pasta e digite `/novo-planeta Python`.
+Para criar um planeta ou um tema novo, abra o Claude Code nesta pasta e digite `/novo-planeta Python`.

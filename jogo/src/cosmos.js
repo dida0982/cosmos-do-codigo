@@ -13,7 +13,7 @@ function posicaoPlaneta(indice, total) {
   return new THREE.Vector3(Math.cos(angulo) * raio, Math.sin(indice * 1.4) * 3.2 * ESCALA_ORBITA, Math.sin(angulo) * raio);
 }
 
-function texturaPlaneta(corHex, semente) {
+export function texturaPlaneta(corHex, semente) {
   const c = document.createElement('canvas');
   c.width = 1024; c.height = 512;
   const ctx = c.getContext('2d');
@@ -41,7 +41,7 @@ function texturaPlaneta(corHex, semente) {
   return t;
 }
 
-function criarNave() {
+export function criarNave() {
   const nave = new THREE.Group();
   const casco = new THREE.MeshStandardMaterial({ color: 0xdfe6f5, roughness: .3, metalness: .6 });
   const corpo = new THREE.Mesh(new THREE.ConeGeometry(1.1, 5.4, 16), casco);
@@ -84,7 +84,7 @@ export class Cosmos {
       const nome = rotuloDeTela(p.nome, .036, '#cfd5e6');
       nome.position.copy(pos).add(new THREE.Vector3(0, raio + 5, 0));
       this.cena.add(malha, halo, nome);
-      return { ...p, pos, raioMundo: raio, malha, halo, nomeSprite: nome, pronto, jornada: construidos[p.id] };
+      return { ...p, pos, raioMundo: raio, malha, halo, nomeSprite: nome, pronto };
     });
 
     this.linhas = [];

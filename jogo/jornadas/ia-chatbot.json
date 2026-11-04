@@ -2,10 +2,6 @@
   "id": "ia-chatbot",
   "planeta": 14,
   "titulo": "A viagem de uma mensagem por um chatbot",
-  "saida": {
-    "proximo": 7,
-    "ponte": "As principais bibliotecas de IA são usadas a partir do Python."
-  },
   "estacoes": [
     {
       "id": "celular",
@@ -82,7 +78,7 @@
       "titulo": "A resposta na tela",
       "forma": "mensagem",
       "voce": "a resposta do chatbot",
-      "narracao": "Chegamos. O aplicativo decifra os dados e mostra você na tela: a resposta para o cliente. Você atravessou o planeta da Inteligência Artificial de ponta a ponta. Segure a seta para a direita para voltar ao espaço."
+      "narracao": "Chegamos. O aplicativo decifra os dados e mostra você na tela: a resposta para o cliente. Você atravessou um chatbot de ponta a ponta. Segure a seta para a direita para voltar à superfície do planeta."
     }
   ]
 }

@@ -43,7 +43,7 @@ const conferir = (ok, texto) => { console.log(`${ok ? 'ok   ' : 'FALHA'} ${texto
 try {
   if (soEstacoes) {
     for (let i = 0; i <= 10; i++) {
-      await pagina.goto(`${url}?jornada=14&estacao=${i}`);
+      await pagina.goto(`${url}?jornada=ia-chatbot&estacao=${i}`);
       await ateQue((e) => e.estado === 'jornada');
       await espera(i === 7 ? 7000 : i === 6 ? 5500 : i === 5 ? 3000 : 1500);
       await foto(`estacao_${String(i).padStart(2, '0')}`);
@@ -58,6 +58,18 @@ try {
     await espera(1200);
     await foto('02_cosmos');
 
+    // A música precisa estar soando de verdade, e sem saturar.
+    let maiorNivel = 0;
+    for (let i = 0; i < 40; i++) { maiorNivel = Math.max(maiorNivel, (await estado()).musica.nivel); await espera(100); }
+    conferir((await estado()).musica.tocando && maiorNivel > .01, `a música toca no espaço (nível máximo ${maiorNivel.toFixed(3)})`);
+    conferir(maiorNivel < .98, 'a música não satura');
+    await pagina.keyboard.press('KeyM');
+    await espera(2500);
+    const semSom = await estado();
+    conferir(!semSom.musica.tocando && semSom.musica.nivel < .02, `M desliga a música (nível ${semSom.musica.nivel.toFixed(3)})`);
+    await pagina.keyboard.press('KeyM');
+    await espera(300);
+
     // Pilotar: acelerar, virar e usar o botão de apontar para o destino.
     const antes = (await estado()).distancia;
     await pagina.keyboard.down('KeyF');
@@ -71,16 +83,36 @@ try {
     await foto('03_perto_do_planeta');
 
     await pagina.keyboard.press('Enter');
-    await ateQue((e) => e.estado === 'jornada');
-    conferir(true, 'Enter perto do planeta entra na jornada');
+    await ateQue((e) => e.estado === 'superficie');
+    conferir(true, 'Enter perto do planeta pousa na superfície');
+    conferir(!(await estado()).musica.tocando, 'a música para ao pousar');
+    await espera(1200);
+    await foto('04_superficie');
+
+    // Andar a pé até o portal do tema pronto.
+    conferir((await estado()).alvoSuperficie === 'chatbot', 'o primeiro destino a pé é o tema pronto');
+    await pagina.keyboard.down('KeyF');
+    await espera(700);
+    await pagina.keyboard.up('KeyF');
+    await pagina.keyboard.down('ArrowUp');
     await espera(1500);
-    await foto('04_dentro_estacao_0');
+    await foto('05_andando');
+    const noPortal = await ateQue((e) => e.pertoSuperficie === 'chatbot', 30000).catch(() => null);
+    await pagina.keyboard.up('ArrowUp');
+    conferir(noPortal !== null, 'andando, o personagem chega ao portal do chatbot');
+    await espera(500);
+    await foto('06_no_portal');
+    await pagina.keyboard.press('Enter');
+    await ateQue((e) => e.estado === 'jornada');
+    conferir(true, 'Enter no portal abre o tema');
+    await espera(1500);
+    await foto('07_dentro_do_tema');
 
     // Segurar a seta: precisa parar em cada estação, na ordem, e exigir soltar a tecla.
     let ordemOk = true;
     for (let i = 1; i <= 10; i++) {
       await pagina.keyboard.down('ArrowRight');
-      if (i === 2) { await espera(1200); await foto('05_viajando'); }
+      if (i === 2) { await espera(1200); await foto('08_viajando'); }
       const e = await ateQue((x) => x.indice === i, 90000);
       ordemOk = ordemOk && e.indice === i;
       await espera(400);
@@ -100,16 +132,57 @@ try {
     await ateQue((x) => x.indice === 10, 30000);
     await pagina.keyboard.up('ArrowRight');
     await espera(1500);
-    await foto('06_resposta_na_tela');
+    await foto('09_resposta_na_tela');
 
     await pagina.keyboard.down('ArrowRight');
-    await ateQue((x) => x.estado === 'cosmos', 30000);
+    await ateQue((x) => x.estado === 'superficie', 30000);
     await pagina.keyboard.up('ArrowRight');
+    await espera(1200);
+    let e2 = await estado();
+    conferir(e2.temasFeitos.includes('14:chatbot'), 'ao terminar, o tema fica concluído e você volta à superfície');
+    await foto('10_de_volta_a_superficie');
+
+    // Um tema ainda não construído mostra aviso e não abre.
+    conferir(e2.alvoSuperficie === 'nave', 'sem outros temas prontos, o destino passa a ser a nave');
+    await pagina.keyboard.press('Tab');
+    conferir((await estado()).alvoSuperficie === 'chatbot', 'Tab troca o destino');
+    await pagina.keyboard.press('Tab');
+    conferir((await estado()).alvoSuperficie === 'rede-neural', 'Tab chega a um tema em breve');
+    await pagina.keyboard.down('KeyF');
+    await espera(800);
+    await pagina.keyboard.up('KeyF');
+    await pagina.keyboard.down('ArrowUp');
+    await pagina.keyboard.down('ShiftLeft');
+    const noEmBreve = await ateQue((e) => e.pertoSuperficie === 'rede-neural', 40000).catch(() => null);
+    await pagina.keyboard.up('ShiftLeft');
+    await pagina.keyboard.up('ArrowUp');
+    conferir(noEmBreve !== null, 'o personagem chega ao portal de um tema em breve');
+    await espera(600);
+    await foto('11_tema_em_breve');
+    await pagina.keyboard.press('Enter');
+    await espera(800);
+    e2 = await estado();
+    conferir(e2.estado === 'superficie' && /construído/.test(e2.aviso ?? ''), 'um tema em breve avisa e não abre');
+
+    // Voltar a pé até a nave e decolar.
+    for (let i = 0; i < 6 && (await estado()).alvoSuperficie !== 'nave'; i++) await pagina.keyboard.press('Tab');
+    await pagina.keyboard.down('KeyF');
+    await espera(800);
+    await pagina.keyboard.up('KeyF');
+    await pagina.keyboard.down('ArrowUp');
+    await pagina.keyboard.down('ShiftLeft');
+    const naNave = await ateQue((e) => e.pertoSuperficie === 'nave', 40000).catch(() => null);
+    await pagina.keyboard.up('ShiftLeft');
+    await pagina.keyboard.up('ArrowUp');
+    conferir(naNave !== null, 'o personagem volta a pé até a nave');
+    await pagina.keyboard.press('Enter');
+    await ateQue((x) => x.estado === 'cosmos', 15000);
     await espera(1500);
     const fim = await estado();
-    conferir(fim.concluidos.includes(14), 'ao sair, o planeta IA fica marcado como concluído');
+    conferir(fim.concluidos.includes(14), 'com todos os temas prontos feitos, o planeta conta como concluído');
     conferir(fim.alvo === 'Python', `o próximo destino é Python (agora: ${fim.alvo})`);
-    await foto('07_de_volta_ao_cosmos');
+    conferir(fim.musica.tocando, 'a música volta ao decolar');
+    await foto('12_de_volta_ao_cosmos');
 
     await pagina.reload();
     await ateQue((e) => e.estado === 'abertura');

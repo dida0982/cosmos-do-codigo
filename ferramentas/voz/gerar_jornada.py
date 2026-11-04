@@ -2,6 +2,7 @@
 
 Uso, de dentro de ferramentas/voz:
   uv run --no-project --python 3.11 --with "kokoro>=0.9" --with soundfile --with numpy python gerar_jornada.py ../../jogo/jornadas/ia-chatbot.json ../../jogo/audio/ia-chatbot
+Para gerar só uma estação, acrescente o id dela como terceiro argumento.
 Cria <saida>/<id da estação>.wav. Depois, converta para MP3 com o ffmpeg (veja docs/BIBLIA_DO_FORMATO.md).
 """
 import json
@@ -18,7 +19,10 @@ def principal():
     saida = Path(sys.argv[2])
     saida.mkdir(parents=True, exist_ok=True)
     falar = motor_kokoro()
+    somente = sys.argv[3] if len(sys.argv) > 3 else None
     for estacao in jornada["estacoes"]:
+        if somente and estacao["id"] != somente:
+            continue
         blocos, taxa = [], 24000
         for frase, _ in dividir(estacao["narracao"]):
             audio, taxa = falar(aplicar_pronuncia(frase))
