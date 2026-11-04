@@ -17,7 +17,7 @@
       "id": "rede-neural",
       "titulo": "Como uma rede neural aprende",
       "subtitulo": "Do erro ao ajuste dos pesos",
-      "jornada": null,
+      "jornada": "ia-rede-neural",
       "azimute": 72,
       "distancia": 0.78
     },

@@ -277,7 +277,7 @@ def quadro_das_conexoes(args, total):
 
 def principal():
     args = ler_argumentos()
-    planetas = json.loads((RAIZ / "universo" / "planetas.json").read_text(encoding="utf-8"))
+    planetas = json.loads((RAIZ / "godot" / "conteudo" / "planetas.json").read_text(encoding="utf-8"))
     total = math.ceil(duracao_wav(args.audio) * FPS)
 
     bpy.ops.wm.read_factory_settings(use_empty=True)

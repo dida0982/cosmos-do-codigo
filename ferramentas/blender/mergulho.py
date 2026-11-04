@@ -440,7 +440,7 @@ def animar_camera(camera, alvo, chaves):
 
 def principal():
     args = ler_argumentos()
-    planetas = json.loads((RAIZ / "universo" / "planetas.json").read_text(encoding="utf-8"))
+    planetas = json.loads((RAIZ / "godot" / "conteudo" / "planetas.json").read_text(encoding="utf-8"))
     planeta = next(p for p in planetas if p["id"] == 1)
     frases = json.loads(Path(args.tempos).read_text(encoding="utf-8"))
     duracao = duracao_wav(args.audio)

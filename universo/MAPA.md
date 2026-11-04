@@ -17,7 +17,7 @@
 | 11 | JS | Web | Mundo elétrico: raios dão vida às estruturas, em um laço de eventos | 3, 4, 5, 9, 10 | ⬜ A fazer |
 | 12 | Código Limpo | O Ofício | Jardim bem cuidado ao lado de uma selva de código abandonada | 7, 8, 13 | ⬜ A fazer |
 | 13 | Engenharia de Software | O Ofício | Estaleiro orbital: equipes, requisitos, testes e entregas construindo naves | 8, 12 | ⬜ A fazer |
-| 14 | Inteligência Artificial | Fronteira | Planeta de neurônios luminosos que aprende e muda de forma | 2, 5, 6, 7 | 🟨 Superfície e 1 de 5 temas prontos |
+| 14 | Inteligência Artificial | Fronteira | Planeta de neurônios luminosos que aprende e muda de forma | 2, 5, 6, 7 | 🟨 Superfície e 2 de 5 temas prontos |
 
 Status: ⬜ A fazer · 🟨 Em produção · ✅ Concluído
 
@@ -50,10 +50,9 @@ Conexões reais entre os conceitos, usadas nos momentos "lembra?":
 
 ## Estado atual
 
-- **04/11/2026:** o projeto virou um **jogo 3D** no **Godot 4**, por decisão do Guilherme. A versão em Three.js fica guardada até ele aprovar o Godot jogando. Os testes em vídeo ficaram como histórico.
-- **Pronto:** o Cosmos com os 14 planetas para pilotar e música original; a superfície do planeta IA para andar e pular, com 5 portais; e o tema do chatbot, com 11 estações e narração.
-- **Em proposta:** roteiro do tema da rede neural, em `godot/conteudo/jornadas/ia-rede-neural.json`, aguardando aprovação.
-- **Temas do planeta IA:** os outros 4 (rede neural, visão, treino de modelos de linguagem, agentes) são propostas do Claude, marcadas como "em breve". O Guilherme pode trocá-las em `godot/conteudo/planetas/ia.json`.
+- **04/11/2026:** o projeto virou um **jogo 3D** no **Godot 4**, por decisão do Guilherme. Ele aprovou jogando, e a versão em Three.js foi removida. Os testes em vídeo ficaram como histórico.
+- **Pronto:** o Cosmos com os 14 planetas para pilotar e música original; a superfície do planeta IA para andar e pular, com 5 portais; o tema do chatbot, com 11 estações; e o tema da rede neural, com 10 estações, desafio e quiz.
+- **Temas do planeta IA:** os outros 3 (visão, treino de modelos de linguagem, agentes) são propostas do Claude, marcadas como "em breve". O Guilherme pode trocá-las em `godot/conteudo/planetas/ia.json`.
 - **Motor:** Godot 4 com GDScript (veja [docs/DECISAO_MOTOR.md](../docs/DECISAO_MOTOR.md)).
 - **Voz:** Kokoro `pm_alex`, escolhida pelo Guilherme em 04/11/2026.
-- **Pendente do Guilherme:** jogar a versão em Godot; aprovar o roteiro da rede neural; decidir sobre as micro-interações sugeridas em [docs/RECURSOS_3D.md](../docs/RECURSOS_3D.md).
+- **Pendente do Guilherme:** jogar a rede neural e dizer se o desafio e o quiz devem valer para todos os temas; escolher o próximo tema ou planeta.

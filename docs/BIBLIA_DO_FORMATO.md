@@ -44,10 +44,23 @@ Cada estação tem, em `godot/conteudo/jornadas/<jornada>.json`: título, forma 
 
 ## Continuidade
 
-- Cada planeta tem uma cor fixa, definida em `universo/planetas.json`. O céu interior usa essa cor.
+- Cada planeta tem uma cor fixa, definida em `godot/conteudo/planetas.json`. O céu interior usa essa cor.
 - Um objeto usado para ensinar um conceito volta igual quando o conceito reaparece em outro planeta.
 - A partir do segundo planeta, cada jornada tem ao menos um momento "lembra?". As pontes reais estão em [universo/MAPA.md](../universo/MAPA.md).
 - Ao concluir um planeta, ele acende no Cosmos e suas pontes aparecem.
+
+## Interação
+
+**Em teste, a pedido do Guilherme.** Por enquanto, só o tema da rede neural tem interação. Depois da avaliação dele, decidimos se vale para todos os temas.
+
+- **Desafio:** uma estação pode ter `desafio` no JSON. As setas passam a mover o desafio, e o jogador só segue ao resolver. O mundo oferece `avancar_desafio(dt, direcao)`.
+- **Quiz:** uma jornada pode ter `quiz` no JSON. Ele aparece na última estação e bloqueia a saída até a resposta certa. Errar não pune: mostra uma dica e deixa tentar de novo.
+- **O desafio ensina:** a ação do jogador precisa ser o próprio conceito. No vale, ele faz a descida do gradiente com as próprias mãos.
+- **Avise as simplificações** na tela e nas fontes.
+
+## Uma cena por vez
+
+Quando uma jornada acontece em um só espaço, cada estação mostra apenas os seus objetos. Na rede neural, isso é a tabela `CENAS`.
 
 ## Música
 

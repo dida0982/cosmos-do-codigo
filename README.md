@@ -10,13 +10,13 @@ Clique duas vezes em `jogar.bat`. Ele precisa do [Godot 4](https://godotengine.o
 |------|--------|
 | No espaço | `↑` acelera, `↓` freia, `←` `→` viram, `W` `S` sobem e descem, `Shift` é turbo, `Tab` troca o destino, `F` aponta para o destino, `Enter` pousa, `M` liga e desliga o som |
 | Na superfície | `↑` anda, `↓` recua, `←` `→` viram, `Espaço` pula, `Shift` corre, `Tab` troca o destino, `F` olha para o destino, `Enter` entra no portal ou decola perto da nave, `Esc` decola |
-| Dentro de um tema | Segure `→` para avançar, `←` volta, `Espaço` repete a narração, `M` liga e desliga o som, arraste o mouse para olhar, `Esc` sai do tema |
+| Dentro de um tema | Segure `→` para avançar, `←` volta, `Espaço` repete a narração, `M` liga e desliga o som, arraste o mouse para olhar, `Esc` sai do tema. Nos desafios, `←` e `→` movem o desafio. Nos quizzes, responda com `1`, `2` ou `3` |
 
 ## O que já existe
 
 - O Cosmos com os 14 planetas, para pilotar, com música original
 - A superfície do planeta **Inteligência Artificial**, para andar a pé, com 5 portais
-- Um tema pronto: a viagem de uma mensagem por um chatbot com RAG. Os outros 4 são propostas, marcadas como "em breve"
+- Dois temas prontos: a viagem de uma mensagem por um chatbot com RAG e como uma rede neural aprende, com desafio e quiz. Os outros 3 são propostas, marcadas como "em breve"
 - Os outros 13 planetas aparecem no mapa, mas ainda não dá para pousar neles
 
 ## Documentos
@@ -34,7 +34,6 @@ godot/        o jogo: código, mundos, testes e conteúdo (planetas, jornadas, �
 universo/     mapa e cânone
 ferramentas/  voz, música e testes. Também guarda os scripts antigos do Blender
 docs/         pesquisa, Bíblia, decisões e diário de trabalho
-jogo/         versão anterior em Three.js, guardada até o Godot ser aprovado
 episodios/    testes da fase de vídeo, guardados como histórico
 referencias/  vídeos de exemplo (fora do Git)
 renders/      saída de vídeo da fase antiga (fora do Git)

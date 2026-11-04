@@ -27,6 +27,8 @@ var voce: Label
 var legenda: PanelContainer
 var legenda_titulo: Label
 var legenda_texto: Label
+var painel_dica: PanelContainer
+var dica_coluna: VBoxContainer
 var cortina := ColorRect.new()
 
 
@@ -158,6 +160,17 @@ func _ready() -> void:
 	legenda.add_child(coluna_legenda)
 	raiz.add_child(legenda)
 
+	painel_dica = _painel(Color(0.02, 0.03, 0.086, 0.92), Color(1, 1, 1, 0.35))
+	painel_dica.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	painel_dica.offset_top = 74
+	painel_dica.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	dica_coluna = VBoxContainer.new()
+	dica_coluna.add_theme_constant_override("separation", 8)
+	dica_coluna.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	painel_dica.add_child(dica_coluna)
+	painel_dica.visible = false
+	raiz.add_child(painel_dica)
+
 	_criar_abertura()
 
 	cortina.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -207,6 +220,7 @@ func mostrar(qual: String) -> void:
 	voce.visible = jornada
 	legenda.visible = jornada
 	ajuda.visible = espaco or jornada
+	painel_dica.visible = false
 	match qual:
 		"cosmos":
 			ajuda.text = AJUDA_COSMOS
@@ -310,6 +324,40 @@ func mostrar_estacao(indice: int, e: Dictionary) -> void:
 	legenda_titulo.text = e["titulo"]
 	legenda_texto.text = e["narracao"]
 	legenda.offset_top = legenda.offset_bottom
+
+
+func _linha_dica(texto: String, tamanho: int, cor: Color, forte := false) -> void:
+	var l := _texto(tamanho, cor, forte)
+	l.text = texto
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size.x = 720
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	dica_coluna.add_child(l)
+
+
+func _limpar_dica() -> void:
+	for f in dica_coluna.get_children():
+		dica_coluna.remove_child(f)
+		f.queue_free()
+	painel_dica.offset_bottom = painel_dica.offset_top
+
+
+## Mensagem curta no alto da tela. Sem texto, ela some.
+func mostrar_dica(texto: String, cor := Color.WHITE) -> void:
+	_limpar_dica()
+	painel_dica.visible = texto != ""
+	if texto != "":
+		_linha_dica(texto, 22, cor, true)
+
+
+func mostrar_quiz(quiz: Dictionary, retorno := "", cor_retorno := Color.WHITE, tentados := []) -> void:
+	_limpar_dica()
+	painel_dica.visible = true
+	_linha_dica(quiz["pergunta"], 25, COR_DESTAQUE, true)
+	for i in quiz["opcoes"].size():
+		var cor := Color("#7f8799") if tentados.has(i) else Color.WHITE
+		_linha_dica("%d   %s" % [i + 1, quiz["opcoes"][i]], 21, cor)
+	_linha_dica(retorno if retorno != "" else "Aperte 1, 2 ou 3 no teclado.", 18, cor_retorno)
 
 
 func apagar_legenda(apagada: bool) -> void:

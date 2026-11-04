@@ -8,7 +8,7 @@ Um **jogo 3D educativo** sobre computação, feito no **Godot 4** e **100% com f
 
 - **No espaço, o jogador pilota uma nave** entre os 14 planetas. Cada planeta é um assunto.
 - **Na superfície, o jogador pousa e anda a pé** até o portal do tema que quiser. **Um planeta tem vários temas.**
-- **Dentro de um tema, o jogador é parte da explicação.** No chatbot, ele é a mensagem: segura a seta, atravessa celular, internet, servidor Python, RAG, banco de dados e modelo, e sai do outro lado como a resposta. Depois, volta à superfície.
+- **Dentro de um tema, o jogador é parte da explicação**, e o tema pode ter desafios e um quiz. No chatbot, ele é a mensagem: segura a seta, atravessa celular, internet, servidor Python, RAG, banco de dados e modelo, e sai do outro lado como a resposta. Depois, volta à superfície.
 - **Cada planeta concluído acende** e liga suas pontes aos outros, até o jogador formar o próprio cosmos.
 - A narração é em português, com voz sintética didática. O padrão de clareza e precisão é o do canal [Branch Education](https://www.youtube.com/@BranchEducation), mas o formato é jogo.
 
@@ -41,7 +41,7 @@ O usuário é o Guilherme, brasileiro, programador (C#, .NET, Angular, PHP, Java
 ## Comandos
 
 ```powershell
-# Jogar: clique duas vezes em jogar.bat. A versão antiga, em Three.js, abre com jogar_versao_web.bat.
+# Jogar: clique duas vezes em jogar.bat.
 
 # Testar jogando, com teclas simuladas e capturas. Depois, olhe as imagens com a ferramenta Read.
 powershell -NoProfile -ExecutionPolicy Bypass -File ferramentas\teste\testar_godot.ps1 -Pasta <capturas>
@@ -52,7 +52,7 @@ uv run --no-project --python 3.11 --with "kokoro>=0.9" --with soundfile --with n
 # Depois, converta cada .wav para MP3 e apague o .wav
 ffmpeg -i <estacao>.wav -codec:a libmp3lame -b:a 96k <estacao>.mp3
 
-# Música: veja ferramentas\musica\gerar_musica.py
+# Música e efeitos: veja ferramentas\musica\gerar_musica.py e gerar_efeitos.py
 ```
 
 O Godot foi instalado com `winget install --id GodotEngine.GodotEngine`. Ele fica em `%LOCALAPPDATA%\Microsoft\WinGet\Packages\GodotEngine.GodotEngine_*`, sem o comando `godot` no PATH. Depois de criar arquivos novos, rode `--headless --path godot --import`, que o teste já faz.
