@@ -12,7 +12,7 @@
       "id": "cap01",
       "titulo": "1. Introdução",
       "subtitulo": "Parte I do livro",
-      "jornada": null,
+      "jornada": "livro-ia-01-introducao",
       "azimute": 0.0,
       "distancia": 0.62,
       "cor": "#d8a76a"

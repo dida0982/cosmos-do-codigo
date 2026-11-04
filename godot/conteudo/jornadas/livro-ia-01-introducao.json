@@ -2,7 +2,6 @@
   "id": "livro-ia-01-introducao",
   "planeta": 15,
   "titulo": "Capítulo 1: o que é inteligência artificial?",
-  "situacao": "Proposta: aguardando a aprovação do Guilherme. Ainda sem voz e sem mundo 3D.",
   "estacoes": [
     {
       "id": "pergunta",
@@ -27,7 +26,7 @@
       "titulo": "Sala 1: agir como um humano",
       "forma": "mensagem",
       "voce": "uma mensagem escrita",
-      "narracao": "Em 1950, Alan Turing propôs um teste. Uma pessoa troca mensagens escritas e tenta descobrir se do outro lado há outra pessoa ou um computador. Se não conseguir, o computador passa. Para isso, ele precisaria entender linguagem, guardar conhecimento, raciocinar e aprender. Pesquisadores dedicam pouco esforço a esse teste: os aviões só voaram quando pararam de imitar os pássaros e estudaram aerodinâmica."
+      "narracao": "Em 1950, Alan Turing propôs um teste. Uma pessoa troca mensagens escritas e tenta descobrir se do outro lado há outra pessoa ou um computador. Se não conseguir, o computador passa. Para o livro, esse não era o objetivo principal: os aviões só voaram quando pararam de imitar os pássaros. Mas o mundo mudou. Em um estudo de 2025, o GPT-4.5, instruído a agir como uma pessoa, foi apontado como humano em 73% das conversas curtas. Isso mostra que ele conversa de forma convincente, não que ele entenda como nós."
     },
     {
       "id": "mente",
@@ -115,7 +114,7 @@
       "titulo": "O que a IA já fazia",
       "forma": "viajante",
       "voce": "um visitante de uma exposição",
-      "narracao": "Os exemplos deste livro vão até por volta de 2009. Um carro sem motorista venceu 212 quilômetros de deserto. O Deep Blue derrotou o campeão mundial de xadrez, Garry Kasparov. Algoritmos filtravam spam, e robôs aspiravam casas. Lembra do chip do chatbot que você atravessou? Aquele tipo de modelo só surgiria depois deste livro. A história continua."
+      "narracao": "Os exemplos deste livro vão até por volta de 2009. Em 2005, um carro sem motorista venceu 212 quilômetros de deserto. Em 1997, o Deep Blue derrotou o campeão mundial de xadrez, Garry Kasparov. Algoritmos já filtravam spam, e robôs aspiravam casas. Lembra do chip do chatbot que você atravessou? Aquele tipo de modelo só surgiria depois deste livro. A história continua."
     },
     {
       "id": "fim",
