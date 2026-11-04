@@ -10,11 +10,16 @@ Transcrição literal da mensagem que iniciou o projeto:
 > antes de começar pesquise bem afundo sobre cara coisa que eu falei para a gente conseguir fazer um projeto bem legal. pesquise sobre tudo que eu falei.
 > abra o vscode no meu computador. faça um repositorio no github (privado) de um nome bem legal para o projeto. e abra o vscode aq no meu computador para o usar o claude code pelo vscode. e abra de uma forma que o claude code la do vscode ja saiba todo esse contexto dessa conversa
 
+## Pedido seguinte (04/11/2026)
+
+> eu quero um universo 3d onde eu va entrendo dentro de cada planeta e va desenvolvendo la dentro navas ilustracoes sobre os assuntos
+
 ## O que isso exige
 
 - Gratuito do começo ao fim
 - Animações explicativas no padrão do Branch Education
 - Um universo navegável, com um planeta por assunto
+- Entrar em cada planeta e desenvolver lá dentro novas ilustrações sobre o assunto
 - 14 assuntos (veja [universo/MAPA.md](../universo/MAPA.md))
 - Um assunto por dia de trabalho, escolhido pelo Guilherme
 - Cada assunto novo se conecta aos anteriores

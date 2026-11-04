@@ -334,4 +334,5 @@ def principal():
         bpy.ops.render.render(animation=True)
 
 
-principal()
+if __name__ == "__main__":
+    principal()
