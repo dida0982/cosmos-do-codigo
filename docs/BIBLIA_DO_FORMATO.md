@@ -51,7 +51,7 @@ Cada estação tem, em `godot/conteudo/jornadas/<jornada>.json`: título, forma 
 
 ## Interação
 
-**Em teste, a pedido do Guilherme.** Por enquanto, só o tema da rede neural tem interação. Depois da avaliação dele, decidimos se vale para todos os temas.
+**Padrão de todo tema novo**, aprovado pelo Guilherme em 04/11/2026: ao menos um desafio e um quiz no fim. O tema do chatbot é anterior a essa decisão e ainda não tem os dois.
 
 - **Desafio:** uma estação pode ter `desafio` no JSON. As setas passam a mover o desafio, e o jogador só segue ao resolver. O mundo oferece `avancar_desafio(dt, direcao)`.
 - **Quiz:** uma jornada pode ter `quiz` no JSON. Ele aparece na última estação e bloqueia a saída até a resposta certa. Errar não pune: mostra uma dica e deixa tentar de novo.

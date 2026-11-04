@@ -83,7 +83,7 @@ CNN Explainer, Transformer Explainer, TensorFlow Playground e Explorable Explana
 
 ### Ideias para decidir com o Guilherme
 
-Micro-interações e quiz estão em teste no tema da rede neural (veja a Bíblia). Ainda não foram adotadas:
+Desafio e quiz já são padrão (veja a Bíblia). Ainda não foram adotadas:
 
 - **Crédito de cada ativo** em `godot/CREDITS.md`: esta deve ser adotada quando entrar o primeiro ativo externo
 - **Cada estação como cena `.tscn`:** hoje as estações são criadas por código. Só vale mudar se o editor visual passar a ser usado

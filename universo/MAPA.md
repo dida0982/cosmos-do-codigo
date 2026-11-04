@@ -55,4 +55,5 @@ Conexões reais entre os conceitos, usadas nos momentos "lembra?":
 - **Temas do planeta IA:** os outros 3 (visão, treino de modelos de linguagem, agentes) são propostas do Claude, marcadas como "em breve". O Guilherme pode trocá-las em `godot/conteudo/planetas/ia.json`.
 - **Motor:** Godot 4 com GDScript (veja [docs/DECISAO_MOTOR.md](../docs/DECISAO_MOTOR.md)).
 - **Voz:** Kokoro `pm_alex`, escolhida pelo Guilherme em 04/11/2026.
-- **Pendente do Guilherme:** jogar a rede neural e dizer se o desafio e o quiz devem valer para todos os temas; escolher o próximo tema ou planeta.
+- **Próximo passo:** o Guilherme vai descrever um planeta novo, com novos portais, no próximo pedido.
+- **Pendente:** levar o desafio e o quiz ao tema do chatbot.
