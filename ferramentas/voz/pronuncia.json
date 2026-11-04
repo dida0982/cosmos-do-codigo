@@ -10,5 +10,18 @@
   "RAM": "rãm",
   "software": "sófituer",
   "hardware": "rárduer",
-  "Blender": "Blénder"
+  "Blender": "Blénder",
+  "chatbot": "chat bót",
+  "chatbots": "chat bóts",
+  "TLS": "tê éle ésse",
+  "HTTPS": "agá tê tê pê ésse",
+  "HTTP": "agá tê tê pê",
+  "TCP": "tê cê pê",
+  "JSON": "djêison",
+  "FastAPI": "Fést á pê í",
+  "embeddings": "embédings",
+  "RAG": "rágui",
+  "prompt": "prômpiti",
+  "token": "tôquen",
+  "tokens": "tôquens"
 }

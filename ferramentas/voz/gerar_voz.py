@@ -120,4 +120,5 @@ def principal():
     print(f"{saida}: {relogio:.1f} s, {len(tempos)} frases")
 
 
-principal()
+if __name__ == "__main__":
+    principal()
