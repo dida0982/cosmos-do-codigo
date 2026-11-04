@@ -51,4 +51,5 @@ Conexões reais entre os conceitos, usadas nos momentos "lembra?":
 ## Estado atual
 
 - **04/11/2026:** infraestrutura pronta e teste completo de voz + 3D + vídeo funcionando. Nenhum episódio em produção.
-- **Pendente do Guilherme:** ouvir as amostras em `ferramentas/voz/amostras/` e escolher a voz; trazer vídeos de exemplo para `referencias/`; escolher o primeiro planeta.
+- **Voz da série:** Kokoro `pm_alex`, escolhida pelo Guilherme em 04/11/2026.
+- **Pendente do Guilherme:** trazer vídeos de exemplo para `referencias/`; escolher o primeiro planeta.

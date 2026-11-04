@@ -1,7 +1,8 @@
 """Gera a narração a partir de um texto e salva os tempos de cada frase.
 
 Uso:
-  python gerar_voz.py roteiro.txt saida.wav --motor chatterbox
+  python gerar_voz.py roteiro.txt saida.wav
+A voz da série é o Kokoro (pm_alex). Use --motor só para comparar com outra.
 Cria também saida.tempos.json, usado para sincronizar a animação com a fala.
 Pausas: uma linha em branco no texto vira uma pausa maior.
 """
@@ -97,7 +98,7 @@ def principal():
     p = argparse.ArgumentParser()
     p.add_argument("entrada")
     p.add_argument("saida")
-    p.add_argument("--motor", choices=MOTORES, default="chatterbox")
+    p.add_argument("--motor", choices=MOTORES, default="kokoro")
     args = p.parse_args()
 
     original = Path(args.entrada).read_text(encoding="utf-8")
