@@ -34,9 +34,8 @@ O usuário é o Guilherme, brasileiro, programador (C#, .NET, Angular, PHP, Java
 ## Comandos
 
 ```bash
-# Narração. Rode de dentro de ferramentas/voz. A voz definitiva ainda será escolhida pelo Guilherme.
-uv run --no-project --python 3.11 --with "kokoro>=0.9" --with soundfile --with numpy python gerar_voz.py <roteiro.txt> <saida.wav> --motor kokoro
-# Chatterbox (GPU): --with chatterbox-tts --with "setuptools<81" --with soundfile --with numpy --index https://download.pytorch.org/whl/cu124 --index-strategy unsafe-best-match
+# Narração. Rode de dentro de ferramentas/voz. A voz da série é o Kokoro pm_alex, escolhida pelo Guilherme: não troque sem ele pedir.
+uv run --no-project --python 3.11 --with "kokoro>=0.9" --with soundfile --with numpy python gerar_voz.py <roteiro.txt> <saida.wav>
 
 # Render sem abrir a interface do Blender
 # O executável fica em "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe"
