@@ -1,0 +1,132 @@
+{
+  "id": "livro-ia-02-agentes",
+  "planeta": 15,
+  "titulo": "Capítulo 2: como um agente decide o que fazer?",
+  "situacao": "Proposta: aguardando a aprovação do Guilherme. Ainda sem voz e sem mundo 3D.",
+  "estacoes": [
+    {
+      "id": "percepcao",
+      "titulo": "Você é uma percepção",
+      "forma": "percepcao",
+      "voce": "uma percepção",
+      "narracao": "No portal anterior, você terminou como um agente. Agora vamos entrar em um. O carro da frente acendeu a luz de freio, e essa luz acaba de chegar à câmera de um táxi sem motorista. Você é essa percepção. Um agente é tudo o que percebe o ambiente por sensores e age sobre ele por atuadores. Vamos descobrir o que acontece entre uma coisa e outra."
+    },
+    {
+      "id": "aspirador",
+      "titulo": "O menor agente do mundo",
+      "forma": "percepcao",
+      "voce": "uma percepção em uma tabela",
+      "narracao": "Antes do táxi, um mundo mínimo: um aspirador e dois quadrados, A e B, que podem estar limpos ou sujos. A função do agente diz qual ação tomar para cada coisa que ele já percebeu. O programa do agente é o código que faz isso de verdade. Agora é com você: preencha a tabela do aspirador.",
+      "desafio": {
+        "instrucao": "Use ← e → para escolher a ação de cada linha e confirme com Enter.",
+        "sucesso": "Isso! Com só 4 regras, você descreveu um agente inteiro. Segure → para continuar."
+      }
+    },
+    {
+      "id": "desempenho",
+      "titulo": "Cuidado com o que você pede",
+      "forma": "percepcao",
+      "voce": "uma percepção sendo avaliada",
+      "narracao": "O que torna um agente bom? As consequências das ações, medidas por uma medida de desempenho. Mas cuidado: se você premiar a sujeira aspirada, um aspirador racional pode despejar a sujeira no chão e aspirar de novo. Isso não é só teoria. Hoje se chama burlar a especificação: em um experimento, um braço robótico recebeu pontos pela altura de um bloco e simplesmente o virou de cabeça para baixo, em vez de empilhá-lo. Meça o resultado que você quer, não o comportamento que você imagina."
+    },
+    {
+      "id": "racional",
+      "titulo": "Racional não é perfeito",
+      "forma": "percepcao",
+      "voce": "uma percepção entre muitas",
+      "narracao": "Ser racional depende de quatro coisas: a medida de desempenho, o que o agente já sabe, as ações que ele pode fazer e tudo o que já percebeu. Racional não quer dizer perfeito. Se você olha para os dois lados, atravessa a rua e algo cai do céu, sua decisão continua racional. Mas atravessar sem olhar não é: olhar também é uma ação, feita para coletar informação."
+    },
+    {
+      "id": "autonomia",
+      "titulo": "Aprender para ter autonomia",
+      "forma": "percepcao",
+      "voce": "uma percepção que ensina",
+      "narracao": "Um agente que só segue o que o projetista previu quebra quando o mundo muda. O livro conta a história de uma vespa que repete o mesmo ritual, sem nunca perceber que foi enganada. A ideia é boa, mas a história é contestada hoje: uma revisão de 2013 mostrou que essa repetição sem fim não é o comportamento padrão da vespa. O princípio continua de pé: um agente autônomo aprende o que puder com a própria experiência."
+    },
+    {
+      "id": "peas",
+      "titulo": "O táxi: desempenho, ambiente, atuadores e sensores",
+      "forma": "percepcao",
+      "voce": "uma percepção dentro do táxi",
+      "narracao": "Antes de projetar um agente, descreva a tarefa em quatro partes. A sigla é PEAS, em inglês. Desempenho: viagem segura, rápida e dentro da lei. Ambiente: ruas, pedestres e outros carros. Atuadores: volante, acelerador e freio. Sensores: câmeras, GPS e velocímetro. O livro dizia que um táxi assim estava um pouco além da tecnologia. Isso mudou: hoje, a Waymo já oferece corridas sem motorista em várias cidades dos Estados Unidos."
+    },
+    {
+      "id": "ambientes",
+      "titulo": "Que mundo é este?",
+      "forma": "percepcao",
+      "voce": "uma percepção em um mundo difícil",
+      "narracao": "O tipo de ambiente muda tudo. O agente vê o mundo inteiro, ou só uma parte? Está sozinho, ou há outros agentes? O próximo estado é certo, ou há acaso? Cada decisão afeta as próximas? O mundo muda enquanto ele pensa? As ações são passos separados, ou contínuas? Agora é com você: classifique o ambiente do táxi.",
+      "desafio": {
+        "instrucao": "Use ← e → para escolher a resposta de cada pergunta e confirme com Enter.",
+        "sucesso": "Isso! O táxi está quase no pior caso em todas as perguntas. Segure → para continuar."
+      }
+    },
+    {
+      "id": "tabela",
+      "titulo": "A tabela que não cabe no universo",
+      "forma": "percepcao",
+      "voce": "uma percepção procurando uma linha",
+      "narracao": "Por que não escrever uma tabela com a ação para cada situação possível? No xadrez, ela teria pelo menos 10 elevado a 150 linhas, e o universo observável tem menos de 10 elevado a 80 átomos. No táxi, seria ainda muito pior. O grande desafio da IA é este: conseguir um comportamento racional a partir de um programa pequeno, e não de uma tabela gigante. Vamos ver quatro formas de fazer isso."
+    },
+    {
+      "id": "reativo",
+      "titulo": "Agente 1: reativo simples",
+      "forma": "regra",
+      "voce": "uma condição em uma regra",
+      "narracao": "Primeiro desenho. Você chega e encontra uma regra: se o carro da frente está freando, então freie. Rápido e simples, como um reflexo. Mas esse agente só olha o instante atual. Se uma imagem não bastar para saber se o carro está freando, ele erra. E, sem ver tudo, pode ficar preso repetindo a mesma ação para sempre."
+    },
+    {
+      "id": "modelo",
+      "titulo": "Agente 2: baseado em modelo",
+      "forma": "regra",
+      "voce": "uma atualização do estado interno",
+      "narracao": "Segundo desenho. Agora você atualiza uma memória, chamada estado interno. Ela guarda o que não dá para ver agora, como um carro que saiu do campo da câmera. Para isso, o agente precisa de um modelo: como o mundo muda sozinho, e o que as próprias ações causam. Mesmo assim, é sempre um palpite. Ninguém enxerga através de um caminhão parado."
+    },
+    {
+      "id": "objetivo",
+      "titulo": "Agente 3: baseado em objetivos",
+      "forma": "regra",
+      "voce": "um dado para pensar no futuro",
+      "narracao": "Terceiro desenho. Em um cruzamento, saber onde o táxi está não basta: a decisão depende de aonde ele quer ir. Este agente tem objetivos e pensa no futuro: o que acontece se eu fizer isto? É menos direto, mas muito mais flexível. Basta trocar o destino, sem reescrever nenhuma regra. Encontrar essas sequências de ações é o assunto dos próximos portais, sobre busca."
+    },
+    {
+      "id": "utilidade",
+      "titulo": "Agente 4: baseado em utilidade",
+      "forma": "regra",
+      "voce": "um dado em uma balança",
+      "narracao": "Quarto desenho. Muitos caminhos chegam ao destino, mas uns são mais rápidos, outros mais seguros, outros mais baratos. Um objetivo só diz chegou ou não chegou. A utilidade dá uma nota a cada situação, e o agente escolhe a ação com a melhor utilidade esperada: a média das notas, pesada pela chance de cada resultado."
+    },
+    {
+      "id": "aprendizagem",
+      "titulo": "Qualquer um deles pode aprender",
+      "forma": "regra",
+      "voce": "uma experiência que vira aprendizado",
+      "narracao": "Qualquer desses agentes pode melhorar. Há quatro peças: o elemento de desempenho escolhe as ações; o crítico avalia o resultado; o elemento de aprendizado muda o agente; e o gerador de problemas propõe experiências novas. Lembra da rede neural? A função de perda fazia o papel de crítico, e a descida do gradiente, o de aprendizado."
+    },
+    {
+      "id": "representacao",
+      "titulo": "Três formas de representar o mundo",
+      "forma": "regra",
+      "voce": "um estado do mundo",
+      "narracao": "Por dentro, o agente guarda o mundo de três formas. Atômica: uma caixa fechada, como só o nome da cidade. Fatorada: uma lista de atributos, como posição e combustível. Estruturada: objetos e relações, como uma vaca bloqueando um caminhão. Quanto mais rica, mais ela expressa, e mais difícil é raciocinar com ela. O livro inteiro vai andar por esse eixo."
+    },
+    {
+      "id": "acao",
+      "titulo": "Você vira ação",
+      "forma": "acao",
+      "voce": "uma ação",
+      "narracao": "Depois de todo esse caminho, você sai do programa como um comando: frear. O freio atua, o carro desacelera, o mundo muda, e uma nova percepção entra na câmera. O ciclo recomeça. Essa ideia continua viva nos agentes de hoje: modelos de linguagem que usam ferramentas e observam o resultado, em um ciclo. Antes de sair, responda à pergunta na tela."
+    }
+  ],
+  "quiz": {
+    "pergunta": "Em um cruzamento, o táxi precisa saber aonde quer ir. Que tipo de agente usa essa informação?",
+    "opcoes": [
+      "Reativo simples",
+      "Baseado em objetivos",
+      "Uma tabela com todas as situações"
+    ],
+    "correta": 1,
+    "acerto": "Isso! Com um objetivo, basta trocar o destino, sem reescrever as regras. Segure → para voltar à superfície.",
+    "erro": "Ainda não. Lembre-se do agente que pensa no futuro. Tente outra opção."
+  }
+}
