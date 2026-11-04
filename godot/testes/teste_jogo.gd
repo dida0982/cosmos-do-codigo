@@ -118,6 +118,15 @@ func _jogar_rede_neural() -> void:
 	await espera(1.2)
 	await foto("r00")
 
+	# Som: desligar pausa a voz, e ligar precisa trazê-la de volta. Mesmo se a estação mudou no meio.
+	conferir(jogo.estado_do_jogo()["narrador_tocando"], "a narração toca ao entrar no tema")
+	await toque(KEY_M)
+	conferir(not jogo.estado_do_jogo()["narrador_tocando"], "M pausa a narração")
+	await toque(KEY_M)
+	await espera(0.2)
+	conferir(jogo.estado_do_jogo()["narrador_tocando"], "M de novo traz a voz de volta")
+	await toque(KEY_M)
+
 	# Avança até o desafio.
 	for i in range(1, 8):
 		tecla(KEY_RIGHT, true)
@@ -125,7 +134,13 @@ func _jogar_rede_neural() -> void:
 		tecla(KEY_RIGHT, false)
 		await espera(1.6 if i != 7 else 0.8)
 		await foto("r%02d" % i)
+		if i == 1:
+			# A estação mudou com o som desligado: ao ligar, a voz é a da estação atual.
+			await toque(KEY_M)
+			await espera(0.2)
+			conferir(jogo.estado_do_jogo()["narrador_tocando"], "ligar o som depois de mudar de estação toca a voz atual")
 	conferir(jogo.estado_do_jogo()["em_desafio"], "o desafio começa na descida do gradiente")
+	conferir("vale" in jogo.estado_do_jogo()["dica"], "a instrução do desafio aparece na tela")
 
 	# Empurrar para o lado errado não resolve nem deixa sair da estação.
 	tecla(KEY_LEFT, true)
@@ -148,7 +163,9 @@ func _jogar_rede_neural() -> void:
 		tecla(KEY_RIGHT, false)
 		await espera(1.8)
 		await foto("r%02d" % i)
-	conferir(jogo.estado_do_jogo()["quiz_pendente"], "o quiz aparece na última estação")
+	conferir(jogo.estado_do_jogo()["quiz_pendente"], "o quiz fica pendente na última estação")
+	var dica: String = jogo.estado_do_jogo()["dica"]
+	conferir("retropropagação" in dica and "Quanto cada peso" in dica, "a pergunta e as opções aparecem na tela")
 
 	# Sem responder, não sai. Resposta errada avisa e continua. A certa libera.
 	tecla(KEY_RIGHT, true)
@@ -159,10 +176,14 @@ func _jogar_rede_neural() -> void:
 	await espera(0.2)
 	await foto("r10_quiz_errado")
 	conferir(jogo.estado_do_jogo()["quiz_pendente"], "a resposta errada mantém o quiz")
-	await toque(KEY_2)
+	conferir("Quanto cada peso" in jogo.estado_do_jogo()["dica"], "depois do erro, as opções continuam na tela")
+	await toque(KEY_KP_3)
+	await espera(0.2)
+	conferir(jogo.estado_do_jogo()["quiz_pendente"], "o teclado numérico também responde")
+	jogo.hud.clicar_opcao(1)
 	await espera(0.2)
 	await foto("r11_quiz_certo")
-	conferir(not jogo.estado_do_jogo()["quiz_pendente"], "a resposta certa libera a saída")
+	conferir(not jogo.estado_do_jogo()["quiz_pendente"], "clicar na resposta certa libera a saída")
 	await espera(0.3)
 	tecla(KEY_RIGHT, true)
 	var voltou := await ate_que(func(e): return e["estado"] == "superficie", 15.0)

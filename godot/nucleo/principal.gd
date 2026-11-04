@@ -31,6 +31,8 @@ var musica_tocando := false
 var tween_musica: Tween
 var efeitos := AudioStreamPlayer.new()
 var quiz_tentados: Array = []
+## A estação mudou com o som desligado: a narração dela ainda não foi ouvida.
+var narracao_pendente := false
 
 
 ## Os níveis fora da tela não pertencem à árvore, então precisam ser liberados à mão ao fechar o jogo.
@@ -55,6 +57,7 @@ func _ready() -> void:
 	carregar_progresso()
 
 	add_child(hud)
+	hud.opcao_escolhida.connect(_ao_escolher_opcao)
 	add_child(narrador)
 	add_child(musica)
 	add_child(efeitos)
@@ -202,14 +205,34 @@ func _responder_quiz(opcao: int) -> void:
 
 func falar(def: Dictionary, indice: int) -> void:
 	narrador.stop()
+	narrador.stream_paused = false
+	narracao_pendente = not som_ligado
 	if not som_ligado:
 		return
 	narrador.stream = load("res://conteudo/audio/%s/%s.mp3" % [def["id"], def["estacoes"][indice]["id"]])
 	narrador.play()
 
 
+## Desligar pausa a narração. Ligar continua de onde parou ou toca a da estação atual, se ela ficou para trás.
+func alternar_som() -> void:
+	som_ligado = not som_ligado
+	if not som_ligado:
+		narrador.stream_paused = true
+	elif narracao_pendente and jornada != null:
+		falar(jornada.definicao, jornada.indice)
+	else:
+		narrador.stream_paused = false
+
+
+func _ao_escolher_opcao(indice: int) -> void:
+	if estado == "jornada" and jornada.quiz_pendente and jornada.indice == jornada.pontos.size() - 1:
+		_responder_quiz(indice)
+
+
 func voltar_do_tema(terminou: bool) -> void:
 	narrador.stop()
+	narrador.stream_paused = false
+	narracao_pendente = false
 	var tema := tema_atual
 	if terminou:
 		var chave := "%d:%s" % [id_planeta_atual, tema["id"]]
@@ -266,9 +289,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if estado == "transicao":
 		return
 	if tecla == KEY_M:
-		som_ligado = not som_ligado
-		if not som_ligado:
-			narrador.stop()
+		alternar_som()
 	match estado:
 		"cosmos":
 			if tecla == KEY_TAB:
@@ -294,8 +315,10 @@ func _unhandled_input(event: InputEvent) -> void:
 				transicao(superficie.planeta["cor"], voltar_do_tema.bind(false))
 			if tecla == KEY_SPACE:
 				falar(jornada.definicao, jornada.indice)
-			if jornada.quiz_pendente and jornada.indice == jornada.pontos.size() - 1 and tecla >= KEY_1 and tecla <= KEY_9:
-				_responder_quiz(tecla - KEY_1)
+			if tecla >= KEY_1 and tecla <= KEY_9:
+				_ao_escolher_opcao(tecla - KEY_1)
+			elif tecla >= KEY_KP_1 and tecla <= KEY_KP_9:
+				_ao_escolher_opcao(tecla - KEY_KP_1)
 
 
 func _interagir() -> void:
@@ -400,6 +423,8 @@ func estado_do_jogo() -> Dictionary:
 		"alvo_superficie": superficie.alvo()["id"] if superficie != null else "",
 		"perto_superficie": superficie.perto["id"] if superficie != null and superficie.perto != null else "",
 		"aviso": hud.texto_do_aviso(),
+		"dica": hud.texto_da_dica(),
+		"narrador_tocando": narrador.playing and not narrador.stream_paused,
 		"quiz_pendente": jornada.quiz_pendente if jornada != null else false,
 		"em_desafio": jornada.em_desafio() if jornada != null else false,
 		"tema": tema_atual.get("id", ""),
