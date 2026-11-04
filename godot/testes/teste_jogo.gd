@@ -16,7 +16,24 @@ func configurar(principal: Node, caminho: String, estacoes: bool) -> void:
 	so_estacoes = estacoes
 
 
+## O F5 fecha o jogo e abre outro processo. O arquivo marca que a primeira vez já aconteceu.
+func _testar_f5() -> void:
+	var marca := pasta.path_join("f5_apertado.txt")
+	if FileAccess.file_exists(marca):
+		FileAccess.open(pasta.path_join("f5_reiniciou.txt"), FileAccess.WRITE).store_string("ok")
+		get_tree().quit(0)
+		return
+	FileAccess.open(marca, FileAccess.WRITE).store_string("ok")
+	await espera(1.0)
+	tecla(KEY_F5, true)
+	tecla(KEY_F5, false)
+
+
 func _ready() -> void:
+	if "--teste-f5" in OS.get_cmdline_user_args():
+		DirAccess.make_dir_recursive_absolute(pasta)
+		await _testar_f5()
+		return
 	# A janela do teste não pega o foco. Assim, o que alguém digita em outro programa não entra no jogo.
 	get_window().set_flag(Window.FLAG_NO_FOCUS, true)
 	DirAccess.make_dir_recursive_absolute(pasta)
