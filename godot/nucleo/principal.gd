@@ -15,6 +15,8 @@ const VOLUME_MUSICA_DB := -3.0
 
 ## O teste automático usa outro arquivo, para não mexer no progresso de quem joga.
 var arquivo_progresso := "user://progresso.json"
+var arquivo_opcoes := "user://opcoes.json"
+var menu := MenuOpcoes.new()
 var planetas: Array = []
 var construidos := {}
 var jornadas := {}
@@ -60,6 +62,10 @@ func _ready() -> void:
 	carregar_progresso()
 
 	add_child(hud)
+	add_child(menu)
+	menu.abrir_pedido.connect(abrir_menu)
+	menu.fechar_pedido.connect(fechar_menu)
+	menu.mudou.connect(_ao_mudar_opcoes)
 	hud.opcao_escolhida.connect(_ao_escolher_opcao)
 	add_child(narrador)
 	add_child(musica)
@@ -68,6 +74,7 @@ func _ready() -> void:
 	trilha.loop = true
 	musica.stream = trilha
 	musica.volume_db = -60.0
+	carregar_opcoes()
 
 	cosmos = Cosmos.new(planetas, construidos)
 	cosmos.aplicar_progresso(planetas_concluidos())
@@ -84,7 +91,9 @@ func _tratar_argumentos() -> void:
 		args[partes[0]] = partes[1] if partes.size() > 1 else ""
 	if args.has("teste"):
 		arquivo_progresso = "user://progresso_teste.json"
+		arquivo_opcoes = "user://opcoes_teste.json"
 		temas_feitos = []
+		menu.carregar(true, 1.0)
 		cosmos.aplicar_progresso(planetas_concluidos())
 	if args.has("jornada"):
 		for id in construidos:
@@ -106,6 +115,44 @@ func carregar_progresso() -> void:
 	var salvo = ler_json(arquivo_progresso)
 	if salvo is Dictionary and salvo.has("temas"):
 		temas_feitos = salvo["temas"]
+
+
+func carregar_opcoes() -> void:
+	if not FileAccess.file_exists(arquivo_opcoes):
+		return
+	var salvo = ler_json(arquivo_opcoes)
+	if salvo is Dictionary and salvo.has("musica_volume"):
+		menu.carregar(salvo.get("musica_ligada", true), float(salvo["musica_volume"]))
+
+
+func salvar_opcoes() -> void:
+	var f := FileAccess.open(arquivo_opcoes, FileAccess.WRITE)
+	f.store_string(JSON.stringify({"versao": 1, "musica_ligada": menu.ligada, "musica_volume": menu.volume}))
+
+
+func abrir_menu() -> void:
+	if estado == "transicao" or menu.aberto:
+		return
+	narrador.stream_paused = true
+	menu.mostrar(true, som_ligado)
+
+
+func fechar_menu() -> void:
+	menu.mostrar(false, som_ligado)
+	narrador.stream_paused = not som_ligado
+	salvar_opcoes()
+
+
+func _ao_mudar_opcoes(_ligada: bool, _volume: float) -> void:
+	# Volume novo vale na hora, para ouvir a diferença enquanto arrasta.
+	if musica_tocando and menu.ligada and menu.volume > 0.0:
+		if tween_musica != null:
+			tween_musica.kill()
+		musica.volume_db = _volume_musica_db()
+
+
+func _volume_musica_db() -> float:
+	return VOLUME_MUSICA_DB + linear_to_db(maxf(menu.volume, 0.001))
 
 
 func salvar_progresso() -> void:
@@ -287,6 +334,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not (event is InputEventKey) or not event.pressed or event.echo:
 		return
 	var tecla: Key = event.physical_keycode
+	if menu.aberto:
+		menu.tecla(tecla)
+		return
+	if tecla == KEY_O:
+		abrir_menu()
+		return
 	if estado == "abertura":
 		if tecla == KEY_ENTER or tecla == KEY_KP_ENTER:
 			hud.mostrar("cosmos")
@@ -340,8 +393,8 @@ func _interagir() -> void:
 
 
 func _atualizar_musica() -> void:
-	# A música toca só no espaço. Ela some aos poucos ao pousar e volta ao decolar, de onde parou.
-	var deve := estado == "cosmos" and som_ligado
+	# A música toca só no espaço e com o menu aberto, para ouvir o ajuste. Some aos poucos ao pousar e volta de onde parou.
+	var deve := (estado == "cosmos" or menu.aberto) and som_ligado and menu.ligada and menu.volume > 0.0
 	if deve == musica_tocando:
 		return
 	musica_tocando = deve
@@ -353,7 +406,7 @@ func _atualizar_musica() -> void:
 			musica.stream_paused = false
 		else:
 			musica.play()
-		tween_musica.tween_property(musica, "volume_db", VOLUME_MUSICA_DB, 1.6)
+		tween_musica.tween_property(musica, "volume_db", _volume_musica_db(), 1.6)
 	else:
 		tween_musica.tween_property(musica, "volume_db", -60.0, 0.9)
 		tween_musica.tween_callback(func(): musica.stream_paused = true)
@@ -363,13 +416,13 @@ func _process(delta: float) -> void:
 	var dt := minf(delta, 0.05)
 	_atualizar_musica()
 	if jornada != null:
-		jornada.atualizar(dt, estado == "jornada")
+		jornada.atualizar(dt, estado == "jornada" and not menu.aberto)
 		hud.apagar_legenda(absf(jornada.v) > 2.0)
 	elif superficie != null:
-		superficie.atualizar(dt, estado == "superficie")
+		superficie.atualizar(dt, estado == "superficie" and not menu.aberto)
 		_hud_superficie()
 	else:
-		cosmos.atualizar(dt, estado == "cosmos")
+		cosmos.atualizar(dt, estado == "cosmos" and not menu.aberto)
 		if estado != "abertura":
 			_hud_cosmos()
 
@@ -436,4 +489,8 @@ func estado_do_jogo() -> Dictionary:
 		"em_desafio": jornada.em_desafio() if jornada != null else false,
 		"tema": tema_atual.get("id", ""),
 		"musica": musica_tocando,
+		"menu_aberto": menu.aberto,
+		"musica_ligada": menu.ligada,
+		"musica_volume": menu.volume,
+		"musica_db": musica.volume_db,
 	}

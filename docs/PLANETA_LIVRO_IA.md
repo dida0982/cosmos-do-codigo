@@ -24,6 +24,36 @@ O livro tem direitos autorais. Por isso:
 
 Os exemplos vão até por volta de 2009. Modelos como o do chatbot vieram depois. Quando um capítulo estiver defasado, o portal deve dizer isso e fazer a ponte com o planeta IA.
 
+## 3ª ou 4ª edição: pendente de decisão
+
+O PDF é da 3ª edição, mas o livro físico do Guilherme é da 4ª. Os portais do jogo ainda seguem a 3ª. Comparação dos sumários, com o da 4ª vindo do [site oficial do livro](https://aima.cs.berkeley.edu/contents.html) (edição americana). **Mesmo título não garante mesmo conteúdo:** o texto da 4ª não foi comparado.
+
+| 4ª edição | Capítulo | Na 3ª edição |
+|-----------|----------|--------------|
+| 1 | Introdução, com a nova seção Riscos e benefícios | 1, sem essa seção |
+| 2, 3 | Agentes inteligentes; Busca | 2, 3 |
+| 4 | Busca em ambientes complexos | 4, Além da busca clássica |
+| 5, 6 | Busca competitiva; Satisfação de restrições | 5, 6 |
+| 7, 8, 9 | Agentes lógicos; Lógica de primeira ordem; Inferência | 7, 8, 9 |
+| 10 | Representação de conhecimento | 12 |
+| 11 | Planejamento automatizado | 10 e 11 |
+| 12, 13, 14 | Incerteza; Raciocínio probabilístico; Raciocínio ao longo do tempo | 13, 14, 15 |
+| **15** | **Programação probabilística** | **Novo** |
+| 16, 17 | Decisões simples; Decisões complexas | 16, 17 |
+| **18** | **Decisão com vários agentes** | **Novo** |
+| 19, 20 | Aprendendo a partir de exemplos; Modelos probabilísticos | 18, 20 |
+| **21** | **Aprendizado profundo** | **Novo** |
+| 22 | Aprendizagem por reforço | 21 |
+| 23 | Processamento de linguagem natural | 22 |
+| **24** | **Aprendizado profundo para linguagem natural** | **Novo**, no lugar do 23 |
+| 25, 26 | Visão computacional; Robótica | 24, 25 |
+| 27 | Filosofia, ética e segurança da IA | 26, ampliado no título |
+| 28 | O futuro da IA | 27 |
+
+O capítulo 19 da 3ª, Conhecimento em aprendizagem, não aparece como capítulo na 4ª.
+
+**Recomendação:** usar a 4ª como estrutura, com 28 portais, e a 3ª como apoio de leitura. Os capítulos novos dependem de páginas do livro físico ou de fontes originais.
+
 ## Os 27 portais
 
 "O jogador é" é só uma ideia inicial. **Só o capítulo 1 foi lido até agora**, e as demais serão revistas ao ler cada capítulo.
