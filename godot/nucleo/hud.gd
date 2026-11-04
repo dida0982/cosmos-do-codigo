@@ -7,6 +7,8 @@ const AJUDA_SUPERFICIE := "↑ andar   ↓ recuar   ← → virar   Espaço pula
 const AJUDA_JORNADA := "→ segure para avançar   ← voltar   Espaço ouvir de novo   M som   arraste o mouse para olhar   Esc sair do tema"
 const COR_DESTAQUE := Color("#ffd2da")
 
+signal opcao_escolhida(indice: int)
+
 var raiz := Control.new()
 var abertura := Control.new()
 var contagem: Label
@@ -355,9 +357,49 @@ func mostrar_quiz(quiz: Dictionary, retorno := "", cor_retorno := Color.WHITE, t
 	painel_dica.visible = true
 	_linha_dica(quiz["pergunta"], 25, COR_DESTAQUE, true)
 	for i in quiz["opcoes"].size():
-		var cor := Color("#7f8799") if tentados.has(i) else Color.WHITE
-		_linha_dica("%d   %s" % [i + 1, quiz["opcoes"][i]], 21, cor)
-	_linha_dica(retorno if retorno != "" else "Aperte 1, 2 ou 3 no teclado.", 18, cor_retorno)
+		dica_coluna.add_child(_botao_de_opcao(i, quiz["opcoes"][i], tentados.has(i)))
+	_linha_dica(retorno if retorno != "" else "Aperte 1, 2 ou 3 no teclado, ou clique na resposta.", 18, cor_retorno)
+
+
+func _botao_de_opcao(i: int, texto: String, tentada: bool) -> Button:
+	var b := Button.new()
+	b.text = "%d   %s" % [i + 1, texto]
+	b.focus_mode = Control.FOCUS_NONE
+	b.custom_minimum_size = Vector2(720, 44)
+	b.add_theme_font_override("font", Kit.fonte())
+	b.add_theme_font_size_override("font_size", 21)
+	b.add_theme_color_override("font_color", Color("#7f8799") if tentada else Color.WHITE)
+	var normal := StyleBoxFlat.new()
+	normal.bg_color = Color(1, 1, 1, 0.08)
+	normal.set_corner_radius_all(8)
+	var sobre := StyleBoxFlat.new()
+	sobre.bg_color = Color(1, 1, 1, 0.22)
+	sobre.set_corner_radius_all(8)
+	b.add_theme_stylebox_override("normal", normal)
+	b.add_theme_stylebox_override("hover", sobre)
+	b.add_theme_stylebox_override("pressed", sobre)
+	b.pressed.connect(func(): opcao_escolhida.emit(i))
+	return b
+
+
+## Usado pelo teste automático.
+func texto_da_dica() -> String:
+	if not painel_dica.visible:
+		return ""
+	var partes: PackedStringArray = []
+	for f in dica_coluna.get_children():
+		partes.append(f.text)
+	return " | ".join(partes)
+
+
+## Usado pelo teste automático: aperta a opção como um clique faria.
+func clicar_opcao(i: int) -> void:
+	for f in dica_coluna.get_children():
+		if f is Button:
+			if i == 0:
+				f.pressed.emit()
+				return
+			i -= 1
 
 
 func apagar_legenda(apagada: bool) -> void:

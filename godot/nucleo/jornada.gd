@@ -70,11 +70,12 @@ func _chegar(i: int) -> void:
 	if e.has("ao_chegar"):
 		e["ao_chegar"].call()
 	mundo.jogador.mudar_forma(definicao["estacoes"][i]["forma"])
-	estacao_mudou.emit(i)
 	if em_desafio():
 		desafio_mudou.emit(mundo.estacoes[i]["desafio"]["instrucao"])
 	else:
 		desafio_mudou.emit("")
+	# Por último: quem ouve este sinal pode colocar algo novo na tela, como o quiz.
+	estacao_mudou.emit(i)
 
 
 func em_desafio() -> bool:

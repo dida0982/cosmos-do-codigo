@@ -371,7 +371,7 @@ func _criar_saida() -> void:
 		var barra := Kit.caixa(1, 1.5, 1, material, Vector3(X_SAIDA + 2, y, 0))
 		add_child(barra)
 		barras.append(barra)
-	placa_palpite = _placa([""], 24.0, Vector3(108, 9, 0), {"altura": 280, "centro": true})
+	placa_palpite = _placa([""], 24.0, Vector3(108, 3, 0), {"altura": 280, "centro": true})
 	_titulo("Dez neurônios de saída", 20.0, Color("#ffe6a8"), Vector3(X_SAIDA + 5, 18.5, 0))
 
 
