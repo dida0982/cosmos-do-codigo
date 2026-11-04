@@ -2,9 +2,9 @@ class_name Hud
 extends CanvasLayer
 ## Tudo que aparece por cima do 3D: destino, avisos, lista de temas, legenda e ajuda.
 
-const AJUDA_COSMOS := "↑ acelerar   ↓ frear   ← → virar   W S subir e descer   Shift turbo   Tab trocar destino   F apontar para o destino   Enter pousar   M som   O opções"
-const AJUDA_SUPERFICIE := "↑ andar   ↓ recuar   ← → virar   Espaço pular   Shift correr   Tab trocar destino   F olhar para o destino   Enter entrar no portal   Esc decolar   M som   O opções"
-const AJUDA_JORNADA := "→ segure para avançar   ← voltar   Espaço ouvir de novo   M som   O opções   arraste o mouse para olhar   Esc sair do tema"
+const AJUDA_COSMOS := "↑ acelerar   ↓ frear   ← → virar   W S subir e descer   Shift turbo   Tab trocar destino   F apontar para o destino   Enter pousar   M som   O opções   F5 reiniciar"
+const AJUDA_SUPERFICIE := "↑ andar   ↓ recuar   ← → virar   Espaço pular   Shift correr   Tab trocar destino   F olhar para o destino   Enter entrar no portal   Esc decolar   M som   O opções   F5 reiniciar"
+const AJUDA_JORNADA := "→ segure para avançar   ← voltar   Espaço ouvir de novo   M som   O opções   arraste o mouse para olhar   Esc sair do tema   F5 reiniciar"
 const COR_DESTAQUE := Color("#ffd2da")
 
 signal opcao_escolhida(indice: int)

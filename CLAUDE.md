@@ -43,7 +43,7 @@ O usuário é o Guilherme, brasileiro, programador (C#, .NET, Angular, PHP, Java
 ## Comandos
 
 ```powershell
-# Jogar: clique duas vezes em jogar.bat.
+# Jogar: clique duas vezes em jogar.bat. Com o jogo aberto, F5 reinicia e carrega o que mudou.
 
 # Testar jogando, com teclas simuladas e capturas. Depois, olhe as imagens com a ferramenta Read.
 powershell -NoProfile -ExecutionPolicy Bypass -File ferramentas\teste\testar_godot.ps1 -Pasta <capturas>

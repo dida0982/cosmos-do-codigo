@@ -132,6 +132,19 @@ func salvar_opcoes() -> void:
 	f.store_string(JSON.stringify({"versao": 1, "musica_ligada": menu.ligada, "musica_volume": menu.volume}))
 
 
+## F5 fecha e abre o jogo de novo, e assim ele carrega o que mudou nos arquivos.
+func reiniciar_jogo() -> void:
+	salvar_opcoes()
+	# Sem os argumentos, o Godot não saberia qual projeto abrir.
+	var argumentos := OS.get_cmdline_args()
+	var do_jogo := OS.get_cmdline_user_args()
+	if not do_jogo.is_empty():
+		argumentos.append("--")
+		argumentos.append_array(do_jogo)
+	OS.set_restart_on_exit(true, argumentos)
+	get_tree().quit()
+
+
 func abrir_menu() -> void:
 	if estado == "transicao" or menu.aberto:
 		return
@@ -340,6 +353,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not (event is InputEventKey) or not event.pressed or event.echo:
 		return
 	var tecla: Key = event.physical_keycode
+	if tecla == KEY_F5:
+		reiniciar_jogo()
+		return
 	if menu.aberto:
 		menu.tecla(tecla)
 		return
