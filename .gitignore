@@ -1,0 +1,23 @@
+# Renders e mídia pesada
+renders/
+*.mp4
+*.mkv
+*.mov
+*.avi
+*.exr
+*.blend1
+
+# Referências de terceiros (apenas o README entra no Git)
+referencias/*
+!referencias/README.md
+
+# Python e modelos de voz
+.venv/
+__pycache__/
+ferramentas/voz/modelos/
+ferramentas/voz/amostras/
+
+# Sistema
+Thumbs.db
+desktop.ini
+.env
