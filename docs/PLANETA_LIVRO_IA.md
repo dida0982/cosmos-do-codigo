@@ -66,7 +66,7 @@ O capítulo 19 da 3ª, Conhecimento em aprendizagem, não aparece como capítulo
 | Portal | Capítulo | Parte | Páginas do PDF | O jogador é (ideia inicial) | Situação |
 |--------|----------|-------|----------------|-----------------------------|----------|
 | 1 | Introdução | I | 23-60 | A pergunta "o que é IA?", que vira um agente | Pronto para jogar |
-| 2 | Agentes inteligentes | I | 61-94 | Uma percepção, que entra no agente e vira ação | A fazer |
+| 2 | Agentes inteligentes | I | 61-94 | Uma percepção, que entra no agente e vira ação | Roteiro proposto |
 | 3 | Resolução de problemas por meio de busca | II | 96-157 | Um nó da árvore de busca | A fazer |
 | 4 | Além da busca clássica | II | 158-202 | Um estado subindo uma encosta | A fazer |
 | 5 | Busca competitiva | II | 203-247 | Uma posição de jogo | A fazer |
