@@ -56,8 +56,8 @@ def criar_ceu():
     estrelas.inputs["Scale"].default_value = 260
     rampa = nos.new("ShaderNodeValToRGB")
     rampa.color_ramp.elements[0].position = 0.0
-    rampa.color_ramp.elements[0].color = (1, 1, 1, 1)
-    rampa.color_ramp.elements[1].position = 0.045
+    rampa.color_ramp.elements[0].color = (6, 6, 7, 1)
+    rampa.color_ramp.elements[1].position = 0.07
     rampa.color_ramp.elements[1].color = (0, 0, 0, 1)
     nebulosa = nos.new("ShaderNodeTexNoise")
     nebulosa.inputs["Scale"].default_value = 1.6
@@ -88,17 +88,17 @@ def material_planeta(planeta):
     cor = hex_linear(planeta["cor"])
 
     ruido = nos.new("ShaderNodeTexNoise")
-    ruido.inputs["Scale"].default_value = 3.5
-    ruido.inputs["Detail"].default_value = 10
-    ruido.inputs["W"].default_value = planeta["id"] * 3.7
     ruido.noise_dimensions = "4D"
+    ruido.inputs["Scale"].default_value = 6.0
+    ruido.inputs["Detail"].default_value = 15
+    ruido.inputs["W"].default_value = planeta["id"] * 3.7
     rampa = nos.new("ShaderNodeValToRGB")
     rampa.color_ramp.elements[0].position = 0.35
     rampa.color_ramp.elements[0].color = (*[c * 0.25 for c in cor], 1)
     rampa.color_ramp.elements[1].position = 0.68
     rampa.color_ramp.elements[1].color = (*cor, 1)
     relevo = nos.new("ShaderNodeBump")
-    relevo.inputs["Strength"].default_value = 0.35
+    relevo.inputs["Strength"].default_value = 0.6
     lig.new(ruido.outputs["Fac"], rampa.inputs["Fac"])
     lig.new(rampa.outputs["Color"], base.inputs["Base Color"])
     lig.new(ruido.outputs["Fac"], relevo.inputs["Height"])
@@ -134,6 +134,15 @@ def posicao_planeta(indice, total):
     return Vector((math.cos(angulo) * raio, math.sin(angulo) * raio, altura))
 
 
+def quebrar_nome(nome):
+    """Nomes longos em duas linhas, para o rótulo não invadir o planeta vizinho."""
+    palavras = nome.split()
+    if len(nome) <= 16 or len(palavras) < 2:
+        return nome
+    meio = min(range(1, len(palavras)), key=lambda i: abs(len(" ".join(palavras[:i])) - len(nome) / 2))
+    return " ".join(palavras[:meio]) + "\n" + " ".join(palavras[meio:])
+
+
 def criar_planetas(planetas, camera, fonte):
     for i, p in enumerate(planetas):
         p["pos"] = posicao_planeta(i, len(planetas))
@@ -144,14 +153,16 @@ def criar_planetas(planetas, camera, fonte):
         esfera.data.materials.append(material_planeta(p))
 
         texto = bpy.data.curves.new(f"Rotulo {p['id']}", "FONT")
-        texto.body = p["nome"]
+        texto.body = quebrar_nome(p["nome"])
         if fonte:
             texto.font = fonte
-        texto.size = 0.62
+        texto.size = 1.6
         texto.align_x = "CENTER"
+        texto.align_y = "BOTTOM"
         rotulo = bpy.data.objects.new(f"Rotulo {p['id']}", texto)
         bpy.context.collection.objects.link(rotulo)
-        rotulo.location = p["pos"] + Vector((0, 0, p["raio"] + 0.7))
+        rotulo.location = p["pos"] + Vector((0, 0, p["raio"] * 1.2))
+        p["rotulo"] = rotulo
         texto.materials.append(material_emissivo(f"Rotulo {p['id']}", (1, 1, 1), 1.4))
         restricao = rotulo.constraints.new("COPY_ROTATION")
         restricao.target = camera
@@ -166,14 +177,14 @@ def criar_conexoes(planetas, quadro_inicio, quadros_por_linha):
         pa, pb = por_id[a], por_id[b]
         curva = bpy.data.curves.new(f"Conexao {a}-{b}", "CURVE")
         curva.dimensions = "3D"
-        curva.bevel_depth = 0.035
+        curva.bevel_depth = 0.05
         curva.bevel_resolution = 2
         linha = curva.splines.new("BEZIER")
         linha.bezier_points.add(1)
         direcao = (pb["pos"] - pa["pos"]).normalized()
         inicio = pa["pos"] + direcao * pa["raio"]
         fim = pb["pos"] - direcao * pb["raio"]
-        arco = Vector((0, 0, (fim - inicio).length * 0.18))
+        arco = Vector((0, 0, (fim - inicio).length * 0.07))
         linha.bezier_points[0].co = inicio
         linha.bezier_points[0].handle_left = inicio
         linha.bezier_points[0].handle_right = inicio + (fim - inicio) * 0.33 + arco
@@ -191,27 +202,56 @@ def criar_conexoes(planetas, quadro_inicio, quadros_por_linha):
     return len(pares)
 
 
-def animar_camera(camera, alvo, planetas, total):
-    """Passa por planetas de sistemas diferentes e termina afastada, vendo tudo."""
+def animar_camera(camera, alvo, planetas, inicio_conexoes, total):
+    """Para em cada planeta citado na narração e abre para a vista geral quando as conexões surgem."""
     por_id = {p["id"]: p for p in planetas}
-    roteiro = [(0.00, 1), (0.16, 2), (0.30, 5), (0.44, 9), (0.56, 14)]
-    for fracao, pid in roteiro:
-        p = por_id[pid]
-        quadro = 1 + fracao * (total - 1)
-        fora = Vector((p["pos"].x, p["pos"].y, 0)).normalized()
-        camera.location = p["pos"] + fora * (p["raio"] * 3.4) + Vector((0, 0, p["raio"] * 0.9))
+    paradas = [1, 4, 7, 14]
+    fim_voo = inicio_conexoes - 25
+    janela = fim_voo / len(paradas)
+
+    def chave(posicao, mira, quadro):
+        camera.location = posicao
         camera.keyframe_insert("location", frame=quadro)
-        alvo.location = p["pos"]
+        alvo.location = mira
         alvo.keyframe_insert("location", frame=quadro)
 
-    camera.location = (6, -44, 25)
-    camera.keyframe_insert("location", frame=1 + 0.78 * (total - 1))
-    camera.location = (9, -50, 28)
-    camera.keyframe_insert("location", frame=total)
-    alvo.location = (0, 0, 0)
-    alvo.keyframe_insert("location", frame=1 + 0.78 * (total - 1))
-    alvo.keyframe_insert("location", frame=total)
+    for n, pid in enumerate(paradas):
+        p = por_id[pid]
+        fora = Vector((p["pos"].x, p["pos"].y, 0)).normalized()
+        lado = Vector((-fora.y, fora.x, 0))
+        perto = p["pos"] + fora * (p["raio"] * 5.6) + Vector((0, 0, p["raio"] * 1.1))
+        chegada = 1 if n == 0 else n * janela + janela * 0.3
+        if n > 0:
+            # Sobe no meio do trajeto para não atravessar os planetas do caminho.
+            acima = (anterior_pos + perto) / 2 + Vector((0, 0, 16))
+            chave(acima, (anterior_alvo + p["pos"]) / 2, (n * janela + chegada) / 2)
+        chave(perto - lado * p["raio"] * 0.35, p["pos"], chegada)
+        anterior_pos = perto + lado * p["raio"] * 0.35
+        anterior_alvo = p["pos"]
+        chave(anterior_pos, p["pos"], (n + 1) * janela)
 
+    for p in planetas:
+        p["rotulo"].scale = (0, 0, 0)
+        p["rotulo"].keyframe_insert("scale", frame=1)
+    for n, pid in enumerate(paradas):
+        rotulo = por_id[pid]["rotulo"]
+        comeco = 1 if n == 0 else n * janela + janela * 0.3
+        for quadro, tamanho in ((comeco - 1, 0), (comeco + 8, 0.34), ((n + 1) * janela - 2, 0.34), ((n + 1) * janela + 6, 0)):
+            if quadro < 1:
+                continue
+            rotulo.scale = (tamanho,) * 3
+            rotulo.keyframe_insert("scale", frame=quadro)
+    for p in planetas:
+        p["rotulo"].scale = (0, 0, 0)
+        p["rotulo"].keyframe_insert("scale", frame=inicio_conexoes - 5)
+        p["rotulo"].scale = (1, 1, 1)
+        p["rotulo"].keyframe_insert("scale", frame=inicio_conexoes + 15)
+
+    xs = [p["pos"].x for p in planetas]
+    ys = [p["pos"].y for p in planetas]
+    centro = Vector(((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2, 0))
+    chave(centro + Vector((0, -44, 72)), centro, inicio_conexoes)
+    chave(centro + Vector((0, -48, 78)), centro, total)
 
 def configurar_render(args, total):
     cena = bpy.context.scene
@@ -262,13 +302,20 @@ def principal():
     bpy.context.collection.objects.link(objeto_sol)
     objeto_sol.rotation_euler = (math.radians(58), 0, math.radians(35))
 
+    farol = bpy.data.lights.new("Farol", "SUN")
+    farol.energy = 2.2
+    objeto_farol = bpy.data.objects.new("Farol", farol)
+    bpy.context.collection.objects.link(objeto_farol)
+    objeto_farol.parent = camera
+    objeto_farol.rotation_euler = (math.radians(25), math.radians(-30), 0)
+
     fonte_win = Path("C:/Windows/Fonts/segoeuib.ttf")
     fonte = bpy.data.fonts.load(str(fonte_win)) if fonte_win.exists() else None
     criar_planetas(planetas, camera, fonte)
 
     inicio = quadro_das_conexoes(args, total)
     pares = criar_conexoes(planetas, inicio, 30)
-    animar_camera(camera, alvo, planetas, total)
+    animar_camera(camera, alvo, planetas, inicio, total)
     configurar_render(args, total)
     print(f"[prologo] {total} quadros, {pares} conexões, conexões começam no quadro {inicio}")
 

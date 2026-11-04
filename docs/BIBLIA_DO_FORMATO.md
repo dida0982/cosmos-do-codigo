@@ -2,7 +2,7 @@
 
 Como um episódio do Cosmos do Código é feito, usando o Branch Education como parâmetro.
 
-> **Base desta versão:** o site oficial do canal e resumos de terceiros. Os vídeos ainda não foram analisados quadro a quadro. Refine este documento quando os exemplos do Guilherme chegarem em `referencias/`.
+> **Base desta versão:** o site oficial, as legendas e cerca de 100 miniaturas do vídeo das CPUs. Detalhes em [ANALISE_BRANCH.md](ANALISE_BRANCH.md). Movimento de câmera e duração dos planos ainda não foram medidos. Refine este documento quando os exemplos do Guilherme chegarem em `referencias/`.
 
 ## O que define o padrão Branch Education
 
@@ -46,6 +46,22 @@ O Branch informa mais de **1.100 horas** por vídeo, com equipe, narrador humano
 | 9 | Som e montagem | Claude, com ajustes finos no Kdenlive | `.mp4` |
 | 10 | Atualização do cânone e do mapa | Claude | Commit |
 
+## Três modos de cena
+
+| Modo | Aparência | Serve para |
+|------|-----------|------------|
+| **Espaço** | Céu estrelado, planetas | Viagem, abertura, conexões entre mundos |
+| **Superfície** | O mundo do planeta | A analogia central, que volta durante o episódio |
+| **Laboratório** | Fundo limpo: claro para objetos, escuro para sinais | Diagramas, código, peças abertas |
+
+## A analogia central
+
+Cada episódio tem **uma única analogia principal**, que acontece na superfície do planeta. Cada conceito vira um objeto físico. O espectador aprende o cenário uma vez, e o resto do vídeo só muda o que acontece nele. Depois de explicar a analogia, volte ao objeto real e mostre a correspondência.
+
+## Descrição do vídeo
+
+Toda publicação traz: capítulos, fontes, errata, créditos e aviso de que voz, roteiro e código de animação usam IA, com revisão humana. Nunca sugira vínculo com o Branch Education.
+
 ## Regras de cena
 
 - **Uma ideia por vez.** A narração só apresenta o que está na tela naquele momento.
@@ -66,4 +82,4 @@ O Branch informa mais de **1.100 horas** por vídeo, com equipe, narrador humano
 
 ## Voz
 
-Tom didático, ritmo calmo, frases curtas e pausas entre as ideias. Escreva números e siglas como devem ser lidos. Consulte `ferramentas/voz/pronuncia.json`.
+Tom didático, ritmo calmo (meta inicial de 130 a 150 palavras por minuto), frases curtas e pausas entre as ideias. Escreva números e siglas como devem ser lidos. Consulte `ferramentas/voz/pronuncia.json`.
