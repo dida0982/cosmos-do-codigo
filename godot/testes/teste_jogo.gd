@@ -120,6 +120,10 @@ func _jogar_rede_neural() -> void:
 
 	# Som: desligar pausa a voz, e ligar precisa trazê-la de volta. Mesmo se a estação mudou no meio.
 	conferir(jogo.estado_do_jogo()["narrador_tocando"], "a narração toca ao entrar no tema")
+	await toque(KEY_O)
+	conferir(not jogo.estado_do_jogo()["narrador_tocando"], "o menu pausa a narração")
+	await toque(KEY_O)
+	conferir(jogo.estado_do_jogo()["narrador_tocando"], "fechar o menu retoma a narração")
 	await toque(KEY_M)
 	conferir(not jogo.estado_do_jogo()["narrador_tocando"], "M pausa a narração")
 	await toque(KEY_M)
@@ -192,6 +196,65 @@ func _jogar_rede_neural() -> void:
 	await espera(1.0)
 
 
+func _testar_menu() -> void:
+	conferir(jogo.estado_do_jogo()["musica_volume"] == 1.0, "o volume começa em 100%")
+	var pico_cheio := await _medir_musica(2.0)
+	await toque(KEY_O)
+	await espera(0.2)
+	conferir(jogo.estado_do_jogo()["menu_aberto"], "a tecla O abre o menu")
+	await foto("02b_menu")
+
+	# Com o menu aberto, a nave não anda e as teclas só mexem no menu.
+	var parada: float = jogo.estado_do_jogo()["distancia"]
+	tecla(KEY_UP, true)
+	await espera(0.5)
+	tecla(KEY_UP, false)
+	conferir(is_equal_approx(jogo.estado_do_jogo()["distancia"], parada), "com o menu aberto, a nave não anda")
+
+	for _i in 15:
+		await toque(KEY_LEFT)
+	conferir(is_equal_approx(jogo.estado_do_jogo()["musica_volume"], 0.25), "a seta para a esquerda abaixa até 25%")
+	var pico_baixo := await _medir_musica(2.0)
+	conferir(pico_baixo < pico_cheio - 6.0, "a música soa mais baixa de verdade (%.1f dB para %.1f dB)" % [pico_cheio, pico_baixo])
+	await toque(KEY_RIGHT)
+	var depois_direita: float = jogo.estado_do_jogo()["musica_volume"]
+	conferir(is_equal_approx(depois_direita, 0.3), "a seta para a direita aumenta (agora %.17f)" % depois_direita)
+
+	jogo.menu._slider.value = 0.5
+	await espera(0.1)
+	conferir(is_equal_approx(jogo.estado_do_jogo()["musica_volume"], 0.5), "o controle deslizante muda o volume")
+
+	await toque(KEY_ENTER)
+	conferir(not jogo.estado_do_jogo()["musica_ligada"], "Enter desliga a música")
+	await espera(1.5)
+	await foto("02c_menu_sem_musica")
+	var sem_musica := await _medir_musica(0.4)
+	conferir(sem_musica < -40.0, "desligada, a música fica muda (pico %.1f dB)" % sem_musica)
+	await toque(KEY_ESCAPE)
+	await espera(0.2)
+	conferir(not jogo.estado_do_jogo()["menu_aberto"], "Esc fecha o menu")
+	conferir(not jogo.estado_do_jogo()["musica"], "desligada no menu, a música continua desligada no espaço")
+	await toque(KEY_M)
+	await toque(KEY_M)
+	await espera(0.2)
+	conferir(not jogo.estado_do_jogo()["musica"], "a tecla M não religa a música desligada no menu")
+
+	var salvo = JSON.parse_string(FileAccess.get_file_as_string("user://opcoes_teste.json"))
+	conferir(salvo["musica_ligada"] == false and is_equal_approx(salvo["musica_volume"], 0.5), "a escolha fica salva")
+	jogo.menu.carregar(true, 0.9)
+	jogo.carregar_opcoes()
+	conferir(not jogo.menu.ligada and is_equal_approx(jogo.menu.volume, 0.5), "a escolha salva é carregada de volta")
+
+	await toque(KEY_O)
+	await toque(KEY_ENTER)
+	for _i in 10:
+		await toque(KEY_RIGHT)
+	await toque(KEY_O)
+	await espera(1.8)
+	var religada: Dictionary = jogo.estado_do_jogo()
+	conferir(religada["musica"] and is_equal_approx(religada["musica_volume"], 1.0), "ligar de novo traz a música a 100%")
+
+
 func _visitar_livro() -> void:
 	for _i in 15:
 		if "Livro" in jogo.estado_do_jogo()["alvo"]:
@@ -258,7 +321,9 @@ func _jogar() -> void:
 	var sem_som := await _medir_musica(0.4)
 	conferir(not jogo.estado_do_jogo()["musica"] and sem_som < -40.0, "M desliga a música (pico %.1f dB)" % sem_som)
 	await toque(KEY_M)
-	await espera(0.3)
+	await espera(1.8)
+
+	await _testar_menu()
 
 	var antes: float = jogo.estado_do_jogo()["distancia"]
 	tecla(KEY_F, true)
@@ -276,6 +341,16 @@ func _jogar() -> void:
 	conferir(not jogo.estado_do_jogo()["musica"], "a música para ao pousar")
 	await espera(1.2)
 	await foto("04_superficie")
+
+	# Com o menu aberto na superfície, a música toca para ouvir o ajuste, e Esc não decola.
+	await toque(KEY_O)
+	await espera(0.1)
+	conferir(jogo.estado_do_jogo()["menu_aberto"] and jogo.estado_do_jogo()["musica"], "na superfície, o menu abre e toca a música")
+	await toque(KEY_ESCAPE)
+	await espera(0.4)
+	var depois_do_menu: Dictionary = jogo.estado_do_jogo()
+	conferir(not depois_do_menu["menu_aberto"] and depois_do_menu["estado"] == "superficie", "Esc fecha o menu sem decolar")
+	conferir(not depois_do_menu["musica"], "fechado o menu, a superfície volta a ficar sem música")
 
 	await toque(KEY_SPACE)
 	await espera(0.15)

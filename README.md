@@ -8,7 +8,7 @@ Clique duas vezes em `jogar.bat`. Ele precisa do [Godot 4](https://godotengine.o
 
 | Onde | Teclas |
 |------|--------|
-| No espaço | `↑` acelera, `↓` freia, `←` `→` viram, `W` `S` sobem e descem, `Shift` é turbo, `Tab` troca o destino, `F` aponta para o destino, `Enter` pousa, `M` liga e desliga o som |
+| No espaço | `↑` acelera, `↓` freia, `←` `→` viram, `W` `S` sobem e descem, `Shift` é turbo, `Tab` troca o destino, `F` aponta para o destino, `Enter` pousa, `M` liga e desliga o som, `O` abre as opções, com o volume da música |
 | Na superfície | `↑` anda, `↓` recua, `←` `→` viram, `Espaço` pula, `Shift` corre, `Tab` troca o destino, `F` olha para o destino, `Enter` entra no portal ou decola perto da nave, `Esc` decola |
 | Dentro de um tema | Segure `→` para avançar, `←` volta, `Espaço` repete a narração, `M` liga e desliga o som, arraste o mouse para olhar, `Esc` sai do tema. Nos desafios, `←` e `→` movem o desafio. Nos quizzes, responda com `1`, `2` ou `3` |
 

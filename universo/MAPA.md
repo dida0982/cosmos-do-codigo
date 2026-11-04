@@ -57,5 +57,5 @@ Conexões reais entre os conceitos, usadas nos momentos "lembra?":
 - **Motor:** Godot 4 com GDScript (veja [docs/DECISAO_MOTOR.md](../docs/DECISAO_MOTOR.md)).
 - **Voz:** Kokoro `pm_alex`, escolhida pelo Guilherme em 04/11/2026.
 - **Planeta do livro:** pedido do Guilherme, com um portal por capítulo, ao longo de meses. Plano em [docs/PLANETA_LIVRO_IA.md](../docs/PLANETA_LIVRO_IA.md).
-- **Próximo passo:** o Guilherme aprovar o roteiro do portal 1, em `godot/conteudo/jornadas/livro-ia-01-introducao.json`.
+- **Próximo passo:** o Guilherme escolher a edição que guia o planeta e aprovar o roteiro do portal 1, em `godot/conteudo/jornadas/livro-ia-01-introducao.json`.
 - **Pendente:** levar o desafio e o quiz ao tema do chatbot.
