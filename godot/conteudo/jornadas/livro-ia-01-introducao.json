@@ -1,0 +1,139 @@
+{
+  "id": "livro-ia-01-introducao",
+  "planeta": 15,
+  "titulo": "Capítulo 1: o que é inteligência artificial?",
+  "situacao": "Proposta: aguardando a aprovação do Guilherme. Ainda sem voz e sem mundo 3D.",
+  "estacoes": [
+    {
+      "id": "pergunta",
+      "titulo": "A pergunta",
+      "forma": "pergunta",
+      "voce": "uma pergunta",
+      "narracao": "Você é uma pergunta: o que é inteligência artificial? Parece simples, mas pessoas muito inteligentes responderam de formas diferentes. Vamos atravessar essas respostas, a história delas, e ver em que você se transforma no final."
+    },
+    {
+      "id": "quatro-salas",
+      "titulo": "Quatro salas, quatro respostas",
+      "forma": "pergunta",
+      "voce": "uma pergunta na encruzilhada",
+      "narracao": "As definições de IA se dividem em duas escolhas. A primeira: importa como a máquina pensa, ou o que ela faz? A segunda: ela deve imitar as pessoas, ou seguir um ideal de fazer a coisa certa, chamado racionalidade? Duas escolhas formam quatro salas. Agora é com você: leve cada frase para a sala certa.",
+      "desafio": {
+        "instrucao": "Use as setas para escolher a sala de cada frase e confirme com Enter.",
+        "sucesso": "Isso! Essas são as quatro formas de responder à pergunta. Segure → para visitar cada sala."
+      }
+    },
+    {
+      "id": "turing",
+      "titulo": "Sala 1: agir como um humano",
+      "forma": "mensagem",
+      "voce": "uma mensagem escrita",
+      "narracao": "Em 1950, Alan Turing propôs um teste. Uma pessoa troca mensagens escritas e tenta descobrir se do outro lado há outra pessoa ou um computador. Se não conseguir, o computador passa. Para isso, ele precisaria entender linguagem, guardar conhecimento, raciocinar e aprender. Pesquisadores dedicam pouco esforço a esse teste: os aviões só voaram quando pararam de imitar os pássaros e estudaram aerodinâmica."
+    },
+    {
+      "id": "mente",
+      "titulo": "Sala 2: pensar como um humano",
+      "forma": "pensamento",
+      "voce": "um pensamento observado",
+      "narracao": "Para dizer que um programa pensa como uma pessoa, é preciso saber como as pessoas pensam. Há três caminhos: observar os próprios pensamentos, fazer experimentos psicológicos e ver o cérebro em ação. Depois, a teoria vira programa, e comparamos os passos dele com os de um humano. Esse é o campo da ciência cognitiva."
+    },
+    {
+      "id": "logica",
+      "titulo": "Sala 3: pensar racionalmente",
+      "forma": "silogismo",
+      "voce": "um raciocínio em etapas",
+      "narracao": "Aristóteles tentou escrever as regras do raciocínio correto. Sócrates é um homem. Todos os homens são mortais. Logo, Sócrates é mortal. Daí nasceu a lógica, e por volta de 1965 já havia programas que, em princípio, resolviam qualquer problema escrito nessa notação. Mas há dois obstáculos: nem todo conhecimento cabe em lógica com certeza total, e resolver em princípio é muito diferente de resolver na prática."
+    },
+    {
+      "id": "agente",
+      "titulo": "Sala 4: agir racionalmente",
+      "forma": "agente-rascunho",
+      "voce": "o rascunho de um agente",
+      "narracao": "Agente é algo que age. Um agente racional busca o melhor resultado ou, quando há incerteza, o melhor resultado esperado. Às vezes isso exige raciocinar, e às vezes não: tirar a mão de um fogão quente é um reflexo, e funciona melhor do que parar para pensar. O livro escolhe esta sala, por ser mais geral e por ter uma definição matemática clara."
+    },
+    {
+      "id": "pilares-1",
+      "titulo": "De onde vieram as ideias: filosofia e matemática",
+      "forma": "agente-rascunho",
+      "voce": "um agente recebendo a primeira peça",
+      "narracao": "A IA foi construída com peças de outras áreas. Da filosofia veio a pergunta sobre como o conhecimento leva à ação. Da matemática vieram três ferramentas: a lógica, a computação, que mostra o que pode ser calculado, e a probabilidade, que permite raciocinar com incerteza. Junto veio um alerta: há problemas que crescem tão rápido que nenhum computador dá conta."
+    },
+    {
+      "id": "pilares-2",
+      "titulo": "Economia, neurociência e psicologia",
+      "forma": "agente-rascunho",
+      "voce": "um agente ganhando mais peças",
+      "narracao": "A economia ensinou a decidir buscando o melhor resultado, mesmo sob incerteza. A neurociência estudou como células simples, os neurônios, levam ao pensamento. E a psicologia cognitiva passou a ver o cérebro como um processador de informação: o estímulo vira uma representação interna, é manipulado e se transforma em ação."
+    },
+    {
+      "id": "pilares-3",
+      "titulo": "Computadores, controle e linguagem",
+      "forma": "agente-rascunho",
+      "voce": "um agente quase montado",
+      "narracao": "Faltava a máquina, e a engenharia de computadores a construiu. Faltava agir sozinho, e a teoria de controle trouxe a ideia de reduzir o erro entre o estado atual e o objetivo. E faltava a linguagem: a linguística mostrou que entender uma frase exige conhecer o assunto e o contexto, não só a gramática."
+    },
+    {
+      "id": "nascimento",
+      "titulo": "1943 a 1956: o nascimento",
+      "forma": "viajante",
+      "voce": "um viajante na linha do tempo",
+      "narracao": "Agora o caminho é a própria história, e a altura do trilho mostra o entusiasmo com a IA. Em 1943, McCulloch e Pitts propuseram neurônios artificiais que ligam e desligam. Em 1956, um seminário de verão em Dartmouth reuniu os pioneiros. A proposta, escrita em 1955, é apontada por John McCarthy como o primeiro uso da expressão inteligência artificial."
+    },
+    {
+      "id": "entusiasmo",
+      "titulo": "1952 a 1969: grandes expectativas",
+      "forma": "viajante",
+      "voce": "um viajante subindo",
+      "narracao": "O trilho sobe. Programas provam teoremas, e um programa de damas aprende a jogar melhor do que o próprio criador. Em 1958 nasce a linguagem Lisp. Em 1957, Herbert Simon previu que em dez anos um computador seria campeão de xadrez. Levou cerca de quarenta."
+    },
+    {
+      "id": "realidade",
+      "titulo": "1966 a 1973: uma dose de realidade",
+      "forma": "viajante",
+      "voce": "um viajante em queda",
+      "narracao": "O trilho despenca. Traduzir textos exigia entender o assunto, e os governos cortaram verbas. Muitos programas funcionavam só em exemplos pequenos, porque testavam combinações, e o número de combinações explode. Sinta isso você mesmo: segure a seta para a direita e adicione passos à solução.",
+      "desafio": {
+        "instrucao": "Segure → para adicionar passos e veja o número de combinações crescer.",
+        "sucesso": "Isso é a explosão combinatória: computadores mais rápidos não resolvem esse crescimento. Segure → para continuar."
+      }
+    },
+    {
+      "id": "industria",
+      "titulo": "1969 a 1988: conhecimento e indústria",
+      "forma": "viajante",
+      "voce": "um viajante em nova subida",
+      "narracao": "A saída foi colocar conhecimento de especialistas em regras. O MYCIN, com cerca de 450 regras, diagnosticava infecções no sangue tão bem quanto alguns especialistas. Em 1986, o sistema R1 economizava cerca de 40 milhões de dólares por ano para uma empresa. Mas as promessas foram longe demais, e veio o inverno da IA."
+    },
+    {
+      "id": "ciencia",
+      "titulo": "De 1986 em diante: redes, ciência e dados",
+      "forma": "viajante",
+      "voce": "um viajante em terreno firme",
+      "narracao": "O trilho volta a subir, agora mais firme. As redes neurais retornam com a retropropagação. A IA adota experimentos rigorosos e a probabilidade. E se percebe que, em muitos problemas, ter muito mais dados pode pesar mais do que trocar de algoritmo. Lembra do seu sete na rede neural? Esta é a mesma técnica que o treinou."
+    },
+    {
+      "id": "estado-da-arte",
+      "titulo": "O que a IA já fazia",
+      "forma": "viajante",
+      "voce": "um visitante de uma exposição",
+      "narracao": "Os exemplos deste livro vão até por volta de 2009. Um carro sem motorista venceu 212 quilômetros de deserto. O Deep Blue derrotou o campeão mundial de xadrez, Garry Kasparov. Algoritmos filtravam spam, e robôs aspiravam casas. Lembra do chip do chatbot que você atravessou? Aquele tipo de modelo só surgiria depois deste livro. A história continua."
+    },
+    {
+      "id": "fim",
+      "titulo": "A resposta",
+      "forma": "agente",
+      "voce": "um agente inteligente",
+      "narracao": "Você saiu pergunta e chega agente, com peças de oito áreas. Para este livro, a resposta é: IA é construir agentes que agem racionalmente. O que é exatamente um agente? Isso nos espera no próximo portal. Antes de sair, responda à pergunta na tela."
+    }
+  ],
+  "quiz": {
+    "pergunta": "Qual destas ideias o livro adota como abordagem principal da IA?",
+    "opcoes": [
+      "Enganar uma pessoa no teste de Turing",
+      "Construir agentes que agem racionalmente",
+      "Copiar passo a passo o funcionamento do cérebro"
+    ],
+    "correta": 1,
+    "acerto": "Isso! O agente racional é o fio condutor do livro inteiro. Segure → para voltar à superfície.",
+    "erro": "Ainda não. Lembre-se da sala que o livro escolheu. Tente outra opção."
+  }
+}

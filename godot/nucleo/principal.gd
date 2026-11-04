@@ -2,7 +2,10 @@ extends Node
 ## Liga tudo: teclado, som, progresso e os três níveis do jogo: Cosmos, superfície do planeta e tema.
 
 ## Para adicionar um planeta: crie conteudo/planetas/<nome>.json com a lista de temas e registre aqui.
-const PLANETAS_JOGAVEIS := {14: "res://conteudo/planetas/ia.json"}
+const PLANETAS_JOGAVEIS := {
+	14: "res://conteudo/planetas/ia.json",
+	15: "res://conteudo/planetas/livro-ia.json",
+}
 ## Para adicionar um tema: crie a jornada e o mundo, registre aqui e aponte para ela no JSON do planeta.
 const MUNDOS := {
 	"ia-chatbot": preload("res://planetas/ia/mundo_chatbot.gd"),
@@ -119,10 +122,13 @@ func planetas_concluidos() -> Array:
 	var lista := []
 	for id in construidos:
 		var todos := true
+		var prontos := 0
 		for tema in construidos[id]["temas"]:
-			if tema["jornada"] != null and not tema_feito(id, tema["id"]):
-				todos = false
-		if todos:
+			if tema["jornada"] != null:
+				prontos += 1
+				if not tema_feito(id, tema["id"]):
+					todos = false
+		if todos and prontos > 0:
 			lista.append(id)
 	return lista
 
@@ -423,6 +429,7 @@ func estado_do_jogo() -> Dictionary:
 		"alvo_superficie": superficie.alvo()["id"] if superficie != null else "",
 		"perto_superficie": superficie.perto["id"] if superficie != null and superficie.perto != null else "",
 		"aviso": hud.texto_do_aviso(),
+		"n_temas": superficie.temas.size() if superficie != null else 0,
 		"dica": hud.texto_da_dica(),
 		"narrador_tocando": narrador.playing and not narrador.stream_paused,
 		"quiz_pendente": jornada.quiz_pendente if jornada != null else false,
