@@ -192,6 +192,45 @@ func _jogar_rede_neural() -> void:
 	await espera(1.0)
 
 
+func _visitar_livro() -> void:
+	for _i in 15:
+		if "Livro" in jogo.estado_do_jogo()["alvo"]:
+			break
+		await toque(KEY_TAB)
+	conferir("Livro" in jogo.estado_do_jogo()["alvo"], "Tab encontra o planeta do livro")
+	tecla(KEY_F, true)
+	tecla(KEY_UP, true)
+	tecla(KEY_SHIFT, true)
+	var chegou := await ate_que(func(e): return "Livro" in e["perto"], 40.0)
+	tecla(KEY_SHIFT, false)
+	tecla(KEY_UP, false)
+	tecla(KEY_F, false)
+	conferir(chegou, "pilotando, a nave chega ao planeta do livro")
+	await espera(0.6)
+	await foto("13_planeta_do_livro")
+	await toque(KEY_ENTER)
+	conferir(await ate_que(func(e): return e["estado"] == "superficie", 10.0), "dá para pousar no planeta do livro")
+	await espera(1.2)
+	var e3: Dictionary = jogo.estado_do_jogo()
+	conferir(e3["n_temas"] == 27, "o planeta do livro tem os 27 portais")
+	conferir(e3["alvo_superficie"] == "cap01", "o primeiro destino é o capítulo 1")
+	conferir(not e3["concluidos"].has(15), "um planeta sem tema pronto não conta como concluído")
+	await foto("14_livro_superficie")
+	tecla(KEY_F, true)
+	await espera(0.7)
+	tecla(KEY_F, false)
+	tecla(KEY_UP, true)
+	var no_portal := await ate_que(func(e): return e["perto_superficie"] == "cap01", 20.0)
+	await espera(0.1)
+	tecla(KEY_UP, false)
+	conferir(no_portal, "andando pela trilha, o personagem chega ao portal do capítulo 1")
+	await espera(0.6)
+	await foto("15_livro_portal_1")
+	await toque(KEY_ESCAPE)
+	conferir(await ate_que(func(e): return e["estado"] == "cosmos", 10.0), "Esc decola do planeta do livro")
+	await espera(0.5)
+
+
 func _medir_musica(segundos: float) -> float:
 	var maior := -200.0
 	var fim := Time.get_ticks_msec() + int(segundos * 1000)
@@ -345,6 +384,8 @@ func _jogar() -> void:
 	conferir(fim["alvo"] == "Python", "o próximo destino é Python (agora: %s)" % fim["alvo"])
 	conferir(fim["musica"], "a música volta ao decolar")
 	await foto("12_de_volta_ao_cosmos")
+
+	await _visitar_livro()
 
 	var salvo = JSON.parse_string(FileAccess.get_file_as_string("user://progresso_teste.json"))
 	conferir(salvo is Dictionary and salvo["temas"].has("14:chatbot") and salvo["versao"] == 1, "o progresso fica salvo em arquivo")

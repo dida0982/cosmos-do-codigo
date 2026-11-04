@@ -283,7 +283,14 @@ func montar_lista(nome_planeta: String, temas: Array, selecionado: int, feito: C
 	var titulo := _texto(16, COR_DESTAQUE, true)
 	titulo.text = "Temas de " + nome_planeta
 	lista_coluna.add_child(titulo)
-	for i in temas.size():
+	# Em planetas com muitos temas, a lista mostra só os vizinhos do destino.
+	var inicio := 0
+	var fim := temas.size()
+	if temas.size() > 9:
+		inicio = clampi(selecionado - 4, 0, temas.size() - 9)
+		fim = inicio + 9
+		titulo.text += " (%d a %d de %d)" % [inicio + 1, fim, temas.size()]
+	for i in range(inicio, fim):
 		var t: Dictionary = temas[i]
 		var pronto: bool = t["jornada"] != null
 		var linha := _texto(15, Color.WHITE if pronto else Color("#9aa3bb"))

@@ -53,6 +53,7 @@ var cam_olhar := Vector3.ZERO
 var cam_cima := Vector3.UP
 var ligacoes: Array[Dictionary] = []
 var pulsos: MultiMeshInstance3D
+var pontos_trilha: Array[Vector3] = []
 
 
 static func direcao_do_polo(azimute_graus: float, distancia: float) -> Vector3:
@@ -90,7 +91,7 @@ func _init(info_planeta: Dictionary, def: Dictionary, concluido: Callable) -> vo
 
 	for tema in definicao["temas"]:
 		var direcao := direcao_do_polo(tema["azimute"], tema["distancia"])
-		var portal := _criar_portal(tema, cor)
+		var portal := _criar_portal(tema, Color(tema["cor"]) if tema.has("cor") else cor)
 		portal.position = direcao * RAIO
 		var z := tangente(direcao, Vector3.UP)
 		portal.basis = Basis(direcao.cross(z).normalized(), direcao, z)
@@ -104,7 +105,11 @@ func _init(info_planeta: Dictionary, def: Dictionary, concluido: Callable) -> vo
 		_concluir_portal(t)
 
 	_criar_caminhos(cor)
-	_criar_neuronios(cor)
+	match definicao.get("cenario", ""):
+		"neuronios":
+			_criar_neuronios(cor)
+		"livros":
+			_criar_livros(cor)
 	_criar_personagem(cor)
 	pousar()
 
@@ -112,7 +117,7 @@ func _init(info_planeta: Dictionary, def: Dictionary, concluido: Callable) -> vo
 func _criar_portal(tema: Dictionary, cor_planeta: Color) -> Node3D:
 	var pronto: bool = tema["jornada"] != null
 	var g := Node3D.new()
-	var cor_anel := cor_planeta if pronto else CINZA
+	var cor_anel := cor_planeta if pronto or tema.has("cor") else CINZA
 	var material_anel := Kit.solido(cor_anel, 1.4 if pronto else 0.25, 0.35, 0.5)
 	g.add_child(Kit.anel(7.2, 0.55, material_anel, Vector3(0, 8, 0)))
 
@@ -166,11 +171,23 @@ func _concluir_portal(t: Dictionary) -> void:
 func _criar_caminhos(cor: Color) -> void:
 	var acesos := []
 	var apagados := []
-	for t in temas:
-		var passos := int(t["distancia"] * RAIO / 3.0)
-		for i in range(3, passos - 1):
-			var p := direcao_do_polo(t["azimute"], t["distancia"] * i / passos) * (RAIO + 0.08)
-			(acesos if t["jornada"] != null else apagados).append(Transform3D(Basis(), p))
+	if definicao.get("trilha", false):
+		# Uma única trilha liga os portais, na ordem: o planeta se percorre como um livro.
+		var anterior := Vector3.UP
+		for t in temas:
+			var d: Vector3 = t["direcao"]
+			var passos := maxi(int(anterior.angle_to(d) * RAIO / 3.0), 2)
+			for i in range(3, passos - 2):
+				var ponto := anterior.slerp(d, float(i) / passos)
+				pontos_trilha.append(ponto)
+				(acesos if t["jornada"] != null else apagados).append(Transform3D(Basis(), ponto * (RAIO + 0.08)))
+			anterior = d
+	else:
+		for t in temas:
+			var passos := int(t["distancia"] * RAIO / 3.0)
+			for i in range(3, passos - 1):
+				var p := direcao_do_polo(t["azimute"], t["distancia"] * i / passos) * (RAIO + 0.08)
+				(acesos if t["jornada"] != null else apagados).append(Transform3D(Basis(), p))
 	var forma := SphereMesh.new()
 	forma.radius = 0.26
 	forma.height = 0.52
@@ -187,6 +204,44 @@ func _distante_do_caminho(d: Vector3, t: Dictionary) -> bool:
 		if d.angle_to(direcao_do_polo(t["azimute"], t["distancia"] * i / 12.0)) < 0.11:
 			return false
 	return true
+
+
+## O planeta do livro tem pilhas de livros gigantes, longe da trilha e dos portais.
+func _criar_livros(cor: Color) -> void:
+	var sorteio := RandomNumberGenerator.new()
+	sorteio.seed = 23
+	var capas: Array[Color] = [cor.darkened(0.25), Color("#7d3535"), Color("#2f5d73"), Color("#3f6b4a")]
+	var por_capa: Array[Array] = [[], [], [], []]
+	var miolos := []
+	var pilhas := 0
+	var tentativas := 0
+	while pilhas < 64 and tentativas < 2500:
+		tentativas += 1
+		var d := Vector3(sorteio.randf_range(-1, 1), sorteio.randf_range(-1, 1), sorteio.randf_range(-1, 1)).normalized()
+		var livre := d.angle_to(Vector3.UP) > 0.3
+		for t in temas:
+			livre = livre and d.angle_to(t["direcao"]) > 0.24
+		for ponto in pontos_trilha:
+			livre = livre and d.angle_to(ponto) > 0.1
+		if not livre:
+			continue
+		pilhas += 1
+		var altura := 0.0
+		for _n in sorteio.randi_range(2, 7):
+			var x := tangente(d, Vector3(0.3, 0.8, 0.5)).rotated(d, sorteio.randf_range(0.0, TAU))
+			var z := x.cross(d).normalized()
+			var largura := sorteio.randf_range(7.0, 11.0)
+			var fundo := sorteio.randf_range(5.0, 8.0)
+			var alto := sorteio.randf_range(1.0, 1.9)
+			var centro := d * (RAIO + altura + alto / 2.0)
+			por_capa[sorteio.randi_range(0, 3)].append(Transform3D(Basis(x * largura, d * alto, z * fundo), centro))
+			miolos.append(Transform3D(Basis(x * largura * 0.97, d * alto * 0.72, z * (fundo + 0.08)), centro))
+			altura += alto
+	var forma := BoxMesh.new()
+	for i in 4:
+		if not por_capa[i].is_empty():
+			add_child(Kit.multidao(forma, Kit.solido(capas[i], 0.0, 0.75, 0.05), por_capa[i]))
+	add_child(Kit.multidao(forma, Kit.solido(Color("#e9dfc8"), 0.0, 0.9, 0.0), miolos))
 
 
 ## O planeta IA é coberto de neurônios luminosos, como o mapa descreve. Ficam longe dos caminhos.

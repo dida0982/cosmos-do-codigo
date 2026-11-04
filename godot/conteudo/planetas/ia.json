@@ -1,5 +1,6 @@
 {
   "planeta": 14,
+  "cenario": "neuronios",
   "saida": {
     "proximo": 7,
     "ponte": "As principais bibliotecas de IA são usadas a partir do Python."

@@ -1,0 +1,255 @@
+{
+  "planeta": 15,
+  "livro": "Russell e Norvig, Inteligência Artificial, 3ª edição",
+  "cenario": "livros",
+  "trilha": true,
+  "saida": {
+    "proximo": 14,
+    "ponte": "O planeta da Inteligência Artificial mostra sistemas de hoje, que usam as ideias deste livro."
+  },
+  "temas": [
+    {
+      "id": "cap01",
+      "titulo": "1. Introdução",
+      "subtitulo": "Parte I do livro",
+      "jornada": null,
+      "azimute": 0.0,
+      "distancia": 0.62,
+      "cor": "#d8a76a"
+    },
+    {
+      "id": "cap02",
+      "titulo": "2. Agentes inteligentes",
+      "subtitulo": "Parte I do livro",
+      "jornada": null,
+      "azimute": 67.58,
+      "distancia": 0.736,
+      "cor": "#d8a76a"
+    },
+    {
+      "id": "cap03",
+      "titulo": "3. Resolução de problemas por meio de busca",
+      "subtitulo": "Parte II do livro",
+      "jornada": null,
+      "azimute": 126.26,
+      "distancia": 0.837,
+      "cor": "#4cc9ff"
+    },
+    {
+      "id": "cap04",
+      "titulo": "4. Além da busca clássica",
+      "subtitulo": "Parte II do livro",
+      "jornada": null,
+      "azimute": 179.4,
+      "distancia": 0.929,
+      "cor": "#4cc9ff"
+    },
+    {
+      "id": "cap05",
+      "titulo": "5. Busca competitiva",
+      "subtitulo": "Parte II do livro",
+      "jornada": null,
+      "azimute": 228.75,
+      "distancia": 1.014,
+      "cor": "#4cc9ff"
+    },
+    {
+      "id": "cap06",
+      "titulo": "6. Problemas de satisfação de restrições",
+      "subtitulo": "Parte II do livro",
+      "jornada": null,
+      "azimute": 275.36,
+      "distancia": 1.094,
+      "cor": "#4cc9ff"
+    },
+    {
+      "id": "cap07",
+      "titulo": "7. Agentes lógicos",
+      "subtitulo": "Parte III do livro",
+      "jornada": null,
+      "azimute": 319.91,
+      "distancia": 1.171,
+      "cor": "#b388ff"
+    },
+    {
+      "id": "cap08",
+      "titulo": "8. Lógica de primeira ordem",
+      "subtitulo": "Parte III do livro",
+      "jornada": null,
+      "azimute": 2.9,
+      "distancia": 1.245,
+      "cor": "#b388ff"
+    },
+    {
+      "id": "cap09",
+      "titulo": "9. Inferência em lógica de primeira ordem",
+      "subtitulo": "Parte III do livro",
+      "jornada": null,
+      "azimute": 44.72,
+      "distancia": 1.317,
+      "cor": "#b388ff"
+    },
+    {
+      "id": "cap10",
+      "titulo": "10. Planejamento clássico",
+      "subtitulo": "Parte III do livro",
+      "jornada": null,
+      "azimute": 85.65,
+      "distancia": 1.388,
+      "cor": "#b388ff"
+    },
+    {
+      "id": "cap11",
+      "titulo": "11. Planejamento e ação no mundo real",
+      "subtitulo": "Parte III do livro",
+      "jornada": null,
+      "azimute": 125.96,
+      "distancia": 1.457,
+      "cor": "#b388ff"
+    },
+    {
+      "id": "cap12",
+      "titulo": "12. Representação de conhecimento",
+      "subtitulo": "Parte III do livro",
+      "jornada": null,
+      "azimute": 165.85,
+      "distancia": 1.526,
+      "cor": "#b388ff"
+    },
+    {
+      "id": "cap13",
+      "titulo": "13. Quantificando a incerteza",
+      "subtitulo": "Parte IV do livro",
+      "jornada": null,
+      "azimute": 205.53,
+      "distancia": 1.594,
+      "cor": "#45e08a"
+    },
+    {
+      "id": "cap14",
+      "titulo": "14. Raciocínio probabilístico",
+      "subtitulo": "Parte IV do livro",
+      "jornada": null,
+      "azimute": 245.18,
+      "distancia": 1.662,
+      "cor": "#45e08a"
+    },
+    {
+      "id": "cap15",
+      "titulo": "15. Raciocínio probabilístico temporal",
+      "subtitulo": "Parte IV do livro",
+      "jornada": null,
+      "azimute": 284.98,
+      "distancia": 1.731,
+      "cor": "#45e08a"
+    },
+    {
+      "id": "cap16",
+      "titulo": "16. Tomada de decisões simples",
+      "subtitulo": "Parte IV do livro",
+      "jornada": null,
+      "azimute": 325.12,
+      "distancia": 1.8,
+      "cor": "#45e08a"
+    },
+    {
+      "id": "cap17",
+      "titulo": "17. Tomada de decisões complexas",
+      "subtitulo": "Parte IV do livro",
+      "jornada": null,
+      "azimute": 5.82,
+      "distancia": 1.87,
+      "cor": "#45e08a"
+    },
+    {
+      "id": "cap18",
+      "titulo": "18. Aprendendo a partir de exemplos",
+      "subtitulo": "Parte V do livro",
+      "jornada": null,
+      "azimute": 47.28,
+      "distancia": 1.941,
+      "cor": "#ff8a3d"
+    },
+    {
+      "id": "cap19",
+      "titulo": "19. Conhecimento em aprendizagem",
+      "subtitulo": "Parte V do livro",
+      "jornada": null,
+      "azimute": 89.77,
+      "distancia": 2.015,
+      "cor": "#ff8a3d"
+    },
+    {
+      "id": "cap20",
+      "titulo": "20. Aprendizagem de modelos probabilísticos",
+      "subtitulo": "Parte V do livro",
+      "jornada": null,
+      "azimute": 133.61,
+      "distancia": 2.09,
+      "cor": "#ff8a3d"
+    },
+    {
+      "id": "cap21",
+      "titulo": "21. Aprendizagem por reforço",
+      "subtitulo": "Parte V do livro",
+      "jornada": null,
+      "azimute": 179.2,
+      "distancia": 2.169,
+      "cor": "#ff8a3d"
+    },
+    {
+      "id": "cap22",
+      "titulo": "22. Processamento de linguagem natural",
+      "subtitulo": "Parte VI do livro",
+      "jornada": null,
+      "azimute": 227.04,
+      "distancia": 2.251,
+      "cor": "#ff6fa8"
+    },
+    {
+      "id": "cap23",
+      "titulo": "23. Linguagem natural para comunicação",
+      "subtitulo": "Parte VI do livro",
+      "jornada": null,
+      "azimute": 277.87,
+      "distancia": 2.339,
+      "cor": "#ff6fa8"
+    },
+    {
+      "id": "cap24",
+      "titulo": "24. Percepção",
+      "subtitulo": "Parte VI do livro",
+      "jornada": null,
+      "azimute": 332.72,
+      "distancia": 2.433,
+      "cor": "#ff6fa8"
+    },
+    {
+      "id": "cap25",
+      "titulo": "25. Robótica",
+      "subtitulo": "Parte VI do livro",
+      "jornada": null,
+      "azimute": 33.23,
+      "distancia": 2.537,
+      "cor": "#ff6fa8"
+    },
+    {
+      "id": "cap26",
+      "titulo": "26. Fundamentos filosóficos",
+      "subtitulo": "Parte VII do livro",
+      "jornada": null,
+      "azimute": 102.29,
+      "distancia": 2.656,
+      "cor": "#f2e394"
+    },
+    {
+      "id": "cap27",
+      "titulo": "27. IA, presente e futuro",
+      "subtitulo": "Parte VII do livro",
+      "jornada": null,
+      "azimute": 185.81,
+      "distancia": 2.8,
+      "cor": "#f2e394"
+    }
+  ]
+}

@@ -14,9 +14,10 @@ Clique duas vezes em `jogar.bat`. Ele precisa do [Godot 4](https://godotengine.o
 
 ## O que já existe
 
-- O Cosmos com os 14 planetas, para pilotar, com música original
+- O Cosmos com os 15 planetas, para pilotar, com música original
 - A superfície do planeta **Inteligência Artificial**, para andar a pé, com 5 portais
 - Dois temas prontos: a viagem de uma mensagem por um chatbot com RAG e como uma rede neural aprende, com desafio e quiz. Os outros 3 são propostas, marcadas como "em breve"
+- O planeta do livro de IA, com 27 portais, um por capítulo. Os portais ainda estão "em breve"
 - Os outros 13 planetas aparecem no mapa, mas ainda não dá para pousar neles
 
 ## Documentos

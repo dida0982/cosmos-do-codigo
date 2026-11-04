@@ -56,6 +56,8 @@ Modelo:
 
 ## Sementes abertas
 
+- Portal 1 do livro, depois de construído: "o que é exatamente um agente?" será respondido no portal 2.
+
 Promessas feitas ao jogador e ainda não cumpridas:
 
 *(nenhuma ainda)*

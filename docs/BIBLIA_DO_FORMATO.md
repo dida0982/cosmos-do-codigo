@@ -14,7 +14,7 @@ Exemplo de referência: no tema do chatbot, no planeta IA, o jogador é a mensag
 
 | Nível | O que o jogador faz | Controle |
 |-------|---------------------|----------|
-| **Cosmos** | Pilota uma nave livremente entre os 14 planetas, com música | `↑` `↓` `←` `→`, `W` `S`, `Shift`, `Tab`, `F`, `Enter` |
+| **Cosmos** | Pilota uma nave livremente entre os planetas, com música | `↑` `↓` `←` `→`, `W` `S`, `Shift`, `Tab`, `F`, `Enter` |
 | **Superfície** | Pousa, anda a pé e escolhe um tema em um portal | `↑` `↓` `←` `→`, `Shift`, `Tab`, `F`, `Enter`, `Esc` |
 | **Tema (jornada)** | Percorre a explicação de ponta a ponta, parando em cada estação | Segurar `→` avança, `←` volta, mouse olha em volta |
 
