@@ -8,21 +8,26 @@ Como um planeta jogável do Cosmos do Código é feito.
 
 **O jogador é parte do exemplo.** Ele não assiste à explicação: ele a atravessa, de um ponto a outro, até sair do outro lado.
 
-Exemplo de referência: no planeta IA, o jogador é a mensagem de um cliente. Ele sai do celular, é cifrado, vira pacotes, chega ao servidor Python, vira vetor, passa pelo banco vetorial e pelo RAG, vira prompt, vira tokens no modelo, é salvo no banco de dados e volta pela internet até aparecer como resposta na mesma tela.
+Exemplo de referência: no tema do chatbot, no planeta IA, o jogador é a mensagem de um cliente. Ele sai do celular, é cifrado, vira pacotes, chega ao servidor Python, vira vetor, passa pelo banco vetorial e pelo RAG, vira prompt, vira tokens no modelo, é salvo no banco de dados e volta pela internet até aparecer como resposta na mesma tela.
 
-## Os dois modos de jogo
+## Os três níveis do jogo
 
-| Modo | O que o jogador faz | Controle |
-|------|---------------------|----------|
-| **Cosmos** | Pilota uma nave livremente entre os 14 planetas | `↑` `↓` `←` `→`, `W` `S`, `Shift`, `Tab`, `F`, `Enter` |
-| **Jornada** | Percorre o caminho dentro do planeta e para em cada estação | Segurar `→` avança, `←` volta, mouse olha em volta |
+| Nível | O que o jogador faz | Controle |
+|-------|---------------------|----------|
+| **Cosmos** | Pilota uma nave livremente entre os 14 planetas, com música | `↑` `↓` `←` `→`, `W` `S`, `Shift`, `Tab`, `F`, `Enter` |
+| **Superfície** | Pousa, anda a pé e escolhe um tema em um portal | `↑` `↓` `←` `→`, `Shift`, `Tab`, `F`, `Enter`, `Esc` |
+| **Tema (jornada)** | Percorre a explicação de ponta a ponta, parando em cada estação | Segurar `→` avança, `←` volta, mouse olha em volta |
+
+Um planeta é um assunto, e **cada planeta tem vários temas**. Ao terminar um tema, o jogador volta à superfície e pode escolher outro. Os temas ficam em `jogo/planetas/<planeta>.json`.
+
+Um planeta conta como concluído quando todos os temas já construídos nele foram feitos. Um tema novo pode fazer o planeta voltar a ter algo pendente, e isso é esperado em um jogo que cresce com o tempo.
 
 ## O que faz uma boa jornada
 
 1. **Escolha o que o jogador é.** Precisa ser algo que de fato percorre o sistema: uma mensagem, um pacote, um processo, um elétron, uma instrução.
 2. **A trajetória é real.** A ordem das estações segue o que acontece de verdade. Quando um detalhe varia entre sistemas, diga "neste exemplo".
 3. **O jogador se transforma.** Se o dado muda de forma no sistema, o jogador muda também. A interface mostra "Você agora é: ...".
-4. **Termina saindo do outro lado.** A última estação fecha o que a primeira abriu. Depois, o jogador volta ao espaço com a ponte para o próximo planeta.
+4. **Termina saindo do outro lado.** A última estação fecha o que a primeira abriu. Depois, o jogador volta à superfície do planeta. A ponte para o próximo planeta aparece ao decolar.
 5. **Uma ideia por estação.** A narração apresenta só o que está na tela naquele momento.
 6. **Mostrar antes de nomear.** Primeiro o objeto ou o movimento, depois o termo técnico.
 
@@ -44,7 +49,11 @@ Cada estação tem, em `jogo/jornadas/<jornada>.json`: título, forma do jogador
 - A partir do segundo planeta, cada jornada tem ao menos um momento "lembra?". As pontes reais estão em [universo/MAPA.md](../universo/MAPA.md).
 - Ao concluir um planeta, ele acende no Cosmos e suas pontes aparecem.
 
-## Etapas de um planeta
+## Música
+
+A música é original e sintetizada ao vivo em `jogo/src/musica.js`, sem arquivo de áudio. O estilo pode lembrar jogos antigos, mas **nenhuma melodia de jogo existente pode ser copiada**. Hoje ela toca só no espaço, e a tecla `M` liga e desliga o som.
+
+## Etapas de um tema
 
 | # | Etapa | Quem conduz | Entrega |
 |---|-------|-------------|---------|
@@ -52,7 +61,7 @@ Cada estação tem, em `jogo/jornadas/<jornada>.json`: título, forma do jogador
 | 2 | Pesquisa em fontes primárias | Claude | `jogo/jornadas/<jornada>.fontes.md` |
 | 3 | Narração de cada estação | Claude, com aprovação do Guilherme | `jogo/jornadas/<jornada>.json` |
 | 4 | Voz com Kokoro `pm_alex` | Claude | `jogo/audio/<jornada>/*.mp3` |
-| 5 | Mundo 3D e registro em `main.js` | Claude | `jogo/src/mundos/*.js` |
+| 5 | Mundo 3D, registro em `main.js` e no JSON do planeta | Claude | `jogo/src/mundos/*.js` |
 | 6 | Teste automático e revisão das capturas | Claude | Lista de ajustes |
 | 7 | Jogar e aprovar: sensação, voz e clareza | Guilherme | Ajustes finais |
 | 8 | Atualização do cânone e do mapa | Claude | Commit |
@@ -63,6 +72,6 @@ Tom didático, frases curtas e pausas entre as ideias. Escreva números e siglas
 
 ## Limites técnicos
 
-- Geometria procedural via código, porque é gratuita e versionável. Modelos vindos de fora só com licença clara.
+- Geometria procedural via código, porque é gratuita e versionável. Modelos vindos de fora só com licença clara: veja [RECURSOS_3D.md](RECURSOS_3D.md).
 - O jogo precisa rodar bem em uma RTX 2060. Prefira poucas luzes e use `InstancedMesh` para objetos repetidos.
 - Nada de bibliotecas carregadas da internet: o jogo funciona sem conexão.

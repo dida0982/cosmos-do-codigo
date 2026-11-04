@@ -7,7 +7,8 @@ Responda sempre em **português do Brasil**. Tudo no projeto (roteiros, narraç�
 Um **jogo 3D educativo** sobre computação, que roda no navegador e é feito **100% com ferramentas gratuitas**. **Não é uma série de vídeos.** Foi o Guilherme quem corrigiu isso, em 04/11/2026.
 
 - **No espaço, o jogador pilota uma nave** entre os 14 planetas. Cada planeta é um assunto.
-- **Dentro do planeta, o jogador é parte da explicação.** No chatbot, ele é a mensagem: segura a seta, atravessa celular, internet, servidor Python, RAG, banco de dados e modelo, e sai do outro lado como a resposta.
+- **Na superfície, o jogador pousa e anda a pé** até o portal do tema que quiser. **Um planeta tem vários temas.**
+- **Dentro de um tema, o jogador é parte da explicação.** No chatbot, ele é a mensagem: segura a seta, atravessa celular, internet, servidor Python, RAG, banco de dados e modelo, e sai do outro lado como a resposta. Depois, volta à superfície.
 - **Cada planeta concluído acende** e liga suas pontes aos outros, até o jogador formar o próprio cosmos.
 - A narração é em português, com voz sintética didática. O padrão de clareza e precisão é o do canal [Branch Education](https://www.youtube.com/@BranchEducation), mas o formato é jogo.
 
@@ -22,6 +23,7 @@ O usuário é o Guilherme, brasileiro, programador (C#, .NET, Angular, PHP, Java
    [docs/PESQUISA.md](docs/PESQUISA.md): decisões de ferramentas, licenças e fontes
 5. [docs/PEDIDO_ORIGINAL.md](docs/PEDIDO_ORIGINAL.md): o pedido do Guilherme, nas palavras dele
 6. [docs/DECISAO_MOTOR.md](docs/DECISAO_MOTOR.md): por que vamos migrar para o Godot 4 e como construir para durar
+7. [docs/RECURSOS_3D.md](docs/RECURSOS_3D.md): onde achar modelos e texturas livres, separados pelo Guilherme
 
 ## Regras do projeto
 
@@ -52,9 +54,9 @@ uv run --no-project --python 3.11 --with "kokoro>=0.9" --with soundfile --with n
 ffmpeg -i <estacao>.wav -codec:a libmp3lame -b:a 96k <estacao>.mp3
 ```
 
-Atalho para abrir direto em uma estação: `http://127.0.0.1:8321/jogo/?jornada=14&estacao=3`.
+Atalhos para teste: `http://127.0.0.1:8321/jogo/?pousar=14` abre na superfície, e `?jornada=ia-chatbot&estacao=3` abre em uma estação.
 
-Slash command do projeto: `/novo-planeta <planeta>`.
+Slash command do projeto: `/novo-planeta <planeta ou tema>`.
 
 ## Blender ao vivo (opcional)
 

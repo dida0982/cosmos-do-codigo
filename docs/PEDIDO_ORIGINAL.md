@@ -20,6 +20,12 @@ Transcrição literal da mensagem que iniciou o projeto:
 
 Perguntado se preferia assistir ou pilotar, ele respondeu: **pilotar**.
 
+## Temas dentro de cada planeta (04/11/2026)
+
+> ficou muito com. porem ali no planet IA so foi descrito como funciona o curso da mensagem em um chat bot. ficou exelente. porem isso é so uma das ilustracoes que vai ter dentro do planeta ia. Eu queo pousar no planeta poder ir escolher algum tema. por exeplo esse ai foi o tela chatbot (vc pode dar outro nome so estou dando um exeplo) ai eu quero andar pelo planeta e escolher outros temas de ia que teram outras ilustracoes nesme mesmo formato. cominhando de um lado ao outro ate concluir e explicacoa de determinado tema.
+
+> coloque uma musiquinha  relxante estilo zelda e gams antigos na parte da nave voando pelos planetas
+
 ## O que isso exige
 
 - Gratuito do começo ao fim
@@ -28,7 +34,9 @@ Perguntado se preferia assistir ou pilotar, ele respondeu: **pilotar**.
 - Um universo navegável, com um planeta por assunto
 - Entrar em cada planeta e desenvolver lá dentro novas ilustrações sobre o assunto
 - 14 assuntos (veja [universo/MAPA.md](../universo/MAPA.md))
+- Pousar no planeta, andar e escolher um tema. Cada planeta tem vários temas, no mesmo formato
 - Sair de um planeta e pilotar até o próximo, até formar o próprio cosmos
+- Música calma no estilo de jogos antigos durante o voo
 - Um assunto por dia de trabalho, escolhido pelo Guilherme
 - Cada assunto novo se conecta aos anteriores
 - Tudo em português, com voz bem didática

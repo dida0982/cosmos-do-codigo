@@ -4,7 +4,7 @@ A memória da série. Atualize ao fechar cada episódio. É isto que permite con
 
 ## Regras fixas do universo
 
-- Cada assunto é um planeta. O jogador pilota uma nave no espaço e, dentro do planeta, é parte do exemplo. A narração fala com ele ("você é essa mensagem", "vamos seguir").
+- Cada assunto é um planeta com vários temas. O jogador pilota uma nave no espaço, pousa, anda a pé até um portal e, dentro do tema, é parte do exemplo. A narração fala com ele ("você é essa mensagem", "vamos seguir").
 - Cada conceito tem uma **cor fixa**, que vale em todos os episódios (veja a tabela abaixo).
 - Um objeto usado para ensinar um conceito volta igual quando o conceito reaparece em outro mundo.
 
@@ -22,9 +22,9 @@ A memória da série. Atualize ao fechar cada episódio. É isto que permite con
 
 ## Planetas concluídos
 
-*(nenhum ainda: o planeta IA aguarda o Guilherme jogar e aprovar)*
+*(nenhum ainda: o Guilherme aprovou o tema do chatbot, mas o planeta IA tem outros temas previstos)*
 
-### Planeta IA: a viagem de uma mensagem por um chatbot (em teste)
+### Planeta IA, tema: a viagem de uma mensagem por um chatbot (em teste)
 
 - O que foi ensinado: TLS, pacotes e TCP, servidor Python com JSON, embeddings, banco vetorial, RAG, prompt, tokens e geração token a token, histórico em banco de dados, streaming.
 - O jogador é: a mensagem do cliente, que se transforma até virar a resposta.
