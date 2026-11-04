@@ -3,6 +3,7 @@
   "livro": "Russell e Norvig, Inteligência Artificial, 3ª edição",
   "cenario": "livros",
   "trilha": true,
+  "exige_todos": true,
   "saida": {
     "proximo": 14,
     "ponte": "O planeta da Inteligência Artificial mostra sistemas de hoje, que usam as ideias deste livro."

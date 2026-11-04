@@ -166,6 +166,7 @@ func tema_feito(id_planeta: int, id_tema: String) -> bool:
 
 
 ## Um planeta está concluído quando todos os temas já construídos nele foram concluídos.
+## Com "exige_todos" no JSON, os temas ainda não construídos também contam.
 func planetas_concluidos() -> Array:
 	var lista := []
 	for id in construidos:
@@ -176,6 +177,8 @@ func planetas_concluidos() -> Array:
 				prontos += 1
 				if not tema_feito(id, tema["id"]):
 					todos = false
+			elif construidos[id].get("exige_todos", false):
+				todos = false
 		if todos and prontos > 0:
 			lista.append(id)
 	return lista

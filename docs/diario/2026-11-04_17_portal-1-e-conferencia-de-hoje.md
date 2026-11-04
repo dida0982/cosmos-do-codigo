@@ -32,7 +32,6 @@ Na revisão das capturas, com todos os testes já passando:
 - Não ouvi a voz. Os nomes estrangeiros são os mais arriscados.
 - O visual é simples: robô, carro e peças são formas básicas.
 - MYCIN, R1, Lisp e McCulloch e Pitts continuam sem segunda fonte.
-- Com este portal feito, o planeta do livro conta como concluído, pela regra atual de "todos os temas prontos", mesmo com 26 portais em breve. Vale rever quando o Guilherme quiser.
 
 ## Erro no commit
 

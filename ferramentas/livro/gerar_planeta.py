@@ -64,6 +64,7 @@ def principal():
         "livro": "Russell e Norvig, Inteligência Artificial, 3ª edição",
         "cenario": "livros",
         "trilha": True,
+        "exige_todos": True,
         "saida": {"proximo": 14, "ponte": "O planeta da Inteligência Artificial mostra sistemas de hoje, que usam as ideias deste livro."},
         "temas": temas,
     }
