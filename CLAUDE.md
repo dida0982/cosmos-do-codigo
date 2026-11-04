@@ -4,9 +4,12 @@ Responda sempre em **português do Brasil**. Tudo no projeto (roteiros, narraç�
 
 ## O que é este projeto
 
-Uma série de **animações explicativas 3D** sobre computação, no padrão do canal [Branch Education](https://www.youtube.com/@BranchEducation), feita **100% com ferramentas gratuitas**, narrada em português por voz sintética didática.
+Um **jogo 3D educativo** sobre computação, que roda no navegador e é feito **100% com ferramentas gratuitas**. **Não é uma série de vídeos.** Foi o Guilherme quem corrigiu isso, em 04/11/2026.
 
-Tudo acontece dentro de **um universo**: cada assunto é um planeta, o espectador viaja de um mundo para o outro, e **cada episódio novo se conecta com os anteriores**.
+- **No espaço, o jogador pilota uma nave** entre os 14 planetas. Cada planeta é um assunto.
+- **Dentro do planeta, o jogador é parte da explicação.** No chatbot, ele é a mensagem: segura a seta, atravessa celular, internet, servidor Python, RAG, banco de dados e modelo, e sai do outro lado como a resposta.
+- **Cada planeta concluído acende** e liga suas pontes aos outros, até o jogador formar o próprio cosmos.
+- A narração é em português, com voz sintética didática. O padrão de clareza e precisão é o do canal [Branch Education](https://www.youtube.com/@BranchEducation), mas o formato é jogo.
 
 O usuário é o Guilherme, brasileiro, programador (C#, .NET, Angular, PHP, Java, Azure, Django) e estudante de EAD no IESB. Ele escolhe um assunto por dia de trabalho e nós produzimos juntos. **Não é para fazer tudo de uma vez.**
 
@@ -14,18 +17,18 @@ O usuário é o Guilherme, brasileiro, programador (C#, .NET, Angular, PHP, Java
 
 1. [universo/MAPA.md](universo/MAPA.md): os 14 planetas (nenhum pode ser esquecido) e o status de cada um
 2. [universo/CANONE.md](universo/CANONE.md): o que já foi ensinado e as promessas abertas
-3. [docs/BIBLIA_DO_FORMATO.md](docs/BIBLIA_DO_FORMATO.md): como um episódio é feito
+3. [docs/BIBLIA_DO_FORMATO.md](docs/BIBLIA_DO_FORMATO.md): como um planeta jogável é feito
 4. [docs/ANALISE_BRANCH.md](docs/ANALISE_BRANCH.md): o que aprendemos com o Branch Education e as ideias para a série
    [docs/PESQUISA.md](docs/PESQUISA.md): decisões de ferramentas, licenças e fontes
 5. [docs/PEDIDO_ORIGINAL.md](docs/PEDIDO_ORIGINAL.md): o pedido do Guilherme, nas palavras dele
 
 ## Regras do projeto
 
-- **Continuidade é obrigatória.** A partir do 2º episódio, todo episódio chega voando do planeta anterior e tem ao menos um momento "lembra?" que reutiliza um visual de um episódio passado. Toda ponte vem de um conceito real, nunca forçado.
-- **Atualize o cânone ao fechar um episódio:** `universo/CANONE.md` (o que foi ensinado, sementes) e o status em `universo/MAPA.md`.
-- **Precisão acima de tudo.** Verifique afirmações técnicas em fontes primárias e liste as fontes em `episodios/<ep>/fontes.md`. Não invente dados.
-- **Narração primeiro.** A duração do áudio define o tempo da animação. Nunca o contrário.
-- **Veja o que você fez.** Antes de um render final, gere quadros de prévia e olhe as imagens com a ferramenta Read. Depois, peça a aprovação do Guilherme.
+- **Continuidade é obrigatória.** Todo planeta novo se liga aos anteriores: tem ao menos um momento "lembra?" que reutiliza um objeto de um planeta já feito. Toda ponte vem de um conceito real, nunca forçado.
+- **Atualize o cânone ao fechar um planeta:** `universo/CANONE.md` (o que foi ensinado, sementes) e o status em `universo/MAPA.md`.
+- **Precisão acima de tudo.** Verifique afirmações técnicas em fontes primárias e liste as fontes em `jogo/jornadas/<jornada>.fontes.md`. Não invente dados. Exemplos fictícios precisam estar marcados como tais.
+- **O jogador controla o tempo.** A animação não depende da duração do áudio: cada estação fica parada até ele apertar a seta.
+- **Jogue o que você fez.** Antes de mostrar ao Guilherme, rode `ferramentas/teste/testar_jogo.mjs` e olhe as capturas com a ferramenta Read. Teste automático não avalia a sensação de jogar nem a pronúncia: isso é com ele.
 - **Só ativos livres.** Nada sem licença clara. Vídeos do Branch Education são apenas referência: nunca copie cenas, textos ou modelos, e nunca os coloque no repositório.
 - **Pronúncia:** termos em inglês são corrigidos em `ferramentas/voz/pronuncia.json`.
 - **Documentação (pedido do Guilherme):** tudo que for feito precisa deixar o passo a passo em `docs/diario/AAAA-MM-DD_NN_descricao.md`, inclusive ações pequenas como um commit ou um push. Registre a ordem dos passos, os comandos, os erros com as correções e o resultado. Um resumo não basta.
@@ -34,23 +37,27 @@ O usuário é o Guilherme, brasileiro, programador (C#, .NET, Angular, PHP, Java
 ## Comandos
 
 ```bash
-# Narração. Rode de dentro de ferramentas/voz. A voz da série é o Kokoro pm_alex, escolhida pelo Guilherme: não troque sem ele pedir.
-uv run --no-project --python 3.11 --with "kokoro>=0.9" --with soundfile --with numpy python gerar_voz.py <roteiro.txt> <saida.wav>
+# Jogar: clique duas vezes em jogar.bat, ou rode o servidor e abra http://127.0.0.1:8321/jogo/
+node jogo/servidor.mjs
 
-# Render sem abrir a interface do Blender
-# O executável fica em "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe"
-blender -b -P ferramentas/blender/prologo.py -- --audio <narracao.wav> --tempos <narracao.tempos.json> --saida <pasta>
+# Testar jogando de verdade no Chrome, de dentro de ferramentas/teste (na primeira vez, rode npm install)
+node testar_jogo.mjs <pasta das capturas>                 # decola, pilota, percorre a jornada e sai
+node testar_jogo.mjs <pasta das capturas> --so-estacoes   # uma captura de cada estação
 
-# Juntar quadros e áudio
-ffmpeg -framerate 30 -i <pasta>/%04d.png -i <narracao.wav> -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest saida.mp4
+# Narração de uma jornada. Rode de dentro de ferramentas/voz. A voz é o Kokoro pm_alex, escolhida pelo Guilherme: não troque sem ele pedir.
+uv run --no-project --python 3.11 --with "kokoro>=0.9" --with soundfile --with numpy python gerar_jornada.py ../../jogo/jornadas/<jornada>.json ../../jogo/audio/<jornada>
+# Depois, converta cada .wav para MP3 e apague o .wav
+ffmpeg -i <estacao>.wav -codec:a libmp3lame -b:a 96k <estacao>.mp3
 ```
 
-Slash command do projeto: `/novo-episodio <planeta>`.
+Atalho para abrir direto em uma estação: `http://127.0.0.1:8321/jogo/?jornada=14&estacao=3`.
+
+Slash command do projeto: `/novo-planeta <planeta>`.
 
 ## Blender ao vivo (opcional)
 
-`.mcp.json` registra o servidor `blender` (MCP for Blender). **Ainda não testado.** Na primeira vez, rode `uvx mcp-for-blender install-addon` e ative o add-on nas preferências. Para ele funcionar, no Blender: tecla `N` → aba **MCP for Blender** → **Start MCP Server**. O caminho principal continua sendo scripts `bpy`, porque são reproduzíveis e versionáveis. O MCP serve para ajustar e inspecionar cenas. Ele executa Python sem restrições, então só deve ser ligado quando for usado, sempre em `localhost`.
+`.mcp.json` registra o servidor `blender` (MCP for Blender). **Ainda não testado.** Na primeira vez, rode `uvx mcp-for-blender install-addon` e ative o add-on nas preferências. Para ele funcionar, no Blender: tecla `N` → aba **MCP for Blender** → **Start MCP Server**. O jogo não depende do Blender. Ele pode servir para modelar objetos e exportá-los em GLB, se o procedural não bastar. Ele executa Python sem restrições, então só deve ser ligado quando for usado, sempre em `localhost`.
 
 ## Estado atual e próximo passo
 
-Leia a seção "Estado atual" de [universo/MAPA.md](universo/MAPA.md). O Guilherme vai trazer vídeos de exemplo para `referencias/`: extraia quadros com ffmpeg, analise-os e refine a Bíblia do Formato com o que observar.
+Leia a seção "Estado atual" de [universo/MAPA.md](universo/MAPA.md). Vídeos de exemplo em `referencias/` servem como referência de clareza e ritmo visual, não de formato.

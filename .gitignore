@@ -11,6 +11,9 @@ renders/
 referencias/*
 !referencias/README.md
 
+# Dependências de teste
+node_modules/
+
 # Python e modelos de voz
 .venv/
 __pycache__/

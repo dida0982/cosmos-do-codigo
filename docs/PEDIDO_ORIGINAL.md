@@ -14,13 +14,21 @@ Transcrição literal da mensagem que iniciou o projeto:
 
 > eu quero um universo 3d onde eu va entrendo dentro de cada planeta e va desenvolvendo la dentro navas ilustracoes sobre os assuntos
 
+## A correção que definiu o projeto (04/11/2026)
+
+> corrija o porjeto para mim. vc entendeu quase certo. eu nao quero um simples video. eu querro uma ilustracao 3D que no caso eu serial alguma coisa dentro do exeomplo e iria de um ponto a outro ate acaabar a ilustracao. por exemplo em um chat bot eu seria a alguma coisa que mostrace toda a trajetoria desde o cliente escrever a mensagem ate a mensagem do chat bot retornar alcliente eu iria la por dentro do computador e mostraria tudo que aconteceu ate a menssagem voltar ao cliente, mostraria o rag, o servidor python o banco de dados, eu passaria por tudo ate retornar e ser a resposta do cliente. eu quero elistracoes assim. onde eu va apertando a sita a qui e va seguindo ate sair do outro lado no final da explicacao. ai por exemplo esse seria o planeta IA eu poderia sair dele e ir para o plane python e assim por  diante ate eu formar meus cosmos. entendeu ? nao quero simples videos. quiero como se fosse um jogo
+
+Perguntado se preferia assistir ou pilotar, ele respondeu: **pilotar**.
+
 ## O que isso exige
 
 - Gratuito do começo ao fim
-- Animações explicativas no padrão do Branch Education
+- **Um jogo 3D, não vídeos:** o jogador é parte do exemplo e avança apertando a seta até sair do outro lado
+- Clareza e precisão no padrão do Branch Education
 - Um universo navegável, com um planeta por assunto
 - Entrar em cada planeta e desenvolver lá dentro novas ilustrações sobre o assunto
 - 14 assuntos (veja [universo/MAPA.md](../universo/MAPA.md))
+- Sair de um planeta e pilotar até o próximo, até formar o próprio cosmos
 - Um assunto por dia de trabalho, escolhido pelo Guilherme
 - Cada assunto novo se conecta aos anteriores
 - Tudo em português, com voz bem didática

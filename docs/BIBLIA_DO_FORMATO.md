@@ -1,99 +1,68 @@
 # Bíblia do Formato
 
-Como um episódio do Cosmos do Código é feito, usando o Branch Education como parâmetro.
+Como um planeta jogável do Cosmos do Código é feito.
 
-> **Base desta versão:** o site oficial, as legendas e cerca de 100 miniaturas do vídeo das CPUs. Detalhes em [ANALISE_BRANCH.md](ANALISE_BRANCH.md). Movimento de câmera e duração dos planos ainda não foram medidos. Refine este documento quando os exemplos do Guilherme chegarem em `referencias/`.
+> **Mudança de 04/11/2026:** o Guilherme definiu que o projeto é um jogo, não uma série de vídeos. O Branch Education continua como parâmetro de clareza e rigor, mas não de formato. As lições em [ANALISE_BRANCH.md](ANALISE_BRANCH.md) que falam de vídeo, duração e publicação valem só como referência.
 
-## O que define o padrão Branch Education
+## A regra central
 
-Informações do [site oficial](https://www.branch.education/):
+**O jogador é parte do exemplo.** Ele não assiste à explicação: ele a atravessa, de um ponto a outro, até sair do outro lado.
 
-1. **Engenharia em três dimensões:** a explicação acontece mostrando o objeto, e não falando sobre ele.
-2. **Rigor técnico:** roteiro baseado em documentação, artigos e patentes, sem simplificar a ponto de ficar errado.
-3. **Cores codificadas e hierarquia visual:** cada elemento tem cor e lugar pensados para a clareza.
-4. **Vistas explodidas, trajetórias de elétrons e montagens:** o objeto se abre diante do espectador.
-5. **Mudança de escala:** do objeto inteiro até o microscópico, com transições de câmera planejadas.
-6. **Design de som:** efeitos que destacam movimentos, sinais e transições.
-7. **Duração:** os três vídeos mais vistos que o site lista têm cerca de 28 minutos.
+Exemplo de referência: no planeta IA, o jogador é a mensagem de um cliente. Ele sai do celular, é cifrado, vira pacotes, chega ao servidor Python, vira vetor, passa pelo banco vetorial e pelo RAG, vira prompt, vira tokens no modelo, é salvo no banco de dados e volta pela internet até aparecer como resposta na mesma tela.
 
-## O que é nosso, e não deles
+## Os dois modos de jogo
 
-- **O universo:** a viagem entre planetas é a marca da série.
-- **A continuidade:** cada episódio retoma os anteriores.
-- **O tema:** computação, em português.
-- **Identidade própria:** não copiamos cenas, roteiros, modelos nem a aparência específica do canal.
+| Modo | O que o jogador faz | Controle |
+|------|---------------------|----------|
+| **Cosmos** | Pilota uma nave livremente entre os 14 planetas | `↑` `↓` `←` `→`, `W` `S`, `Shift`, `Tab`, `F`, `Enter` |
+| **Jornada** | Percorre o caminho dentro do planeta e para em cada estação | Segurar `→` avança, `←` volta, mouse olha em volta |
 
-## Expectativa realista
+## O que faz uma boa jornada
 
-O Branch informa mais de **1.100 horas** por vídeo, com equipe, narrador humano, modelos feitos à mão e animação manual. Nós não vamos igualar isso no começo. Vamos trocar fotorrealismo e horas de modelagem por:
+1. **Escolha o que o jogador é.** Precisa ser algo que de fato percorre o sistema: uma mensagem, um pacote, um processo, um elétron, uma instrução.
+2. **A trajetória é real.** A ordem das estações segue o que acontece de verdade. Quando um detalhe varia entre sistemas, diga "neste exemplo".
+3. **O jogador se transforma.** Se o dado muda de forma no sistema, o jogador muda também. A interface mostra "Você agora é: ...".
+4. **Termina saindo do outro lado.** A última estação fecha o que a primeira abriu. Depois, o jogador volta ao espaço com a ponte para o próximo planeta.
+5. **Uma ideia por estação.** A narração apresenta só o que está na tela naquele momento.
+6. **Mostrar antes de nomear.** Primeiro o objeto ou o movimento, depois o termo técnico.
 
-- **Clareza e precisão**, que não dependem de orçamento
-- **Geometria procedural via código**, que combina com o assunto: chips, grades, árvores, pacotes
-- **Episódios mais curtos no início** (5 a 10 minutos), crescendo conforme a biblioteca de ativos aumenta
+## Estações
 
-## Etapas de um episódio
+Cada estação tem, em `jogo/jornadas/<jornada>.json`: título, forma do jogador, "você agora é" e narração. No mundo, em `jogo/src/mundos/`, ela tem os objetos 3D, a vista da câmera e o que acontece ao chegar.
+
+- **Tamanho da narração:** de 2 a 4 frases, cerca de 15 segundos. O jogador pode seguir antes de terminar.
+- **Leitura:** quem chega olha para a frente do caminho, então a direção `+x` do mundo aparece à esquerda da tela. Ordem de leitura (antes e depois) precisa ir da esquerda para a direita **na tela**.
+- **Legenda:** a narração completa aparece na tela. Mantenha o que importa acima dela.
+- **Rótulos:** curtos e em português, com o termo em inglês quando é o nome usado no mercado.
+- **Código na tela:** precisa ser válido e manter a indentação.
+- **Exemplos fictícios:** loja, documentos e números precisam estar marcados como fictícios nas fontes.
+
+## Continuidade
+
+- Cada planeta tem uma cor fixa, definida em `universo/planetas.json`. O céu interior usa essa cor.
+- Um objeto usado para ensinar um conceito volta igual quando o conceito reaparece em outro planeta.
+- A partir do segundo planeta, cada jornada tem ao menos um momento "lembra?". As pontes reais estão em [universo/MAPA.md](../universo/MAPA.md).
+- Ao concluir um planeta, ele acende no Cosmos e suas pontes aparecem.
+
+## Etapas de um planeta
 
 | # | Etapa | Quem conduz | Entrega |
 |---|-------|-------------|---------|
-| 1 | Pesquisa em fontes primárias | Claude | `fontes.md` |
-| 2 | Roteiro com as pontes para o cânone | Claude, com aprovação do Guilherme | `roteiro.md` |
-| 3 | Storyboard: cena a cena, com escala, câmera e transição | Claude, com aprovação do Guilherme | `storyboard.md` |
-| 4 | Narração gerada e cronometrada | Claude | `audio/*.wav`, `tempos.json` |
-| 5 | Ativos 3D em scripts | Claude | `cenas/*.py` |
-| 6 | Animação sincronizada com os tempos do áudio | Claude | Prévia em baixa resolução |
-| 7 | Revisão de precisão visual: cores, rótulos, velocidades | Claude e Guilherme | Lista de ajustes |
-| 8 | Render final | Computador | Quadros PNG |
-| 9 | Som e montagem | Claude, com ajustes finos no Kdenlive | `.mp4` |
-| 10 | Atualização do cânone e do mapa | Claude | Commit |
-
-## Três modos de cena
-
-| Modo | Aparência | Serve para |
-|------|-----------|------------|
-| **Espaço** | Céu estrelado, planetas | Viagem, abertura, conexões entre mundos |
-| **Interior** | O mundo dentro do planeta | A analogia central, que volta durante o episódio |
-| **Laboratório** | Fundo limpo: claro para objetos, escuro para sinais | Diagramas, código, peças abertas |
-
-## O mergulho no planeta
-
-Pedido do Guilherme: o espectador **entra em cada planeta**, e as ilustrações do assunto se desenvolvem lá dentro. Isso é a marca da série.
-
-- **Um take só:** a câmera voa até o planeta, atravessa a atmosfera e continua lá dentro, sem corte.
-- **O planeta é oco:** por fora é o planeta do mapa. Por dentro, a mesma casca vira o céu do mundo interior.
-- **A cor continua:** o céu e as nuvens usam a cor do planeta, então o espectador sabe em que mundo está.
-- **Cada interior é único:** segue a ideia visual da tabela de [MAPA.md](../universo/MAPA.md).
-- **Mostre o lugar primeiro:** ao entrar, a câmera olha o horizonte antes de descer para o que será explicado.
-- **Na saída:** a câmera volta pela atmosfera para o espaço e segue para o próximo mundo.
-
-Teste de referência: `ferramentas/blender/mergulho.py`.
-
-## A analogia central
-
-Cada episódio tem **uma única analogia principal**, que acontece dentro do planeta. Cada conceito vira um objeto físico. O espectador aprende o cenário uma vez, e o resto do vídeo só muda o que acontece nele. Depois de explicar a analogia, volte ao objeto real e mostre a correspondência.
-
-## Descrição do vídeo
-
-Toda publicação traz: capítulos, fontes, errata, créditos e aviso de que voz, roteiro e código de animação usam IA, com revisão humana. Nunca sugira vínculo com o Branch Education.
-
-## Regras de cena
-
-- **Uma ideia por vez.** A narração só apresenta o que está na tela naquele momento.
-- **Mostrar antes de nomear.** Primeiro o espectador vê o funcionamento, depois recebe o termo técnico.
-- **Rótulos curtos**, em português, com o termo em inglês entre parênteses quando for o nome usado no mercado.
-- **Movimento de câmera com propósito:** aproximar para explicar, afastar para situar.
-- **Câmera suave:** sempre com aceleração e desaceleração, sem cortes secos no meio de uma ideia.
-
-## Estrutura do roteiro
-
-1. **Chegada:** voo a partir do planeta anterior (a partir do EP02)
-2. **Mergulho no planeta:** a câmera atravessa a atmosfera e entra no mundo interior
-3. **Pergunta:** algo curioso do dia a dia
-4. **Visão geral:** o objeto inteiro e suas partes
-5. **Aprofundamento:** camada por camada, aumentando a escala
-6. **"Lembra?":** ponte com um mundo já visitado (a partir do EP02)
-7. **Exemplo completo:** o conceito funcionando do início ao fim
-8. **Saída:** de volta ao espaço, com a semente do próximo mundo, sem prometer data
+| 1 | Definir o que o jogador é e a trajetória | Claude, com aprovação do Guilherme | Lista de estações |
+| 2 | Pesquisa em fontes primárias | Claude | `jogo/jornadas/<jornada>.fontes.md` |
+| 3 | Narração de cada estação | Claude, com aprovação do Guilherme | `jogo/jornadas/<jornada>.json` |
+| 4 | Voz com Kokoro `pm_alex` | Claude | `jogo/audio/<jornada>/*.mp3` |
+| 5 | Mundo 3D e registro em `main.js` | Claude | `jogo/src/mundos/*.js` |
+| 6 | Teste automático e revisão das capturas | Claude | Lista de ajustes |
+| 7 | Jogar e aprovar: sensação, voz e clareza | Guilherme | Ajustes finais |
+| 8 | Atualização do cânone e do mapa | Claude | Commit |
 
 ## Voz
 
-Tom didático, ritmo calmo (meta inicial de 130 a 150 palavras por minuto), frases curtas e pausas entre as ideias. Escreva números e siglas como devem ser lidos. Consulte `ferramentas/voz/pronuncia.json`.
+Tom didático, frases curtas e pausas entre as ideias. Escreva números e siglas como devem ser lidos. Consulte `ferramentas/voz/pronuncia.json`. A voz é o Kokoro `pm_alex`.
+
+## Limites técnicos
+
+- Geometria procedural via código, porque é gratuita e versionável. Modelos vindos de fora só com licença clara.
+- O jogo precisa rodar bem em uma RTX 2060. Prefira poucas luzes e use `InstancedMesh` para objetos repetidos.
+- Nada de bibliotecas carregadas da internet: o jogo funciona sem conexão.
