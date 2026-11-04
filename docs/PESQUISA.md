@@ -46,7 +46,7 @@ Eles são ótimos para animação 2D via código, mas o padrão do Branch é 3D,
 | [F5-TTS pt-br](https://huggingface.co/firstpixel/F5-TTS-pt-br) | Sim, GPU | CC-BY-NC | Proibido uso comercial. Fora, se o canal for monetizado |
 | XTTS v2 | Sim, GPU | [Não comercial](https://localaimaster.com/blog/best-local-tts-models) | Fora, pelo mesmo motivo |
 
-O resultado do teste de escuta fica em `docs/diario/`.
+O teste das quatro primeiras está em [docs/diario/2026-11-04_01_criacao-do-projeto.md](diario/2026-11-04_01_criacao-do-projeto.md). A escolha final depende da escuta do Guilherme.
 
 ## Blender + Claude Code
 

@@ -15,7 +15,8 @@ O usuário é o Guilherme, brasileiro, programador (C#, .NET, Angular, PHP, Java
 1. [universo/MAPA.md](universo/MAPA.md): os 14 planetas (nenhum pode ser esquecido) e o status de cada um
 2. [universo/CANONE.md](universo/CANONE.md): o que já foi ensinado e as promessas abertas
 3. [docs/BIBLIA_DO_FORMATO.md](docs/BIBLIA_DO_FORMATO.md): como um episódio é feito
-4. [docs/PESQUISA.md](docs/PESQUISA.md): decisões de ferramentas, licenças e fontes
+4. [docs/ANALISE_BRANCH.md](docs/ANALISE_BRANCH.md): o que aprendemos com o Branch Education e as ideias para a série
+   [docs/PESQUISA.md](docs/PESQUISA.md): decisões de ferramentas, licenças e fontes
 5. [docs/PEDIDO_ORIGINAL.md](docs/PEDIDO_ORIGINAL.md): o pedido do Guilherme, nas palavras dele
 
 ## Regras do projeto
@@ -33,11 +34,13 @@ O usuário é o Guilherme, brasileiro, programador (C#, .NET, Angular, PHP, Java
 ## Comandos
 
 ```bash
-# Narração (ambiente Python 3.11 gerenciado pelo uv)
-uv run --directory ferramentas/voz python gerar_voz.py <roteiro.txt> <saida.wav>
+# Narração. Rode de dentro de ferramentas/voz. A voz definitiva ainda será escolhida pelo Guilherme.
+uv run --no-project --python 3.11 --with "kokoro>=0.9" --with soundfile --with numpy python gerar_voz.py <roteiro.txt> <saida.wav> --motor kokoro
+# Chatterbox (GPU): --with chatterbox-tts --with "setuptools<81" --with soundfile --with numpy --index https://download.pytorch.org/whl/cu124 --index-strategy unsafe-best-match
 
 # Render sem abrir a interface do Blender
-blender -b -P ferramentas/blender/prologo.py -- --audio <narracao.wav> --saida <pasta>
+# O executável fica em "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe"
+blender -b -P ferramentas/blender/prologo.py -- --audio <narracao.wav> --tempos <narracao.tempos.json> --saida <pasta>
 
 # Juntar quadros e áudio
 ffmpeg -framerate 30 -i <pasta>/%04d.png -i <narracao.wav> -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest saida.mp4
@@ -47,7 +50,7 @@ Slash command do projeto: `/novo-episodio <planeta>`.
 
 ## Blender ao vivo (opcional)
 
-`.mcp.json` registra o servidor `blender` (MCP for Blender). Para ele funcionar, no Blender: tecla `N` → aba **MCP for Blender** → **Start MCP Server**. O caminho principal continua sendo scripts `bpy`, porque são reproduzíveis e versionáveis. O MCP serve para ajustar e inspecionar cenas. Ele executa Python sem restrições, então só deve ser ligado quando for usado, sempre em `localhost`.
+`.mcp.json` registra o servidor `blender` (MCP for Blender). **Ainda não testado.** Na primeira vez, rode `uvx mcp-for-blender install-addon` e ative o add-on nas preferências. Para ele funcionar, no Blender: tecla `N` → aba **MCP for Blender** → **Start MCP Server**. O caminho principal continua sendo scripts `bpy`, porque são reproduzíveis e versionáveis. O MCP serve para ajustar e inspecionar cenas. Ele executa Python sem restrições, então só deve ser ligado quando for usado, sempre em `localhost`.
 
 ## Estado atual e próximo passo
 

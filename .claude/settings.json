@@ -1,0 +1,9 @@
+{
+  "env": {
+    "UV_PYTHON_INSTALL_DIR": "C:\\Users\\dida0\\.cosmos-do-codigo\\python",
+    "UV_CACHE_DIR": "C:\\Users\\dida0\\.cosmos-do-codigo\\uv-cache",
+    "HF_HOME": "C:\\Users\\dida0\\.cosmos-do-codigo\\huggingface",
+    "UV_LINK_MODE": "copy",
+    "PYTHONUTF8": "1"
+  }
+}
