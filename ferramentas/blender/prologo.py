@@ -298,12 +298,14 @@ def principal():
 
     sol = bpy.data.lights.new("Sol", "SUN")
     sol.energy = 3.5
+    sol.use_shadow = False  # Planetas distantes não devem projetar manchas uns nos outros.
     objeto_sol = bpy.data.objects.new("Sol", sol)
     bpy.context.collection.objects.link(objeto_sol)
     objeto_sol.rotation_euler = (math.radians(58), 0, math.radians(35))
 
     farol = bpy.data.lights.new("Farol", "SUN")
     farol.energy = 2.2
+    farol.use_shadow = False
     objeto_farol = bpy.data.objects.new("Farol", farol)
     bpy.context.collection.objects.link(objeto_farol)
     objeto_farol.parent = camera
