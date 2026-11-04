@@ -33,3 +33,7 @@ Na revisão das capturas, com todos os testes já passando:
 - O visual é simples: robô, carro e peças são formas básicas.
 - MYCIN, R1, Lisp e McCulloch e Pitts continuam sem segunda fonte.
 - Com este portal feito, o planeta do livro conta como concluído, pela regra atual de "todos os temas prontos", mesmo com 26 portais em breve. Vale rever quando o Guilherme quiser.
+
+## Erro no commit
+
+O primeiro `git commit`, pelo PowerShell, não foi feito, e o comando seguiu sem avisar. A causa provável são as aspas na mensagem, e o erro estava escondido por `2>$null`. Percebi ao ver que o último commit continuava sendo o `0ec414c`. Refiz pelo Bash, com `git commit -F -`, e enviei: `dbbbfd5`.
