@@ -18,6 +18,14 @@ uv run --no-project --python 3.11 --with "kokoro>=0.9" --with soundfile --with n
 
 Resultado: 26,7 s e 6 frases, com o mesmo tamanho em bytes da amostra `amostras/kokoro_alex.wav` (1.280.444). O conteúdo dos dois arquivos não é idêntico byte a byte, e não comparei o áudio de outra forma.
 
+O primeiro teste falhou porque o `uv` não estava no `PATH` desta sessão do app. Encontrei o caminho do executável na pasta de pacotes do WinGet e rodei o mesmo comando por ele.
+
+## Publicação
+
+1. `git add` nos cinco arquivos alterados e `git commit`: gerou o commit `284a132`.
+2. Depois da autorização do Guilherme, `git push origin main`.
+3. `git status --short --branch` confirmou que `main` ficou igual a `origin/main`.
+
 ## Limitação conhecida
 
 No teste de transcrição, a pergunta final do prólogo saiu como afirmação. Os roteiros devem levar isso em conta, e cada pergunta importante precisa ser ouvida pelo Guilherme na revisão.
