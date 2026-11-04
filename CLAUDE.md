@@ -36,7 +36,7 @@ O usuário é o Guilherme, brasileiro, programador (C#, .NET, Angular, PHP, Java
 - **Só ativos livres.** Nada sem licença clara. Vídeos do Branch Education são apenas referência: nunca copie cenas, textos ou modelos, e nunca os coloque no repositório.
 - **Pronúncia:** termos em inglês são corrigidos em `ferramentas/voz/pronuncia.json`.
 - **Documentação (pedido do Guilherme):** tudo que for feito precisa deixar o passo a passo em `docs/diario/AAAA-MM-DD_NN_descricao.md`, inclusive ações pequenas como um commit ou um push. Registre a ordem dos passos, os comandos, os erros com as correções e o resultado. Um resumo não basta.
-- **Repositório privado:** `dida0982/cosmos-do-codigo`. Faça commit ao terminar cada etapa. Renders e modelos de voz ficam fora do Git (veja `.gitignore`).
+- **Repositório privado:** `dida0982/cosmos-do-codigo`. Faça commit ao terminar cada etapa e envie ao GitHub com `git push origin main`, como o Guilherme autorizou em 04/11/2026. Renders e modelos de voz ficam fora do Git (veja `.gitignore`).
 
 ## Comandos
 
