@@ -1,0 +1,139 @@
+{
+  "id": "livro-ia-03-busca",
+  "planeta": 15,
+  "titulo": "Capítulo 3: como um agente encontra o caminho?",
+  "situacao": "Proposta: aguardando a aprovação do Guilherme. Ainda sem voz e sem mundo 3D.",
+  "estacoes": [
+    {
+      "id": "arad",
+      "titulo": "Uma passagem para amanhã",
+      "forma": "no",
+      "voce": "um agente em Arad",
+      "narracao": "Lembra do táxi que precisava saber aonde ir? Agora vamos ver como ele descobre o caminho. Você está em Arad, na Romênia, e tem uma passagem saindo de Bucareste amanhã. De repente, tudo fica simples: o objetivo é chegar lá. Três estradas saem daqui, e nenhuma chega ao destino. Felizmente, você tem um mapa, e pode testar o caminho na cabeça antes de dirigir."
+    },
+    {
+      "id": "problema",
+      "titulo": "Cinco peças de um problema",
+      "forma": "no",
+      "voce": "o estado inicial",
+      "narracao": "Para um computador buscar, o problema precisa de cinco partes: o estado inicial; as ações possíveis; o que cada ação causa; o teste que reconhece o objetivo; e o custo do caminho. Repare no que ficou de fora: o rádio, a paisagem, o clima. Retirar o que não importa se chama abstração. Sem ela, um agente ficaria sufocado pelos detalhes do mundo."
+    },
+    {
+      "id": "exemplos",
+      "titulo": "A mesma ideia em muitos mundos",
+      "forma": "no",
+      "voce": "um estado em qualquer problema",
+      "narracao": "Essa receita serve para muita coisa. Lembra do aspirador? Com dois quadrados, ele tem só 8 estados. Serve para o quebra-cabeça de oito peças e para as oito rainhas. E serve também para o mundo real: rotas e voos, o desenho de chips e a navegação de robôs."
+    },
+    {
+      "id": "arvore",
+      "titulo": "Uma árvore cresce sobre o mapa",
+      "forma": "no",
+      "voce": "um nó da árvore de busca",
+      "narracao": "Agora você vira um nó: um estado, mais o caminho que levou até ele. Expandir um nó é gerar os vizinhos. Os nós esperando a vez formam a borda. A essência da busca é seguir uma opção agora e guardar as outras para depois. Cuidado: você pode voltar para Arad e andar em círculos. Por isso, o algoritmo guarda um conjunto de lugares já explorados."
+    },
+    {
+      "id": "criterios",
+      "titulo": "Como comparar buscas",
+      "forma": "no",
+      "voce": "um nó sendo medido",
+      "narracao": "Cada estratégia de busca difere em uma coisa: qual nó expandir em seguida. Para compará-las, fazemos quatro perguntas. Ela sempre encontra uma solução, se existir? Essa solução é a melhor? Quanto tempo leva? Quanta memória usa?"
+    },
+    {
+      "id": "largura",
+      "titulo": "Busca em largura",
+      "forma": "no",
+      "voce": "um nó em uma fila",
+      "narracao": "Primeira estratégia, sem nenhuma pista sobre o destino. A busca em largura usa uma fila: quem entrou primeiro sai primeiro. Ela avança em ondas, um nível de cada vez. Encontra a solução com menos passos, mas o custo explode. No exemplo do livro, com dez opções por nó, a profundidade 12 pede 1 petabyte de memória, e a 16 levaria 350 anos. Computadores mais rápidos ajudam pouco contra esse crescimento."
+    },
+    {
+      "id": "custo-uniforme",
+      "titulo": "Busca de custo uniforme",
+      "forma": "no",
+      "voce": "um nó com um custo acumulado",
+      "narracao": "Menos passos não quer dizer menos quilômetros. A busca de custo uniforme sempre expande o nó com o menor custo acumulado, chamado g. De Sibiu, ela acha Bucareste passando por Fagaras, a 310 quilômetros, mas não para aí. Continua, porque ainda pode haver algo mais barato, e encontra o caminho por Pitesti, com 278. Ela só aceita um objetivo quando chega a vez dele na fila."
+    },
+    {
+      "id": "profundidade",
+      "titulo": "Busca em profundidade",
+      "forma": "no",
+      "voce": "um nó no topo de uma pilha",
+      "narracao": "A busca em profundidade usa uma pilha: quem entrou por último sai primeiro. Ela mergulha até o fim de um caminho e só então volta. A grande vantagem é a memória: no exemplo do livro, 156 kilobytes, onde a busca em largura pediria 10 exabytes. Em troca, pode não achar a melhor solução, e em um caminho sem fim, nunca retorna."
+    },
+    {
+      "id": "aprofundamento",
+      "titulo": "Aprofundamento iterativo e bidirecional",
+      "forma": "no",
+      "voce": "um nó que volta várias vezes",
+      "narracao": "E se juntarmos o melhor das duas? O aprofundamento iterativo mergulha com um limite: um nível, dois, três, até achar. Parece desperdício, mas quase todos os nós ficam no último nível, então repetir o começo custa pouco. Outra ideia é buscar dos dois lados, da origem e do destino, até se encontrarem no meio. Quando dá para usar, a economia é enorme."
+    },
+    {
+      "id": "heuristica",
+      "titulo": "Uma pista: a heurística",
+      "forma": "pista",
+      "voce": "um nó com uma pista",
+      "narracao": "Até aqui, a busca andava às cegas. Agora ela ganha uma pista, chamada heurística: uma estimativa de quanto falta até o objetivo. Aqui, a pista é a distância em linha reta até Bucareste. De Arad, são 366 quilômetros. Essa informação não está nas regras do problema: é conhecimento extra, e muda tudo."
+    },
+    {
+      "id": "gulosa",
+      "titulo": "Busca gulosa",
+      "forma": "pista",
+      "voce": "um nó com pressa",
+      "narracao": "A busca gulosa vai sempre para o nó que parece mais perto do objetivo. De Arad, para Sibiu. De Sibiu, para Fagaras. De Fagaras, para Bucareste. Rápido, e sem nenhum desvio! Mas essa rota tem 450 quilômetros, e existe outra 32 quilômetros mais curta. Olhar só para o que falta pode enganar."
+    },
+    {
+      "id": "a-estrela",
+      "titulo": "A estrela: o que já andei e o que falta",
+      "forma": "pista",
+      "voce": "um nó com uma nota f",
+      "narracao": "A busca A estrela olha para os dois lados. Soma g, o custo do que já foi percorrido, com h, a estimativa do que falta. O resultado é a nota f, e o menor f é expandido primeiro. Agora é com você: seja o algoritmo. Em cada passo, escolha na borda o nó com o menor f, até chegar a Bucareste.",
+      "desafio": {
+        "instrucao": "Use ← e → para escolher o nó com o menor f e confirme com Enter.",
+        "sucesso": "Isso! Arad, Sibiu, Rimnicu Vilcea, Pitesti, Bucareste: 418 quilômetros, a rota mais curta. Segure → para continuar."
+      }
+    },
+    {
+      "id": "otimista",
+      "titulo": "Por que dá certo: a pista otimista",
+      "forma": "pista",
+      "voce": "uma estimativa otimista",
+      "narracao": "Repare que Bucareste apareceu na borda com f igual a 450, mas você não parou ali, porque Pitesti tinha 417. Isso só funciona se a pista nunca exagerar o custo real. Uma heurística assim se chama admissível. A linha reta é um bom exemplo: nenhuma estrada é mais curta do que ela. O problema da A estrela costuma ser a memória, e por isso existem variantes que gastam menos, como IDA estrela e SMA estrela."
+    },
+    {
+      "id": "pecas",
+      "titulo": "De onde vêm as boas pistas?",
+      "forma": "pista",
+      "voce": "uma peça de um quebra-cabeça",
+      "narracao": "De onde vem uma boa pista? Uma forma é relaxar as regras. Se uma peça pudesse atravessar as outras, a soma das distâncias seria o número exato de movimentos, e isso vira uma boa pista para o jogo de verdade. Outra forma é guardar respostas de pedaços do problema. E outra é aprender com a experiência. Agora é com você: resolva este quebra-cabeça e veja a pista cair a cada movimento.",
+      "desafio": {
+        "instrucao": "Use as setas para deslizar as peças até ordenar o quebra-cabeça.",
+        "sucesso": "Isso! Você viu a soma das distâncias cair até zero. Segure → para continuar."
+      }
+    },
+    {
+      "id": "hoje",
+      "titulo": "A busca hoje",
+      "forma": "pista",
+      "voce": "uma rota em um mapa de verdade",
+      "narracao": "Essas ideias seguem vivas. Em um mapa de um continente inteiro, técnicas com muito preparo prévio calculam rotas em milissegundos ou menos. E a última ideia do capítulo cresceu: em 2019, o sistema DeepCubeA aprendeu sozinho uma heurística para resolver o cubo mágico. Busca e aprendizado funcionam juntos."
+    },
+    {
+      "id": "bucareste",
+      "titulo": "Bucareste",
+      "forma": "no",
+      "voce": "a solução",
+      "narracao": "Chegamos a Bucareste. Você partiu como um nó em Arad e termina como uma solução: uma sequência de ações, pronta para executar de olhos fechados. Mas só pudemos fazer isso porque o mundo era simples e previsível. E se o mapa estiver errado, ou uma estrada estiver fechada? Isso nos espera no próximo portal. Antes de sair, responda à pergunta na tela."
+    }
+  ],
+  "quiz": {
+    "pergunta": "Como a busca A* escolhe o próximo nó?",
+    "opcoes": [
+      "Pelo que parece mais perto do objetivo",
+      "Pelo menor custo já percorrido mais a estimativa do que falta",
+      "Pelo último nó que entrou na pilha"
+    ],
+    "correta": 1,
+    "acerto": "Isso! f = g + h. Com uma pista que nunca exagera, ela encontra o caminho mais barato. Segure → para voltar à superfície.",
+    "erro": "Ainda não. Lembre-se da soma do que já foi andado com o que falta. Tente outra opção."
+  }
+}
