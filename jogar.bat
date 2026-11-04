@@ -1,6 +1,12 @@
 @echo off
-rem Abre o Cosmos do Codigo no navegador. O jogo fica disponivel enquanto a janela "Cosmos do Codigo" estiver aberta.
+rem Abre o Cosmos do Codigo no Godot.
 cd /d "%~dp0"
-start "Cosmos do Codigo" /min node jogo\servidor.mjs
-timeout /t 1 /nobreak >nul
-start "" "http://127.0.0.1:8321/jogo/"
+set "GODOT="
+for /f "delims=" %%i in ('where /r "%LOCALAPPDATA%\Microsoft\WinGet\Packages" Godot_v*_win64.exe 2^>nul') do set "GODOT=%%i"
+if not defined GODOT (
+  echo Godot nao encontrado. Instale com: winget install --id GodotEngine.GodotEngine
+  pause
+  exit /b 1
+)
+if not exist "godot\.godot" "%GODOT%" --headless --path godot --import
+start "" "%GODOT%" --path godot

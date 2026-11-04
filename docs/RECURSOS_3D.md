@@ -52,3 +52,45 @@ Alguns itens têm planeta próprio no [mapa](../universo/MAPA.md), então viram 
 - [Nand2Tetris](https://www.nand2tetris.org/): constrói um computador do zero, a partir da porta NAND
 - Wikimedia Commons: diagramas de arquitetura. A licença varia por arquivo
 - Branch Education e Ben Eater: referência de explicação, **nunca** para copiar
+
+## Recursos para o Godot
+
+Segunda lista do Guilherme, de 04/11/2026. Veio de outra ferramenta, com links que não foram conferidos um a um. **Confira licença, preço e manutenção antes de instalar.**
+
+### Ferramentas para o Claude
+
+- **Coding-Solo/godot-mcp** (indicado como MIT): abre o editor, roda o jogo e lê erros. Alternativas: bradypp/godot-mcp e satelliteoflove/godot-mcp
+- **GDAI MCP** (indicado como pago, US$ 19): captura telas e simula teclado. Hoje `ferramentas/teste/testar_godot.ps1` já faz isso de graça
+- **Godot-Skills, GodotPrompter, godot-gdscript-patterns, godot-best-practices:** instruções para agentes
+- **GUT:** testes automáticos em GDScript. Bom para a lógica de progresso
+- **Godogen:** gera projetos inteiros, mas em C# e com chaves de API pagas, segundo a lista. Não serve para este projeto
+
+### Visual
+
+- **WorldEnvironment:** glow e tonemap ACES já estão em uso
+- **Planetas:** Zylann/solar_system_demo (atmosferas e pouso), artigo de clayjohn sobre sistema solar procedural, 3D Planet Generator
+- **Shaders:** godotshaders.com, GDQuest godot-shaders, GDQuest stylized sky
+- **Listas:** awesome-godot, godot shader collection
+- **Espaço:** Spacescape e skyboxeditor (céu), Solar System Scope (texturas de planetas)
+- **Modelos:** Kenney Space Kit e Space Station Kit, Quaternius, Poly Pizza, awesome-cc0
+- **Personagem:** Mixamo com AnimationPlayer. Os termos do Mixamo não foram conferidos
+- **IAs que geram modelos:** Hunyuan3D, TRELLIS, Meshy e Tripo. Confira os direitos sobre o resultado de cada uma
+- **Som:** sfxr.me, jfxr, Freesound (licença por arquivo)
+
+### Referências para explicar
+
+CNN Explainer, Transformer Explainer, TensorFlow Playground e Explorable Explanations. Servem de inspiração e não devem ser copiadas.
+
+### Ideias para decidir com o Guilherme
+
+Estas sugestões mudam o formato e **ainda não foram adotadas**:
+
+- **Micro-interação em cada estação** (escolher, ordenar, arrastar), em vez de só segurar a seta
+- **Quiz curto no fim de cada tema**, com som e partícula em acerto e erro
+- **Crédito de cada ativo** em `godot/CREDITS.md`: esta deve ser adotada quando entrar o primeiro ativo externo
+- **Cada estação como cena `.tscn`:** hoje as estações são criadas por código. Só vale mudar se o editor visual passar a ser usado
+
+### Melhorias visuais candidatas
+
+Atmosfera com Fresnel na borda dos planetas, céu com nebulosa, rastro de partículas no turbo e nave em modelo `.glb`.
+

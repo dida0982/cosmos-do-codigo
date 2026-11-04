@@ -18,7 +18,7 @@ Exemplo de referência: no tema do chatbot, no planeta IA, o jogador é a mensag
 | **Superfície** | Pousa, anda a pé e escolhe um tema em um portal | `↑` `↓` `←` `→`, `Shift`, `Tab`, `F`, `Enter`, `Esc` |
 | **Tema (jornada)** | Percorre a explicação de ponta a ponta, parando em cada estação | Segurar `→` avança, `←` volta, mouse olha em volta |
 
-Um planeta é um assunto, e **cada planeta tem vários temas**. Ao terminar um tema, o jogador volta à superfície e pode escolher outro. Os temas ficam em `jogo/planetas/<planeta>.json`.
+Um planeta é um assunto, e **cada planeta tem vários temas**. Ao terminar um tema, o jogador volta à superfície e pode escolher outro. Os temas ficam em `godot/conteudo/planetas/<planeta>.json`.
 
 Um planeta conta como concluído quando todos os temas já construídos nele foram feitos. Um tema novo pode fazer o planeta voltar a ter algo pendente, e isso é esperado em um jogo que cresce com o tempo.
 
@@ -33,10 +33,10 @@ Um planeta conta como concluído quando todos os temas já construídos nele for
 
 ## Estações
 
-Cada estação tem, em `jogo/jornadas/<jornada>.json`: título, forma do jogador, "você agora é" e narração. No mundo, em `jogo/src/mundos/`, ela tem os objetos 3D, a vista da câmera e o que acontece ao chegar.
+Cada estação tem, em `godot/conteudo/jornadas/<jornada>.json`: título, forma do jogador, "você agora é" e narração. No mundo, em `godot/planetas/<planeta>/`, ela tem os objetos 3D, a vista da câmera e o que acontece ao chegar.
 
 - **Tamanho da narração:** de 2 a 4 frases, cerca de 15 segundos. O jogador pode seguir antes de terminar.
-- **Leitura:** quem chega olha para a frente do caminho, então a direção `+x` do mundo aparece à esquerda da tela. Ordem de leitura (antes e depois) precisa ir da esquerda para a direita **na tela**.
+- **Leitura:** quem chega olha para a frente do caminho, então a direção `+x` da estação aparece à esquerda da tela. Ordem de leitura (antes e depois) precisa ir da esquerda para a direita **na tela**.
 - **Legenda:** a narração completa aparece na tela. Mantenha o que importa acima dela.
 - **Rótulos:** curtos e em português, com o termo em inglês quando é o nome usado no mercado.
 - **Código na tela:** precisa ser válido e manter a indentação.
@@ -51,17 +51,17 @@ Cada estação tem, em `jogo/jornadas/<jornada>.json`: título, forma do jogador
 
 ## Música
 
-A música é original e sintetizada ao vivo em `jogo/src/musica.js`, sem arquivo de áudio. O estilo pode lembrar jogos antigos, mas **nenhuma melodia de jogo existente pode ser copiada**. Hoje ela toca só no espaço, e a tecla `M` liga e desliga o som.
+A música é original, composta em `ferramentas/musica/gerar_musica.py` e salva em `godot/conteudo/musica/`. O estilo pode lembrar jogos antigos, mas **nenhuma melodia de jogo existente pode ser copiada**. Hoje ela toca só no espaço, e a tecla `M` liga e desliga o som.
 
 ## Etapas de um tema
 
 | # | Etapa | Quem conduz | Entrega |
 |---|-------|-------------|---------|
 | 1 | Definir o que o jogador é e a trajetória | Claude, com aprovação do Guilherme | Lista de estações |
-| 2 | Pesquisa em fontes primárias | Claude | `jogo/jornadas/<jornada>.fontes.md` |
-| 3 | Narração de cada estação | Claude, com aprovação do Guilherme | `jogo/jornadas/<jornada>.json` |
-| 4 | Voz com Kokoro `pm_alex` | Claude | `jogo/audio/<jornada>/*.mp3` |
-| 5 | Mundo 3D, registro em `main.js` e no JSON do planeta | Claude | `jogo/src/mundos/*.js` |
+| 2 | Pesquisa em fontes primárias | Claude | `godot/conteudo/jornadas/<jornada>.fontes.md` |
+| 3 | Narração de cada estação | Claude, com aprovação do Guilherme | `godot/conteudo/jornadas/<jornada>.json` |
+| 4 | Voz com Kokoro `pm_alex` | Claude | `godot/conteudo/audio/<jornada>/*.mp3` |
+| 5 | Mundo 3D, registro em `principal.gd` e no JSON do planeta | Claude | `godot/planetas/<planeta>/*.gd` |
 | 6 | Teste automático e revisão das capturas | Claude | Lista de ajustes |
 | 7 | Jogar e aprovar: sensação, voz e clareza | Guilherme | Ajustes finais |
 | 8 | Atualização do cânone e do mapa | Claude | Commit |
@@ -73,5 +73,6 @@ Tom didático, frases curtas e pausas entre as ideias. Escreva números e siglas
 ## Limites técnicos
 
 - Geometria procedural via código, porque é gratuita e versionável. Modelos vindos de fora só com licença clara: veja [RECURSOS_3D.md](RECURSOS_3D.md).
-- O jogo precisa rodar bem em uma RTX 2060. Prefira poucas luzes e use `InstancedMesh` para objetos repetidos.
-- Nada de bibliotecas carregadas da internet: o jogo funciona sem conexão.
+- O jogo precisa rodar bem em uma RTX 2060. Prefira poucas luzes e use `MultiMesh` para objetos repetidos.
+- GDScript, com tipos sempre que possível.
+- O jogo funciona sem conexão.

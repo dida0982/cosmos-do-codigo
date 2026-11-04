@@ -1,6 +1,6 @@
 # Pesquisa e decisões (04/11/2026)
 
-> **Mudança:** o projeto virou um jogo. Veja "Decisão: jogo em Three.js", no fim. As seções sobre render e montagem de vídeo ficam como histórico. A parte de voz continua valendo.
+> **Mudança:** o projeto virou um jogo em Godot. Veja [DECISAO_MOTOR.md](DECISAO_MOTOR.md). A seção "Decisão: jogo em Three.js", no fim, ficou como histórico. As seções sobre render e montagem de vídeo ficam como histórico. A parte de voz continua valendo.
 
 ## Dá para fazer de graça?
 

@@ -1,0 +1,78 @@
+{
+  "id": "ia-rede-neural",
+  "planeta": 14,
+  "titulo": "Como uma rede neural aprende",
+  "situacao": "Proposta: aguardando a aprovação do Guilherme. Ainda sem voz e sem mundo 3D.",
+  "estacoes": [
+    {
+      "id": "imagem",
+      "titulo": "Um sete escrito à mão",
+      "forma": "imagem",
+      "voce": "uma imagem de 28 por 28 pixels",
+      "narracao": "Alguém escreveu um sete à mão. Você é essa imagem: uma grade de 28 por 28 pixels, e cada pixel é só um número que diz quão escuro ele é. A rede ainda não sabe ler. Vamos ensiná-la, passando por dentro dela."
+    },
+    {
+      "id": "entrada",
+      "titulo": "A camada de entrada",
+      "forma": "numeros",
+      "voce": "784 números",
+      "narracao": "Cada pixel entra em um neurônio da primeira camada. Como 28 vezes 28 dá 784, você agora é uma fila de 784 números."
+    },
+    {
+      "id": "pesos",
+      "titulo": "Pesos",
+      "forma": "numeros",
+      "voce": "números passando pelos pesos",
+      "narracao": "Em cada ligação há um peso. Um neurônio multiplica o que chega pelos pesos, soma tudo e decide o quanto passa adiante. Esses pesos começam com valores aleatórios."
+    },
+    {
+      "id": "ocultas",
+      "titulo": "As camadas ocultas",
+      "forma": "numeros",
+      "voce": "novos conjuntos de números",
+      "narracao": "A cada camada, você vira um novo conjunto de números. Ninguém programou uma regra dizendo que um sete tem um traço no alto. Só existem pesos, e por enquanto eles não sabem nada."
+    },
+    {
+      "id": "palpite",
+      "titulo": "O palpite",
+      "forma": "palpite",
+      "voce": "o palpite da rede",
+      "narracao": "Na última camada há dez neurônios, um para cada dígito. O mais ativo é o palpite da rede. Ela apostou no três, e errou."
+    },
+    {
+      "id": "perda",
+      "titulo": "A função de perda",
+      "forma": "erro",
+      "voce": "o tamanho do erro",
+      "narracao": "A função de perda resume o erro em um único número. Quanto maior ele for, pior foi o palpite. Aprender, para a rede, é fazer esse número diminuir."
+    },
+    {
+      "id": "retropropagacao",
+      "titulo": "Retropropagação",
+      "forma": "erro",
+      "voce": "o erro voltando pela rede",
+      "narracao": "Agora você faz o caminho de volta, camada por camada. Isso se chama retropropagação. Ela calcula quanto cada peso contribuiu para o erro, e em que direção cada um deveria mudar."
+    },
+    {
+      "id": "descida",
+      "titulo": "Descida do gradiente",
+      "forma": "erro",
+      "voce": "um pequeno ajuste em cada peso",
+      "narracao": "Cada peso recebe um pequeno ajuste na direção que reduz o erro. É como descer um morro no escuro, sentindo a inclinação sob os pés. O tamanho de cada passo é a taxa de aprendizado."
+    },
+    {
+      "id": "repeticao",
+      "titulo": "Milhares de exemplos",
+      "forma": "lotes",
+      "voce": "milhares de imagens",
+      "narracao": "Um exemplo só ensina muito pouco. O treino repete tudo isso com milhares de imagens, em pequenos lotes. Cada passagem completa pelo conjunto de imagens se chama época."
+    },
+    {
+      "id": "acerto",
+      "titulo": "De novo, agora treinada",
+      "forma": "imagem",
+      "voce": "o mesmo sete",
+      "narracao": "Você entra de novo. Os mesmos pixels atravessam os pesos ajustados, e agora o neurônio do sete é o mais ativo. Lembra do modelo de linguagem do chatbot? Ele também é feito de pesos ajustados assim, em uma escala muito maior. Segure a seta para a direita para voltar à superfície do planeta."
+    }
+  ]
+}

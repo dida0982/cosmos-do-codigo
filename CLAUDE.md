@@ -4,7 +4,7 @@ Responda sempre em **português do Brasil**. Tudo no projeto (roteiros, narraç�
 
 ## O que é este projeto
 
-Um **jogo 3D educativo** sobre computação, que roda no navegador e é feito **100% com ferramentas gratuitas**. **Não é uma série de vídeos.** Foi o Guilherme quem corrigiu isso, em 04/11/2026.
+Um **jogo 3D educativo** sobre computação, feito no **Godot 4** e **100% com ferramentas gratuitas**. **Não é uma série de vídeos.** Foi o Guilherme quem corrigiu isso, em 04/11/2026.
 
 - **No espaço, o jogador pilota uma nave** entre os 14 planetas. Cada planeta é um assunto.
 - **Na superfície, o jogador pousa e anda a pé** até o portal do tema que quiser. **Um planeta tem vários temas.**
@@ -30,9 +30,9 @@ O usuário é o Guilherme, brasileiro, programador (C#, .NET, Angular, PHP, Java
 - **Só o Claude Code mexe neste projeto** (pedido do Guilherme, 04/11/2026). Dois agentes ao mesmo tempo dão conflito. Se aparecerem commits ou arquivos de outro agente, pare e avise antes de continuar.
 - **Continuidade é obrigatória.** Todo planeta novo se liga aos anteriores: tem ao menos um momento "lembra?" que reutiliza um objeto de um planeta já feito. Toda ponte vem de um conceito real, nunca forçado.
 - **Atualize o cânone ao fechar um planeta:** `universo/CANONE.md` (o que foi ensinado, sementes) e o status em `universo/MAPA.md`.
-- **Precisão acima de tudo.** Verifique afirmações técnicas em fontes primárias e liste as fontes em `jogo/jornadas/<jornada>.fontes.md`. Não invente dados. Exemplos fictícios precisam estar marcados como tais.
+- **Precisão acima de tudo.** Verifique afirmações técnicas em fontes primárias e liste as fontes em `godot/conteudo/jornadas/<jornada>.fontes.md`. Não invente dados. Exemplos fictícios precisam estar marcados como tais.
 - **O jogador controla o tempo.** A animação não depende da duração do áudio: cada estação fica parada até ele apertar a seta.
-- **Jogue o que você fez.** Antes de mostrar ao Guilherme, rode `ferramentas/teste/testar_jogo.mjs` e olhe as capturas com a ferramenta Read. Teste automático não avalia a sensação de jogar nem a pronúncia: isso é com ele.
+- **Jogue o que você fez.** Antes de mostrar ao Guilherme, rode `ferramentas/teste/testar_godot.ps1` e olhe as capturas com a ferramenta Read. Teste automático não avalia a sensação de jogar nem a pronúncia: isso é com ele.
 - **Só ativos livres.** Nada sem licença clara. Vídeos do Branch Education são apenas referência: nunca copie cenas, textos ou modelos, e nunca os coloque no repositório.
 - **Pronúncia:** termos em inglês são corrigidos em `ferramentas/voz/pronuncia.json`.
 - **Documentação (pedido do Guilherme):** tudo que for feito precisa deixar o passo a passo em `docs/diario/AAAA-MM-DD_NN_descricao.md`, inclusive ações pequenas como um commit ou um push. Registre a ordem dos passos, os comandos, os erros com as correções e o resultado. Um resumo não basta.
@@ -40,21 +40,24 @@ O usuário é o Guilherme, brasileiro, programador (C#, .NET, Angular, PHP, Java
 
 ## Comandos
 
-```bash
-# Jogar: clique duas vezes em jogar.bat, ou rode o servidor e abra http://127.0.0.1:8321/jogo/
-node jogo/servidor.mjs
+```powershell
+# Jogar: clique duas vezes em jogar.bat. A versão antiga, em Three.js, abre com jogar_versao_web.bat.
 
-# Testar jogando de verdade no Chrome, de dentro de ferramentas/teste (na primeira vez, rode npm install)
-node testar_jogo.mjs <pasta das capturas>                 # decola, pilota, percorre a jornada e sai
-node testar_jogo.mjs <pasta das capturas> --so-estacoes   # uma captura de cada estação
+# Testar jogando, com teclas simuladas e capturas. Depois, olhe as imagens com a ferramenta Read.
+powershell -NoProfile -ExecutionPolicy Bypass -File ferramentas\teste\testar_godot.ps1 -Pasta <capturas>
+powershell -NoProfile -ExecutionPolicy Bypass -File ferramentas\teste\testar_godot.ps1 -Pasta <capturas> -Estacoes
 
-# Narração de uma jornada. Rode de dentro de ferramentas/voz. A voz é o Kokoro pm_alex, escolhida pelo Guilherme: não troque sem ele pedir.
-uv run --no-project --python 3.11 --with "kokoro>=0.9" --with soundfile --with numpy python gerar_jornada.py ../../jogo/jornadas/<jornada>.json ../../jogo/audio/<jornada>
+# Narração de um tema. Rode de dentro de ferramentas\voz. A voz é o Kokoro pm_alex, escolhida pelo Guilherme: não troque sem ele pedir.
+uv run --no-project --python 3.11 --with "kokoro>=0.9" --with soundfile --with numpy python gerar_jornada.py ..\..\godot\conteudo\jornadas\<jornada>.json ..\..\godot\conteudo\audio\<jornada>
 # Depois, converta cada .wav para MP3 e apague o .wav
 ffmpeg -i <estacao>.wav -codec:a libmp3lame -b:a 96k <estacao>.mp3
+
+# Música: veja ferramentas\musica\gerar_musica.py
 ```
 
-Atalhos para teste: `http://127.0.0.1:8321/jogo/?pousar=14` abre na superfície, e `?jornada=ia-chatbot&estacao=3` abre em uma estação.
+O Godot foi instalado com `winget install --id GodotEngine.GodotEngine`. Ele fica em `%LOCALAPPDATA%\Microsoft\WinGet\Packages\GodotEngine.GodotEngine_*`, sem o comando `godot` no PATH. Depois de criar arquivos novos, rode `--headless --path godot --import`, que o teste já faz.
+
+Atalhos para abrir o jogo direto, depois de `--` na linha de comando: `--pousar=14` e `--jornada=ia-chatbot --estacao=3`.
 
 Slash command do projeto: `/novo-planeta <planeta ou tema>`.
 

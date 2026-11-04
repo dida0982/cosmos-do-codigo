@@ -1,0 +1,255 @@
+extends Node
+## Joga de verdade, com teclas simuladas: decola, pilota, pousa, anda, entra no tema, percorre e volta.
+## Uso: Godot_console.exe --path godot -- --teste=<pasta das capturas>
+## Com --so-estacoes, tira uma captura de cada estação.
+
+var jogo: Node
+var pasta := ""
+var so_estacoes := false
+var falhas := 0
+var segurando := {}
+
+
+func configurar(principal: Node, caminho: String, estacoes: bool) -> void:
+	jogo = principal
+	pasta = caminho
+	so_estacoes = estacoes
+
+
+func _ready() -> void:
+	# A janela do teste não pega o foco. Assim, o que alguém digita em outro programa não entra no jogo.
+	get_window().set_flag(Window.FLAG_NO_FOCUS, true)
+	DirAccess.make_dir_recursive_absolute(pasta)
+	await espera(0.5)
+	if so_estacoes:
+		await _capturar_estacoes()
+	else:
+		await _jogar()
+	print("FALHAS=%d" % falhas)
+	get_tree().quit(1 if falhas > 0 else 0)
+
+
+var _proximo_log := 0.0
+
+
+func _process(_delta: float) -> void:
+	# Se o sistema soltar uma tecla simulada, ela volta a ser apertada.
+	for codigo in segurando:
+		if not Input.is_physical_key_pressed(codigo):
+			tecla(codigo, true)
+	var agora := Time.get_ticks_msec() / 1000.0
+	if agora >= _proximo_log and jogo != null:
+		_proximo_log = agora + 2.0
+		print("DESEMPENHO estado=%s fps=%d quadro_cpu=%.1fms desenho=%d objetos=%d" % [
+			jogo.estado, Engine.get_frames_per_second(), Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0,
+			RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME),
+			RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_OBJECTS_IN_FRAME)])
+
+
+func espera(segundos: float) -> void:
+	await get_tree().create_timer(segundos).timeout
+
+
+func tecla(codigo: Key, apertada: bool) -> void:
+	var e := InputEventKey.new()
+	e.physical_keycode = codigo
+	e.keycode = codigo
+	e.pressed = apertada
+	Input.parse_input_event(e)
+	Input.flush_buffered_events()
+	if apertada:
+		segurando[codigo] = true
+	else:
+		segurando.erase(codigo)
+
+
+func toque(codigo: Key) -> void:
+	tecla(codigo, true)
+	await espera(0.1)
+	tecla(codigo, false)
+	await espera(0.1)
+
+
+func foto(nome: String) -> void:
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(pasta.path_join(nome + ".png"))
+
+
+func conferir(ok: bool, texto: String) -> void:
+	print("%s %s" % ["ok   " if ok else "FALHA", texto])
+	if not ok:
+		falhas += 1
+
+
+func ate_que(condicao: Callable, limite := 60.0) -> bool:
+	var fim := Time.get_ticks_msec() + int(limite * 1000)
+	while Time.get_ticks_msec() < fim:
+		if condicao.call(jogo.estado_do_jogo()):
+			return true
+		await espera(0.05)
+	print("tempo esgotado. Estado: ", jogo.estado_do_jogo())
+	return false
+
+
+func _capturar_estacoes() -> void:
+	# A estação inicial já vem de --jornada. Daqui, o teste avança segurando a seta.
+	for i in 11:
+		await ate_que(func(e): return e["indice"] == i, 90.0)
+		tecla(KEY_RIGHT, false)
+		await espera(7.0 if i == 7 else (5.5 if i == 6 else (3.0 if i == 5 else 1.8)))
+		await foto("estacao_%02d" % i)
+		if i < 10:
+			tecla(KEY_RIGHT, true)
+
+
+func _medir_musica(segundos: float) -> float:
+	var maior := -200.0
+	var fim := Time.get_ticks_msec() + int(segundos * 1000)
+	while Time.get_ticks_msec() < fim:
+		maior = maxf(maior, AudioServer.get_bus_peak_volume_left_db(0, 0))
+		await espera(0.05)
+	return maior
+
+
+func _jogar() -> void:
+	conferir(FileAccess.get_file_as_string("res://conteudo/planetas.json").strip_edges() != "", "os dados dos planetas foram carregados")
+	conferir(jogo.estado_do_jogo()["estado"] == "abertura", "o jogo começa na abertura")
+	await espera(1.0)
+	await foto("01_abertura")
+	await toque(KEY_ENTER)
+	await ate_que(func(e): return e["estado"] == "cosmos")
+	await espera(1.5)
+	await foto("02_cosmos")
+
+	var nivel := await _medir_musica(3.0)
+	conferir(jogo.estado_do_jogo()["musica"] and nivel > -40.0, "a música toca no espaço (pico %.1f dB)" % nivel)
+	conferir(nivel < -0.5, "a música não satura")
+	await toque(KEY_M)
+	await espera(1.5)
+	var sem_som := await _medir_musica(0.4)
+	conferir(not jogo.estado_do_jogo()["musica"] and sem_som < -40.0, "M desliga a música (pico %.1f dB)" % sem_som)
+	await toque(KEY_M)
+	await espera(0.3)
+
+	var antes: float = jogo.estado_do_jogo()["distancia"]
+	tecla(KEY_F, true)
+	await espera(1.0)
+	tecla(KEY_F, false)
+	tecla(KEY_UP, true)
+	var chegou := await ate_que(func(e): return e["perto"] == "Inteligência Artificial", 30.0)
+	tecla(KEY_UP, false)
+	conferir(chegou, "pilotando, a nave chega ao planeta IA (distância inicial %.0f)" % antes)
+	await espera(0.3)
+	await foto("03_perto_do_planeta")
+
+	await toque(KEY_ENTER)
+	conferir(await ate_que(func(e): return e["estado"] == "superficie", 10.0), "Enter perto do planeta pousa na superfície")
+	conferir(not jogo.estado_do_jogo()["musica"], "a música para ao pousar")
+	await espera(1.2)
+	await foto("04_superficie")
+
+	await toque(KEY_SPACE)
+	await espera(0.15)
+	var no_ar: float = jogo.estado_do_jogo()["altura"]
+	await foto("04b_pulando")
+	conferir(no_ar > 1.0, "Espaço faz o personagem pular (altura %.1f)" % no_ar)
+	await espera(1.2)
+	conferir(jogo.estado_do_jogo()["altura"] == 0.0, "o personagem volta ao chão")
+
+	conferir(jogo.estado_do_jogo()["alvo_superficie"] == "chatbot", "o primeiro destino a pé é o tema pronto")
+	tecla(KEY_F, true)
+	await espera(0.7)
+	tecla(KEY_F, false)
+	tecla(KEY_UP, true)
+	await espera(1.5)
+	await foto("05_andando")
+	var no_portal := await ate_que(func(e): return e["perto_superficie"] == "chatbot", 30.0)
+	tecla(KEY_UP, false)
+	conferir(no_portal, "andando, o personagem chega ao portal do chatbot")
+	await espera(0.5)
+	await foto("06_no_portal")
+	await toque(KEY_ENTER)
+	conferir(await ate_que(func(e): return e["estado"] == "jornada", 10.0), "Enter no portal abre o tema")
+	await espera(1.5)
+	await foto("07_dentro_do_tema")
+
+	var ordem_ok := true
+	for i in range(1, 11):
+		tecla(KEY_RIGHT, true)
+		if i == 2:
+			await espera(1.2)
+			await foto("08_viajando")
+		ordem_ok = await ate_que(func(e): return e["indice"] == i, 30.0) and ordem_ok
+		await espera(0.4)
+		var parado: Dictionary = jogo.estado_do_jogo()
+		if parado["indice"] != i or parado["v"] != 0.0:
+			ordem_ok = false
+			print("não parou: ", parado)
+		tecla(KEY_RIGHT, false)
+		await espera(0.2)
+	conferir(ordem_ok, "segurar a seta passa pelas 11 estações, na ordem, e para em cada uma")
+
+	tecla(KEY_LEFT, true)
+	await ate_que(func(e): return e["indice"] == 9, 30.0)
+	tecla(KEY_LEFT, false)
+	await espera(0.2)
+	conferir(jogo.estado_do_jogo()["indice"] == 9, "a seta para a esquerda volta uma estação")
+	tecla(KEY_RIGHT, true)
+	await ate_que(func(e): return e["indice"] == 10, 30.0)
+	tecla(KEY_RIGHT, false)
+	await espera(1.5)
+	await foto("09_resposta_na_tela")
+
+	tecla(KEY_RIGHT, true)
+	await ate_que(func(e): return e["estado"] == "superficie", 15.0)
+	tecla(KEY_RIGHT, false)
+	await espera(1.2)
+	var e2: Dictionary = jogo.estado_do_jogo()
+	conferir(e2["temas_feitos"].has("14:chatbot"), "ao terminar, o tema fica concluído e você volta à superfície")
+	await foto("10_de_volta_a_superficie")
+
+	conferir(e2["alvo_superficie"] == "nave", "sem outros temas prontos, o destino passa a ser a nave")
+	await toque(KEY_TAB)
+	conferir(jogo.estado_do_jogo()["alvo_superficie"] == "chatbot", "Tab troca o destino")
+	await toque(KEY_TAB)
+	conferir(jogo.estado_do_jogo()["alvo_superficie"] == "rede-neural", "Tab chega a um tema em breve")
+	tecla(KEY_F, true)
+	await espera(0.8)
+	tecla(KEY_F, false)
+	tecla(KEY_UP, true)
+	tecla(KEY_SHIFT, true)
+	var no_em_breve := await ate_que(func(e): return e["perto_superficie"] == "rede-neural", 40.0)
+	tecla(KEY_SHIFT, false)
+	tecla(KEY_UP, false)
+	conferir(no_em_breve, "o personagem chega ao portal de um tema em breve")
+	await espera(0.6)
+	await foto("11_tema_em_breve")
+	await toque(KEY_ENTER)
+	await espera(0.5)
+	e2 = jogo.estado_do_jogo()
+	conferir(e2["estado"] == "superficie" and "construído" in e2["aviso"], "um tema em breve avisa e não abre")
+
+	for _i in 6:
+		if jogo.estado_do_jogo()["alvo_superficie"] == "nave":
+			break
+		await toque(KEY_TAB)
+	tecla(KEY_F, true)
+	await espera(0.8)
+	tecla(KEY_F, false)
+	tecla(KEY_UP, true)
+	tecla(KEY_SHIFT, true)
+	var na_nave := await ate_que(func(e): return e["perto_superficie"] == "nave", 40.0)
+	tecla(KEY_SHIFT, false)
+	tecla(KEY_UP, false)
+	conferir(na_nave, "o personagem volta a pé até a nave")
+	await toque(KEY_ENTER)
+	await ate_que(func(e): return e["estado"] == "cosmos", 15.0)
+	await espera(1.5)
+	var fim: Dictionary = jogo.estado_do_jogo()
+	conferir(fim["concluidos"].has(14), "com todos os temas prontos feitos, o planeta conta como concluído")
+	conferir(fim["alvo"] == "Python", "o próximo destino é Python (agora: %s)" % fim["alvo"])
+	conferir(fim["musica"], "a música volta ao decolar")
+	await foto("12_de_volta_ao_cosmos")
+
+	var salvo = JSON.parse_string(FileAccess.get_file_as_string("user://progresso_teste.json"))
+	conferir(salvo is Dictionary and salvo["temas"].has("14:chatbot") and salvo["versao"] == 1, "o progresso fica salvo em arquivo")
