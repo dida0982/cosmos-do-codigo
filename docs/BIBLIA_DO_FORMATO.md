@@ -51,12 +51,25 @@ O Branch informa mais de **1.100 horas** por vídeo, com equipe, narrador humano
 | Modo | Aparência | Serve para |
 |------|-----------|------------|
 | **Espaço** | Céu estrelado, planetas | Viagem, abertura, conexões entre mundos |
-| **Superfície** | O mundo do planeta | A analogia central, que volta durante o episódio |
+| **Interior** | O mundo dentro do planeta | A analogia central, que volta durante o episódio |
 | **Laboratório** | Fundo limpo: claro para objetos, escuro para sinais | Diagramas, código, peças abertas |
+
+## O mergulho no planeta
+
+Pedido do Guilherme: o espectador **entra em cada planeta**, e as ilustrações do assunto se desenvolvem lá dentro. Isso é a marca da série.
+
+- **Um take só:** a câmera voa até o planeta, atravessa a atmosfera e continua lá dentro, sem corte.
+- **O planeta é oco:** por fora é o planeta do mapa. Por dentro, a mesma casca vira o céu do mundo interior.
+- **A cor continua:** o céu e as nuvens usam a cor do planeta, então o espectador sabe em que mundo está.
+- **Cada interior é único:** segue a ideia visual da tabela de [MAPA.md](../universo/MAPA.md).
+- **Mostre o lugar primeiro:** ao entrar, a câmera olha o horizonte antes de descer para o que será explicado.
+- **Na saída:** a câmera volta pela atmosfera para o espaço e segue para o próximo mundo.
+
+Teste de referência: `ferramentas/blender/mergulho.py`.
 
 ## A analogia central
 
-Cada episódio tem **uma única analogia principal**, que acontece na superfície do planeta. Cada conceito vira um objeto físico. O espectador aprende o cenário uma vez, e o resto do vídeo só muda o que acontece nele. Depois de explicar a analogia, volte ao objeto real e mostre a correspondência.
+Cada episódio tem **uma única analogia principal**, que acontece dentro do planeta. Cada conceito vira um objeto físico. O espectador aprende o cenário uma vez, e o resto do vídeo só muda o que acontece nele. Depois de explicar a analogia, volte ao objeto real e mostre a correspondência.
 
 ## Descrição do vídeo
 
@@ -73,12 +86,13 @@ Toda publicação traz: capítulos, fontes, errata, créditos e aviso de que voz
 ## Estrutura do roteiro
 
 1. **Chegada:** voo a partir do planeta anterior (a partir do EP02)
-2. **Pergunta:** algo curioso do dia a dia
-3. **Visão geral:** o objeto inteiro e suas partes
-4. **Mergulho:** camada por camada, aumentando a escala
-5. **"Lembra?":** ponte com um mundo já visitado (a partir do EP02)
-6. **Exemplo completo:** o conceito funcionando do início ao fim
-7. **Saída:** semente do próximo mundo, sem prometer data
+2. **Mergulho no planeta:** a câmera atravessa a atmosfera e entra no mundo interior
+3. **Pergunta:** algo curioso do dia a dia
+4. **Visão geral:** o objeto inteiro e suas partes
+5. **Aprofundamento:** camada por camada, aumentando a escala
+6. **"Lembra?":** ponte com um mundo já visitado (a partir do EP02)
+7. **Exemplo completo:** o conceito funcionando do início ao fim
+8. **Saída:** de volta ao espaço, com a semente do próximo mundo, sem prometer data
 
 ## Voz
 

@@ -1,0 +1,11 @@
+Este é o planeta da Lógica de Programação. Vamos entrar nele.
+
+Aqui dentro, um programa é um trem sobre trilhos, seguindo uma instrução depois da outra.
+
+Os trilhos se dividem, e o trem precisa de uma resposta: o sinal está verde?
+
+Se estiver, ele segue por cima. Se não estiver, segue por baixo. Nós chamamos isso de se e senão.
+
+O sinal ficou verde, então o trem sobe.
+
+Mais à frente, o trilho volta em círculo, e o trem repete o mesmo trecho. Isso é um laço.

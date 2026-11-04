@@ -52,4 +52,5 @@ Conexões reais entre os conceitos, usadas nos momentos "lembra?":
 
 - **04/11/2026:** infraestrutura pronta e teste completo de voz + 3D + vídeo funcionando. Nenhum episódio em produção.
 - **Voz da série:** Kokoro `pm_alex`, escolhida pelo Guilherme em 04/11/2026.
-- **Pendente do Guilherme:** trazer vídeos de exemplo para `referencias/`; escolher o primeiro planeta.
+- **Mergulho nos planetas:** pedido do Guilherme em 04/11/2026. Teste em `episodios/00-teste-mergulho`, aguardando a aprovação dele.
+- **Pendente do Guilherme:** avaliar o teste do mergulho; trazer vídeos de exemplo para `referencias/`; escolher o primeiro planeta.
