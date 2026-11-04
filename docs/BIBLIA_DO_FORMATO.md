@@ -22,6 +22,8 @@ Um planeta é um assunto, e **cada planeta tem vários temas**. Ao terminar um t
 
 Um planeta conta como concluído quando todos os temas já construídos nele foram feitos. Um tema novo pode fazer o planeta voltar a ter algo pendente, e isso é esperado em um jogo que cresce com o tempo.
 
+Com `"exige_todos": true` no JSON do planeta, ele só conta como concluído quando todos os temas previstos forem feitos. É o caso do planeta do livro, com 27 portais, a pedido do Guilherme.
+
 ## O que faz uma boa jornada
 
 1. **Escolha o que o jogador é.** Precisa ser algo que de fato percorre o sistema: uma mensagem, um pacote, um processo, um elétron, uma instrução.

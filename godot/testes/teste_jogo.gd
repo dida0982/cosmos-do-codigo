@@ -316,6 +316,7 @@ func _jogar_portal_1() -> void:
 	var voltou := await ate_que(func(e): return e["estado"] == "superficie", 15.0)
 	tecla(KEY_RIGHT, false)
 	conferir(voltou and jogo.estado_do_jogo()["temas_feitos"].has("15:cap01"), "ao terminar, o portal 1 fica concluído")
+	conferir(not jogo.estado_do_jogo()["concluidos"].has(15), "com portais por fazer, o planeta do livro não conta como concluído")
 	await espera(1.0)
 	await foto("l16_superficie")
 
