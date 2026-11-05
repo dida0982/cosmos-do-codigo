@@ -501,6 +501,200 @@ func _jogar_portal_3() -> void:
 	await espera(1.0)
 
 
+func _jogar_portal_4() -> void:
+	conferir(jogo.estado_do_jogo()["alvo_superficie"] == "cap04", "depois do portal 3, o destino é o portal 4")
+	tecla(KEY_F, true)
+	await espera(0.8)
+	tecla(KEY_F, false)
+	tecla(KEY_UP, true)
+	tecla(KEY_SHIFT, true)
+	var chegou := await ate_que(func(e): return e["perto_superficie"] == "cap04", 30.0)
+	tecla(KEY_SHIFT, false)
+	tecla(KEY_UP, false)
+	conferir(chegou, "seguindo a trilha, o personagem chega ao portal 4")
+	await espera(0.3)
+	await toque(KEY_ENTER)
+	conferir(await ate_que(func(e): return e["tema"] == "cap04" and e["estado"] == "jornada", 10.0), "o portal 4 abre o capítulo do livro")
+	await espera(1.5)
+	conferir(jogo.estado_do_jogo()["narrador_tocando"], "a narração do portal 4 toca")
+	await foto("p00")
+	var mundo: Node = jogo.jornada.mundo
+	conferir(mundo.ataques(mundo.RAINHAS_SOLUCAO) == 0, "as oito rainhas da primeira cena são uma solução de verdade")
+	conferir(mundo.nota(mundo.PAI_A) < 28 and mundo.nota(mundo.PAI_B) < 28, "os pais do algoritmo genético não são soluções prontas")
+
+	for i in range(1, 16):
+		tecla(KEY_RIGHT, true)
+		var chegou_parada := await ate_que(func(e): return e["indice"] == i, 40.0)
+		tecla(KEY_RIGHT, false)
+		if not chegou_parada:
+			conferir(false, "o jogador chega à parada %d do portal 4" % i)
+		await espera(1.0)
+		match i:
+			2:
+				await _jogar_nevoa(mundo)
+			3:
+				await espera(1.5)
+				conferir(mundo._bandeira_revelada.visible, "a bandeira fincada aparece quando a névoa abre")
+			4:
+				await espera(5.0)
+				conferir(mundo.ataques(mundo.rainhas_estado) >= 0 and mundo._rainhas_tentativa >= 1, "a subida de encosta anima as oito rainhas")
+			5:
+				await _jogar_temperatura(mundo)
+			6, 7:
+				await espera(6.0)
+			8:
+				await espera(5.0)
+			9:
+				await _jogar_rodadas(mundo)
+			10:
+				await _jogar_plano(mundo)
+			12:
+				await espera(11.0)
+				conferir(mundo._crenca_passo == 4, "sem sensor, a sequência deixa um só fantasma")
+			13:
+				await _jogar_labirinto(mundo)
+			14:
+				await espera(1.0)
+				conferir(mundo.razao_competitiva() >= 1.0, "a razão competitiva nunca fica abaixo de 1")
+			15:
+				await espera(4.0)
+		await espera(0.8)
+		await foto("p%02d" % i)
+	conferir("subida de encosta" in jogo.estado_do_jogo()["dica"] and jogo.estado_do_jogo()["quiz_pendente"], "o quiz do portal 4 aparece na tela")
+	await toque(KEY_2)
+	conferir(jogo.estado_do_jogo()["quiz_pendente"] and "subida de encosta" in jogo.estado_do_jogo()["dica"], "a resposta errada mantém o quiz do portal 4")
+	await toque(KEY_1)
+	conferir("A*" in jogo.estado_do_jogo()["dica"] and jogo.estado_do_jogo()["quiz_pendente"], "depois do quiz, vem a revisão do portal 3")
+	await foto("p15_revisao")
+	await toque(KEY_2)
+	conferir(jogo.estado_do_jogo()["quiz_pendente"], "a resposta errada mantém a revisão")
+	await toque(KEY_1)
+	conferir(not jogo.estado_do_jogo()["quiz_pendente"], "a resposta certa libera a saída do portal 4")
+	await espera(0.3)
+	tecla(KEY_RIGHT, true)
+	var voltou := await ate_que(func(e): return e["estado"] == "superficie", 15.0)
+	tecla(KEY_RIGHT, false)
+	conferir(voltou and jogo.estado_do_jogo()["temas_feitos"].has("15:cap04"), "ao terminar, o portal 4 fica concluído")
+	await espera(1.0)
+
+
+func _jogar_nevoa(mundo: Node) -> void:
+	conferir(jogo.estado_do_jogo()["em_desafio"], "a montanha na névoa começa como desafio")
+	var visiveis := 0
+	for c in mundo._colunas_nevoa:
+		if c.visible:
+			visiveis += 1
+	conferir(visiveis == 3, "na névoa, só se veem o estado atual e os dois vizinhos")
+	await foto("p02_inicio")
+	await toque(KEY_ENTER)
+	conferir(jogo.estado_do_jogo()["em_desafio"] and "Procure um topo" in jogo.estado_do_jogo()["dica"], "fincar a bandeira na encosta não vale e mostra uma dica")
+	tecla(KEY_RIGHT, true)
+	await ate_que(func(_e): return mundo.montanha_pos >= 10, 10.0)
+	tecla(KEY_RIGHT, false)
+	await espera(0.3)
+	conferir(mundo.montanha_pos == 10 or mundo.montanha_pos == 11, "segurar a seta sobe a encosta (posição %d)" % mundo.montanha_pos)
+	while mundo.montanha_pos > 10:
+		await toque(KEY_LEFT)
+		await espera(0.2)
+	await foto("p02_topo")
+	await toque(KEY_ENTER)
+	conferir(not jogo.estado_do_jogo()["em_desafio"] and mundo.bandeira == 10, "a bandeira fica no pico menor")
+	conferir("ponto mais alto" in jogo.estado_do_jogo()["dica"], "a pergunta de previsão aparece depois de fincar a bandeira")
+	await foto("p02_previsao")
+	tecla(KEY_RIGHT, true)
+	await espera(0.6)
+	tecla(KEY_RIGHT, false)
+	conferir(jogo.estado_do_jogo()["indice"] == 2, "sem responder à previsão, o jogador não sai da parada")
+	await toque(KEY_1)
+	conferir("Segure" in jogo.estado_do_jogo()["dica"], "qualquer resposta da previsão é aceita")
+
+
+func _jogar_temperatura(mundo: Node) -> void:
+	conferir(jogo.estado_do_jogo()["em_desafio"] and mundo.temperatura == 0.0, "o desafio da temperatura começa frio")
+	var inicio: int = mundo.bola_pos
+	await espera(1.0)
+	conferir(mundo.bola_pos == inicio, "com o terreno frio, a bola fica presa no buraco")
+	await foto("p05_inicio")
+	var tentativas := 0
+	while jogo.estado_do_jogo()["em_desafio"] and tentativas < 10:
+		tentativas += 1
+		tecla(KEY_RIGHT, true)
+		await espera(2.2)
+		tecla(KEY_RIGHT, false)
+		if tentativas == 1:
+			conferir(mundo.temperatura > 5.0, "segurar → esquenta o terreno (%.1f)" % mundo.temperatura)
+			await foto("p05_quente")
+		tecla(KEY_LEFT, true)
+		await ate_que(func(_e): return mundo.temperatura <= 0.0, 15.0)
+		tecla(KEY_LEFT, false)
+		await espera(1.3)
+		if jogo.estado_do_jogo()["em_desafio"]:
+			conferir("Esquente de novo" in jogo.estado_do_jogo()["dica"], "se a bola ficar presa em outro buraco, uma dica aparece")
+			await espera(0.2)
+	conferir(not jogo.estado_do_jogo()["em_desafio"] and mundo.bola_pos == mundo.TERRENO_FUNDO, "esfriando devagar, a bola para no buraco mais fundo (%d tentativas)" % tentativas)
+	await espera(0.5)
+
+
+func _jogar_rodadas(mundo: Node) -> void:
+	conferir("sempre deixa tudo limpo" in jogo.estado_do_jogo()["dica"], "a previsão do aspirador aparece ao chegar")
+	var r1: Array = mundo.simular_rodada(0)
+	var r2: Array = mundo.simular_rodada(1)
+	conferir(mundo.limpo(r1[3]["e"]) and not mundo.limpo(r2[3]["e"]), "a primeira rodada limpa, e a segunda falha")
+	await toque(KEY_2)
+	conferir(mundo.previsao_vista, "responder à previsão começa as rodadas")
+	await ate_que(func(_e): return mundo.rodadas_vistas >= 1, 12.0)
+	await foto("p09_rodada1")
+	await ate_que(func(_e): return mundo._rodada_tempo > 15.0, 12.0)
+	await foto("p09_rodada2")
+
+
+func _jogar_plano(mundo: Node) -> void:
+	conferir(jogo.estado_do_jogo()["em_desafio"] and "Situações em aberto: 1" in jogo.estado_do_jogo()["dica"], "o plano começa com uma situação em aberto")
+	await foto("p10_inicio")
+	# Esquerda, estando em A, repete a situação: o editor recusa.
+	await toque(KEY_LEFT)
+	await toque(KEY_ENTER)
+	conferir("Escolha outra" in jogo.estado_do_jogo()["dica"], "uma ação que repete a situação é recusada")
+	await toque(KEY_RIGHT)
+	await toque(KEY_ENTER)
+	conferir("Situações em aberto: 1" in jogo.estado_do_jogo()["dica"], "Aspirar abre os dois resultados, e um deles já está limpo")
+	await foto("p10_meio")
+	await toque(KEY_RIGHT)
+	await toque(KEY_ENTER)
+	await foto("p10_quase")
+	await toque(KEY_ENTER)
+	conferir(not jogo.estado_do_jogo()["em_desafio"] and mundo.plano_pronto, "Aspirar e, se sobrar B, Direita e Aspirar resolve o desafio")
+	conferir(mundo._ramos.size() == 2, "o plano cobre os dois resultados")
+	var todos_limpos := true
+	for ramo in mundo._ramos:
+		if not mundo.limpo(ramo[ramo.size() - 1]):
+			todos_limpos = false
+	conferir(todos_limpos, "todos os ramos terminam limpos")
+	await espera(1.2)
+
+
+func _jogar_labirinto(mundo: Node) -> void:
+	conferir(jogo.estado_do_jogo()["em_desafio"] and mundo.lab_visitadas.size() == 1, "o labirinto começa só com a casa inicial")
+	var escondidas := 0
+	for c in mundo._lab_nos:
+		if not mundo._lab_nos[c].visible:
+			escondidas += 1
+	conferir(escondidas == 34, "as outras 34 casas estão escondidas")
+	await foto("p13_inicio")
+	await toque(KEY_LEFT)
+	conferir(mundo.lab_passos == 0 and "Parede" in jogo.estado_do_jogo()["dica"], "bater na parede não conta passo e avisa")
+	for _n in 8:
+		await toque(mundo.proxima_tecla_labirinto())
+	await foto("p13_meio")
+	for _n in 40:
+		if not jogo.estado_do_jogo()["em_desafio"]:
+			break
+		await toque(mundo.proxima_tecla_labirinto())
+	conferir(not jogo.estado_do_jogo()["em_desafio"] and mundo.lab_pos == mundo.LAB_FIM, "as setas levam até a saída do labirinto")
+	conferir(mundo.lab_passos == 16 and is_equal_approx(mundo.razao_competitiva(), 1.0), "pelo caminho mais curto, são 16 passos e razão 1")
+	await espera(0.5)
+
+
 func _visitar_livro() -> void:
 	for _i in 15:
 		if "Livro" in jogo.estado_do_jogo()["alvo"]:
@@ -536,6 +730,7 @@ func _visitar_livro() -> void:
 	await _jogar_portal_1()
 	await _jogar_portal_2()
 	await _jogar_portal_3()
+	await _jogar_portal_4()
 	await toque(KEY_ESCAPE)
 	conferir(await ate_que(func(e): return e["estado"] == "cosmos", 10.0), "Esc decola do planeta do livro")
 	await espera(0.5)

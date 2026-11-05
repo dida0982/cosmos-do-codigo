@@ -52,7 +52,21 @@ Conferi com um script o modelo do aspirador defeituoso e as contas abaixo.
 | Pergunta de previsão | `nevoa` e `defeito` | O jogador escolhe uma resposta antes da revelação | Nenhuma resposta bloqueia ou é punida |
 | Revisão no quiz | `marte` | Depois do quiz do capítulo, uma pergunta que liga o portal 3 ao portal 4 | Igual ao quiz: errar mostra uma dica |
 
-Os campos `previsao` e `revisao` ainda não existem no motor. Serão criados depois da aprovação.
+Os campos `previsao` e `revisao` foram criados no motor para este portal e valem para os próximos.
+
+## Simulações usadas no desenho do jogo
+
+São simulações minhas, feitas para ajustar os desafios. Não são dados do livro.
+
+| O que foi simulado | Resultado |
+|---|---|
+| Subida de encosta em 1.000 tabuleiros de oito rainhas sorteados | 14,9% resolvidos, perto dos 14% do livro |
+| Editor de planos: todos os caminhos possíveis, recusando ações que repetem uma situação do ramo | Nenhum beco sem ação disponível |
+| Terreno da temperatura: chance de a bola parar no buraco mais fundo, em 400 rodadas por tempo de resfriamento, depois de aquecer ao máximo | Esfriar em 1 s: 17%. Em 3 s: 36%. Em 6 s: 54%. Em 10 s: 69%. Em 15 s: 76% |
+
+No jogo, segurar ← leva 10 s para esfriar do máximo até zero. Por isso, o jogador pode precisar de mais de uma tentativa, e nada o pune por isso.
+
+O exemplo do algoritmo genético é inventado. As notas são calculadas com as regras reais, e a mutação mostrada foi escolhida entre as que melhoram a nota. A tela avisa que ela também pode piorar.
 
 ## Simplificações
 

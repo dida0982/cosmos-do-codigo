@@ -37,6 +37,8 @@ var arrastando := false
 var desafios_feitos := {}
 ## Quando verdadeiro, a última estação ainda não deixa sair: falta responder ao quiz.
 var quiz_pendente := false
+## Estações em que o jogador já respondeu à pergunta de previsão.
+var previsoes_feitas := {}
 
 
 func _init(def: Dictionary, script_mundo: Script) -> void:
@@ -109,6 +111,19 @@ func em_desafio() -> bool:
 	return mundo.estacoes[indice].has("desafio") and not desafios_feitos.has(indice) and absf(s - pontos[indice]) < 0.01
 
 
+## Uma estação pode perguntar o que o jogador acha que vai acontecer. Nenhuma resposta é punida.
+func previsao_pendente() -> bool:
+	var e: Dictionary = definicao["estacoes"][indice]
+	return e.has("previsao") and not previsoes_feitas.has(indice) and not em_desafio() and absf(s - pontos[indice]) < 0.01
+
+
+func responder_previsao(opcao: int) -> void:
+	previsoes_feitas[indice] = opcao
+	trava = true
+	if mundo.has_method("previsao_respondida"):
+		mundo.previsao_respondida(indice, opcao)
+
+
 func quadro_em(pos_s: float) -> Dictionary:
 	var pos := curva.sample_baked(clampf(pos_s, 0.0, total), true)
 	var a := curva.sample_baked(clampf(pos_s + 0.6, 0.0, total), true)
@@ -145,6 +160,9 @@ func atualizar(dt: float, ativo: bool) -> void:
 		var esquerda := ativo and (Input.is_physical_key_pressed(KEY_LEFT) or Input.is_physical_key_pressed(KEY_A))
 		if mundo.avancar_desafio(dt, float(direita) - float(esquerda)):
 			_resolver_desafio()
+		frente = false
+		tras = false
+	elif previsao_pendente():
 		frente = false
 		tras = false
 

@@ -52,6 +52,15 @@ A memória da série. Atualize ao fechar cada episódio. É isto que permite con
 - Ativos reutilizáveis: aspirador de dois quadrados, táxi, máquina que ganha peças, torre da tabela.
 - Sementes plantadas: encontrar sequências de ações é o assunto dos portais de busca.
 
+### Planeta do livro, portal 4: além da busca clássica (em teste)
+
+- O que foi ensinado: busca local, paisagem de estados, subida de encosta, máximo local e global, cordilheira, platô, reinício aleatório, recozimento simulado (têmpera simulada no livro), busca em feixe, algoritmo genético, descida do gradiente em valores contínuos, pontos de sela, ações não determinísticas, plano de contingência, árvore E-OU, plano com laço, estado de crença, busca sem sensores, busca on-line, razão competitiva, ações sem volta e LRTA*.
+- O jogador é: um estado que perde as certezas, uma por vez, e termina como a solução de um mundo incerto.
+- Interação: subir na névoa, controlar a temperatura, montar um plano com "e se", explorar um labirinto que só se desenha ao andar, duas perguntas de previsão, um quiz e uma revisão.
+- "Lembra?": o vale da rede neural, o aspirador do portal 2 e a A* do portal 3.
+- Ativos reutilizáveis: montanha em colunas, terreno com temperatura, editor de planos, oito fantasmas, labirinto oculto, robô em Marte.
+- Sementes plantadas: "e se houver alguém tentando fazer você perder?" abre o portal 5.
+
 ### Planeta do livro, portal 3: busca (em teste)
 
 - O que foi ensinado: formulação de problemas, abstração, árvore de busca, borda, conjunto explorado, critérios de comparação, busca em largura, de custo uniforme, em profundidade, aprofundamento iterativo, bidirecional, heurística, gulosa, A*, admissibilidade, heurísticas relaxadas e aprendidas.
@@ -82,7 +91,7 @@ Modelo:
 
 ## Sementes abertas
 
-- Portal 3 do livro: "e se o mapa estiver errado, ou uma estrada estiver fechada?" abre o portal 4.
+- Portal 4 do livro: "e se houver alguém tentando fazer você perder?" abre o portal 5.
 
 Promessas feitas ao jogador e ainda não cumpridas:
 
