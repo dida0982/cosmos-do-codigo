@@ -58,6 +58,8 @@ Cada estação tem, em `godot/conteudo/jornadas/<jornada>.json`: título, forma 
 - **Desafio:** uma estação pode ter `desafio` no JSON. As setas passam a mover o desafio, e o jogador só segue ao resolver. O mundo oferece `avancar_desafio(dt, direcao)`.
 - **Quiz:** uma jornada pode ter `quiz` no JSON. Ele aparece na última estação e bloqueia a saída até a resposta certa. Errar não pune: mostra uma dica e deixa tentar de novo.
 - **Novidade a cada tema (pedido do Guilherme, 04/11/2026):** cada tema novo traz ao menos uma mecânica interativa que os anteriores não tinham. As regras e as evidências estão em [PESQUISA_JOGOS_EDUCATIVOS.md](PESQUISA_JOGOS_EDUCATIVOS.md).
+- **Previsão:** uma estação pode ter `previsao` no JSON, com `pergunta`, `opcoes` e `comentario`. Ela aparece ao chegar ou, se houver desafio, depois de resolvê-lo. O jogador só segue depois de responder, e nenhuma resposta é punida.
+- **Revisão:** uma jornada com `quiz` pode ter `revisao`, no mesmo formato: uma segunda pergunta, que liga o tema a um portal anterior.
 - **O desafio ensina:** a ação do jogador precisa ser o próprio conceito. No vale, ele faz a descida do gradiente com as próprias mãos.
 - **Avise as simplificações** na tela e nas fontes.
 

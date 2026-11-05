@@ -368,6 +368,16 @@ func mostrar_quiz(quiz: Dictionary, retorno := "", cor_retorno := Color.WHITE, t
 	_linha_dica(retorno if retorno != "" else "Aperte 1, 2 ou 3 no teclado, ou clique na resposta.", 18, cor_retorno)
 
 
+## Pergunta antes de uma revelação: nenhuma resposta está errada.
+func mostrar_previsao(previsao: Dictionary) -> void:
+	_limpar_dica()
+	painel_dica.visible = true
+	_linha_dica(previsao["pergunta"], 25, COR_DESTAQUE, true)
+	for i in previsao["opcoes"].size():
+		dica_coluna.add_child(_botao_de_opcao(i, previsao["opcoes"][i], false))
+	_linha_dica("O que você acha? Aperte o número no teclado, ou clique na resposta.", 18, Color.WHITE)
+
+
 func _botao_de_opcao(i: int, texto: String, tentada: bool) -> Button:
 	var b := Button.new()
 	b.text = "%d   %s" % [i + 1, texto]

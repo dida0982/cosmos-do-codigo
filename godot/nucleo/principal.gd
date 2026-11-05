@@ -13,6 +13,7 @@ const MUNDOS := {
 	"livro-ia-01-introducao": preload("res://planetas/livro/mundo_introducao.gd"),
 	"livro-ia-02-agentes": preload("res://planetas/livro/mundo_agentes.gd"),
 	"livro-ia-03-busca": preload("res://planetas/livro/mundo_busca.gd"),
+	"livro-ia-04-alem-da-busca": preload("res://planetas/livro/mundo_alem_da_busca.gd"),
 }
 const VOLUME_MUSICA_DB := -3.0
 
@@ -39,6 +40,8 @@ var musica_tocando := false
 var tween_musica: Tween
 var efeitos := AudioStreamPlayer.new()
 var quiz_tentados: Array = []
+## "quiz" ou "revisao": a pergunta da vez na última estação.
+var quiz_etapa := "quiz"
 ## A estação mudou com o som desligado: a narração dela ainda não foi ouvida.
 var narracao_pendente := false
 
@@ -235,6 +238,7 @@ func entrar_no_tema(tema: Dictionary, indice := 0) -> void:
 	jornada.efeito_pedido.connect(tocar_efeito)
 	jornada.quiz_pendente = def.has("quiz")
 	quiz_tentados = []
+	quiz_etapa = "quiz"
 	mostrar_cena(jornada, jornada.camera)
 	hud.mostrar("jornada")
 	estado = "jornada"
@@ -246,11 +250,16 @@ func _ao_mudar_estacao(indice: int) -> void:
 	hud.mostrar_estacao(indice, def["estacoes"][indice])
 	falar(def, indice)
 	if jornada.quiz_pendente and indice == def["estacoes"].size() - 1:
-		hud.mostrar_quiz(def["quiz"], "", Color.WHITE, quiz_tentados)
+		hud.mostrar_quiz(def[quiz_etapa], "", Color.WHITE, quiz_tentados)
+	elif jornada.previsao_pendente():
+		hud.mostrar_previsao(def["estacoes"][indice]["previsao"])
 
 
 func _ao_resolver_desafio(texto: String) -> void:
 	tocar_efeito("acerto")
+	if jornada.definicao["estacoes"][jornada.indice].has("previsao") and not jornada.previsoes_feitas.has(jornada.indice):
+		hud.mostrar_previsao(jornada.definicao["estacoes"][jornada.indice]["previsao"])
+		return
 	hud.mostrar_dica(texto, Color("#9ff5c4"))
 
 
@@ -262,12 +271,18 @@ func tocar_efeito(nome: String) -> void:
 
 
 func _responder_quiz(opcao: int) -> void:
-	var quiz: Dictionary = jornada.definicao["quiz"]
+	var quiz: Dictionary = jornada.definicao[quiz_etapa]
 	if opcao >= quiz["opcoes"].size():
 		return
 	if opcao == int(quiz["correta"]):
-		jornada.quiz_pendente = false
 		tocar_efeito("acerto")
+		# A revisão é uma segunda pergunta, sobre um portal anterior.
+		if quiz_etapa == "quiz" and jornada.definicao.has("revisao"):
+			quiz_etapa = "revisao"
+			quiz_tentados = []
+			hud.mostrar_quiz(jornada.definicao["revisao"], quiz["acerto"], Color("#9ff5c4"), quiz_tentados)
+			return
+		jornada.quiz_pendente = false
 		hud.mostrar_dica(quiz["acerto"], Color("#9ff5c4"))
 	else:
 		if not quiz_tentados.has(opcao):
@@ -297,8 +312,18 @@ func alternar_som() -> void:
 		narrador.stream_paused = false
 
 
+func _responder_previsao(opcao: int) -> void:
+	var previsao: Dictionary = jornada.definicao["estacoes"][jornada.indice]["previsao"]
+	if opcao >= previsao["opcoes"].size():
+		return
+	jornada.responder_previsao(opcao)
+	hud.mostrar_dica("%s Segure → para continuar." % previsao["comentario"], Color("#9ff5c4"))
+
+
 func _ao_escolher_opcao(indice: int) -> void:
-	if estado == "jornada" and jornada.quiz_pendente and jornada.indice == jornada.pontos.size() - 1:
+	if estado == "jornada" and jornada.previsao_pendente():
+		_responder_previsao(indice)
+	elif estado == "jornada" and jornada.quiz_pendente and jornada.indice == jornada.pontos.size() - 1:
 		_responder_quiz(indice)
 
 
