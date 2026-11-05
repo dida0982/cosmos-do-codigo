@@ -25,6 +25,7 @@ O usuário é o Guilherme, brasileiro, programador (C#, .NET, Angular, PHP, Java
 6. [docs/DECISAO_MOTOR.md](docs/DECISAO_MOTOR.md): por que vamos migrar para o Godot 4 e como construir para durar
 7. [docs/RECURSOS_3D.md](docs/RECURSOS_3D.md): onde achar modelos e texturas livres, separados pelo Guilherme
 8. [docs/PLANETA_LIVRO_IA.md](docs/PLANETA_LIVRO_IA.md): plano do planeta do livro, com um portal por capítulo
+9. [docs/PESQUISA_JOGOS_EDUCATIVOS.md](docs/PESQUISA_JOGOS_EDUCATIVOS.md): o que faz um jogo educativo funcionar e as regras para cada portal novo
 
 ## Regras do projeto
 
