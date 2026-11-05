@@ -1,0 +1,167 @@
+{
+  "id": "livro-ia-04-alem-da-busca",
+  "planeta": 15,
+  "titulo": "Capítulo 4: e quando o mundo não é previsível?",
+  "estacoes": [
+    {
+      "id": "fim-do-mapa",
+      "titulo": "Onde o mapa acaba",
+      "forma": "estado",
+      "voce": "um estado sem caminho",
+      "narracao": "Lembra da pergunta que ficou em Bucareste? E se o mapa estiver errado? Aqui, vamos tirar as certezas uma a uma. Primeiro, o caminho deixa de importar. Nas oito rainhas, só vale a posição final, não a ordem das jogadas. Então, você nem precisa lembrar por onde passou. Agora você é um estado: guarda quase nada e olha só para os vizinhos."
+    },
+    {
+      "id": "paisagem",
+      "titulo": "Uma paisagem de estados",
+      "forma": "estado",
+      "voce": "um ponto na paisagem",
+      "narracao": "Imagine todos os estados possíveis como uma paisagem. Cada lugar é um estado, e a altura diz o quanto ele é bom. Procurar a melhor solução é procurar o ponto mais alto. Se a altura medir um custo, é só inverter e procurar o vale mais fundo. Essa ideia se chama busca local, e serve para problemas gigantes, como desenhar chips e montar escalas de trabalho."
+    },
+    {
+      "id": "nevoa",
+      "titulo": "Subindo na névoa",
+      "forma": "estado",
+      "voce": "um estado subindo uma encosta",
+      "narracao": "A regra mais simples é esta: dê um passo para o vizinho mais alto, e repita. Só que há uma névoa densa, e você só enxerga o passo seguinte de cada lado. Agora é com você: encontre o ponto mais alto que conseguir e finque sua bandeira.",
+      "desafio": {
+        "instrucao": "Use ← e → para andar na névoa. Quando achar que chegou ao topo, finque a bandeira com Enter.",
+        "sucesso": "Bandeira fincada! Segure → para continuar."
+      },
+      "previsao": {
+        "pergunta": "Antes de a névoa abrir: você acha que este é o ponto mais alto de toda a paisagem?",
+        "opcoes": ["Sim, é o mais alto", "Não, pode haver outro mais alto", "Não dá para saber daqui"],
+        "comentario": "Guarde sua resposta. Vamos abrir a névoa."
+      }
+    },
+    {
+      "id": "revelacao",
+      "titulo": "A névoa se abre",
+      "forma": "estado",
+      "voce": "um estado em um pico",
+      "narracao": "Olhe a paisagem inteira. Quem só anda encosta acima para no primeiro pico que encontra, mesmo que exista outro mais alto. Esse pico menor é um máximo local, e o mais alto de todos é o máximo global. Existem outras armadilhas: em uma cordilheira, os picos se sucedem sem ligação direta. E em um platô, tudo é plano, e não há para onde subir. De dentro da névoa, nada disso aparece."
+    },
+    {
+      "id": "rainhas",
+      "titulo": "Oito rainhas, muitas tentativas",
+      "forma": "rainhas",
+      "voce": "um tabuleiro com oito rainhas",
+      "narracao": "Vamos aos números do livro. Nas oito rainhas, há cerca de 17 milhões de estados. Partindo de um tabuleiro ao acaso, a subida simples leva poucos passos, mas só resolve 14 por cento dos casos. Permitindo até 100 passos em terreno plano, chega a 94 por cento. E há outra saída: se ficar preso, recomece de um lugar sorteado. Em média, bastam umas sete tentativas. Técnicas de busca local desse tipo resolvem até três milhões de rainhas em menos de um minuto."
+    },
+    {
+      "id": "agitar",
+      "titulo": "Agite o mundo",
+      "forma": "bola",
+      "voce": "uma bola em um terreno irregular",
+      "narracao": "Agora, troque a montanha por um terreno cheio de buracos, onde o melhor lugar é o buraco mais fundo. Você é uma bola. Se apenas rolar, cai no primeiro buraco e fica lá. Mas se o terreno for agitado, a bola pode saltar para fora. Agitar pouco não basta. Agitar demais tira a bola até do melhor buraco. Agora é com você: controle a temperatura e deixe a bola parar no buraco mais fundo.",
+      "desafio": {
+        "instrucao": "Use → para esquentar e ← para esfriar. Com o terreno frio, a bola precisa parar no buraco mais fundo.",
+        "sucesso": "Isso! Esquentar para escapar, esfriar para ficar. Segure → para continuar."
+      }
+    },
+    {
+      "id": "recozimento",
+      "titulo": "Recozimento simulado",
+      "forma": "bola",
+      "voce": "um passo sorteado",
+      "narracao": "O que você fez tem nome: recozimento simulado. O livro chama de têmpera simulada, mas o nome vem do recozimento dos metais, que são aquecidos e esfriados devagar. A regra é esta: sorteie um vizinho. Se ele for melhor, vá. Se for pior, talvez vá, com uma chance que cai quanto pior ele for e quanto mais frio estiver. Esfriando devagar o bastante, a chance de achar o melhor ponto se aproxima de cem por cento. A técnica ganhou força no desenho de chips, nos anos 1980, e até hoje é usada como referência nessa área."
+    },
+    {
+      "id": "populacao",
+      "titulo": "Muitos estados ao mesmo tempo",
+      "forma": "populacao",
+      "voce": "um indivíduo de uma população",
+      "narracao": "E se houver vários de você? Na busca em feixe, vários estados procuram juntos, e os melhores atraem os outros. O algoritmo genético vai além: combina dois pais em um filho, faz mutações ao acaso e favorece quem tem a melhor nota. Em 2006, uma antena criada por evolução em computador foi ao espaço em três satélites da NASA. Mas ele não é mágica: nas comparações citadas no livro, costuma chegar à resposta mais devagar do que outros métodos."
+    },
+    {
+      "id": "vale",
+      "titulo": "Lembra do vale?",
+      "forma": "vale",
+      "voce": "um peso descendo o vale",
+      "narracao": "Lembra do vale da rede neural, em que você levou um peso até o ponto mais baixo? Era esta mesma ideia, agora com valores contínuos: a inclinação aponta a direção do próximo passo. Com um passo pequeno demais, você demora muito. Grande demais, você pula o vale. E um detalhe mudou nossa visão: em redes com muitos pesos, pesquisadores argumentam que o maior obstáculo costuma ser outro, os pontos de sela e os platôs, mais do que os mínimos locais."
+    },
+    {
+      "id": "defeito",
+      "titulo": "O aspirador com defeito",
+      "forma": "aspirador",
+      "voce": "um aspirador com defeito",
+      "narracao": "Segunda certeza a cair: o efeito das ações. Lembra do aspirador do portal 2? Agora ele tem um defeito. Em um quadrado sujo, ele limpa, e às vezes limpa o vizinho também. Em um quadrado limpo, às vezes ele suja o chão. Começando à esquerda, com os dois quadrados sujos, o plano é aspirar, ir para a direita e aspirar de novo. Vamos rodar esse plano duas vezes.",
+      "previsao": {
+        "pergunta": "Aspirar, ir para a direita e aspirar de novo: esse plano sempre deixa tudo limpo?",
+        "opcoes": ["Sim, sempre", "Não, às vezes falha"],
+        "comentario": "Veja o que acontece nas duas rodadas."
+      }
+    },
+    {
+      "id": "plano",
+      "titulo": "Um plano com e se",
+      "forma": "aspirador",
+      "voce": "um plano que se ramifica",
+      "narracao": "Na segunda rodada, o plano falhou. E não é azar: neste mundo, nenhuma sequência fixa garante o resultado. A solução é um plano que olha o que aconteceu e decide. Em linguagem de programação, é um se, então, senão. Agora é com você: monte esse plano. Em cada passo, você escolhe a ação, e o mundo escolhe o resultado. Por isso, você precisa cobrir todos os resultados possíveis.",
+      "desafio": {
+        "instrucao": "Escolha uma ação para cada situação em aberto. Todo ramo precisa terminar com os dois quadrados limpos.",
+        "sucesso": "Seu plano funcionou em todos os resultados possíveis! Segure → para continuar."
+      }
+    },
+    {
+      "id": "tentar",
+      "titulo": "Árvores e novas tentativas",
+      "forma": "aspirador",
+      "voce": "um plano em forma de árvore",
+      "narracao": "O que você montou é uma árvore E-OU. Nos nós OU, você escolhe uma ação, e basta uma que funcione. Nos nós E, o mundo escolhe, e todos os resultados precisam ter solução. Às vezes, o plano precisa de um laço: se a ação falhou, tente de novo. Mas até onde? Se um cartão de hotel não abre a porta depois de muitas tentativas, talvez o problema seja o cartão. Isso mostra que o seu modelo do mundo também pode estar errado."
+    },
+    {
+      "id": "crenca",
+      "titulo": "Oito fantasmas",
+      "forma": "fantasmas",
+      "voce": "todos os lugares onde você pode estar",
+      "narracao": "Terceira certeza a cair: saber onde você está. Imagine o aspirador consertado, mas sem sensor nenhum. Ele pode estar em qualquer um dos 8 estados. Cada fantasma é uma possibilidade, e o conjunto delas é o estado de crença. Veja: ir para a direita elimina metade. Aspirar, ir para a esquerda e aspirar de novo faz sobrar um só, com tudo limpo, sem nunca olhar. Com sensores, é ainda melhor: agir pode espalhar a dúvida, e perceber reduz a dúvida. O mundo real é quase sempre assim."
+    },
+    {
+      "id": "labirinto",
+      "titulo": "O mapa se desenha ao andar",
+      "forma": "labirinto",
+      "voce": "um agente em um labirinto desconhecido",
+      "narracao": "Última certeza a cair: o próprio mapa. Até aqui, a busca podia pensar primeiro e agir depois. Em um lugar desconhecido, isso é impossível: você só descobre o que uma ação faz depois de executá-la. É a busca on-line. Você age, observa e só então decide o próximo passo. Agora é com você: encontre a saída. O mapa só se desenha onde você já passou.",
+      "desafio": {
+        "instrucao": "Use as setas para explorar o labirinto até encontrar a saída.",
+        "sucesso": "Você saiu! Compare seu caminho com o mais curto. Segure → para continuar."
+      }
+    },
+    {
+      "id": "preco",
+      "titulo": "O preço de não saber",
+      "forma": "labirinto",
+      "voce": "um caminho comparado ao melhor",
+      "narracao": "Essa comparação tem nome: razão competitiva, o custo do seu caminho dividido pelo custo do melhor caminho. Em certos ambientes, nenhum algoritmo garante um bom valor, e uma ação sem volta pode até prender você para sempre. Por isso, muitos métodos supõem que sempre dá para voltar. Um agente também pode aprender no caminho: o LRTA estrela corrige suas estimativas a cada lugar visitado e escapa de mínimos locais. E o que ele ainda não testou, ele supõe ser bom, o que o incentiva a explorar."
+    },
+    {
+      "id": "marte",
+      "titulo": "Sem mapa, em Marte",
+      "forma": "estado",
+      "voce": "a solução de um mundo incerto",
+      "narracao": "Hoje, essa ideia roda até em Marte. O robô Perseverance monta um mapa 3D do terreno com as próprias câmeras e escolhe sozinho como desviar dos obstáculos, pensando enquanto dirige. As pessoas na Terra definem as paradas, e ele decide como chegar. Você percorreu o mesmo caminho: perdeu o mapa, a previsão e a certeza de onde estava, e ainda assim encontrou saída. Mas até aqui o mundo não estava contra você. E se houver alguém tentando fazer você perder? Isso nos espera no próximo portal. Antes de sair, responda às perguntas na tela."
+    }
+  ],
+  "quiz": {
+    "pergunta": "Por que a subida de encosta pode parar antes do ponto mais alto?",
+    "opcoes": [
+      "Porque ela só compara o estado atual com os vizinhos",
+      "Porque ela guarda todos os caminhos e fica sem memória",
+      "Porque ela sempre escolhe um vizinho ao acaso"
+    ],
+    "correta": 0,
+    "acerto": "Isso! Em um máximo local, todos os vizinhos são piores, e ela não tem como ver o pico mais alto.",
+    "erro": "Ainda não. Lembre-se da névoa: o que você conseguia ver de onde estava? Tente outra opção."
+  },
+  "revisao": {
+    "pergunta": "Lembra da A* do portal 3? Por que ela não serve para planejar antes de entrar em um labirinto desconhecido?",
+    "opcoes": [
+      "Porque ela precisa conhecer o resultado das ações antes de agir",
+      "Porque ela nunca encontra o caminho mais curto",
+      "Porque ela não usa nenhuma estimativa"
+    ],
+    "correta": 0,
+    "acerto": "Isso! A A* testa os caminhos na cabeça, e isso exige um mapa. Segure → para voltar à superfície.",
+    "erro": "Ainda não. Pense no que a A* faz antes de dar o primeiro passo. Tente outra opção."
+  }
+}
