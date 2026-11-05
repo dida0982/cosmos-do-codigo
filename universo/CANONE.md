@@ -52,6 +52,15 @@ A memória da série. Atualize ao fechar cada episódio. É isto que permite con
 - Ativos reutilizáveis: aspirador de dois quadrados, táxi, máquina que ganha peças, torre da tabela.
 - Sementes plantadas: encontrar sequências de ações é o assunto dos portais de busca.
 
+### Planeta do livro, portal 3: busca (em teste)
+
+- O que foi ensinado: formulação de problemas, abstração, árvore de busca, borda, conjunto explorado, critérios de comparação, busca em largura, de custo uniforme, em profundidade, aprofundamento iterativo, bidirecional, heurística, gulosa, A*, admissibilidade, heurísticas relaxadas e aprendidas.
+- O jogador é: um nó de busca que vai de Arad a Bucareste e termina como a solução.
+- Interação: agir como a A*, resolver um quebra-cabeça de oito peças e responder a um quiz.
+- "Lembra?": o táxi e o aspirador do portal 2.
+- Ativos reutilizáveis: mapa da Romênia, árvore binária animada, quebra-cabeça de oito peças, cubo mágico.
+- Sementes plantadas: "e se o mapa estiver errado?" abre o portal 4.
+
 ### Planeta IA, tema: como uma rede neural aprende (em teste)
 
 - O que foi ensinado: pixels como números, neurônios, pesos, camadas, palpite, função de perda, retropropagação, descida do gradiente, taxa de aprendizado, lotes e épocas.
@@ -73,7 +82,7 @@ Modelo:
 
 ## Sementes abertas
 
-- Portal 2 do livro: encontrar sequências de ações será o assunto do portal 3.
+- Portal 3 do livro: "e se o mapa estiver errado, ou uma estrada estiver fechada?" abre o portal 4.
 
 Promessas feitas ao jogador e ainda não cumpridas:
 

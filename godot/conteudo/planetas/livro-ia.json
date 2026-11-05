@@ -31,7 +31,7 @@
       "id": "cap03",
       "titulo": "3. Resolução de problemas por meio de busca",
       "subtitulo": "Parte II do livro",
-      "jornada": null,
+      "jornada": "livro-ia-03-busca",
       "azimute": 126.26,
       "distancia": 0.837,
       "cor": "#4cc9ff"

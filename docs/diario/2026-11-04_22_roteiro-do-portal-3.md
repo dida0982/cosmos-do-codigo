@@ -17,9 +17,8 @@ O Guilherme disse que o portal 2 está bom e autorizou o portal 3. Ele também p
 | Erro | Correção |
 |------|----------|
 | O PDF traduz LIFO como "last in, last out" | A narração diz que quem entrou por último sai primeiro, e a diferença está nas fontes |
-| A página da Nature sobre o DeepCubeA não abriu | Li o resumo em uma reprodução e deixei o preprint para conferir antes da voz |
+| A página da Nature sobre o DeepCubeA não abriu | Li o resumo em uma reprodução. O link anotado como preprint era de outro artigo: corrigido no diário seguinte |
 
 ## Limitações
 
 - O portal 3 ainda não existe no jogo.
-- A afirmação sobre o DeepCubeA precisa de mais uma conferência antes da voz.
