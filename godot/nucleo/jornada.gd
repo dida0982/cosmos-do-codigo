@@ -122,11 +122,11 @@ func quadro_em(pos_s: float) -> Dictionary:
 func _proximo(sentido: int) -> float:
 	if sentido > 0:
 		for p in pontos:
-			if p > s + 0.001:
+			if p > s + 0.0001:
 				return p
 	else:
 		for i in range(pontos.size() - 1, -1, -1):
-			if pontos[i] < s - 0.001:
+			if pontos[i] < s - 0.0001:
 				return pontos[i]
 	return NAN
 
@@ -172,12 +172,13 @@ func atualizar(dt: float, ativo: bool) -> void:
 		v = 0.0
 
 	var novo := s + v * dt
-	if v > 0.0 and not is_nan(adiante) and novo >= adiante:
+	# A folga precisa ser maior que a de _proximo. Senão, parar quase em cima de uma estação faz pulá-la.
+	if v > 0.0 and not is_nan(adiante) and novo >= adiante - 0.01:
 		s = adiante
 		v = 0.0
 		trava = true
 		_chegar(pontos.find(adiante))
-	elif v < 0.0 and not is_nan(atras) and novo <= atras:
+	elif v < 0.0 and not is_nan(atras) and novo <= atras + 0.01:
 		s = atras
 		v = 0.0
 		trava = true

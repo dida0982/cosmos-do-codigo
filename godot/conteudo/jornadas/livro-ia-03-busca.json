@@ -2,7 +2,6 @@
   "id": "livro-ia-03-busca",
   "planeta": 15,
   "titulo": "Capítulo 3: como um agente encontra o caminho?",
-  "situacao": "Proposta: aguardando a aprovação do Guilherme. Ainda sem voz e sem mundo 3D.",
   "estacoes": [
     {
       "id": "arad",
@@ -104,7 +103,7 @@
       "titulo": "De onde vêm as boas pistas?",
       "forma": "pista",
       "voce": "uma peça de um quebra-cabeça",
-      "narracao": "De onde vem uma boa pista? Uma forma é relaxar as regras. Se uma peça pudesse atravessar as outras, a soma das distâncias seria o número exato de movimentos, e isso vira uma boa pista para o jogo de verdade. Outra forma é guardar respostas de pedaços do problema. E outra é aprender com a experiência. Agora é com você: resolva este quebra-cabeça e veja a pista cair a cada movimento.",
+      "narracao": "De onde vem uma boa pista? Uma forma é relaxar as regras. Se uma peça pudesse atravessar as outras, a soma das distâncias seria o número exato de movimentos, e isso vira uma boa pista para o jogo de verdade. Outra forma é guardar respostas de pedaços do problema. E outra é aprender com a experiência. Agora é com você: resolva este quebra-cabeça e veja a pista mudar a cada movimento.",
       "desafio": {
         "instrucao": "Use as setas para deslizar as peças até ordenar o quebra-cabeça.",
         "sucesso": "Isso! Você viu a soma das distâncias cair até zero. Segure → para continuar."
@@ -115,7 +114,7 @@
       "titulo": "A busca hoje",
       "forma": "pista",
       "voce": "uma rota em um mapa de verdade",
-      "narracao": "Essas ideias seguem vivas. Em um mapa de um continente inteiro, técnicas com muito preparo prévio calculam rotas em milissegundos ou menos. E a última ideia do capítulo cresceu: em 2019, o sistema DeepCubeA aprendeu sozinho uma heurística para resolver o cubo mágico. Busca e aprendizado funcionam juntos."
+      "narracao": "Essas ideias seguem vivas. Em um mapa de um continente inteiro, técnicas com muito preparo prévio calculam rotas em milissegundos ou menos. E a última ideia do capítulo cresceu: em 2019, pesquisadores treinaram uma rede neural para avaliar posições do cubo mágico e a combinaram com uma busca em árvore. Busca e aprendizado funcionam juntos."
     },
     {
       "id": "bucareste",
