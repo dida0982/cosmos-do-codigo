@@ -18,7 +18,7 @@
 | 12 | Código Limpo | O Ofício | Jardim bem cuidado ao lado de uma selva de código abandonada | 7, 8, 13 | ⬜ A fazer |
 | 13 | Engenharia de Software | O Ofício | Estaleiro orbital: equipes, requisitos, testes e entregas construindo naves | 8, 12 | ⬜ A fazer |
 | 14 | Inteligência Artificial | Fronteira | Planeta de neurônios luminosos que aprende e muda de forma | 2, 5, 6, 7 | 🟨 Superfície e 3 de 6 temas prontos (chatbot, rede neural, RAG) |
-| 15 | Livro de IA (Russell e Norvig) | Fronteira | Planeta cor de papel antigo, com pilhas de livros gigantes e uma trilha que liga 27 portais, um por capítulo | 1, 6, 14 | 🟨 Superfície pronta, 11 de 27 portais |
+| 15 | Livro de IA (Russell e Norvig) | Fronteira | Planeta cor de papel antigo, com pilhas de livros gigantes e uma trilha que liga 27 portais, um por capítulo | 1, 6, 14 | 🟨 Superfície pronta, 13 de 27 portais |
 
 Status: ⬜ A fazer · 🟨 Em produção · ✅ Concluído
 
@@ -60,5 +60,5 @@ Conexões reais entre os conceitos, usadas nos momentos "lembra?":
 - **05/11/2026:** o Guilherme aprovou de antemão todos os portais do livro até o fim, sempre com a opção recomendada. O Claude segue um portal por vez, sem esperar aprovação.
 - **06/11/2026:** portais 9 e 10 do livro prontos. O Guilherme pediu e ganhou o tema RAG no planeta IA (6º portal). Correções pedidas por ele: a tesoura do portal 5, o Enter no Sudoku do portal 6 e os controles da nave (Shift acelera; as setas fazem o mesmo que W, A, S e D). Ele também dispensou os pedidos de aprovação: é só fazer.
 - **06/11/2026, à tarde:** o jogo ganhou inglês (opções), o assistente por texto e voz (F1, local e gratuito), a tecla R para recomeçar o exercício e a explicação de cada resposta errada. Portal 11 pronto.
-- **Próximo passo:** portal 12, Representação de conhecimento (capítulo 12). Os portais 5 a 11 estão prontos para jogar.
+- **Próximo passo:** portal 14, Raciocínio probabilístico (capítulo 14, redes bayesianas). Os portais 5 a 13 estão prontos para jogar.
 - **Pendente:** levar o desafio e o quiz ao tema do chatbot.

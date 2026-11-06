@@ -112,7 +112,7 @@
       "id": "cap12",
       "titulo": "12. Representação de conhecimento",
       "subtitulo": "Parte III do livro",
-      "jornada": null,
+      "jornada": "livro-ia-12-conhecimento",
       "azimute": 165.85,
       "distancia": 1.526,
       "cor": "#b388ff"
@@ -121,7 +121,7 @@
       "id": "cap13",
       "titulo": "13. Quantificando a incerteza",
       "subtitulo": "Parte IV do livro",
-      "jornada": null,
+      "jornada": "livro-ia-13-incerteza",
       "azimute": 205.53,
       "distancia": 1.594,
       "cor": "#45e08a"

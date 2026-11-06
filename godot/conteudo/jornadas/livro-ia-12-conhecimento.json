@@ -1,0 +1,178 @@
+{
+  "id": "livro-ia-12-conhecimento",
+  "planeta": 15,
+  "titulo": "Capítulo 12: e como o agente organiza o que sabe?",
+  "estacoes": [
+    {
+      "id": "pergunta",
+      "titulo": "Onde guardar o que se sabe",
+      "forma": "fato",
+      "voce": "um fato em busca do seu lugar",
+      "narracao": "O portal passado terminou com uma pergunta: como o agente organiza tudo o que sabe sobre o mundo? Até aqui, as bases de conhecimento eram pequenas: uma caverna, um circuito, um pneu. O mundo real tem tomates, manteiga, voos, presidentes, pensamentos e lojas na internet. Você agora é um fato solto, procurando o seu lugar. Organizar o conhecimento é tão importante quanto raciocinar com ele."
+    },
+    {
+      "id": "ontologia",
+      "titulo": "Uma ontologia superior",
+      "forma": "fato",
+      "voce": "um fato no alto da árvore",
+      "narracao": "Uma ontologia é um vocabulário organizado: quais tipos de coisas existem e como se relacionam. A ontologia superior fica no topo, com as ideias mais gerais. O livro propõe uma: qualquer coisa se divide em objetos abstratos, como números e conjuntos, e eventos generalizados. Curiosamente, os objetos físicos ficam embaixo de eventos: um objeto é um pedaço do espaço que dura um tempo. É parecido com a orientação a objetos: classes gerais em cima, específicas embaixo."
+    },
+    {
+      "id": "categorias",
+      "titulo": "Categorias e herança",
+      "forma": "fato",
+      "voce": "uma maçã que herda",
+      "narracao": "Quase todo raciocínio acontece no nível das categorias. Quem vai às compras quer uma bola de basquete, não uma bola específica. Lembra do para todo, do portal 8? Ele diz o que vale para todos os membros de uma categoria. Se todo alimento é comestível, e maçã é uma fruta, que é um alimento, então toda maçã é comestível sem precisar dizer de novo. Isso é herança. A maior taxonomia do mundo, a dos seres vivos, organiza milhões de espécies numa única árvore."
+    },
+    {
+      "id": "classificar",
+      "titulo": "O lugar de cada coisa",
+      "forma": "fato",
+      "voce": "um fato descendo a árvore",
+      "narracao": "Agora é com você. Quatro coisas precisam de lugar na ontologia: um tamanduá, um pedaço de manteiga, o voo de um passageiro e o número sete. Desça a árvore um nível por vez, escolhendo o galho certo. A cada nível, a coisa herda as propriedades daquele galho. Se escolher um galho errado, você vai ver por que ele não serve. A árvore é uma versão simplificada da do livro.",
+      "desafio": {
+        "instrucao": "Use ← e → para escolher o galho e Enter para descer. Backspace sobe um nível.",
+        "sucesso": "As quatro coisas no lugar. Cada uma herdou, de graça, tudo o que vale para os galhos acima dela. Segure → para continuar."
+      }
+    },
+    {
+      "id": "particao",
+      "titulo": "Sem sobrar e sem repetir",
+      "forma": "fato",
+      "voce": "um fato sobre categorias",
+      "narracao": "Dizer que duas categorias ficam embaixo de uma terceira não basta. Animais e vegetais são disjuntas: nada é as duas coisas. Americanos, canadenses e mexicanos cobrem todos os norte-americanos: é uma decomposição exaustiva. Mas não é uma partição, porque há pessoas com dupla cidadania. Uma partição é as duas coisas juntas: ninguém sobra e ninguém se repete. Sem dizer isso, o agente não conclui que quem não é de um grupo é do outro."
+    },
+    {
+      "id": "partes",
+      "titulo": "Partes de partes",
+      "forma": "fato",
+      "voce": "uma parte de uma parte",
+      "narracao": "Lembra de Bucareste, o destino da busca no portal 3? Bucareste é parte da Romênia, que é parte da Europa Oriental, que é parte da Europa, que é parte da Terra. A relação parte de é transitiva: então Bucareste é parte da Terra, sem ninguém dizer. Parte de não é o mesmo que membro de. Três maçãs num pacote formam um grupo, que pesa 900 gramas. O conjunto dessas maçãs não pesa nada: é uma ideia matemática."
+    },
+    {
+      "id": "material",
+      "titulo": "A manteiga e o tamanduá",
+      "forma": "faca",
+      "voce": "uma faca de cozinha",
+      "narracao": "Corte um tamanduá ao meio e você não tem dois tamanduás. Corte um pedaço de manteiga ao meio e cada metade ainda é manteiga. O tamanduá é uma coisa, que se conta. A manteiga é um material, que se mede. A língua já sabe disso: dizemos um tamanduá, mas não uma manteiga. Algumas propriedades sobrevivem ao corte, como o sabor, a cor e o ponto de derretimento. São as intrínsecas. Outras não sobrevivem, como o peso e a forma.",
+      "previsao": {
+        "pergunta": "Se você cortar um pacote de manteiga de 250 gramas ao meio, o que você tem?",
+        "opcoes": ["Dois pacotes de manteiga", "Manteiga, mas não dois pacotes"],
+        "comentario": "Manteiga, mas não dois pacotes. Manteiga é um material: as metades continuam sendo manteiga. Mas pacote de 250 gramas inclui o peso na definição, e o peso não sobrevive ao corte."
+      }
+    },
+    {
+      "id": "eventos",
+      "titulo": "Coisas que acontecem",
+      "forma": "relogio",
+      "voce": "um evento com começo e fim",
+      "narracao": "No portal 10, as ações eram instantâneas e uma de cada vez. Mas encher uma banheira leva tempo, e dá para escovar os dentes enquanto isso. O cálculo de eventos trata disso. Um fluente é algo que pode ser verdade num momento e não em outro, como a banheira estar cheia. Um evento acontece num intervalo de tempo e pode começar ou terminar fluentes. Um voo que você interrompe no meio deixa de ser o mesmo voo. Já voar é um processo: qualquer pedaço dele ainda é voar."
+    },
+    {
+      "id": "intervalos",
+      "titulo": "Antes, durante, encontram",
+      "forma": "relogio",
+      "voce": "um intervalo de tempo",
+      "narracao": "Em 1983, James Allen propôs um jeito de comparar intervalos de tempo usando só começos e fins. Dois intervalos se encontram quando o fim de um é o começo do outro. Um acontece durante o outro quando cabe inteiro dentro dele. Um se sobrepõe ao outro quando começa antes e termina no meio do outro. Agora é com você: mova e estique o intervalo B até cada relação ficar verdadeira.",
+      "desafio": {
+        "instrucao": "← e →: mover o intervalo B. ↑ e ↓: esticar ou encolher. Enter: conferir.",
+        "sucesso": "As três relações conferidas, só comparando começos e fins. Segure → para continuar."
+      }
+    },
+    {
+      "id": "presidente",
+      "titulo": "Um objeto feito de pessoas",
+      "forma": "relogio",
+      "voce": "um pedaço do tempo de um país",
+      "narracao": "Quem é o presidente dos Estados Unidos? Depende de quando. Um termo da lógica aponta para um único objeto. Então, para o livro, presidente dos Estados Unidos é um objeto que muda com o tempo: George Washington de 1789 a 1797, John Adams de 1797 a 1801, e assim por diante. Os próprios Estados Unidos podem ser vistos como um evento, que começou com 13 estados e hoje tem 50."
+    },
+    {
+      "id": "crencas",
+      "titulo": "O que Lois sabe",
+      "forma": "balao",
+      "voce": "uma crença na cabeça de alguém",
+      "narracao": "Agentes também precisam pensar sobre o que outros sabem. O exemplo do livro é de ficção: Lois Lane sabe que o Super-Homem voa. Mas o Super-Homem é o Clark Kent. Na lógica comum, nomes iguais se trocam livremente. Com o saber, não dá. A lógica modal resolve isso com mundos possíveis: Lois sabe algo quando isso vale em todos os mundos que ela considera possíveis. E, para ela, há mundos em que Clark é só um repórter.",
+      "previsao": {
+        "pergunta": "Lois sabe que o Super-Homem voa. Ele é o Clark Kent, mas ela não sabe disso. Ela sabe que o Clark voa?",
+        "opcoes": ["Sim: são a mesma pessoa", "Não: ela não sabe que são a mesma pessoa"],
+        "comentario": "Não. Nos mundos que Lois considera possíveis, o Clark pode ser outra pessoa, que não voa. Saber depende do nome usado, e não só da pessoa. Isso se chama opacidade referencial."
+      }
+    },
+    {
+      "id": "redes",
+      "titulo": "Bolhas e setas",
+      "forma": "fato",
+      "voce": "uma bolha numa rede",
+      "narracao": "Por volta do ano 300, o filósofo Porfírio já desenhava categorias em forma de árvore. Em 1909, Charles Peirce propôs grafos de nós e arcos. Na IA, as redes semânticas ligam bolhas com setas: Maria é uma pessoa, pessoas têm duas pernas. Para saber quantas pernas Maria tem, basta subir pelas setas até achar a resposta. Mas João só tem uma perna. A rede diz isso nele mesmo, e o valor mais específico vence o geral. Duas pernas é só um valor padrão, que pode ser contrariado."
+    },
+    {
+      "id": "default",
+      "titulo": "Conclusões que podem cair",
+      "forma": "balao",
+      "voce": "uma conclusão provisória",
+      "narracao": "Pássaros voam. Tweety é um pássaro, então Tweety voa. Mas, se você souber que Tweety é um pinguim, a conclusão cai. Na lógica dos portais 7 a 9, um fato novo nunca derrubava uma conclusão. Aqui derruba, e por isso esse raciocínio se chama não monotônico. Um sistema de manutenção da verdade guarda o motivo de cada conclusão, para saber o que retirar quando algo muda. Agora é com você: ligue e desligue fatos e veja as conclusões nascerem e caírem.",
+      "desafio": {
+        "instrucao": "Teclas 1 a 4: ligar e desligar fatos. Siga os passos do painel.",
+        "sucesso": "Você viu uma conclusão nascer de um padrão, cair com um fato novo, e um caso em que dois padrões empatam e nada se conclui. Segure → para continuar."
+      }
+    },
+    {
+      "id": "compras",
+      "titulo": "Um agente de compras",
+      "forma": "carrinho",
+      "voce": "um agente de compras",
+      "narracao": "O livro junta tudo num agente que procura ofertas na internet. Ele precisa de uma árvore de categorias de produtos, para saber que um notebook é um computador. Precisa de nomes: notebook e laptop são a mesma coisa, e CD pode ser um disco ou um investimento. E o preço é da oferta, não do produto, porque o mesmo notebook custa diferente em cada loja. Por fim, ele compara as ofertas.",
+      "previsao": {
+        "pergunta": "A custa 299 com processador de 1,4 gigahertz. B custa 500, com mais memória e disco. C custa 399, com processador de 1,2 gigahertz, e no resto é igual a A. Qual o agente pode descartar sem perguntar nada?",
+        "opcoes": ["A", "B", "C"],
+        "comentario": "C. A é mais barata e mais rápida que C, e igual no resto: A domina C. Entre A e B, nenhuma domina a outra, então o agente mostra as duas e deixa o comprador decidir."
+      }
+    },
+    {
+      "id": "hoje",
+      "titulo": "O que mudou desde o livro",
+      "forma": "fato",
+      "voce": "um fato num grafo gigante",
+      "narracao": "O livro cita o Cyc, um projeto de 1984 para escrever à mão o senso comum. Douglas Lenat, que o criou, morreu em 2023, e a empresa dele continua o projeto. Hoje, as maiores bases de conhecimento são grafos. Em 2025, o Wikidata, base livre ligada à Wikipédia, passava de 115 milhões de itens. Em 2020, o Google dizia que o seu grafo tinha 500 bilhões de fatos sobre 5 bilhões de entidades. E, em 2024, a Microsoft publicou o GraphRAG, aberto, em que um modelo de linguagem monta um grafo a partir de textos para o RAG buscar."
+    },
+    {
+      "id": "fim",
+      "titulo": "Cada fato no seu lugar",
+      "forma": "fato",
+      "voce": "um fato com endereço",
+      "narracao": "Você aprendeu a organizar o conhecimento: categorias e herança, partes e materiais, eventos no tempo, crenças sobre crenças, e conclusões padrão que podem cair. Mas repare: pássaros voam, quase sempre. Tomates são vermelhos, quase sempre. O mundo real está cheio de quase. Fica a pergunta para o próximo portal: e se o agente não tiver certeza de nada, e precisar raciocinar com chances?"
+    }
+  ],
+  "quiz": {
+    "pergunta": "Por que o raciocínio com valores padrão é chamado de não monotônico?",
+    "opcoes": [
+      "Porque ele nunca chega a nenhuma conclusão",
+      "Porque um fato novo pode derrubar uma conclusão antiga",
+      "Porque cada fato só pode ser usado uma vez"
+    ],
+    "correta": 1,
+    "acerto": "Isso! Na lógica clássica, as conclusões só crescem. Com valores padrão, saber que Tweety é um pinguim derruba a conclusão de que ele voa.",
+    "erro": "Ainda não. Lembre-se de Tweety: o que aconteceu com a conclusão quando chegou um fato novo? Tente outra opção.",
+    "por_que": [
+      "Ele chega a conclusões, sim, como Tweety voa. A diferença é que elas podem cair depois.",
+      "",
+      "Um fato pode ser usado quantas vezes for preciso. O que muda é que um fato novo pode retirar uma conclusão."
+    ]
+  },
+  "revisao": {
+    "pergunta": "Lembra do refinamento hierárquico do portal 11? O que ele tem em comum com uma taxonomia?",
+    "opcoes": [
+      "Os dois só funcionam com números",
+      "Os dois precisam de um relógio",
+      "Os dois organizam do geral para o específico, em níveis"
+    ],
+    "correta": 2,
+    "acerto": "Isso! Ir ao aeroporto se refinava em ações menores, e qualquer coisa se divide em categorias menores. Nos dois, pensar no nível certo poupa trabalho. Segure → para voltar à superfície.",
+    "erro": "Ainda não. Pense na árvore das quatro coisas e na ida ao aeroporto. Tente outra opção.",
+    "por_que": [
+      "Nenhum dos dois depende de números: a ida ao aeroporto e a árvore de categorias são feitas de nomes e relações.",
+      "O relógio era do escalonamento, outra parte do portal 11. A taxonomia não tem tempo nenhum.",
+      ""
+    ]
+  }
+}

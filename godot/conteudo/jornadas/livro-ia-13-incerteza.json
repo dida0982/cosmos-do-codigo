@@ -1,0 +1,180 @@
+{
+  "id": "livro-ia-13-incerteza",
+  "planeta": 15,
+  "titulo": "Capítulo 13: e quando o agente não tem certeza?",
+  "estacoes": [
+    {
+      "id": "pergunta",
+      "titulo": "Quase sempre",
+      "forma": "dado",
+      "voce": "um dado ainda rolando",
+      "narracao": "O portal passado terminou assim: pássaros voam, quase sempre. Tomates são vermelhos, quase sempre. E se o agente não tiver certeza de nada, e precisar raciocinar com chances? Você agora é um dado ainda rolando. Até aqui, uma frase era verdadeira ou falsa. A partir de agora, cada frase ganha um número entre zero e um: o quanto o agente acredita nela."
+    },
+    {
+      "id": "qualificacao",
+      "titulo": "Sair 90 minutos antes",
+      "forma": "dado",
+      "voce": "um plano sem garantia",
+      "narracao": "Um táxi automático precisa levar alguém ao aeroporto. O plano é sair 90 minutos antes do voo. Dá certo? Só se o carro não quebrar, não faltar combustível, não houver acidente na ponte, o voo não sair mais cedo, nenhum meteorito cair no carro, e assim por diante. A lista não acaba. Esse é o problema da qualificação. A lógica nunca conclui que o plano funciona. Mas ainda assim o táxi precisa sair."
+    },
+    {
+      "id": "dente",
+      "titulo": "Dor de dente",
+      "forma": "dado",
+      "voce": "uma regra que falha",
+      "narracao": "O exemplo do livro é o dentista. A regra dor de dente implica cárie está errada: às vezes é gengivite, às vezes um abscesso. Ao contrário, cárie implica dor de dente também falha: nem toda cárie dói. A lógica tropeça por três motivos. Preguiça: listar todas as exceções dá trabalho demais. Ignorância teórica: a medicina não tem uma teoria completa. Ignorância prática: nem todo exame foi feito. A probabilidade resume tudo isso num número."
+    },
+    {
+      "id": "crenca",
+      "titulo": "Um grau de crença",
+      "forma": "dado",
+      "voce": "um grau de crença",
+      "narracao": "Repare numa coisa estranha. O paciente tem cárie ou não tem: no mundo, não há dúvida. A dúvida está no que o agente sabe. Com dor de dente, a chance de cárie pode ser 0,8. Sabendo também que ele tem problema na gengiva, cai para 0,4. Depois de um bom exame sem cárie, fica perto de zero. Essas frases não se contradizem: cada uma fala de um estado de conhecimento diferente."
+    },
+    {
+      "id": "decisao",
+      "titulo": "Decidir com chances",
+      "forma": "dado",
+      "voce": "uma escolha pesada",
+      "narracao": "Digamos que sair 90 minutos antes dá 97 por cento de chance de pegar o voo. É a escolha certa? Depende. Sair 180 minutos antes aumenta a chance, mas faz esperar mais. Sair 24 horas antes quase garante o voo, com uma espera insuportável. Para escolher, o agente junta as chances com o quanto gosta de cada resultado, a utilidade. Teoria da decisão é probabilidade mais utilidade. O agente racional escolhe a ação de maior utilidade esperada."
+    },
+    {
+      "id": "mundos",
+      "titulo": "Mundos com peso",
+      "forma": "dado",
+      "voce": "um dado com seis mundos",
+      "narracao": "Lembra dos mundos possíveis do portal 7? A lógica riscava os mundos que contradiziam as pistas. A probabilidade dá um peso a cada mundo, e os pesos somam um. Dois dados honestos têm 36 mundos, cada um com peso de um trinta e seis avos. A chance de a soma dar onze é a soma dos mundos em que isso acontece: cinco e seis, e seis e cinco. Dois trinta e seis avos, ou um dezoito avos."
+    },
+    {
+      "id": "condicional",
+      "titulo": "Dado que",
+      "forma": "dado",
+      "voce": "um dado que já parou",
+      "narracao": "Às vezes já se sabe alguma coisa. O primeiro dado parou no cinco. Qual a chance de sair um par? Agora só sobram os seis mundos que começam com cinco, e só um deles é par: um sexto. Isso é a probabilidade condicional, escrita com uma barra que se lê dado que. No dentista, a chance de cárie num paciente qualquer é 0,2. Dado que ele tem dor de dente, sobe para 0,6. Os números deste exemplo são do livro."
+    },
+    {
+      "id": "axiomas",
+      "titulo": "As regras do jogo",
+      "forma": "dado",
+      "voce": "uma probabilidade comportada",
+      "narracao": "Em 1933, Andrei Kolmogorov mostrou que poucas regras bastam. Toda probabilidade fica entre zero e um. A probabilidade de não acontecer é um menos a de acontecer. E a chance de a ou b é a de a, mais a de b, menos a dos dois juntos, que foi contada duas vezes. Parece só matemática. Mas, em 1931, Bruno de Finetti mostrou que quem desobedece a essas regras perde dinheiro para quem sabe apostar."
+    },
+    {
+      "id": "apostas",
+      "titulo": "A aposta que não perde",
+      "forma": "moeda",
+      "voce": "uma ficha de aposta",
+      "narracao": "Agora é com você. Um agente acredita que a tem chance 0,4, b tem chance 0,3, e a ou b tem chance 0,8. Mas a ou b não pode passar de 0,4 mais 0,3: essas crenças desobedecem às regras. Você vai apostar contra ele, no preço que ele mesmo acha justo. Para cada frase, escolha apostar que ela acontece ou que não acontece. Encontre a combinação que ganha dinheiro em todos os quatro mundos possíveis.",
+      "desafio": {
+        "instrucao": "Teclas 1, 2 e 3: trocar o lado de cada aposta. Enter: fechar as apostas.",
+        "sucesso": "Você ganha em todos os mundos, aconteça o que acontecer. Crenças que desobedecem às regras da probabilidade sempre podem ser exploradas assim. Segure → para continuar."
+      }
+    },
+    {
+      "id": "tabela",
+      "titulo": "Somar mundos",
+      "forma": "dado",
+      "voce": "uma caixa da tabela",
+      "narracao": "Com três perguntas de sim ou não, cárie, dor de dente e o boticão do dentista prendendo no dente, há oito mundos. Uma tabela com a chance de cada um responde a qualquer pergunta: basta somar os mundos certos. Agora é com você. Marque as caixas que respondem a cada pergunta. Na segunda pergunta, a pista vem antes: só valem os mundos com dor de dente, e a soma é dividida pelo total que sobrou.",
+      "desafio": {
+        "instrucao": "← e →: escolher a caixa. Enter: marcar ou desmarcar. ↑: conferir a soma.",
+        "sucesso": "Duas perguntas respondidas só somando mundos. Funciona, mas com cem perguntas de sim ou não a tabela teria um 1 seguido de 30 zeros de caixas. Segure → para continuar."
+      }
+    },
+    {
+      "id": "independencia",
+      "titulo": "O tempo não liga para dentes",
+      "forma": "dado",
+      "voce": "um mundo dividido em dois",
+      "narracao": "Junte o tempo à tabela do dentista: ensolarado, chuvoso, nublado ou nevando. A tabela vai de oito para trinta e duas caixas. Mas o tempo não muda os dentes de ninguém, e os dentes não mudam o tempo. Quando duas coisas são independentes, basta guardar uma tabela de oito e outra de quatro, e multiplicar. Com cem moedas jogadas, em vez de uma tabela gigante, bastam cem números."
+    },
+    {
+      "id": "bayes",
+      "titulo": "A regra de Bayes",
+      "forma": "dado",
+      "voce": "uma causa escondida",
+      "narracao": "O reverendo Thomas Bayes deixou uma regra, publicada em 1763, depois que ele morreu. Ela inverte a pergunta: de quanto o efeito aparece quando há a causa, para quanto a causa existe quando se vê o efeito. Um médico sabe que a meningite causa rigidez no pescoço em 70 por cento dos casos. Ele sabe também que uma pessoa em cinquenta mil tem meningite, e que uma em cem tem rigidez no pescoço.",
+      "previsao": {
+        "pergunta": "Um paciente chega com rigidez no pescoço. Qual a chance de ser meningite?",
+        "opcoes": ["Uns 70 por cento", "Menos de 1 por cento"],
+        "comentario": "Menos de 1 por cento: a regra de Bayes dá cerca de 1 em 714. A meningite é rara demais, e rigidez no pescoço é comum. A tradução do livro diz 1 em 5.000, mas esse número vem de outra edição, com outros dados."
+      }
+    },
+    {
+      "id": "exame",
+      "titulo": "O exame positivo",
+      "forma": "dado",
+      "voce": "uma pessoa da multidão",
+      "narracao": "Agora é com você, com um exemplo inventado. Um exame acerta 90 por cento dos doentes, mas dá positivo, por engano, em 9 por cento das pessoas saudáveis. A multidão mostra quem está doente e quem testou positivo. Mude quantas pessoas têm a doença e veja quantos dos positivos estão mesmo doentes. Encontre a menor parcela de doentes em que mais da metade dos positivos está doente de verdade.",
+      "desafio": {
+        "instrucao": "← e →: mudar quantas pessoas têm a doença. Enter: conferir.",
+        "sucesso": "Com 10 por cento de doentes, o positivo já significa mais doença que engano. Com doenças raras, a maioria dos positivos é falso alarme. Segure → para continuar."
+      }
+    },
+    {
+      "id": "ingenuo",
+      "titulo": "Bayes ingênuo",
+      "forma": "dado",
+      "voce": "um sintoma que não fala com os outros",
+      "narracao": "A dor de dente e o boticão prendendo no dente andam juntos, porque os dois vêm da cárie. Mas, sabendo se há cárie, um não diz nada sobre o outro. Isso é independência condicional. Com ela, cada sintoma precisa só de uma tabelinha ligada à causa. Com cem sintomas, são cem tabelinhas, e não uma tabela com um 1 seguido de 30 zeros de caixas. Supor isso mesmo quando não é bem verdade se chama Bayes ingênuo, e funciona surpreendentemente bem."
+    },
+    {
+      "id": "wumpus",
+      "titulo": "De volta à caverna",
+      "forma": "dado",
+      "voce": "um agente com medo de poço",
+      "narracao": "Lembra da caverna do portal 7? O agente sentiu brisa nas duas salas vizinhas da entrada. A lógica não consegue provar que nenhuma das três salas seguintes é segura, e o agente travaria. A probabilidade pesa os mundos que combinam com as brisas, sabendo que cada sala tem um poço com chance de um quinto. Os números são do livro.",
+      "previsao": {
+        "pergunta": "Uma das três salas da fronteira fica entre as duas brisas. As outras duas ficam nas pontas. Qual é a mais perigosa?",
+        "opcoes": ["Uma das pontas", "A do meio", "As três têm o mesmo risco"],
+        "comentario": "A do meio: cerca de 86 por cento de chance de poço, contra 31 por cento em cada ponta. Um poço no meio explica as duas brisas de uma vez, e por isso aparece em mais mundos. A lógica dizia só não sei. A probabilidade diz para onde não ir."
+      }
+    },
+    {
+      "id": "hoje",
+      "titulo": "O que mudou desde o livro",
+      "forma": "dado",
+      "voce": "uma chance calculada agora",
+      "narracao": "Lembra do chatbot do planeta IA? A cada palavra, o modelo de linguagem calcula a chance de cada palavra seguinte e sorteia uma delas. É probabilidade o tempo todo. A ideia é antiga: em 1654, Pascal e Fermat trocaram cartas sobre jogos de azar, e a regra de Bayes é de 1763. O livro também tem um erro de tradução: diz que os métodos com probabilidade foram os preferidos da IA dos anos 1970 até a metade dos 80. O original diz o contrário: foi quando eles saíram de moda."
+    },
+    {
+      "id": "fim",
+      "titulo": "Um mundo de chances",
+      "forma": "dado",
+      "voce": "um dado que parou",
+      "narracao": "Você aprendeu a medir a dúvida: mundos com peso, probabilidade condicional, as regras de Kolmogorov, a regra de Bayes e a independência. Mas a tabela completa cresce rápido demais, e a independência total é rara. Fica a pergunta para o próximo portal: e se, em vez de uma tabela gigante, o agente desenhar quem causa o quê?"
+    }
+  ],
+  "quiz": {
+    "pergunta": "Uma doença atinge 1 pessoa em 1.000. Por que um positivo num exame bom pode ainda ser, quase sempre, um engano?",
+    "opcoes": [
+      "Porque exames nunca acertam",
+      "Porque os poucos erros nas muitas pessoas saudáveis somam mais positivos que os doentes",
+      "Porque a regra de Bayes só vale para dados"
+    ],
+    "correta": 1,
+    "acerto": "Isso! Com uma doença rara, há tantas pessoas saudáveis que até uma pequena taxa de engano nelas gera mais positivos que todos os doentes juntos.",
+    "erro": "Ainda não. Lembre-se da multidão: com poucos doentes, de onde vinha a maioria dos positivos? Tente outra opção.",
+    "por_que": [
+      "O exame do desafio acertava 90 por cento dos doentes. O problema não é o exame ser ruim: é a doença ser rara.",
+      "",
+      "A regra de Bayes vale para qualquer causa e efeito: meningite, cárie, exames e poços na caverna."
+    ]
+  },
+  "revisao": {
+    "pergunta": "Lembra de Tweety, no portal 12? O que a probabilidade faz de diferente de um valor padrão como pássaros voam?",
+    "opcoes": [
+      "Dá um grau de crença, que muda aos poucos com cada pista",
+      "Diz que todo pássaro voa, sem exceção",
+      "Proíbe que uma conclusão caia"
+    ],
+    "correta": 0,
+    "acerto": "Isso! O valor padrão liga ou desliga uma conclusão. A probabilidade dá um número, que sobe e desce conforme as pistas chegam. Segure → para voltar à superfície.",
+    "erro": "Ainda não. Pense na cárie: 0,8, depois 0,4, depois quase zero. Tente outra opção.",
+    "por_que": [
+      "",
+      "Isso nem o valor padrão dizia: ele aceitava exceções, como o pinguim. E a probabilidade nunca diz sem exceção sem ter certeza.",
+      "As conclusões continuam podendo mudar. A diferença é que, com probabilidade, elas mudam aos poucos, e não de uma vez."
+    ]
+  }
+}

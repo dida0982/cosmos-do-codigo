@@ -69,7 +69,7 @@ Quando uma jornada acontece em um só espaço, cada estação mostra apenas os s
 
 ## Música
 
-A música é original, composta em `ferramentas/musica/gerar_musica.py` e salva em `godot/conteudo/musica/`. O estilo pode lembrar jogos antigos, mas **nenhuma melodia de jogo existente pode ser copiada**. Hoje ela toca só no espaço, e a tecla `M` liga e desliga o som.
+A música é original, composta em `ferramentas/musica/gerar_musica.py` e salva em `godot/conteudo/musica/`. O estilo pode lembrar jogos antigos, mas **nenhuma melodia de jogo existente pode ser copiada**. Todas as músicas são calmas, lentas e relaxantes, a pedido do Guilherme. No espaço e na abertura, quatro faixas se revezam (`espaco`, `espaco2`, `espaco3` e `espaco4`). Na superfície dos planetas, duas faixas mais baixas (`superficie1` e `superficie2`). Cada faixa toca duas vezes e passa a vez à próxima, e cada lista volta de onde parou. **Dentro dos portais não há música**, para não competir com a narração. A tecla `M` liga e desliga o som.
 
 ## Etapas de um tema
 

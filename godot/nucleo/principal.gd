@@ -22,6 +22,8 @@ const MUNDOS := {
 	"livro-ia-09-inferencia": preload("res://planetas/livro/mundo_inferencia.gd"),
 	"livro-ia-10-planejamento": preload("res://planetas/livro/mundo_planejamento.gd"),
 	"livro-ia-11-mundo-real": preload("res://planetas/livro/mundo_mundo_real.gd"),
+	"livro-ia-12-conhecimento": preload("res://planetas/livro/mundo_conhecimento.gd"),
+	"livro-ia-13-incerteza": preload("res://planetas/livro/mundo_incerteza.gd"),
 }
 const VOLUME_MUSICA_DB := -3.0
 
@@ -46,6 +48,17 @@ var hud := Hud.new()
 var narrador := AudioStreamPlayer.new()
 var musica := AudioStreamPlayer.new()
 var musica_tocando := false
+## As músicas se revezam: cada faixa toca duas vezes e passa a vez à próxima. Dentro dos portais, nada toca.
+const MUSICAS := {
+	"espaco": ["res://conteudo/musica/espaco.ogg", "res://conteudo/musica/espaco2.ogg", "res://conteudo/musica/espaco3.ogg", "res://conteudo/musica/espaco4.ogg"],
+	"superficie": ["res://conteudo/musica/superficie1.ogg", "res://conteudo/musica/superficie2.ogg"],
+}
+const SUPERFICIE_MAIS_BAIXA_DB := -4.0
+var lista_musica := ""
+var faixa_indice := 0
+var faixa_repeticoes := 0
+## Onde cada lista parou, para voltar do mesmo ponto: {lista: {indice, pos}}.
+var memoria_musica := {}
 var tween_musica: Tween
 var efeitos := AudioStreamPlayer.new()
 var quiz_tentados: Array = []
@@ -88,12 +101,11 @@ func _ready() -> void:
 	menu.idioma_pedido.connect(mudar_idioma)
 	hud.opcao_escolhida.connect(_ao_escolher_opcao)
 	add_child(narrador)
+	narrador.finished.connect(_proxima_fala)
 	add_child(musica)
 	add_child(efeitos)
-	var trilha: AudioStream = load("res://conteudo/musica/espaco.ogg")
-	trilha.loop = true
-	musica.stream = trilha
 	musica.volume_db = -60.0
+	musica.finished.connect(_ao_terminar_faixa)
 	carregar_opcoes()
 	_carregar_jornadas()
 
@@ -252,7 +264,8 @@ func _ao_mudar_opcoes(_ligada: bool, _volume: float) -> void:
 
 
 func _volume_musica_db() -> float:
-	return VOLUME_MUSICA_DB + linear_to_db(maxf(menu.volume, 0.001))
+	var extra := SUPERFICIE_MAIS_BAIXA_DB if lista_musica == "superficie" else 0.0
+	return VOLUME_MUSICA_DB + extra + linear_to_db(maxf(menu.volume, 0.001))
 
 
 func salvar_progresso() -> void:
@@ -332,17 +345,25 @@ func _ao_mudar_estacao(indice: int) -> void:
 	falar(def, indice)
 	pergunta_adiada = Callable()
 	if jornada.quiz_pendente and indice == def["estacoes"].size() - 1:
-		pergunta_adiada = func(): hud.mostrar_quiz(def[quiz_etapa], "", Color.WHITE, quiz_tentados)
+		pergunta_adiada = func():
+			hud.mostrar_quiz(def[quiz_etapa], "", Color.WHITE, quiz_tentados)
+			falar_falas(["%s__pergunta" % quiz_etapa])
 	elif jornada.previsao_pendente():
 		var previsao: Dictionary = def["estacoes"][indice]["previsao"]
-		pergunta_adiada = func(): hud.mostrar_previsao(previsao)
+		var id_estacao: String = def["estacoes"][indice]["id"]
+		pergunta_adiada = func():
+			hud.mostrar_previsao(previsao)
+			falar_falas([id_estacao + "__pergunta"])
 
 
 func _ao_resolver_desafio(texto: String) -> void:
 	tocar_efeito("acerto")
 	if jornada.definicao["estacoes"][jornada.indice].has("previsao") and not jornada.previsoes_feitas.has(jornada.indice):
 		var previsao: Dictionary = jornada.definicao["estacoes"][jornada.indice]["previsao"]
-		pergunta_adiada = func(): hud.mostrar_previsao(previsao)
+		var id_estacao: String = jornada.definicao["estacoes"][jornada.indice]["id"]
+		pergunta_adiada = func():
+			hud.mostrar_previsao(previsao)
+			falar_falas([id_estacao + "__pergunta"])
 		return
 	hud.mostrar_dica(texto, Color("#9ff5c4"))
 
@@ -365,9 +386,11 @@ func _responder_quiz(opcao: int) -> void:
 			quiz_etapa = "revisao"
 			quiz_tentados = []
 			hud.mostrar_quiz(jornada.definicao["revisao"], quiz["acerto"], Color("#9ff5c4"), quiz_tentados)
+			falar_falas(["quiz__acerto", "revisao__pergunta"])
 			return
 		jornada.quiz_pendente = false
 		hud.mostrar_retorno(quiz["acerto"])
+		falar_falas(["%s__acerto" % quiz_etapa])
 	else:
 		if not quiz_tentados.has(opcao):
 			quiz_tentados.append(opcao)
@@ -386,10 +409,36 @@ func explicar_erro(quiz: Dictionary, opcao: int) -> String:
 func falar(def: Dictionary, indice: int) -> void:
 	narrador.stop()
 	narrador.stream_paused = false
+	falas_na_fila.clear()
 	narracao_pendente = not som_ligado
 	if not som_ligado:
 		return
 	narrador.stream = load(Idioma.caminho_audio(def["id"], def["estacoes"][indice]["id"]))
+	narrador.play()
+
+
+## A voz lê as perguntas e, quando a pessoa acerta, a resposta (pedido do Guilherme, 06/11/2026).
+## Toca as falas em sequência, no lugar da narração. Falas sem gravação são puladas.
+var falas_na_fila: Array[String] = []
+
+
+func falar_falas(nomes: Array) -> void:
+	falas_na_fila.clear()
+	if not som_ligado or jornada == null:
+		return
+	for n in nomes:
+		var caminho := Idioma.caminho_audio(jornada.definicao["id"], n)
+		if ResourceLoader.exists(caminho):
+			falas_na_fila.append(caminho)
+	_proxima_fala()
+
+
+func _proxima_fala() -> void:
+	if falas_na_fila.is_empty():
+		return
+	narrador.stop()
+	narrador.stream_paused = false
+	narrador.stream = load(falas_na_fila.pop_front())
 	narrador.play()
 
 
@@ -408,8 +457,10 @@ func _responder_previsao(opcao: int) -> void:
 	var previsao: Dictionary = jornada.definicao["estacoes"][jornada.indice]["previsao"]
 	if opcao >= previsao["opcoes"].size():
 		return
+	var id_estacao: String = jornada.definicao["estacoes"][jornada.indice]["id"]
 	jornada.responder_previsao(opcao)
 	hud.mostrar_retorno(Idioma.t("%s Segure → para continuar.") % previsao["comentario"])
+	falar_falas([id_estacao + "__comentario"])
 
 
 func _ao_escolher_opcao(indice: int) -> void:
@@ -550,24 +601,67 @@ func _interagir() -> void:
 		hud.avisar(Idioma.t("%s: este tema ainda vai ser construído.") % Idioma.t(alvo["titulo"]))
 
 
+## Qual lista deve tocar agora: a do espaço (também na abertura), a da superfície, ou nenhuma (dentro dos temas).
+## Com o menu aberto, toca a lista do lugar, para ouvir o ajuste do volume.
+func _lista_desejada() -> String:
+	if not (som_ligado and menu.ligada and menu.volume > 0.0):
+		return ""
+	match estado:
+		"abertura", "cosmos":
+			return "espaco"
+		"superficie":
+			return "superficie"
+		"transicao":
+			return lista_musica
+	if menu.aberto:
+		return "superficie" if superficie != null else "espaco"
+	return ""
+
+
 func _atualizar_musica() -> void:
-	# A música toca só no espaço e com o menu aberto, para ouvir o ajuste. Some aos poucos ao pousar e volta de onde parou.
-	var deve := (estado == "cosmos" or menu.aberto) and som_ligado and menu.ligada and menu.volume > 0.0
-	if deve == musica_tocando:
+	var lista := _lista_desejada()
+	if lista == lista_musica:
 		return
-	musica_tocando = deve
+	var antiga := lista_musica
+	if antiga != "" and musica.stream != null:
+		memoria_musica[antiga] = {"indice": faixa_indice, "pos": musica.get_playback_position(), "rep": faixa_repeticoes}
+	lista_musica = lista
+	musica_tocando = lista != ""
 	if tween_musica != null:
 		tween_musica.kill()
 	tween_musica = create_tween()
-	if deve:
-		if musica.playing:
-			musica.stream_paused = false
-		else:
-			musica.play()
-		tween_musica.tween_property(musica, "volume_db", _volume_musica_db(), 1.6)
-	else:
+	if antiga != "" and musica.playing and not musica.stream_paused:
 		tween_musica.tween_property(musica, "volume_db", -60.0, 0.9)
+	if lista == "":
 		tween_musica.tween_callback(func(): musica.stream_paused = true)
+		return
+	tween_musica.tween_callback(_tocar_lista.bind(lista))
+	tween_musica.tween_property(musica, "volume_db", _volume_musica_db(), 1.6)
+
+
+## Toca a lista de onde ela parou da última vez.
+func _tocar_lista(lista: String) -> void:
+	var m: Dictionary = memoria_musica.get(lista, {"indice": 0, "pos": 0.0, "rep": 0})
+	faixa_indice = int(m["indice"]) % MUSICAS[lista].size()
+	faixa_repeticoes = int(m.get("rep", 0))
+	var trilha: AudioStream = load(MUSICAS[lista][faixa_indice])
+	if "loop" in trilha:
+		trilha.loop = false
+	if musica.stream != trilha:
+		musica.stream = trilha
+	musica.stream_paused = false
+	musica.play(float(m["pos"]))
+
+
+func _ao_terminar_faixa() -> void:
+	if lista_musica == "":
+		return
+	faixa_repeticoes += 1
+	if faixa_repeticoes >= 2:
+		faixa_repeticoes = 0
+		faixa_indice = (faixa_indice + 1) % MUSICAS[lista_musica].size()
+	memoria_musica[lista_musica] = {"indice": faixa_indice, "pos": 0.0, "rep": faixa_repeticoes}
+	_tocar_lista(lista_musica)
 
 
 func _process(delta: float) -> void:
@@ -649,10 +743,12 @@ func estado_do_jogo() -> Dictionary:
 		"n_temas": superficie.temas.size() if superficie != null else 0,
 		"dica": hud.texto_da_dica(),
 		"narrador_tocando": narrador.playing and not narrador.stream_paused,
+		"fala": narrador.stream.resource_path if narrador.stream != null else "",
 		"quiz_pendente": jornada.quiz_pendente if jornada != null else false,
 		"em_desafio": jornada.em_desafio() if jornada != null else false,
 		"tema": tema_atual.get("id", ""),
 		"musica": musica_tocando,
+		"faixa": musica.stream.resource_path if musica.stream != null and musica_tocando else "",
 		"menu_aberto": menu.aberto,
 		"musica_ligada": menu.ligada,
 		"musica_volume": menu.volume,

@@ -1,0 +1,188 @@
+{
+  "id": "livro-ia-12-conhecimento",
+  "planeta": 15,
+  "titulo": "Chapter 12: how does the agent organize what it knows?",
+  "estacoes": [
+    {
+      "id": "pergunta",
+      "titulo": "Where to keep what you know",
+      "forma": "fato",
+      "voce": "a fact looking for its place",
+      "narracao": "The last portal ended with a question: how does the agent organize everything it knows about the world? Until now, the knowledge bases were small: a cave, a circuit, a tire. The real world has tomatoes, butter, flights, presidents, thoughts and online stores. You are now a loose fact, looking for your place. Organizing knowledge matters as much as reasoning with it."
+    },
+    {
+      "id": "ontologia",
+      "titulo": "An upper ontology",
+      "forma": "fato",
+      "voce": "a fact at the top of the tree",
+      "narracao": "An ontology is an organized vocabulary: what kinds of things exist and how they relate. The upper ontology sits at the top, with the most general ideas. The book proposes one: anything splits into abstract objects, like numbers and sets, and generalized events. Curiously, physical objects sit under events: an object is a chunk of space that lasts for a while. It's a lot like object-oriented programming: general classes on top, specific ones below."
+    },
+    {
+      "id": "categorias",
+      "titulo": "Categories and inheritance",
+      "forma": "fato",
+      "voce": "an apple that inherits",
+      "narracao": "Almost all reasoning happens at the level of categories. A shopper wants a basketball, not one particular ball. Remember for all, from portal 8? It says what holds for every member of a category. If all food is edible, and an apple is a fruit, which is a food, then every apple is edible without saying it again. That's inheritance. The world's largest taxonomy, the one for living things, organizes millions of species in a single tree."
+    },
+    {
+      "id": "classificar",
+      "titulo": "A place for everything",
+      "forma": "fato",
+      "voce": "a fact going down the tree",
+      "narracao": "Now it's your turn. Four things need a place in the ontology: an aardvark, a piece of butter, a passenger's flight and the number seven. Go down the tree one level at a time, choosing the right branch. At each level, the thing inherits the properties of that branch. If you pick a wrong branch, you'll see why it doesn't fit. The tree is a simplified version of the book's.",
+      "desafio": {
+        "instrucao": "Use ← and → to choose the branch and Enter to go down. Backspace goes up a level.",
+        "sucesso": "All four things in place. Each one inherited, for free, everything that holds for the branches above it. Hold → to continue."
+      }
+    },
+    {
+      "id": "particao",
+      "titulo": "Nothing left over, nothing repeated",
+      "forma": "fato",
+      "voce": "a fact about categories",
+      "narracao": "Saying that two categories sit under a third isn't enough. Animals and vegetables are disjoint: nothing is both. Americans, Canadians and Mexicans cover all North Americans: that's an exhaustive decomposition. But it isn't a partition, because some people have dual citizenship. A partition is both together: nobody is left over and nobody repeats. Without saying so, the agent can't conclude that whoever isn't in one group is in the other."
+    },
+    {
+      "id": "partes",
+      "titulo": "Parts of parts",
+      "forma": "fato",
+      "voce": "a part of a part",
+      "narracao": "Remember Bucharest, the destination of the search in portal 3? Bucharest is part of Romania, which is part of Eastern Europe, which is part of Europe, which is part of the Earth. Part of is transitive: so Bucharest is part of the Earth, without anyone saying it. Part of isn't the same as member of. Three apples in a bag form a group, which weighs 900 grams. The set of those apples weighs nothing: it's a mathematical idea."
+    },
+    {
+      "id": "material",
+      "titulo": "The butter and the aardvark",
+      "forma": "faca",
+      "voce": "a kitchen knife",
+      "narracao": "Cut an aardvark in half and you don't have two aardvarks. Cut a piece of butter in half and each half is still butter. The aardvark is a thing, which you count. The butter is a stuff, which you measure. Language already knows this: we say an aardvark, but not a butter. Some properties survive the cut, like taste, color and melting point. Those are intrinsic. Others don't survive, like weight and shape.",
+      "previsao": {
+        "pergunta": "If you cut a 250-gram pack of butter in half, what do you have?",
+        "opcoes": [
+          "Two packs of butter",
+          "Butter, but not two packs"
+        ],
+        "comentario": "Butter, but not two packs. Butter is a stuff: the halves are still butter. But a 250-gram pack includes weight in its definition, and weight doesn't survive the cut."
+      }
+    },
+    {
+      "id": "eventos",
+      "titulo": "Things that happen",
+      "forma": "relogio",
+      "voce": "an event with a start and an end",
+      "narracao": "In portal 10, actions were instantaneous and one at a time. But filling a bathtub takes time, and you can brush your teeth meanwhile. The event calculus handles that. A fluent is something that can be true at one moment and not at another, like the tub being full. An event happens over an interval of time and can start or stop fluents. A flight you interrupt halfway is no longer the same flight. But flying is a process: any piece of it is still flying."
+    },
+    {
+      "id": "intervalos",
+      "titulo": "Before, during, meets",
+      "forma": "relogio",
+      "voce": "a time interval",
+      "narracao": "In 1983, James Allen proposed a way to compare time intervals using only starts and ends. Two intervals meet when the end of one is the start of the other. One happens during the other when it fits entirely inside it. One overlaps the other when it starts first and ends in the middle of the other. Now it's your turn: move and stretch interval B until each relation is true.",
+      "desafio": {
+        "instrucao": "← and →: move interval B. ↑ and ↓: stretch or shrink. Enter: check.",
+        "sucesso": "All three relations checked, just by comparing starts and ends. Hold → to continue."
+      }
+    },
+    {
+      "id": "presidente",
+      "titulo": "An object made of people",
+      "forma": "relogio",
+      "voce": "a slice of a country's time",
+      "narracao": "Who is the president of the United States? It depends on when. A logical term points to a single object. So, for the book, the president of the United States is an object that changes over time: George Washington from 1789 to 1797, John Adams from 1797 to 1801, and so on. The United States itself can be seen as an event, which started with 13 states and now has 50."
+    },
+    {
+      "id": "crencas",
+      "titulo": "What Lois knows",
+      "forma": "balao",
+      "voce": "a belief in someone's head",
+      "narracao": "Agents also need to think about what others know. The book's example is fiction: Lois Lane knows that Superman can fly. But Superman is Clark Kent. In ordinary logic, equal names swap freely. With knowing, they don't. Modal logic solves this with possible worlds: Lois knows something when it holds in every world she considers possible. And, for her, there are worlds where Clark is just a reporter.",
+      "previsao": {
+        "pergunta": "Lois knows Superman can fly. He is Clark Kent, but she doesn't know that. Does she know Clark can fly?",
+        "opcoes": [
+          "Yes: they're the same person",
+          "No: she doesn't know they're the same person"
+        ],
+        "comentario": "No. In the worlds Lois considers possible, Clark may be someone else, who can't fly. Knowing depends on the name used, not just on the person. That's called referential opacity."
+      }
+    },
+    {
+      "id": "redes",
+      "titulo": "Bubbles and arrows",
+      "forma": "fato",
+      "voce": "a bubble in a network",
+      "narracao": "Around the year 300, the philosopher Porphyry was already drawing categories as a tree. In 1909, Charles Peirce proposed graphs of nodes and arcs. In AI, semantic networks link bubbles with arrows: Mary is a person, persons have two legs. To find out how many legs Mary has, just climb the arrows until you find the answer. But John has only one leg. The network says so on John himself, and the more specific value beats the general one. Two legs is just a default value, which can be overridden."
+    },
+    {
+      "id": "default",
+      "titulo": "Conclusions that can fall",
+      "forma": "balao",
+      "voce": "a provisional conclusion",
+      "narracao": "Birds fly. Tweety is a bird, so Tweety flies. But if you learn that Tweety is a penguin, the conclusion falls. In the logic of portals 7 to 9, a new fact never knocked down a conclusion. Here it does, and that's why this reasoning is called nonmonotonic. A truth maintenance system keeps the reason for each conclusion, so it knows what to retract when something changes. Now it's your turn: turn facts on and off and watch conclusions appear and fall.",
+      "desafio": {
+        "instrucao": "Keys 1 to 4: turn facts on and off. Follow the steps on the panel.",
+        "sucesso": "You saw a conclusion come from a default, fall with a new fact, and a case where two defaults tie and nothing is concluded. Hold → to continue."
+      }
+    },
+    {
+      "id": "compras",
+      "titulo": "A shopping agent",
+      "forma": "carrinho",
+      "voce": "a shopping agent",
+      "narracao": "The book brings everything together in an agent that looks for offers on the internet. It needs a tree of product categories, to know that a notebook is a computer. It needs names: notebook and laptop are the same thing, and CD can be a disc or an investment. And the price belongs to the offer, not the product, because the same laptop costs different amounts in each store. Finally, it compares the offers.",
+      "previsao": {
+        "pergunta": "A costs 299 with a 1.4 gigahertz processor. B costs 500, with more memory and disk. C costs 399, with a 1.2 gigahertz processor, and is otherwise the same as A. Which one can the agent drop without asking anything?",
+        "opcoes": [
+          "A",
+          "B",
+          "C"
+        ],
+        "comentario": "C. A is cheaper and faster than C, and equal otherwise: A dominates C. Between A and B, neither dominates the other, so the agent shows both and lets the shopper decide."
+      }
+    },
+    {
+      "id": "hoje",
+      "titulo": "What has changed since the book",
+      "forma": "fato",
+      "voce": "a fact in a giant graph",
+      "narracao": "The book mentions Cyc, a project begun in 1984 to write common sense down by hand. Douglas Lenat, who created it, died in 2023, and his company carries the project on. Today, the biggest knowledge bases are graphs. In 2025, Wikidata, a free knowledge base linked to Wikipedia, had over 115 million items. In 2020, Google said its graph held 500 billion facts about 5 billion entities. And, in 2024, Microsoft released GraphRAG, open source, in which a language model builds a graph from texts for RAG to search."
+    },
+    {
+      "id": "fim",
+      "titulo": "Every fact in its place",
+      "forma": "fato",
+      "voce": "a fact with an address",
+      "narracao": "You learned to organize knowledge: categories and inheritance, parts and stuff, events in time, beliefs about beliefs, and default conclusions that can fall. But notice: birds fly, almost always. Tomatoes are red, almost always. The real world is full of almost. A question is left for the next portal: what if the agent isn't sure of anything, and has to reason with chances?"
+    }
+  ],
+  "quiz": {
+    "pergunta": "Why is reasoning with default values called nonmonotonic?",
+    "opcoes": [
+      "Because it never reaches any conclusion",
+      "Because a new fact can knock down an old conclusion",
+      "Because each fact can only be used once"
+    ],
+    "correta": 1,
+    "acerto": "That's it! In classical logic, conclusions only grow. With defaults, learning that Tweety is a penguin knocks down the conclusion that it flies.",
+    "erro": "Not yet. Remember Tweety: what happened to the conclusion when a new fact arrived? Try another option.",
+    "por_que": [
+      "It does reach conclusions, like Tweety flies. The difference is that they can fall later.",
+      "",
+      "A fact can be used as many times as needed. What changes is that a new fact can retract a conclusion."
+    ]
+  },
+  "revisao": {
+    "pergunta": "Remember hierarchical refinement from portal 11? What does it have in common with a taxonomy?",
+    "opcoes": [
+      "Both only work with numbers",
+      "Both need a clock",
+      "Both organize from general to specific, in levels"
+    ],
+    "correta": 2,
+    "acerto": "That's it! Going to the airport was refined into smaller actions, and anything splits into smaller categories. In both, thinking at the right level saves work. Hold → to go back to the surface.",
+    "erro": "Not yet. Think about the tree of four things and the trip to the airport. Try another option.",
+    "por_que": [
+      "Neither depends on numbers: the airport trip and the category tree are made of names and relations.",
+      "The clock belonged to scheduling, another part of portal 11. A taxonomy has no time at all.",
+      ""
+    ]
+  }
+}

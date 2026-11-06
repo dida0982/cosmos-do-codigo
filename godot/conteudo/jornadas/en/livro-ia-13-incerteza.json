@@ -1,0 +1,187 @@
+{
+  "id": "livro-ia-13-incerteza",
+  "planeta": 15,
+  "titulo": "Chapter 13: what if the agent isn't sure?",
+  "estacoes": [
+    {
+      "id": "pergunta",
+      "titulo": "Almost always",
+      "forma": "dado",
+      "voce": "a die still rolling",
+      "narracao": "The last portal ended like this: birds fly, almost always. Tomatoes are red, almost always. What if the agent isn't sure of anything, and has to reason with chances? You are now a die still rolling. Until now, a sentence was true or false. From now on, each sentence gets a number between zero and one: how much the agent believes it."
+    },
+    {
+      "id": "qualificacao",
+      "titulo": "Leaving 90 minutes early",
+      "forma": "dado",
+      "voce": "a plan with no guarantee",
+      "narracao": "An automated taxi has to take someone to the airport. The plan is to leave 90 minutes before the flight. Will it work? Only if the car doesn't break down, doesn't run out of fuel, there's no accident on the bridge, the flight doesn't leave early, no meteorite hits the car, and so on. The list never ends. That's the qualification problem. Logic never concludes that the plan works. But the taxi still has to leave."
+    },
+    {
+      "id": "dente",
+      "titulo": "Toothache",
+      "forma": "dado",
+      "voce": "a rule that fails",
+      "narracao": "The book's example is the dentist. The rule toothache implies cavity is wrong: sometimes it's gum disease, sometimes an abscess. The other way around, cavity implies toothache also fails: not every cavity hurts. Logic stumbles for three reasons. Laziness: listing every exception is too much work. Theoretical ignorance: medicine has no complete theory. Practical ignorance: not every test has been done. Probability sums all of that up in a number."
+    },
+    {
+      "id": "crenca",
+      "titulo": "A degree of belief",
+      "forma": "dado",
+      "voce": "a degree of belief",
+      "narracao": "Notice something strange. The patient either has a cavity or doesn't: in the world, there's no doubt. The doubt is in what the agent knows. With a toothache, the chance of a cavity might be 0.8. Knowing he also has gum trouble, it drops to 0.4. After a good exam with no cavity, it's close to zero. These statements don't contradict each other: each one is about a different state of knowledge."
+    },
+    {
+      "id": "decisao",
+      "titulo": "Deciding with chances",
+      "forma": "dado",
+      "voce": "a weighed choice",
+      "narracao": "Say leaving 90 minutes early gives a 97 percent chance of making the flight. Is it the right choice? It depends. Leaving 180 minutes early raises the chance, but means waiting longer. Leaving 24 hours early nearly guarantees the flight, with an unbearable wait. To choose, the agent combines the chances with how much it likes each outcome, the utility. Decision theory is probability plus utility. A rational agent picks the action with the highest expected utility."
+    },
+    {
+      "id": "mundos",
+      "titulo": "Worlds with weight",
+      "forma": "dado",
+      "voce": "a die with six worlds",
+      "narracao": "Remember the possible worlds from portal 7? Logic crossed out the worlds that contradicted the clues. Probability gives each world a weight, and the weights add up to one. Two fair dice have 36 worlds, each with a weight of one thirty-sixth. The chance that the sum is eleven is the sum of the worlds where that happens: five and six, and six and five. Two thirty-sixths, or one eighteenth."
+    },
+    {
+      "id": "condicional",
+      "titulo": "Given that",
+      "forma": "dado",
+      "voce": "a die that has stopped",
+      "narracao": "Sometimes you already know something. The first die stopped on five. What's the chance of doubles? Now only the six worlds starting with five are left, and only one of them is a double: one sixth. That's conditional probability, written with a bar read as given that. At the dentist, the chance of a cavity in any patient is 0.2. Given that he has a toothache, it rises to 0.6. The numbers in this example are from the book."
+    },
+    {
+      "id": "axiomas",
+      "titulo": "The rules of the game",
+      "forma": "dado",
+      "voce": "a well-behaved probability",
+      "narracao": "In 1933, Andrei Kolmogorov showed that a few rules are enough. Every probability is between zero and one. The probability of something not happening is one minus the probability of it happening. And the chance of a or b is that of a, plus that of b, minus that of both together, which was counted twice. It looks like mere math. But in 1931, Bruno de Finetti showed that whoever breaks these rules loses money to anyone who knows how to bet."
+    },
+    {
+      "id": "apostas",
+      "titulo": "The bet that can't lose",
+      "forma": "moeda",
+      "voce": "a betting chip",
+      "narracao": "Now it's your turn. An agent believes a has a chance of 0.4, b has a chance of 0.3, and a or b has a chance of 0.8. But a or b can't be more than 0.4 plus 0.3: these beliefs break the rules. You'll bet against it, at the price it thinks is fair. For each sentence, choose to bet that it happens or that it doesn't. Find the combination that wins money in all four possible worlds.",
+      "desafio": {
+        "instrucao": "Keys 1, 2 and 3: switch the side of each bet. Enter: place the bets.",
+        "sucesso": "You win in every world, whatever happens. Beliefs that break the rules of probability can always be exploited like this. Hold → to continue."
+      }
+    },
+    {
+      "id": "tabela",
+      "titulo": "Adding up worlds",
+      "forma": "dado",
+      "voce": "a box in the table",
+      "narracao": "With three yes-or-no questions, cavity, toothache and the dentist's probe catching on the tooth, there are eight worlds. A table with the chance of each one answers any question: just add up the right worlds. Now it's your turn. Mark the boxes that answer each question. In the second question, the clue comes first: only the worlds with a toothache count, and the sum is divided by the total that's left.",
+      "desafio": {
+        "instrucao": "← and →: choose the box. Enter: mark or unmark. ↑: check the sum.",
+        "sucesso": "Two questions answered just by adding up worlds. It works, but with a hundred yes-or-no questions the table would have a 1 followed by 30 zeros of boxes. Hold → to continue."
+      }
+    },
+    {
+      "id": "independencia",
+      "titulo": "The weather doesn't care about teeth",
+      "forma": "dado",
+      "voce": "a world split in two",
+      "narracao": "Add the weather to the dentist's table: sunny, rainy, cloudy or snowy. The table goes from eight to thirty-two boxes. But the weather doesn't change anyone's teeth, and teeth don't change the weather. When two things are independent, you only need to keep a table of eight and another of four, and multiply. With a hundred coin tosses, instead of a giant table, a hundred numbers are enough."
+    },
+    {
+      "id": "bayes",
+      "titulo": "Bayes' rule",
+      "forma": "dado",
+      "voce": "a hidden cause",
+      "narracao": "The Reverend Thomas Bayes left a rule, published in 1763, after he died. It flips the question: from how often the effect shows up when the cause is there, to how likely the cause is when you see the effect. A doctor knows that meningitis causes a stiff neck in 70 percent of cases. He also knows that one person in fifty thousand has meningitis, and that one in a hundred has a stiff neck.",
+      "previsao": {
+        "pergunta": "A patient comes in with a stiff neck. What's the chance it's meningitis?",
+        "opcoes": [
+          "About 70 percent",
+          "Less than 1 percent"
+        ],
+        "comentario": "Less than 1 percent: Bayes' rule gives about 1 in 714. Meningitis is too rare, and a stiff neck is common. The Brazilian translation of the book says 1 in 5,000, but that number comes from another edition, with other data."
+      }
+    },
+    {
+      "id": "exame",
+      "titulo": "The positive test",
+      "forma": "dado",
+      "voce": "a person in the crowd",
+      "narracao": "Now it's your turn, with a made-up example. A test catches 90 percent of sick people, but by mistake comes out positive in 9 percent of healthy people. The crowd shows who is sick and who tested positive. Change how many people have the disease and see how many of the positives are really sick. Find the smallest share of sick people at which more than half of the positives are truly sick.",
+      "desafio": {
+        "instrucao": "← and →: change how many people have the disease. Enter: check.",
+        "sucesso": "With 10 percent sick, a positive already means more disease than mistake. With rare diseases, most positives are false alarms. Hold → to continue."
+      }
+    },
+    {
+      "id": "ingenuo",
+      "titulo": "Naive Bayes",
+      "forma": "dado",
+      "voce": "a symptom that doesn't talk to the others",
+      "narracao": "The toothache and the probe catching on the tooth go together, because both come from the cavity. But once you know whether there's a cavity, one tells you nothing about the other. That's conditional independence. With it, each symptom only needs a small table tied to the cause. With a hundred symptoms, that's a hundred small tables, and not one table with a 1 followed by 30 zeros of boxes. Assuming this even when it isn't quite true is called naive Bayes, and it works surprisingly well."
+    },
+    {
+      "id": "wumpus",
+      "titulo": "Back to the cave",
+      "forma": "dado",
+      "voce": "an agent afraid of pits",
+      "narracao": "Remember the cave from portal 7? The agent felt a breeze in both rooms next to the entrance. Logic can't prove that any of the next three rooms is safe, and the agent would get stuck. Probability weighs the worlds that match the breezes, knowing that each room has a pit with a chance of one fifth. The numbers are from the book.",
+      "previsao": {
+        "pergunta": "One of the three frontier rooms sits between the two breezes. The other two are at the ends. Which one is the most dangerous?",
+        "opcoes": [
+          "One of the ends",
+          "The middle one",
+          "All three have the same risk"
+        ],
+        "comentario": "The middle one: about an 86 percent chance of a pit, against 31 percent at each end. A pit in the middle explains both breezes at once, so it shows up in more worlds. Logic only said I don't know. Probability says where not to go."
+      }
+    },
+    {
+      "id": "hoje",
+      "titulo": "What has changed since the book",
+      "forma": "dado",
+      "voce": "a chance computed right now",
+      "narracao": "Remember the chatbot on the AI planet? For each word, the language model computes the chance of every possible next word and draws one of them. It's probability all the time. The idea is old: in 1654, Pascal and Fermat exchanged letters about games of chance, and Bayes' rule is from 1763. The Brazilian edition of the book also has a translation error: it says probabilistic methods were AI's favorites from the 1970s to the mid-80s. The original says the opposite: that's when they fell out of favor."
+    },
+    {
+      "id": "fim",
+      "titulo": "A world of chances",
+      "forma": "dado",
+      "voce": "a die that has stopped",
+      "narracao": "You learned to measure doubt: weighted worlds, conditional probability, Kolmogorov's rules, Bayes' rule and independence. But the full table grows too fast, and complete independence is rare. A question is left for the next portal: what if, instead of a giant table, the agent draws what causes what?"
+    }
+  ],
+  "quiz": {
+    "pergunta": "A disease affects 1 person in 1,000. Why can a positive on a good test still almost always be a mistake?",
+    "opcoes": [
+      "Because tests are never right",
+      "Because the few mistakes among the many healthy people add up to more positives than the sick",
+      "Because Bayes' rule only works for dice"
+    ],
+    "correta": 1,
+    "acerto": "That's it! With a rare disease, there are so many healthy people that even a small error rate among them produces more positives than all the sick people together.",
+    "erro": "Not yet. Remember the crowd: with few sick people, where did most of the positives come from? Try another option.",
+    "por_que": [
+      "The test in the challenge caught 90 percent of sick people. The problem isn't a bad test: it's a rare disease.",
+      "",
+      "Bayes' rule works for any cause and effect: meningitis, cavities, tests and pits in the cave."
+    ]
+  },
+  "revisao": {
+    "pergunta": "Remember Tweety, in portal 12? What does probability do differently from a default like birds fly?",
+    "opcoes": [
+      "It gives a degree of belief, which changes little by little with each clue",
+      "It says every bird flies, with no exception",
+      "It forbids a conclusion from falling"
+    ],
+    "correta": 0,
+    "acerto": "That's it! A default turns a conclusion on or off. Probability gives a number, which goes up and down as the clues arrive. Hold → to go back to the surface.",
+    "erro": "Not yet. Think of the cavity: 0.8, then 0.4, then almost zero. Try another option.",
+    "por_que": [
+      "",
+      "Not even the default said that: it allowed exceptions, like the penguin. And probability never says no exception without being certain.",
+      "Conclusions can still change. The difference is that, with probability, they change little by little, not all at once."
+    ]
+  }
+}

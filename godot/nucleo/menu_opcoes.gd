@@ -93,7 +93,7 @@ func _ready() -> void:
 	_botao_idioma.pressed.connect(func(): idioma_pedido.emit(Idioma.proximo()))
 	coluna.add_child(_botao_idioma)
 	var musica := _texto(21, Color("#ffd2da"), true)
-	musica.text = "Música do espaço"
+	musica.text = "Música (espaço e planetas)"
 	coluna.add_child(musica)
 	_rotulo_volume = _texto(20)
 	coluna.add_child(_rotulo_volume)

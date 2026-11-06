@@ -69,6 +69,26 @@ A memória da série. Atualize ao fechar cada episódio. É isto que permite con
 - "Lembra?": a pergunta, o banco vetorial e o prompt do chatbot voltam iguais. A revisão liga aos pesos e ao vale do erro da rede neural.
 - Ativos reutilizáveis: manual da loja inventado com 8 trechos e vetores reais (`ia-rag.vetores.json`, modelo paraphrase-multilingual-mpnet-base-v2), mapa do significado em 2D, estante de vetores, linha do tempo do RAG.
 
+### Planeta do livro, portal 13: quantificando a incerteza (em teste)
+
+- O que foi ensinado: problema da qualificação, preguiça e ignorância teórica e prática, probabilidade como estado de conhecimento, teoria da decisão (probabilidade mais utilidade, utilidade esperada máxima), mundos com peso, probabilidade condicional, axiomas de Kolmogorov, apostas de de Finetti, tabela conjunta e soma de mundos, normalização, independência, regra de Bayes, taxa de base (meningite e exame), independência condicional, Bayes ingênuo, wumpus com probabilidade e o que mudou (modelos de linguagem calculam chances de palavras).
+- O jogador é: um dado ainda rolando (e uma ficha de aposta).
+- Interação: montar as apostas que ganham em todos os mundos contra crenças incoerentes, marcar caixas da tabela do dentista para duas perguntas, mexer na parcela de doentes de uma multidão de 400 pessoas até o positivo valer mais que o engano, duas previsões (meningite e wumpus), um quiz e uma revisão.
+- "Lembra?": os mundos possíveis e a caverna do portal 7, o chatbot do planeta IA e Tweety do portal 12 (revisão).
+- Ativos reutilizáveis: grade dos 36 mundos de dois dados, tabela de 8 caixas, multidão 20 × 20, barras de chance, caverna 4 × 4 com probabilidades.
+- Correções do livro: a meningite dá 1 em 714 (a tradução diz 1 em 5.000, de outra edição); a tradução diz que a probabilidade foi preferida dos anos 1970 a meados dos 80, quando o original diz o contrário.
+- Sementes plantadas: "e se, em vez de uma tabela gigante, o agente desenhar quem causa o quê?" abre o portal 14.
+
+### Planeta do livro, portal 12: representação de conhecimento (em teste)
+
+- O que foi ensinado: ontologia e ontologia superior (objetos físicos embaixo de eventos generalizados), categorias e herança, taxonomias, disjunção, decomposição exaustiva e partição, parte de (transitiva), grupos e conjuntos, materiais e coisas, propriedades intrínsecas e extrínsecas, cálculo de eventos (fluentes, eventos, processos), relações de intervalo de Allen, objetos que mudam com o tempo (o presidente), lógica modal e mundos possíveis (Lois e o Super-Homem, opacidade referencial), redes semânticas e valor padrão, raciocínio não monotônico (Tweety, diamante de Nixon), sistemas de manutenção da verdade, o agente de compras (ofertas dominadas) e o que mudou (Wikidata, grafo do Google, GraphRAG, Cyc e Lenat).
+- O jogador é: um fato em busca do seu lugar, que vira faca, relógio, balão de pensamento e carrinho de compras.
+- Interação: descer a árvore de categorias com quatro coisas (um galho errado explica por que não serve), mover e esticar um intervalo até valerem três relações de Allen, ligar e desligar fatos e ver conclusões nascerem e caírem, três previsões, um quiz e uma revisão.
+- "Lembra?": o para todo do portal 8, Bucareste do portal 3, as ações instantâneas do portal 10 e o RAG do planeta IA (GraphRAG). A revisão liga ao refinamento hierárquico do portal 11.
+- Ativos reutilizáveis: árvore de categorias, discos concêntricos de parte de, manteiga e tamanduá cortados, banheira enchendo, linha do tempo de intervalos, mundos possíveis, rede semântica, painel de fatos e conclusões com motivos.
+- Correções do livro: os segundos dados para 2001 e para 1995 estão no horário da Califórnia, não de Greenwich; a tradução põe sabor entre as propriedades extrínsecas.
+- Sementes plantadas: "e se o agente não tiver certeza de nada, e precisar raciocinar com chances?" abre o portal 13.
+
 ### Planeta do livro, portal 11: planejamento e ação no mundo real (em teste)
 
 - O que foi ensinado: ações com duração, escalonamento de oficina (job-shop), "planejar primeiro, escalonar depois", caminho crítico e folga, recursos reutilizáveis e consumíveis, por que o escalonamento com recursos é NP-difícil (ft10 de 1963, ótimo de 930 provado em 1989), planejamento hierárquico (ações de alto nível, refinamentos, ações simples), descrições do melhor e do pior caso, planos sem sensores e contingentes, replanejamento, monitoramento de ação, de plano e de objetivo, planejamento multiagente (tênis em dupla, convenção, comunicação, reconhecimento de plano), boids de Reynolds (separação, alinhamento e coesão) e o que mudou (SPIKE no Hubble, 1 milhão de robôs da Amazon e o DeepFleet).
@@ -165,7 +185,7 @@ Modelo:
 
 ## Sementes abertas
 
-- Portal 11 do livro: "e como o agente organiza tudo o que sabe sobre o mundo, em categorias, objetos, eventos e tempo?" abre o portal 12.
+- Portal 13 do livro: "e se, em vez de uma tabela gigante, o agente desenhar quem causa o quê?" abre o portal 14.
 
 Promessas feitas ao jogador e ainda não cumpridas:
 

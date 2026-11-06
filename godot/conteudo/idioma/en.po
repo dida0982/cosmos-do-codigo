@@ -4305,6 +4305,1086 @@ msgstr "Mine!"
 msgid "R: rodas · I: inspeção"
 msgstr "R: wheels · I: inspection"
 
+msgid "Objetos abstratos"
+msgstr "Abstract objects"
+
+msgid "Eventos generalizados"
+msgstr "Generalized events"
+
+msgid "existe"
+msgstr "exists"
+
+msgid "Conjuntos"
+msgstr "Sets"
+
+msgid "Números"
+msgstr "Numbers"
+
+msgid "Representações"
+msgstr "Representations"
+
+msgid "fora do tempo e do espaço"
+msgstr "outside time and space"
+
+msgid "Intervalos"
+msgstr "Intervals"
+
+msgid "Processos"
+msgstr "Processes"
+
+msgid "Objetos físicos"
+msgstr "Physical objects"
+
+msgid "ocupa um pedaço do tempo"
+msgstr "takes up a piece of time"
+
+msgid "tem elementos"
+msgstr "has elements"
+
+msgid "pode ser comparado e somado"
+msgstr "can be compared and added"
+
+msgid "fala de outra coisa"
+msgstr "is about something else"
+
+msgid "tem começo e fim"
+msgstr "has a start and an end"
+
+msgid "qualquer pedaço ainda é o mesmo processo"
+msgstr "any piece is still the same process"
+
+msgid "Coisas"
+msgstr "Things"
+
+msgid "Materiais"
+msgstr "Stuff"
+
+msgid "tem massa e ocupa lugar"
+msgstr "has mass and takes up space"
+
+msgid "cortada ao meio, não vira duas"
+msgstr "cut in half, it doesn't become two"
+
+msgid "metade continua sendo o mesmo material"
+msgstr "half is still the same stuff"
+
+msgid "um tamanduá"
+msgstr "an aardvark"
+
+msgid "O tamanduá tem massa e ocupa lugar: não é abstrato."
+msgstr "The aardvark has mass and takes up space: it isn't abstract."
+
+msgid "Um intervalo é só um pedaço de tempo. O tamanduá é feito de matéria."
+msgstr "An interval is just a piece of time. The aardvark is made of matter."
+
+msgid "Um processo acontece ao longo do tempo, como um voo. O tamanduá é um objeto."
+msgstr "A process happens over time, like a flight. The aardvark is an object."
+
+msgid "Cortado ao meio, um tamanduá não vira dois tamanduás. Então ele é uma coisa, não um material."
+msgstr "Cut in half, an aardvark doesn't become two aardvarks. So it's a thing, not stuff."
+
+msgid "um pedaço de manteiga"
+msgstr "a piece of butter"
+
+msgid "A manteiga tem massa e ocupa lugar: não é abstrata."
+msgstr "Butter has mass and takes up space: it isn't abstract."
+
+msgid "Um intervalo é só um pedaço de tempo. A manteiga é feita de matéria."
+msgstr "An interval is just a piece of time. Butter is made of matter."
+
+msgid "A manteiga não acontece: ela está ali. É um objeto físico."
+msgstr "Butter doesn't happen: it's just there. It's a physical object."
+
+msgid "Metade de um pedaço de manteiga ainda é manteiga. Isso faz dela um material, não uma coisa."
+msgstr "Half a piece of butter is still butter. That makes it stuff, not a thing."
+
+msgid "o voo de Shankar"
+msgstr "Shankar's flight"
+
+msgid "O voo acontece num lugar e num momento: não é abstrato."
+msgstr "The flight happens in a place and at a moment: it isn't abstract."
+
+msgid "O voo ocupa um intervalo, mas é mais que isso: é algo acontecendo nele."
+msgstr "The flight takes up an interval, but it's more than that: it's something happening in it."
+
+msgid "Ninguém pesa um voo: ele é algo que acontece, não um objeto."
+msgstr "Nobody weighs a flight: it's something that happens, not an object."
+
+msgid "o número 7"
+msgstr "the number 7"
+
+msgid "O número 7 não está em nenhum lugar nem em nenhum momento: ele é abstrato."
+msgstr "The number 7 isn't in any place or at any moment: it's abstract."
+
+msgid "Um conjunto tem elementos. O 7 é um número."
+msgstr "A set has elements. 7 is a number."
+
+msgid "Uma representação é um símbolo que fala de outra coisa, como uma frase. O 7 é o próprio número."
+msgstr "A representation is a symbol about something else, like a sentence. 7 is the number itself."
+
+msgid "Encontram(A, B)"
+msgstr "Meets(A, B)"
+
+msgid "Durante(B, A)"
+msgstr "During(B, A)"
+
+msgid "Sobrepõe(A, B)"
+msgstr "Overlaps(A, B)"
+
+msgid "Pássaro(Tweety)"
+msgstr "Bird(Tweety)"
+
+msgid "Pinguim(Tweety)"
+msgstr "Penguin(Tweety)"
+
+msgid "Quacre(Nixon)"
+msgstr "Quaker(Nixon)"
+
+msgid "Republicano(Nixon)"
+msgstr "Republican(Nixon)"
+
+msgid "Qualquer coisa"
+msgstr "Anything"
+
+msgid "Onde guardar o que se sabe"
+msgstr "Where to keep what you know"
+
+msgid "tomates"
+msgstr "tomatoes"
+
+msgid "manteiga"
+msgstr "butter"
+
+msgid "voos"
+msgstr "flights"
+
+msgid "presidentes"
+msgstr "presidents"
+
+msgid "crenças"
+msgstr "beliefs"
+
+msgid "lojas"
+msgstr "stores"
+
+msgid "Uma ontologia superior"
+msgstr "An upper ontology"
+
+msgid "Versão simplificada da figura 12.1 do livro"
+msgstr "Simplified version of the book's figure 12.1"
+
+msgid "Categorias e herança"
+msgstr "Categories and inheritance"
+
+msgid "Alimento"
+msgstr "Food"
+
+msgid "comestível"
+msgstr "edible"
+
+msgid "Fruta"
+msgstr "Fruit"
+
+msgid "tem sementes"
+msgstr "has seeds"
+
+msgid "Maçãs"
+msgstr "Apples"
+
+msgid "redonda"
+msgstr "round"
+
+msgid "Maçã 1"
+msgstr "Apple 1"
+
+msgid "Maçã 1 herdou"
+msgstr "Apple 1 inherited"
+
+msgid "comestível ✓"
+msgstr "edible ✓"
+
+msgid "tem sementes ✓"
+msgstr "has seeds ✓"
+
+msgid "redonda ✓"
+msgstr "round ✓"
+
+msgid "Lembra do portal 8?"
+msgstr "Remember portal 8?"
+
+msgid "∀x x ∈ Alimento ⇒ Comestível(x)"
+msgstr "∀x x ∈ Food ⇒ Edible(x)"
+
+msgid "O lugar de cada coisa"
+msgstr "A place for everything"
+
+msgid "Herdou: "
+msgstr "Inherited: "
+
+msgid "Herdou: só existir"
+msgstr "Inherited: just existing"
+
+msgid "No lugar: "
+msgstr "In place: "
+
+msgid "Esse galho não serve."
+msgstr "That branch doesn't fit."
+
+msgid "Esse galho não leva ao lugar dessa coisa."
+msgstr "That branch doesn't lead to this thing's place."
+
+msgid "Coisa %d de 4: %s. Está em: %s."
+msgstr "Thing %d of 4: %s. Now at: %s."
+
+msgid "Galhos: "
+msgstr "Branches: "
+
+msgid "Sem sobrar e sem repetir"
+msgstr "Nothing left over, nothing repeated"
+
+msgid "Animais"
+msgstr "Animals"
+
+msgid "Vegetais"
+msgstr "Vegetables"
+
+msgid "Disjuntas"
+msgstr "Disjoint"
+
+msgid "nada é as duas"
+msgstr "nothing is both"
+
+msgid "dupla cidadania"
+msgstr "dual citizenship"
+
+msgid "Exaustiva"
+msgstr "Exhaustive"
+
+msgid "ninguém sobra"
+msgstr "nobody is left over"
+
+msgid "Machos"
+msgstr "Males"
+
+msgid "Fêmeas"
+msgstr "Females"
+
+msgid "Partição"
+msgstr "Partition"
+
+msgid "as duas coisas"
+msgstr "both at once"
+
+msgid "Exemplos do livro: animais, norte-americanos, machos e fêmeas"
+msgstr "The book's examples: animals, North Americans, males and females"
+
+msgid "Partes de partes"
+msgstr "Parts of parts"
+
+msgid "Terra"
+msgstr "Earth"
+
+msgid "Europa"
+msgstr "Europe"
+
+msgid "Europa Oriental"
+msgstr "Eastern Europe"
+
+msgid "Romênia"
+msgstr "Romania"
+
+msgid "ParteDe(Bucareste, Terra)"
+msgstr "PartOf(Bucharest, Earth)"
+
+msgid "ninguém disse: decorre da regra"
+msgstr "nobody said it: it follows from the rule"
+
+msgid "Grupo de maçãs"
+msgstr "Group of apples"
+
+msgid "pesa 900 gramas"
+msgstr "weighs 900 grams"
+
+msgid "Conjunto de maçãs"
+msgstr "Set of apples"
+
+msgid "uma ideia: não pesa nada"
+msgstr "an idea: it weighs nothing"
+
+msgid "A manteiga e o tamanduá"
+msgstr "The butter and the aardvark"
+
+msgid "metade + metade = manteiga + manteiga"
+msgstr "half + half = butter + butter"
+
+msgid "metade + metade ≠ dois tamanduás"
+msgstr "half + half ≠ two aardvarks"
+
+msgid "Intrínsecas"
+msgstr "Intrinsic"
+
+msgid "sobrevivem ao corte"
+msgstr "survive the cut"
+
+msgid "sabor, cor, ponto de derretimento"
+msgstr "taste, color, melting point"
+
+msgid "Extrínsecas"
+msgstr "Extrinsic"
+
+msgid "não sobrevivem"
+msgstr "don't survive"
+
+msgid "peso, forma"
+msgstr "weight, shape"
+
+msgid "Coisas que acontecem"
+msgstr "Things that happen"
+
+msgid "Encher a banheira"
+msgstr "Fill the bathtub"
+
+msgid "Escovar os dentes"
+msgstr "Brush teeth"
+
+msgid "tempo →"
+msgstr "time →"
+
+msgid "Fluente"
+msgstr "Fluent"
+
+msgid "Cheia(Banheira): verdade em uns momentos, não em outros"
+msgstr "Full(Bathtub): true at some moments, not at others"
+
+msgid "Antes, durante, encontram"
+msgstr "Before, during, meets"
+
+msgid "Intervalos inventados para o exercício"
+msgstr "Intervals made up for the exercise"
+
+msgid "Para A e B se encontrarem, o fim de A (%d) precisa ser o começo de B. Agora B começa em %d."
+msgstr "For A and B to meet, the end of A (%d) must be the start of B. Right now B starts at %d."
+
+msgid "Para B acontecer durante A, B precisa começar depois de A (%d). Agora B começa em %d."
+msgstr "For B to happen during A, B must start after A (%d). Right now B starts at %d."
+
+msgid "Para B acontecer durante A, B precisa terminar antes de A (%d). Agora B termina em %d."
+msgstr "For B to happen during A, B must end before A (%d). Right now B ends at %d."
+
+msgid "Para A se sobrepor a B, A precisa começar antes. Agora B começa em %d, e A em %d."
+msgstr "For A to overlap B, A must start first. Right now B starts at %d, and A at %d."
+
+msgid "Para A se sobrepor a B, B precisa começar antes do fim de A (%d). Agora B começa em %d."
+msgstr "For A to overlap B, B must start before the end of A (%d). Right now B starts at %d."
+
+msgid "Para A se sobrepor a B, B precisa terminar depois de A (%d). Agora B termina em %d."
+msgstr "For A to overlap B, B must end after A (%d). Right now B ends at %d."
+
+msgid "B: de %d a %d"
+msgstr "B: from %d to %d"
+
+msgid "verdade"
+msgstr "true"
+
+msgid "falso"
+msgstr "false"
+
+msgid "%s%s: %s"
+msgstr "%s%s: %s"
+
+msgid "Relação %d de 3: %s."
+msgstr "Relation %d of 3: %s."
+
+msgid "← e →: mover B. ↑ e ↓: esticar ou encolher. Enter: conferir."
+msgstr "← and →: move B. ↑ and ↓: stretch or shrink. Enter: check."
+
+msgid "Um objeto feito de pessoas"
+msgstr "An object made of people"
+
+msgid "Presidente(Estados Unidos)"
+msgstr "President(United States)"
+
+msgid "Um termo, um objeto"
+msgstr "One term, one object"
+
+msgid "que muda de pessoa com o tempo"
+msgstr "that changes person over time"
+
+msgid "O que Lois sabe"
+msgstr "What Lois knows"
+
+msgid "Clark é o Super-Homem"
+msgstr "Clark is Superman"
+
+msgid "Clark é só um repórter"
+msgstr "Clark is just a reporter"
+
+msgid "Lois sabe P"
+msgstr "Lois knows P"
+
+msgid "quando P vale em todos os mundos que ela acha possíveis"
+msgstr "when P holds in every world she considers possible"
+
+msgid "Exemplo do livro, com personagens de ficção"
+msgstr "The book's example, with fictional characters"
+
+msgid "Bolhas e setas"
+msgstr "Bubbles and arrows"
+
+msgid "Pessoas"
+msgstr "Persons"
+
+msgid "Pessoas femininas"
+msgstr "Female persons"
+
+msgid "Pessoas masculinas"
+msgstr "Male persons"
+
+msgid "SubconjuntoDe"
+msgstr "SubsetOf"
+
+msgid "ElementoDe"
+msgstr "MemberOf"
+
+msgid "IrmãDe"
+msgstr "SisterOf"
+
+msgid "Pernas: 2"
+msgstr "Legs: 2"
+
+msgid "Pernas: 1"
+msgstr "Legs: 1"
+
+msgid "O mais específico vence"
+msgstr "The most specific wins"
+
+msgid "Duas pernas é só o valor padrão"
+msgstr "Two legs is just the default value"
+
+msgid "Porfírio, por volta de 300"
+msgstr "Porphyry, around 300"
+
+msgid "Conclusões que podem cair"
+msgstr "Conclusions that can fall"
+
+msgid "Pássaros voam, por padrão · Pinguim é pássaro e não voa · Quacres são pacifistas, por padrão · Republicanos não são, por padrão"
+msgstr "Birds fly, by default · A penguin is a bird and doesn't fly · Quakers are pacifists, by default · Republicans aren't, by default"
+
+msgid "todo pinguim é pássaro"
+msgstr "every penguin is a bird"
+
+msgid "¬Voa(Tweety)"
+msgstr "¬Flies(Tweety)"
+
+msgid "pinguins não voam, e isso é mais específico que o padrão"
+msgstr "penguins don't fly, and that's more specific than the default"
+
+msgid "Voa(Tweety)"
+msgstr "Flies(Tweety)"
+
+msgid "por padrão: pássaros voam, e nada diz o contrário"
+msgstr "by default: birds fly, and nothing says otherwise"
+
+msgid "Pacifista(Nixon)?"
+msgstr "Pacifist(Nixon)?"
+
+msgid "os dois padrões empatam: nada se conclui"
+msgstr "the two defaults tie: nothing is concluded"
+
+msgid "Pacifista(Nixon)"
+msgstr "Pacifist(Nixon)"
+
+msgid "por padrão: quacres são pacifistas"
+msgstr "by default: Quakers are pacifists"
+
+msgid "¬Pacifista(Nixon)"
+msgstr "¬Pacifist(Nixon)"
+
+msgid "por padrão: republicanos não são pacifistas"
+msgstr "by default: Republicans aren't pacifists"
+
+msgid "Conclusões e motivos"
+msgstr "Conclusions and reasons"
+
+msgid "nenhuma"
+msgstr "none"
+
+msgid "%s ← %s"
+msgstr "%s ← %s"
+
+msgid "retirada: %s"
+msgstr "retracted: %s"
+
+msgid "Com Pinguim ligado, o padrão não vale: pinguins não voam. Para ver o padrão funcionar, desligue Pinguim e ligue só Pássaro."
+msgstr "With Penguin on, the default doesn't apply: penguins don't fly. To see the default work, turn Penguin off and turn on only Bird."
+
+msgid "Desligar Pássaro também apaga a conclusão, mas isso a lógica comum já faz. Ligue Pássaro de novo e derrube a conclusão acrescentando um fato."
+msgstr "Turning Bird off also erases the conclusion, but ordinary logic already does that. Turn Bird back on and knock the conclusion down by adding a fact."
+
+msgid "Passo 1 de 3: faça o agente concluir que Tweety voa."
+msgstr "Step 1 of 3: make the agent conclude that Tweety flies."
+
+msgid "Passo 2 de 3: derrube essa conclusão acrescentando um fato, sem desligar nenhum."
+msgstr "Step 2 of 3: knock that conclusion down by adding a fact, without turning any off."
+
+msgid "Passo 3 de 3: Nixon era quacre e republicano. Ligue os dois fatos dele."
+msgstr "Step 3 of 3: Nixon was a Quaker and a Republican. Turn on both of his facts."
+
+msgid "Teclas 1 a 4: ligar e desligar fatos."
+msgstr "Keys 1 to 4: turn facts on and off."
+
+msgid "Um agente de compras"
+msgstr "A shopping agent"
+
+msgid "Oferta A"
+msgstr "Offer A"
+
+msgid "Oferta B"
+msgstr "Offer B"
+
+msgid "Oferta C"
+msgstr "Offer C"
+
+msgid "A domina C: mais barata e mais rápida"
+msgstr "A dominates C: cheaper and faster"
+
+msgid "Wikidata, 2025"
+msgstr "Wikidata, 2025"
+
+msgid "mais de 115 milhões de itens, livres"
+msgstr "over 115 million items, free"
+
+msgid "Grafo do Google, 2020"
+msgstr "Google's graph, 2020"
+
+msgid "500 bilhões de fatos sobre 5 bilhões de entidades"
+msgstr "500 billion facts about 5 billion entities"
+
+msgid "GraphRAG, 2024"
+msgstr "GraphRAG, 2024"
+
+msgid "um modelo monta o grafo, e o RAG busca nele"
+msgstr "a model builds the graph, and RAG searches it"
+
+msgid "Cyc, desde 1984"
+msgstr "Cyc, since 1984"
+
+msgid "Douglas Lenat morreu em 2023"
+msgstr "Douglas Lenat died in 2023"
+
+msgid "Cada fato no seu lugar"
+msgstr "Every fact in its place"
+
+msgid "Categorias"
+msgstr "Categories"
+
+msgid "e herança"
+msgstr "and inheritance"
+
+msgid "Partes"
+msgstr "Parts"
+
+msgid "e materiais"
+msgstr "and stuff"
+
+msgid "Eventos"
+msgstr "Events"
+
+msgid "e tempo"
+msgstr "and time"
+
+msgid "Crenças"
+msgstr "Beliefs"
+
+msgid "e padrões"
+msgstr "and defaults"
+
+msgid "E se o agente não tiver certeza de nada, e precisar raciocinar com chances?"
+msgstr "What if the agent isn't sure of anything, and has to reason with chances?"
+
+msgid "T(Cheia(Banheira), t) ✓"
+msgstr "T(Full(Bathtub), t) ✓"
+
+msgid "T(Cheia(Banheira), t) ✗"
+msgstr "T(Full(Bathtub), t) ✗"
+
+msgid "cada metade: manteiga"
+msgstr "each half: butter"
+
+msgid "cada metade: não é um tamanduá"
+msgstr "each half: not an aardvark"
+
+msgid "não a"
+msgstr "not a"
+
+msgid "não b"
+msgstr "not b"
+
+msgid "a ou b"
+msgstr "a or b"
+
+msgid "não (a ou b)"
+msgstr "not (a or b)"
+
+msgid "Quase sempre"
+msgstr "Almost always"
+
+msgid "0: falso"
+msgstr "0: false"
+
+msgid "1: verdadeiro"
+msgstr "1: true"
+
+msgid "Sair 90 minutos antes"
+msgstr "Leaving 90 minutes early"
+
+msgid "Táxi"
+msgstr "Taxi"
+
+msgid "Funciona se..."
+msgstr "It works if..."
+
+msgid "o carro não quebrar"
+msgstr "the car doesn't break down"
+
+msgid "não faltar combustível"
+msgstr "the fuel doesn't run out"
+
+msgid "não houver acidente na ponte"
+msgstr "there's no accident on the bridge"
+
+msgid "o voo não sair mais cedo"
+msgstr "the flight doesn't leave early"
+
+msgid "nenhum meteorito cair no carro"
+msgstr "no meteorite hits the car"
+
+msgid "Problema da qualificação"
+msgstr "Qualification problem"
+
+msgid "a lista não acaba"
+msgstr "the list never ends"
+
+msgid "Dor de dente"
+msgstr "Toothache"
+
+msgid "Dor de dente ⇒ Cárie?"
+msgstr "Toothache ⇒ Cavity?"
+
+msgid "às vezes é gengivite"
+msgstr "sometimes it's gum disease"
+
+msgid "Cárie ⇒ Dor de dente?"
+msgstr "Cavity ⇒ Toothache?"
+
+msgid "nem toda cárie dói"
+msgstr "not every cavity hurts"
+
+msgid "Preguiça"
+msgstr "Laziness"
+
+msgid "listar tudo dá trabalho demais"
+msgstr "listing everything is too much work"
+
+msgid "Ignorância teórica"
+msgstr "Theoretical ignorance"
+
+msgid "não há teoria completa"
+msgstr "there's no complete theory"
+
+msgid "Ignorância prática"
+msgstr "Practical ignorance"
+
+msgid "nem todo exame foi feito"
+msgstr "not every test was done"
+
+msgid "Um grau de crença"
+msgstr "A degree of belief"
+
+msgid "com dor de dente"
+msgstr "with a toothache"
+
+msgid "e problema na gengiva"
+msgstr "and gum trouble"
+
+msgid "depois de um bom exame"
+msgstr "after a good exam"
+
+msgid "quase 0"
+msgstr "almost 0"
+
+msgid "A dúvida está no que o agente sabe, não no mundo"
+msgstr "The doubt is in what the agent knows, not in the world"
+
+msgid "Decidir com chances"
+msgstr "Deciding with chances"
+
+msgid "Sair 90 min antes"
+msgstr "Leave 90 min early"
+
+msgid "espera curta"
+msgstr "short wait"
+
+msgid "Sair 180 min antes"
+msgstr "Leave 180 min early"
+
+msgid "espera longa"
+msgstr "long wait"
+
+msgid "Sair 24 h antes"
+msgstr "Leave 24 h early"
+
+msgid "espera de um dia"
+msgstr "a day's wait"
+
+msgid "chance de pegar o voo (exemplo)"
+msgstr "chance of making the flight (example)"
+
+msgid "Teoria da decisão"
+msgstr "Decision theory"
+
+msgid "= probabilidade + utilidade"
+msgstr "= probability + utility"
+
+msgid "Escolha a ação de maior utilidade esperada"
+msgstr "Choose the action with the highest expected utility"
+
+msgid "%d,%d"
+msgstr "%d,%d"
+
+msgid "1º dado ↓   2º dado →"
+msgstr "1st die ↓   2nd die →"
+
+msgid "Mundos com peso"
+msgstr "Worlds with weight"
+
+msgid "36 mundos, cada um com 1/36"
+msgstr "36 worlds, each with 1/36"
+
+msgid "Soma 11: (5,6) e (6,5)"
+msgstr "Sum 11: (5,6) and (6,5)"
+
+msgid "Dado que"
+msgstr "Given that"
+
+msgid "P(par | 1º dado = 5)"
+msgstr "P(doubles | 1st die = 5)"
+
+msgid "No dentista (livro)"
+msgstr "At the dentist (book)"
+
+msgid "P(cárie) = 0,2"
+msgstr "P(cavity) = 0.2"
+
+msgid "P(cárie | dor de dente) = 0,6"
+msgstr "P(cavity | toothache) = 0.6"
+
+msgid "As regras do jogo"
+msgstr "The rules of the game"
+
+msgid "P(não a) = 1 − P(a)"
+msgstr "P(not a) = 1 − P(a)"
+
+msgid "P(a ou b) = P(a) + P(b) − P(a e b)"
+msgstr "P(a or b) = P(a) + P(b) − P(a and b)"
+
+msgid "a e b: contado duas vezes"
+msgstr "a and b: counted twice"
+
+msgid "de Finetti, 1931: quem desobedece perde apostas"
+msgstr "de Finetti, 1931: whoever breaks them loses bets"
+
+msgid "A aposta que não perde"
+msgstr "The bet that can't lose"
+
+msgid "Crenças do agente"
+msgstr "The agent's beliefs"
+
+msgid "P(%s) = %s"
+msgstr "P(%s) = %s"
+
+msgid "Mas P(a ou b) não passa de 0,4 + 0,3 = 0,7"
+msgstr "But P(a or b) can't exceed 0.4 + 0.3 = 0.7"
+
+msgid "%s, %s"
+msgstr "%s, %s"
+
+msgid "Suas apostas"
+msgstr "Your bets"
+
+msgid "%d. %s: %s"
+msgstr "%d. %s: %s"
+
+msgid "apostar em"
+msgstr "bet on"
+
+msgid "Seu ganho em cada mundo"
+msgstr "Your winnings in each world"
+
+msgid "%s: %s%s"
+msgstr "%s: %s%s"
+
+msgid "Ainda não. No mundo %s, você perde %s. Troque o lado de alguma aposta."
+msgstr "Not yet. In the world %s, you lose %s. Switch the side of some bet."
+
+msgid "Teclas 1, 2 e 3: trocar o lado de cada aposta. Enter: fechar as apostas."
+msgstr "Keys 1, 2 and 3: switch the side of each bet. Enter: place the bets."
+
+msgid "Ganhe nos quatro mundos."
+msgstr "Win in all four worlds."
+
+msgid "%s, %s, %s"
+msgstr "%s, %s, %s"
+
+msgid "cárie"
+msgstr "cavity"
+
+msgid "sem cárie"
+msgstr "no cavity"
+
+msgid "dor"
+msgstr "ache"
+
+msgid "sem dor"
+msgstr "no ache"
+
+msgid "boticão"
+msgstr "probe"
+
+msgid "sem boticão"
+msgstr "no probe"
+
+msgid "Somar mundos"
+msgstr "Adding up worlds"
+
+msgid "P(cárie ou dor de dente)"
+msgstr "P(cavity or toothache)"
+
+msgid "Soma marcada: %s"
+msgstr "Marked sum: %s"
+
+msgid "P(cárie | dor de dente)"
+msgstr "P(cavity | toothache)"
+
+msgid "Mundos com dor de dente: %s"
+msgstr "Worlds with toothache: %s"
+
+msgid "Dividida pelo total: %s"
+msgstr "Divided by the total: %s"
+
+msgid "Esse mundo não tem dor de dente. Dado que há dor de dente, ele já ficou de fora."
+msgstr "That world has no toothache. Given that there is a toothache, it's already left out."
+
+msgid "Ainda não. O mundo \"%s\" não responde à pergunta: desmarque."
+msgstr "Not yet. The world \"%s\" doesn't answer the question: unmark it."
+
+msgid "Ainda não. Falta somar o mundo \"%s\"."
+msgstr "Not yet. The world \"%s\" still needs adding."
+
+msgid "Pergunta %d de 2. Caixa: %s."
+msgstr "Question %d of 2. Box: %s."
+
+msgid "← e →: escolher a caixa. Enter: marcar ou desmarcar. ↑: conferir a soma."
+msgstr "← and →: choose the box. Enter: mark or unmark. ↑: check the sum."
+
+msgid "O tempo não liga para dentes"
+msgstr "The weather doesn't care about teeth"
+
+msgid "32 caixas"
+msgstr "32 boxes"
+
+msgid "dentes: 8"
+msgstr "teeth: 8"
+
+msgid "tempo: 4"
+msgstr "weather: 4"
+
+msgid "100 moedas"
+msgstr "100 coins"
+
+msgid "100 números, e não 2 elevado a 100"
+msgstr "100 numbers, not 2 to the power of 100"
+
+msgid "A regra de Bayes"
+msgstr "Bayes' rule"
+
+msgid "P(causa | efeito) ="
+msgstr "P(cause | effect) ="
+
+msgid "P(efeito | causa) × P(causa) / P(efeito)"
+msgstr "P(effect | cause) × P(cause) / P(effect)"
+
+msgid "Rigidez, se há meningite"
+msgstr "Stiff neck, given meningitis"
+
+msgid "Meningite"
+msgstr "Meningitis"
+
+msgid "1 em 50.000"
+msgstr "1 in 50,000"
+
+msgid "Rigidez no pescoço"
+msgstr "Stiff neck"
+
+msgid "1 em 100"
+msgstr "1 in 100"
+
+msgid "Meningite, dado rigidez"
+msgstr "Meningitis, given a stiff neck"
+
+msgid "cerca de 1 em 714"
+msgstr "about 1 in 714"
+
+msgid "A tradução diz 1 em 5.000: número de outra edição"
+msgstr "The Brazilian translation says 1 in 5,000: a number from another edition"
+
+msgid "O exame positivo"
+msgstr "The positive test"
+
+msgid "Cinza: saudável"
+msgstr "Gray: healthy"
+
+msgid "Amarelo: saudável, mas positivo"
+msgstr "Yellow: healthy, but positive"
+
+msgid "Vermelho escuro: doente, negativo"
+msgstr "Dark red: sick, negative"
+
+msgid "Vermelho: doente e positivo"
+msgstr "Red: sick and positive"
+
+msgid "Doentes: %d%%"
+msgstr "Sick: %d%%"
+
+msgid "Positivos: %d"
+msgstr "Positives: %d"
+
+msgid "Doentes entre eles: %d"
+msgstr "Sick among them: %d"
+
+msgid "Positivo e doente: %s%%"
+msgstr "Positive and sick: %s%%"
+
+msgid "exemplo inventado: acerta 90%, engana 9%"
+msgstr "made-up example: catches 90%, misfires 9%"
+
+msgid "Ainda não. Com %d%% de doentes, só %s%% dos positivos estão doentes: menos da metade. Os enganos nos saudáveis ainda são maioria."
+msgstr "Not yet. With %d%% sick, only %s%% of the positives are sick: less than half. Mistakes among the healthy are still the majority."
+
+msgid "Com %d%% de doentes, já passa da metade (%s%%), mas dá para menos. Procure a menor parcela."
+msgstr "With %d%% sick, it's already past half (%s%%), but it can be lower. Look for the smallest share."
+
+msgid "← e →: mudar quantas pessoas têm a doença. Enter: conferir."
+msgstr "← and →: change how many people have the disease. Enter: check."
+
+msgid "Doentes: %d%%. Positivo e doente: %s%%."
+msgstr "Sick: %d%%. Positive and sick: %s%%."
+
+msgid "Bayes ingênuo"
+msgstr "Naive Bayes"
+
+msgid "Cárie"
+msgstr "Cavity"
+
+msgid "Boticão prende"
+msgstr "Probe catches"
+
+msgid "Raio X"
+msgstr "X-ray"
+
+msgid "sabendo a cárie, um sintoma não diz nada sobre o outro"
+msgstr "knowing the cavity, one symptom says nothing about the other"
+
+msgid "100 sintomas"
+msgstr "100 symptoms"
+
+msgid "100 tabelinhas"
+msgstr "100 small tables"
+
+msgid "e não 2 elevado a 100 caixas"
+msgstr "not 2 to the power of 100 boxes"
+
+msgid "De volta à caverna"
+msgstr "Back to the cave"
+
+msgid "[%d,%d]"
+msgstr "[%d,%d]"
+
+msgid "Lembra do portal 7?"
+msgstr "Remember portal 7?"
+
+msgid "A lógica dizia só: não sei"
+msgstr "Logic only said: I don't know"
+
+msgid "Chance de poço"
+msgstr "Chance of a pit"
+
+msgid "números do livro"
+msgstr "numbers from the book"
+
+msgid "O gato subiu no ..."
+msgstr "The cat climbed onto the ..."
+
+msgid "telhado"
+msgstr "roof"
+
+msgid "muro"
+msgstr "wall"
+
+msgid "sofá"
+msgstr "sofa"
+
+msgid "armário"
+msgstr "cupboard"
+
+msgid "outras"
+msgstr "others"
+
+msgid "%s  %s"
+msgstr "%s  %s"
+
+msgid "chances inventadas, para mostrar a ideia"
+msgstr "made-up chances, to show the idea"
+
+msgid "Pascal e Fermat"
+msgstr "Pascal and Fermat"
+
+msgid "regra de Bayes"
+msgstr "Bayes' rule"
+
+msgid "Erro da tradução"
+msgstr "Translation error"
+
+msgid "dos anos 1970 a meados dos 80, a probabilidade saiu de moda na IA"
+msgstr "from the 1970s to the mid-80s, probability fell out of favor in AI"
+
+msgid "Um mundo de chances"
+msgstr "A world of chances"
+
+msgid "Mundos"
+msgstr "Worlds"
+
+msgid "com peso"
+msgstr "with weight"
+
+msgid "Condicional"
+msgstr "Conditional"
+
+msgid "dado que..."
+msgstr "given that..."
+
+msgid "do efeito à causa"
+msgstr "from effect to cause"
+
+msgid "Independência"
+msgstr "Independence"
+
+msgid "tabelas menores"
+msgstr "smaller tables"
+
+msgid "E se, em vez de uma tabela gigante, o agente desenhar quem causa o quê?"
+msgstr "What if, instead of a giant table, the agent draws what causes what?"
+
 msgid "Você pode trocar em até 30 dias, com a nota fiscal."
 msgstr "You can exchange it within 30 days, with the receipt."
 
@@ -5348,3 +6428,6 @@ msgstr "Not yet."
 
 msgid "Tente outra opção."
 msgstr "Try another option."
+
+msgid "Música (espaço e planetas)"
+msgstr "Music (space and planets)"

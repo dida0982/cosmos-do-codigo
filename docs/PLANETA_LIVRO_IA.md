@@ -76,8 +76,8 @@ O capítulo 19 da 3ª, Conhecimento em aprendizagem, não aparece como capítulo
 | 9 | Inferência em lógica de primeira ordem | III | 384-435 | Uma regra sendo aplicada | Pronto para jogar |
 | 10 | Planejamento clássico | III | 436-475 | Uma ação dentro de um plano | Pronto para jogar |
 | 11 | Planejamento e ação no mundo real | III | 476-515 | Um plano que encontra imprevistos | Pronto para jogar |
-| 12 | Representação de conhecimento | III | 516-563 | Um fato em busca do seu lugar | A fazer |
-| 13 | Quantificando a incerteza | IV | 565-598 | Uma crença com uma probabilidade | A fazer |
+| 12 | Representação de conhecimento | III | 516-563 | Um fato em busca do seu lugar | Pronto para jogar |
+| 13 | Quantificando a incerteza | IV | 565-598 | Uma crença com uma probabilidade | Pronto para jogar |
 | 14 | Raciocínio probabilístico | IV | 599-659 | Uma evidência em uma rede bayesiana | A fazer |
 | 15 | Raciocínio probabilístico temporal | IV | 660-710 | Um estado oculto ao longo do tempo | A fazer |
 | 16 | Tomada de decisões simples | IV | 711-749 | Uma decisão com utilidade | A fazer |
