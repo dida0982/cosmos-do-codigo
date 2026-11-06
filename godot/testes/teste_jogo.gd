@@ -1043,6 +1043,149 @@ func _jogar_rainhas(mundo: Node) -> void:
 	conferir(not jogo.estado_do_jogo()["em_desafio"] and mundo.ataques(mundo.rainhas) == 0, "com conflitos mínimos, as rainhas chegam a uma solução")
 
 
+func _jogar_portal_7() -> void:
+	conferir(jogo.estado_do_jogo()["alvo_superficie"] == "cap07", "depois do portal 6, o destino é o portal 7")
+	tecla(KEY_F, true)
+	await espera(0.8)
+	tecla(KEY_F, false)
+	tecla(KEY_UP, true)
+	tecla(KEY_SHIFT, true)
+	var chegou := await ate_que(func(e): return e["perto_superficie"] == "cap07", 30.0)
+	tecla(KEY_SHIFT, false)
+	tecla(KEY_UP, false)
+	conferir(chegou, "seguindo a trilha, o personagem chega ao portal 7")
+	await espera(0.3)
+	await toque(KEY_ENTER)
+	conferir(await ate_que(func(e): return e["tema"] == "cap07" and e["estado"] == "jornada", 10.0), "o portal 7 abre o capítulo do livro")
+	await espera(1.5)
+	conferir(jogo.estado_do_jogo()["narrador_tocando"], "a narração do portal 7 toca")
+	var mundo: Node = jogo.jornada.mundo
+	var combinam := 0
+	for i in 8:
+		if mundo.mundo_combina(i):
+			combinam += 1
+	conferir(combinam == 3, "com as pistas do livro, 3 dos 8 mundos combinam")
+	conferir(mundo.resolver(["P11", "P22", "P13"], ["-P11"]) == ["P22", "P13"], "a resolução corta o par que se anula")
+	conferir(mundo.resolver(["-P11"], ["-P22"]) == null, "duas cartas sem par que se anula não se resolvem")
+	await foto("s00")
+
+	for i in range(1, 18):
+		tecla(KEY_RIGHT, true)
+		var chegou_parada := await ate_que(func(e): return e["indice"] == i, 40.0)
+		tecla(KEY_RIGHT, false)
+		if not chegou_parada:
+			conferir(false, "o jogador chega à parada %d do portal 7" % i)
+		await espera(1.0)
+		match i:
+			1:
+				conferir("salas vizinhas" in jogo.estado_do_jogo()["dica"], "a previsão das salas vizinhas aparece")
+				await toque(KEY_1)
+			2:
+				await _jogar_caverna(mundo)
+			3:
+				await espera(3.0)
+			5:
+				await _jogar_mundos(mundo)
+			6:
+				conferir("sala na diagonal" in jogo.estado_do_jogo()["dica"], "a previsão da sala na diagonal aparece")
+				await toque(KEY_3)
+			7:
+				conferir("Sam é inteligente" in jogo.estado_do_jogo()["dica"], "a previsão do implica aparece")
+				await toque(KEY_2)
+			9:
+				await _jogar_resolucao(mundo)
+			10:
+				await espera(6.0)
+				conferir(mundo._horn_nos["Escorrega"].material_override.albedo_color == mundo.VERDE and mundo._horn_nos["Neve"].material_override.albedo_color != mundo.VERDE, "o encadeamento para a frente chega a Escorrega, mas não a Neve")
+			12:
+				conferir("WALKSAT procurou" in jogo.estado_do_jogo()["dica"], "a previsão do WALKSAT aparece")
+				await toque(KEY_1)
+			4, 8, 11, 13, 14, 15, 16, 17:
+				await espera(2.0)
+		await espera(0.8)
+		await foto("s%02d" % i)
+	conferir("provou ser segura" in jogo.estado_do_jogo()["dica"] and jogo.estado_do_jogo()["quiz_pendente"], "o quiz do portal 7 aparece na tela")
+	await toque(KEY_2)
+	conferir(jogo.estado_do_jogo()["quiz_pendente"], "a resposta errada mantém o quiz do portal 7")
+	await toque(KEY_1)
+	conferir("Sudoku do portal 6" in jogo.estado_do_jogo()["dica"] and jogo.estado_do_jogo()["quiz_pendente"], "depois do quiz, vem a revisão do portal 6")
+	await foto("s17_revisao")
+	await toque(KEY_2)
+	conferir(jogo.estado_do_jogo()["quiz_pendente"], "a resposta errada mantém a revisão")
+	await toque(KEY_1)
+	conferir(not jogo.estado_do_jogo()["quiz_pendente"], "a resposta certa libera a saída do portal 7")
+	await espera(0.3)
+	tecla(KEY_RIGHT, true)
+	var voltou := await ate_que(func(e): return e["estado"] == "superficie", 15.0)
+	tecla(KEY_RIGHT, false)
+	conferir(voltou and jogo.estado_do_jogo()["temas_feitos"].has("15:cap07"), "ao terminar, o portal 7 fica concluído")
+	await espera(1.0)
+
+
+func _jogar_caverna(mundo: Node) -> void:
+	conferir(jogo.estado_do_jogo()["em_desafio"] and mundo.cav_pos == Vector2i(1, 1), "a caverna começa em [1,1]")
+	conferir(mundo.segura(Vector2i(1, 2)) and mundo.segura(Vector2i(2, 1)), "sem nada em [1,1], as duas vizinhas estão provadas seguras")
+	await foto("s02_inicio")
+	await toque(KEY_UP)
+	conferir(mundo.cav_pos == Vector2i(1, 2), "o agente entra em [1,2], provada segura")
+	await toque(KEY_UP)
+	conferir(mundo.cav_pos == Vector2i(1, 2) and "Não dá para provar" in jogo.estado_do_jogo()["dica"], "entrar em [1,3], sem prova, é recusado")
+	await foto("s02_recusa")
+	for _n in 20:
+		if not jogo.estado_do_jogo()["em_desafio"]:
+			break
+		var t: Key = mundo.proxima_tecla_explorar()
+		if t == KEY_NONE:
+			break
+		await toque(t)
+		if mundo.visitadas.has(Vector2i(2, 1)) and mundo.visitadas.size() == 3:
+			await foto("s02_wumpus")
+	conferir(not jogo.estado_do_jogo()["em_desafio"] and mundo.cav_pos == mundo.OURO_SALA, "só por salas provadas seguras, o agente chega ao ouro")
+	conferir(not mundo.visitadas.has(mundo.WUMPUS) and not mundo.visitadas.any(func(c): return mundo.POCOS.has(c)), "o agente nunca entra no wumpus nem em um poço")
+
+
+func _jogar_mundos(mundo: Node) -> void:
+	conferir(jogo.estado_do_jogo()["em_desafio"], "os mundos possíveis começam como desafio")
+	await foto("s05_inicio")
+	for _n in 8:
+		if mundo.mu_sel == 2:
+			break
+		await toque(KEY_RIGHT)
+	await toque(KEY_ENTER)
+	conferir("combina com as pistas" in jogo.estado_do_jogo()["dica"] and not mundo.mu_riscados[2], "riscar um mundo que combina com as pistas é recusado")
+	for i in 8:
+		if mundo.mundo_combina(i):
+			continue
+		for _n in 8:
+			if mundo.mu_sel == i:
+				break
+			await toque(KEY_RIGHT)
+		await toque(KEY_ENTER)
+	conferir(not jogo.estado_do_jogo()["em_desafio"], "riscando os 5 mundos que contradizem as pistas, o desafio se resolve")
+
+
+func _jogar_resolucao(mundo: Node) -> void:
+	conferir(jogo.estado_do_jogo()["em_desafio"] and mundo.cartas.size() == 4, "a resolução começa com 4 cartas")
+	await foto("s09_inicio")
+	# Cartas 2 e 3: sem par que se anula.
+	await toque(KEY_RIGHT)
+	await toque(KEY_ENTER)
+	await toque(KEY_RIGHT)
+	await toque(KEY_ENTER)
+	conferir("não têm um par" in jogo.estado_do_jogo()["dica"] and mundo.cartas.size() == 4, "duas cartas sem par que se anula são recusadas")
+	# Carta 1 com a 2, depois a nova com a 3, depois a nova com a 4.
+	var pares := [[0, 1], [4, 2], [5, 3]]
+	for par in pares:
+		for k in par:
+			for _n in 10:
+				if mundo.re_sel == k:
+					break
+				await toque(KEY_RIGHT)
+			await toque(KEY_ENTER)
+		await foto("s09_par%d" % par[0])
+	conferir(not jogo.estado_do_jogo()["em_desafio"] and (mundo.cartas[mundo.cartas.size() - 1] as Array).is_empty(), "três resoluções chegam à carta vazia")
+
+
 func _visitar_livro() -> void:
 	for _i in 15:
 		if "Livro" in jogo.estado_do_jogo()["alvo"]:
@@ -1081,6 +1224,7 @@ func _visitar_livro() -> void:
 	await _jogar_portal_4()
 	await _jogar_portal_5()
 	await _jogar_portal_6()
+	await _jogar_portal_7()
 	await toque(KEY_ESCAPE)
 	conferir(await ate_que(func(e): return e["estado"] == "cosmos", 10.0), "Esc decola do planeta do livro")
 	await espera(0.5)
