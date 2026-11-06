@@ -25,7 +25,11 @@
       "narracao": "There are clues that language influences thought. Speakers of Guugu Yimithirr, a language from Australia, don't use left and right, only north, south, east and west. And they find their way very well in open country. In a classic 1974 experiment, people watched the same film of a car crash. Afterwards, the question changed a single word.",
       "previsao": {
         "pergunta": "Does changing \"contacted\" to \"smashed\" in the question change the speed people remember?",
-        "opcoes": ["It doesn't change", "The remembered speed goes up", "The remembered speed goes down"],
+        "opcoes": [
+          "It doesn't change",
+          "The remembered speed goes up",
+          "The remembered speed goes down"
+        ],
         "comentario": "It goes up. With \"contacted\", the average was 31.8 miles per hour. With \"smashed\", 40.8. The film was the same."
       }
     },
@@ -69,7 +73,10 @@
       "narracao": "The other quantifier is there exists. To say that John has a crown on his head, we write: there exists an x such that x is a crown and x is on John's head. One object is enough. Notice the pairing: for all goes with implies, and there exists goes with and. Swapping the pairs is the most common mistake. And the order of the quantifiers changes everything.",
       "previsao": {
         "pergunta": "Do \"everybody loves somebody\" and \"there is someone whom everybody loves\" say the same thing?",
-        "opcoes": ["Yes, it's the same thing", "No"],
+        "opcoes": [
+          "Yes, it's the same thing",
+          "No"
+        ],
         "comentario": "No. In the first, each person can love a different person. In the second, there is a single person loved by everyone."
       }
     },
@@ -151,23 +158,43 @@
   "quiz": {
     "pergunta": "Why doesn't \"for all x, x is a king and x is a person\" work to say that all kings are persons?",
     "opcoes": [
-      "Because it forces every object to be a king and a person, even the crown",
       "Because for all only works with numbers",
+      "Because it forces every object to be a king and a person, even the crown",
       "Because it doesn't say who the king is"
     ],
-    "correta": 0,
+    "correta": 1,
     "acerto": "That's it! With for all, use implies: the rule only says something about whoever is a king.",
-    "erro": "Not yet. Remember the challenge: on which object did the version with and fail? Try another option."
+    "erro": "Not yet. Remember the challenge: on which object did the version with and fail? Try another option.",
+    "por_que": [
+      "For all works for any object: kings, people and crowns. The problem is the and, which demands both things of everything.",
+      "",
+      "No name is missing: the rule talks about every x. The problem is the and, which forces even the crown to be a king and a person."
+    ],
+    "_ordem_original": [
+      1,
+      0,
+      2
+    ]
   },
   "revisao": {
     "pergunta": "Remember the cave from portal 7? What changed in the breeze rules from propositional to first-order logic?",
     "opcoes": [
-      "Before there was one rule per room, and now a single rule holds for all of them",
       "Before there were no breeze rules",
-      "Now you need one rule per pit"
+      "Now you need one rule per pit",
+      "Before there was one rule per room, and now a single rule holds for all of them"
     ],
-    "correta": 0,
+    "correta": 2,
     "acerto": "That's it! For all merges the rules for every room into one. Hold → to go back to the surface.",
-    "erro": "Not yet. Think about how many breeze rules the cave needed in portal 7. Try another option."
+    "erro": "Not yet. Think about how many breeze rules the cave needed in portal 7. Try another option.",
+    "por_que": [
+      "There were: in portal 7, each room had its own breeze rule, 16 in all.",
+      "It's the opposite: now a single rule covers every room, with an ∃ for any neighboring pit.",
+      ""
+    ],
+    "_ordem_original": [
+      1,
+      2,
+      0
+    ]
   }
 }

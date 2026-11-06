@@ -11,7 +11,11 @@
       "narracao": "Remember the question left on Mars? What if someone is trying to make you lose? Until now, the world was indifferent. Sometimes it helped, sometimes it got in the way, but by chance. Now, on the other side, there's an opponent who thinks, and they always choose whatever is worst for you. You are now a game position: a tic-tac-toe board, still empty.",
       "previsao": {
         "pergunta": "You're going to play a game of tic-tac-toe against an AI. What do you think will happen?",
-        "opcoes": ["I'll win", "It'll be a draw", "The AI will win"],
+        "opcoes": [
+          "I'll win",
+          "It'll be a draw",
+          "The AI will win"
+        ],
         "comentario": "Hold on to your answer. Let's play."
       }
     },
@@ -52,7 +56,11 @@
       },
       "previsao": {
         "pergunta": "In the next tree, the same leaves will be hidden. How many do you need to uncover to be sure of the best choice?",
-        "opcoes": ["All 9", "Fewer than 9", "Only 3, one per path"],
+        "opcoes": [
+          "All 9",
+          "Fewer than 9",
+          "Only 3, one per path"
+        ],
         "comentario": "Let's find out in practice."
       }
     },
@@ -96,7 +104,11 @@
       "narracao": "Even with the scissors, chess is too big. The way out, proposed by Claude Shannon in 1950, is to stop the search at a certain depth and estimate who is winning. This estimate is the evaluation function. One of the simplest adds up the value of the pieces: a pawn is worth 1, a knight and a bishop are worth 3, a rook 5 and a queen 9. Here, the evaluation says that capturing this pawn is worth one more point.",
       "previsao": {
         "pergunta": "The evaluation looked one move ahead and says capturing the pawn is good. What if we look one move further?",
-        "opcoes": ["Still good", "It turns bad", "Nothing changes"],
+        "opcoes": [
+          "Still good",
+          "It turns bad",
+          "Nothing changes"
+        ],
         "comentario": "Let's see the next move."
       }
     },
@@ -133,7 +145,10 @@
       "narracao": "What if there's luck in the game, like in backgammon? Before each turn, the dice decide which moves are possible. The tree gains chance nodes, and their value is the average of the results, weighted by the chance of each one. With two dice, there are 21 different results. A double, like 6 and 6, comes up once in 36. The others come up once in 18. This calculation is called expectiminimax. Now, a question. Move 1 leads to two equally likely results, worth 3 and 3. Move 2 leads to 1 or 4. The average picks move 1.",
       "previsao": {
         "pergunta": "If we change the 4 to 40, the order of the values stays the same. Does the choice change?",
-        "opcoes": ["No, the order is the same", "Yes, it becomes move 2"],
+        "opcoes": [
+          "No, the order is the same",
+          "Yes, it becomes move 2"
+        ],
         "comentario": "The average of move 2 rises to 20 and a half, and the choice changes. With chance, it isn't enough for the evaluation to put positions in order: the numbers must be proportional to the chance of winning."
       }
     },
@@ -145,7 +160,10 @@
       "narracao": "What if you can't see the opponent's pieces? There's a version of chess like that, Kriegspiel. Remember the eight ghosts from portal 4? They're back: each ghost is a position the opponent could be in, and the set is your belief state. In card games, a shortcut is to imagine several deals of the hidden cards, solve each one as if everything were visible and take the average. But this shortcut has a flaw. Imagine two roads. A leads to a little gold. B splits in two: one side has a lot of gold, the other, a bus. You don't know which side is which.",
       "previsao": {
         "pergunta": "Without knowing the right side of the fork, which road do you take?",
-        "opcoes": ["A, the guaranteed bit of gold", "B, the chance of a lot of gold"],
+        "opcoes": [
+          "A, the guaranteed bit of gold",
+          "B, the chance of a lot of gold"
+        ],
         "comentario": "The averaging shortcut would choose B, because it imagines it will know the right side when it reaches the fork. It won't. That's why it never spends a move to find something out, never hides information and never bluffs."
       }
     },
@@ -167,13 +185,23 @@
   "quiz": {
     "pergunta": "Why can alpha-beta pruning cut branches without changing minimax's choice?",
     "opcoes": [
-      "Because the cut branches would never be chosen in a game where both play well",
       "Because it cuts the branches with the lowest values",
+      "Because the cut branches would never be chosen in a game where both play well",
       "Because it looks only one move ahead"
     ],
-    "correta": 0,
+    "correta": 1,
     "acerto": "That's it! It only cuts what one of the two players already knows they'll avoid, so the answer is the same.",
-    "erro": "Not yet. Remember the scissors: when could you cut the rest of a path? Try another option."
+    "erro": "Not yet. Remember the scissors: when could you cut the rest of a path? Try another option.",
+    "por_que": [
+      "Pruning doesn't cut by how small a value is. It cuts when a branch can no longer change the choice, because an opponent who plays well would never let the game get there.",
+      "",
+      "Alpha-beta looks as deep as minimax. It saves work by cutting branches that don't change the decision, not by looking less far ahead."
+    ],
+    "_ordem_original": [
+      1,
+      0,
+      2
+    ]
   },
   "revisao": {
     "pergunta": "Remember A*'s heuristic, in portal 3? The chess evaluation function is like it because...",
@@ -184,6 +212,16 @@
     ],
     "correta": 0,
     "acerto": "That's it! The heuristic estimates the distance to the goal. The evaluation estimates who is winning. Hold → to go back to the surface.",
-    "erro": "Not yet. Think about what the heuristic did when A* didn't know the real distance. Try another option."
+    "erro": "Not yet. Think about what the heuristic did when A* didn't know the real distance. Try another option.",
+    "por_que": [
+      "",
+      "Neither one is exact: both are estimates. The evaluation function judges who seems to be winning without playing to the end.",
+      "The A* heuristic is for a single agent, as on the map. The two are alike because they estimate without searching to the end."
+    ],
+    "_ordem_original": [
+      0,
+      1,
+      2
+    ]
   }
 }

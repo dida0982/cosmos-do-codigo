@@ -1,0 +1,166 @@
+{
+  "id": "livro-ia-11-mundo-real",
+  "planeta": 15,
+  "titulo": "Capítulo 11: e quando o mundo real complica o plano?",
+  "estacoes": [
+    {
+      "id": "pergunta",
+      "titulo": "O plano encontra o relógio",
+      "forma": "tarefa",
+      "voce": "uma tarefa com relógio",
+      "narracao": "No portal passado, um plano era só uma lista de ações na ordem certa. Ficou uma pergunta no ar: e se as ações tiverem duração, gastarem recursos, ou o mundo não sair como previsto? É disso que o capítulo 11 trata. Você agora é uma tarefa com um relógio na mão. Antes de saber o que fazer, você vai precisar saber quando, com o quê e com quem."
+    },
+    {
+      "id": "duracao",
+      "titulo": "Ações com duração",
+      "forma": "tarefa",
+      "voce": "a montagem de um motor",
+      "narracao": "Lembra do pneu do portal 10? Lá, cada ação acontecia num instante. Numa fábrica, não. O livro monta dois carros. Cada um passa por três tarefas, sempre na mesma ordem: pôr o motor, pôr as rodas e inspecionar. O motor do primeiro carro leva 30 minutos, e o do segundo, 60. As rodas levam 30 e 15. Cada inspeção leva 10. Esse tipo de problema se chama escalonamento de oficina. A ideia do livro é planejar primeiro e escalonar depois: primeiro decidir as ações, depois decidir quando cada uma começa."
+    },
+    {
+      "id": "critico",
+      "titulo": "O caminho crítico",
+      "forma": "tarefa",
+      "voce": "uma tarefa sem folga",
+      "narracao": "Se houvesse máquinas de sobra, quanto tempo levaria tudo? Basta somar cada fila. O segundo carro leva 60, mais 15, mais 10: 85 minutos. O primeiro leva 70. A fila mais longa manda no tempo total, e por isso se chama caminho crítico. As tarefas dela não têm folga: qualquer atraso atrasa tudo. Já as do primeiro carro têm 15 minutos de folga. Elas podem começar um pouco depois sem mudar o fim. Calcular isso é rápido, mesmo com milhares de tarefas."
+    },
+    {
+      "id": "recursos",
+      "titulo": "O que se gasta e o que volta",
+      "forma": "tarefa",
+      "voce": "uma tarefa esperando o guincho",
+      "narracao": "Só que a fábrica não tem máquinas de sobra. Há um único guincho para pôr motores, uma única estação de rodas e dois inspetores. Esses recursos voltam: quando uma tarefa termina, o guincho fica livre para a próxima. Outros recursos se gastam, como as porcas: cada jogo de rodas consome 20, e o estoque tem 500. Agora, duas tarefas que pedem o mesmo guincho não podem acontecer ao mesmo tempo. Alguém vai ter que esperar.",
+      "previsao": {
+        "pergunta": "Com um guincho só, começar pelo carro do caminho crítico, o do motor de 60 minutos, dá o menor tempo total?",
+        "opcoes": ["Sim: o caminho crítico sempre vem primeiro", "Não necessariamente: o recurso disputado muda a conta"],
+        "comentario": "Não necessariamente. Sem recursos, o caminho crítico manda. Com um guincho só, quem começa segura o guincho, e o outro carro fica parado esperando. A conta muda. No próximo desafio, você vai descobrir quanto."
+      }
+    },
+    {
+      "id": "escalonar",
+      "titulo": "A linha do tempo",
+      "forma": "tarefa",
+      "voce": "uma tarefa na linha do tempo",
+      "narracao": "Agora é com você. Na linha do tempo, cada faixa é um recurso: o guincho, a estação de rodas e os inspetores. Escolha a próxima tarefa, e ela entra na faixa dela o mais cedo possível, depois da tarefa anterior do mesmo carro e depois de quem já está na fila do recurso. O objetivo é terminar os dois carros em 115 minutos, o menor tempo possível com esses recursos.",
+      "desafio": {
+        "instrucao": "Use ← e → para escolher a próxima tarefa e Enter para pô-la na linha do tempo. R recomeça.",
+        "sucesso": "Os dois carros prontos em 115 minutos, o mínimo. O carro rápido passou primeiro pelo guincho e liberou a estação de rodas cedo. Segure → para continuar."
+      }
+    },
+    {
+      "id": "dificil",
+      "titulo": "Por que escalonar é difícil",
+      "forma": "tarefa",
+      "voce": "uma das cem tarefas",
+      "narracao": "Com dois carros, dá para testar tudo. Mas cada recurso disputado obriga a escolher quem vai antes, e as escolhas se multiplicam. Com recursos, o escalonamento é NP-difícil, como os problemas difíceis do portal 7. Em 1963, Fisher e Thompson publicaram um problema com 10 serviços e 10 máquinas: cem tarefas no total. O livro diz cem tarefas por serviço, mas são dez. O melhor escalonamento, de 930 minutos, só foi provado ótimo em 1989, por Carlier e Pinson. Hoje, programas gratuitos de otimização resolvem esse mesmo problema em segundos."
+    },
+    {
+      "id": "hierarquia",
+      "titulo": "Ações de alto nível",
+      "forma": "acao",
+      "voce": "uma ação de alto nível",
+      "narracao": "O livro faz uma conta curiosa. Uma pessoa tem cerca de 600 músculos e pode mexer cada um umas 10 vezes por segundo. Ao longo de uma vida, isso dá trilhões de ações. Ninguém planeja as férias músculo por músculo. A gente pensa em ações grandes, como ir ao aeroporto, e só depois decide como. Isso é o planejamento hierárquico. Uma ação de alto nível tem refinamentos: jeitos diferentes de fazê-la com ações menores. Refina-se até chegar às ações simples, que o corpo ou a máquina sabe executar."
+    },
+    {
+      "id": "refinar",
+      "titulo": "Refinar até chegar",
+      "forma": "acao",
+      "voce": "uma ação esperando refinamento",
+      "narracao": "Agora é com você. A meta é ir de casa ao aeroporto. É um exemplo inventado. O carro está na oficina, e a carteira tem só 20 reais. Cada ação de alto nível aparece com os seus refinamentos. Escolha um que funcione nesse mundo. Se escolher um que não funciona, você vai ver o que faltou. Quando todas as ações forem simples, o plano está pronto.",
+      "desafio": {
+        "instrucao": "Use ← e → para escolher o refinamento e Enter para confirmar.",
+        "sucesso": "Todas as ações são simples agora. Você foi do plano grande ao detalhe, um nível por vez, descartando o que não funcionava. Segure → para continuar."
+      }
+    },
+    {
+      "id": "promessas",
+      "titulo": "Prometer sem detalhar",
+      "forma": "acao",
+      "voce": "uma promessa de ação",
+      "narracao": "Dá para saber se um plano grande funciona antes de detalhar tudo? Às vezes. Uma ação de alto nível pode descrever o melhor e o pior do que seus refinamentos alcançam. Se até o pior caso chega ao objetivo, o plano já vale, sem descer ao detalhe. Se nem o melhor caso chega, dá para descartá-lo de cara. No meio disso, é preciso refinar para saber. Na indústria, planejadores hierárquicos montaram planos de fábricas com milhares de operações."
+    },
+    {
+      "id": "incerteza",
+      "titulo": "Quando o mundo não obedece",
+      "forma": "lata",
+      "voce": "uma lata de tinta fechada",
+      "narracao": "Até aqui, o mundo fazia exatamente o que o plano mandava. O exemplo do livro: uma cadeira e uma mesa precisam ficar da mesma cor, e há duas latas de tinta de cores desconhecidas. Há três estratégias. Sem sensores, o agente age às cegas. Com sensores, ele monta um plano contingente, que olha o mundo e decide o próximo passo. E, se algo inesperado acontecer, ele refaz o plano no meio do caminho.",
+      "previsao": {
+        "pergunta": "Sem poder ver as cores, dá para garantir que a cadeira e a mesa fiquem da mesma cor?",
+        "opcoes": ["Não: sem ver, é preciso dar sorte", "Sim: basta pintar as duas com a mesma lata"],
+        "comentario": "Dá, sim. Abra uma lata qualquer e pinte as duas. Seja qual for a cor, elas ficam iguais. Um plano sem sensores funciona quando as ações forçam o mundo a um estado conhecido."
+      }
+    },
+    {
+      "id": "monitorar",
+      "titulo": "Vigiar o plano",
+      "forma": "lata",
+      "voce": "um plano vigiado",
+      "narracao": "Um agente esperto confere o mundo enquanto age. Ele pode vigiar a próxima ação: ela ainda pode acontecer? Pode vigiar o plano inteiro: o resto ainda chega ao objetivo? Ou pode vigiar só o objetivo: talvez exista um atalho melhor agora. Se a tinta não cobriu a cadeira, o agente percebe e pinta de novo. Repetir até dar certo vira um laço, e esse laço nasce sozinho do replanejamento."
+    },
+    {
+      "id": "multiagente",
+      "titulo": "Dois jogadores, uma bola",
+      "forma": "agente",
+      "voce": "um de dois jogadores",
+      "narracao": "E quando há mais de um agente? O livro usa o tênis em dupla. A bola vem pelo meio, e os dois parceiros correm para ela. Cada um tem um bom plano, mas os dois planos juntos dão colisão. Para coordenar, há caminhos. Uma convenção combinada antes: cada um cuida do seu lado da quadra, como dirigir sempre pela mão direita. Comunicação: gritar \"minha!\". Ou reconhecer o plano do outro só de olhar o movimento. Lembra do portal 2? Um ambiente com outros agentes é bem mais difícil do que um com agente único."
+    },
+    {
+      "id": "bando",
+      "titulo": "Um bando sem chefe",
+      "forma": "passaro",
+      "voce": "um pássaro do bando",
+      "narracao": "Às vezes, a coordenação nasce sem plano nenhum. Em 1987, Craig Reynolds simulou bandos de pássaros com três regras, uma para cada pássaro. Separação: não chegue perto demais dos vizinhos. Alinhamento: voe na direção média deles. Coesão: vá para o centro do grupo. Agora é com você: ligue e desligue cada regra e veja o que acontece. Para terminar, deixe as três ligadas até o bando se formar.",
+      "desafio": {
+        "instrucao": "Teclas 1, 2 e 3: ligar e desligar separação, alinhamento e coesão. Desligue cada regra pelo menos uma vez e termine com as três ligadas.",
+        "sucesso": "Bando formado. Nenhum pássaro conhece o plano do grupo, e mesmo assim o grupo voa junto. Uma versão dessas regras animou os morcegos do filme Batman, o retorno, de 1992. Segure → para continuar."
+      }
+    },
+    {
+      "id": "hoje",
+      "titulo": "O que mudou desde o livro",
+      "forma": "agente",
+      "voce": "um robô de armazém",
+      "narracao": "O livro cita o SPIKE, que escalona as observações do telescópio Hubble. Segundo o instituto que opera o telescópio, ele ainda monta o plano de longo prazo do Hubble. Em 2025, a Amazon anunciou o seu robô de número um milhão nos armazéns e um modelo de IA, o DeepFleet, que coordena o trânsito desses robôs. A empresa estima que ele encurta em 10 por cento o tempo de viagem da frota. São milhares de agentes num mesmo galpão, cada um com um plano, sem bater uns nos outros."
+    },
+    {
+      "id": "fim",
+      "titulo": "O plano no mundo real",
+      "forma": "tarefa",
+      "voce": "um plano completo",
+      "narracao": "Você aprendeu que um plano real tem relógio, recursos, níveis e surpresas. O escalonamento decide quando, o refinamento hierárquico decide como, o monitoramento corrige o rumo, e a coordenação junta vários agentes. Mas, para planejar tudo isso, o agente precisa de muito conhecimento sobre o mundo: o que é um carro, uma tinta, um aeroporto, um minuto. Fica a pergunta para o próximo portal: e como o agente organiza tudo o que sabe sobre o mundo, em categorias, objetos, eventos e tempo?"
+    }
+  ],
+  "quiz": {
+    "pergunta": "Por que um guincho só faz o caminho crítico deixar de bastar?",
+    "opcoes": [
+      "Porque o caminho crítico passa a ter folga",
+      "Porque as tarefas que disputam o guincho precisam de uma ordem, e essa ordem muda o tempo total",
+      "Porque o guincho deixa as tarefas mais curtas"
+    ],
+    "correta": 1,
+    "acerto": "Isso! Sem recursos, basta somar as filas. Com um recurso disputado, é preciso escolher quem vai antes, e as escolhas se multiplicam.",
+    "erro": "Ainda não. Lembre-se da linha do tempo: o que acontecia com o outro carro quando um estava no guincho? Tente outra opção.",
+    "por_que": [
+      "É o contrário: com o guincho disputado, alguém espera, e as filas ficam mais longas. A folga não aumenta.",
+      "",
+      "O guincho não muda a duração de nenhuma tarefa: o motor leva 30 ou 60 minutos de qualquer jeito. O que muda é quem espera."
+    ]
+  },
+  "revisao": {
+    "pergunta": "Lembra do pneu do portal 10? O que o portal 11 acrescentou às ações?",
+    "opcoes": [
+      "Variáveis nas ações",
+      "Precondições e efeitos",
+      "Duração, recursos e níveis de detalhe"
+    ],
+    "correta": 2,
+    "acerto": "Isso! As ações do portal 10 já tinham variáveis, precondições e efeitos. O mundo real pediu relógio, recursos e ações grandes que se refinam. Segure → para voltar à superfície.",
+    "erro": "Ainda não. Pense no que o pneu do portal 10 já tinha e no que faltava numa fábrica. Tente outra opção.",
+    "por_que": [
+      "As variáveis já estavam no portal 10, como em Voar(p, de, para).",
+      "Precondições e efeitos já eram o coração das ações do portal 10.",
+      ""
+    ]
+  }
+}

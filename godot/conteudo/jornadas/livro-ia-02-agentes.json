@@ -126,6 +126,16 @@
     ],
     "correta": 1,
     "acerto": "Isso! Com um objetivo, basta trocar o destino, sem reescrever as regras. Segure → para voltar à superfície.",
-    "erro": "Ainda não. Lembre-se do agente que pensa no futuro. Tente outra opção."
+    "erro": "Ainda não. Lembre-se do agente que pensa no futuro. Tente outra opção.",
+    "por_que": [
+      "O agente reativo simples só olha a percepção de agora e segue regras do tipo se, então. Ele não sabe aonde quer ir.",
+      "",
+      "Uma tabela com todas as situações seria grande demais para um táxi, e ela não guarda destino nenhum: só liga percepções a ações."
+    ],
+    "_ordem_original": [
+      0,
+      1,
+      2
+    ]
   }
 }

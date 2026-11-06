@@ -25,7 +25,10 @@
       "narracao": "The simplest way is to replace each variable with each known name and go back to the logic of portal 7. This works, but it has a problem. With a function like father, names appear without end: John's father, the father of John's father, and so on. In 1930, Herbrand showed that, if the answer is yes, a finite number of these names is enough for the proof.",
       "previsao": {
         "pergunta": "What if the answer is no? Can the computer always finish and say that it can't be proven?",
-        "opcoes": ["Yes, always", "No: sometimes it searches forever"],
+        "opcoes": [
+          "Yes, always",
+          "No: sometimes it searches forever"
+        ],
         "comentario": "No. In 1936, Turing and Church showed that there is no method that always answers no. If the conclusion follows, the proof shows up. If it doesn't follow, the search may never end."
       }
     },
@@ -87,7 +90,10 @@
       "narracao": "Prolog tries the rules in the order they were written, always going down the first option. That makes it fast, but it has a price. Two rules define a path on a map: there is a path if there is a direct link, or if there is a path to some point and a link from there.",
       "previsao": {
         "pergunta": "If we swap the order of these two rules, does the answer change?",
-        "opcoes": ["Nothing changes", "It can turn into an endless search"],
+        "opcoes": [
+          "Nothing changes",
+          "It can turn into an endless search"
+        ],
         "comentario": "It can turn into an endless search. With the recursive rule first, Prolog tries to prove path in order to prove path, forever. The logic is the same, but the search isn't. Storing the answers already found solves much of this."
       }
     },
@@ -150,17 +156,37 @@
     ],
     "correta": 0,
     "acerto": "That's it! Instead of testing every name, it matches the sentences with the smallest possible substitution.",
-    "erro": "Not yet. Remember the pairs in the challenge: what did you choose for each one? Try another option."
+    "erro": "Not yet. Remember the pairs in the challenge: what did you choose for each one? Try another option.",
+    "por_que": [
+      "",
+      "Unification doesn't do away with rules: it fits sentences into them. Without rules, there's nothing to prove.",
+      "It doesn't always finish: in first-order logic, when the answer is no, the search may never end. Unification only makes the proof faster."
+    ],
+    "_ordem_original": [
+      0,
+      1,
+      2
+    ]
   },
   "revisao": {
     "pergunta": "Remember the cards that cancel out from portal 7? What changes in resolution with variables?",
     "opcoes": [
-      "Before cutting the pair, the cards have to match through unification",
       "The cards no longer have pairs that cancel out",
+      "Before cutting the pair, the cards have to match through unification",
       "The empty card is no longer a contradiction"
     ],
-    "correta": 0,
+    "correta": 1,
     "acerto": "That's it! It's the same resolution, with one more step: unify. Hold → to go back to the surface.",
-    "erro": "Not yet. Think about what you did in the sentence-matching challenge. Try another option."
+    "erro": "Not yet. Think about what you did in the sentence-matching challenge. Try another option.",
+    "por_que": [
+      "Pairs that cancel out are still the heart of resolution. What changes is that, before cutting the pair, the cards have to fit together.",
+      "",
+      "The empty card is still the contradiction that ends the proof."
+    ],
+    "_ordem_original": [
+      1,
+      0,
+      2
+    ]
   }
 }

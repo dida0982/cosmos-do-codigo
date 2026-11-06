@@ -74,5 +74,6 @@
  "Juntas, resolvem o cubo mágico": "Together, they solve the Rubik's cube",
  "A solução": "The solution",
  "Arad, Sibiu, Rimnicu Vilcea, Pitesti, Bucareste": "Arad, Sibiu, Rimnicu Vilcea, Pitesti, Bucharest",
- "E se a estrada estiver fechada?": "What if the road is closed?"
+ "E se a estrada estiver fechada?": "What if the road is closed?",
+ "Ainda não. %s tem f = %d, mas %s tem f = %d, que é menor. A A* sempre abre o nó de menor f da borda.": "Not yet. %s has f = %d, but %s has f = %d, which is smaller. A* always opens the frontier node with the smallest f."
 }

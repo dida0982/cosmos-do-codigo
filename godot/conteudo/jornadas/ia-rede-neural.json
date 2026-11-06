@@ -81,12 +81,22 @@
   "quiz": {
     "pergunta": "O que a retropropagação calcula?",
     "opcoes": [
-      "Qual será a próxima imagem do treino",
       "Quanto cada peso contribuiu para o erro",
+      "Qual será a próxima imagem do treino",
       "O palpite final da rede"
     ],
-    "correta": 1,
+    "correta": 0,
     "acerto": "Isso! Com essa informação, a descida do gradiente ajusta cada peso. Segure → para voltar à superfície.",
-    "erro": "Ainda não. Lembre-se do caminho de volta pela rede. Tente outra opção."
+    "erro": "Ainda não. Lembre-se do caminho de volta pela rede. Tente outra opção.",
+    "por_que": [
+      "",
+      "A ordem das imagens do treino é escolhida antes, não pela retropropagação. Ela faz o caminho de volta pela rede, medindo a parte de cada peso no erro.",
+      "O palpite é calculado na ida, da entrada para a saída. A retropropagação é a volta: mede quanto cada peso contribuiu para o erro."
+    ],
+    "_ordem_original": [
+      1,
+      0,
+      2
+    ]
   }
 }

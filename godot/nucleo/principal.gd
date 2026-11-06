@@ -21,6 +21,7 @@ const MUNDOS := {
 	"livro-ia-08-primeira-ordem": preload("res://planetas/livro/mundo_primeira_ordem.gd"),
 	"livro-ia-09-inferencia": preload("res://planetas/livro/mundo_inferencia.gd"),
 	"livro-ia-10-planejamento": preload("res://planetas/livro/mundo_planejamento.gd"),
+	"livro-ia-11-mundo-real": preload("res://planetas/livro/mundo_mundo_real.gd"),
 }
 const VOLUME_MUSICA_DB := -3.0
 
@@ -371,7 +372,15 @@ func _responder_quiz(opcao: int) -> void:
 		if not quiz_tentados.has(opcao):
 			quiz_tentados.append(opcao)
 		tocar_efeito("erro")
-		hud.mostrar_quiz(quiz, quiz["erro"], Color("#ffb38a"), quiz_tentados)
+		hud.mostrar_quiz(quiz, explicar_erro(quiz, opcao), Color("#ffb38a"), quiz_tentados)
+
+
+## Por que a opção escolhida está errada. Sem explicação própria, usa a dica geral da pergunta.
+func explicar_erro(quiz: Dictionary, opcao: int) -> String:
+	var por_que: Array = quiz.get("por_que", [])
+	if opcao < por_que.size() and str(por_que[opcao]) != "":
+		return Idioma.t("Ainda não.") + " " + str(por_que[opcao]) + " " + Idioma.t("Tente outra opção.")
+	return quiz["erro"]
 
 
 func falar(def: Dictionary, indice: int) -> void:

@@ -29,7 +29,11 @@
       },
       "previsao": {
         "pergunta": "Antes de a névoa abrir: você acha que este é o ponto mais alto de toda a paisagem?",
-        "opcoes": ["Sim, é o mais alto", "Não, pode haver outro mais alto", "Não dá para saber daqui"],
+        "opcoes": [
+          "Sim, é o mais alto",
+          "Não, pode haver outro mais alto",
+          "Não dá para saber daqui"
+        ],
         "comentario": "Guarde sua resposta. Vamos abrir a névoa."
       }
     },
@@ -87,7 +91,10 @@
       "narracao": "Segunda certeza a cair: o efeito das ações. Lembra do aspirador do portal 2? Agora ele tem um defeito. Em um quadrado sujo, ele limpa, e às vezes limpa o vizinho também. Em um quadrado limpo, às vezes ele suja o chão. Começando à esquerda, com os dois quadrados sujos, o plano é aspirar, ir para a direita e aspirar de novo. Vamos rodar esse plano duas vezes.",
       "previsao": {
         "pergunta": "Aspirar, ir para a direita e aspirar de novo: esse plano sempre deixa tudo limpo?",
-        "opcoes": ["Sim, sempre", "Não, às vezes falha"],
+        "opcoes": [
+          "Sim, sempre",
+          "Não, às vezes falha"
+        ],
         "comentario": "Veja o que acontece nas duas rodadas."
       }
     },
@@ -145,23 +152,43 @@
   "quiz": {
     "pergunta": "Por que a subida de encosta pode parar antes do ponto mais alto?",
     "opcoes": [
-      "Porque ela só compara o estado atual com os vizinhos",
       "Porque ela guarda todos os caminhos e fica sem memória",
+      "Porque ela só compara o estado atual com os vizinhos",
       "Porque ela sempre escolhe um vizinho ao acaso"
     ],
-    "correta": 0,
+    "correta": 1,
     "acerto": "Isso! Em um máximo local, todos os vizinhos são piores, e ela não tem como ver o pico mais alto.",
-    "erro": "Ainda não. Lembre-se da névoa: o que você conseguia ver de onde estava? Tente outra opção."
+    "erro": "Ainda não. Lembre-se da névoa: o que você conseguia ver de onde estava? Tente outra opção.",
+    "por_que": [
+      "É o contrário: a subida de encosta não guarda caminho nenhum, só o estado atual. Por isso gasta pouca memória.",
+      "",
+      "A versão básica escolhe o melhor vizinho, não um ao acaso. Sortear vizinhos, aliás, é um dos jeitos de escapar de um pico falso."
+    ],
+    "_ordem_original": [
+      1,
+      0,
+      2
+    ]
   },
   "revisao": {
     "pergunta": "Lembra da A* do portal 3? Por que ela não serve para planejar antes de entrar em um labirinto desconhecido?",
     "opcoes": [
-      "Porque ela precisa conhecer o resultado das ações antes de agir",
       "Porque ela nunca encontra o caminho mais curto",
-      "Porque ela não usa nenhuma estimativa"
+      "Porque ela não usa nenhuma estimativa",
+      "Porque ela precisa conhecer o resultado das ações antes de agir"
     ],
-    "correta": 0,
+    "correta": 2,
     "acerto": "Isso! A A* testa os caminhos na cabeça, e isso exige um mapa. Segure → para voltar à superfície.",
-    "erro": "Ainda não. Pense no que a A* faz antes de dar o primeiro passo. Tente outra opção."
+    "erro": "Ainda não. Pense no que a A* faz antes de dar o primeiro passo. Tente outra opção.",
+    "por_que": [
+      "Com uma heurística que nunca superestima, a A* encontra, sim, o caminho mais curto. O problema é que ela precisa conhecer o mapa antes de agir.",
+      "A A* usa uma estimativa: a heurística. O problema é que ela planeja tudo antes, e isso exige saber o resultado de cada ação.",
+      ""
+    ],
+    "_ordem_original": [
+      1,
+      2,
+      0
+    ]
   }
 }

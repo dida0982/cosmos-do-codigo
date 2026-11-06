@@ -17,6 +17,9 @@ const PASSOS_DESAFIO := 12
 const ESTACAO_SALAS := 1
 const ESTACAO_EXPLOSAO := 11
 const NOMES_SALAS := [["Pensar como um humano", "Pensar racionalmente"], ["Agir como um humano", "Agir racionalmente"]]
+## O que cada sala estuda, para explicar uma escolha errada.
+const SOBRE_SALAS := [["imitar os passos da mente de uma pessoa, como faz a ciência cognitiva", "chegar a conclusões certas usando as regras da lógica"],
+	["se comportar como gente, a ponto de enganar quem conversa com a máquina", "fazer a melhor ação possível, com o que o agente sabe"]]
 const CORES_SALAS: Array = [[AZUL, VIOLETA], [ROSA, AMARELO]]
 const FRASES: Array[Dictionary] = [
 	{"t": "Passar por humano em uma conversa escrita", "lin": 1, "col": 0},
@@ -393,7 +396,7 @@ func tecla_desafio(tecla: Key) -> bool:
 				efeito.emit("acerto")
 			else:
 				efeito.emit("erro")
-				_aviso_sala = "Ainda não. Tente outra sala."
+				_aviso_sala = Idioma.t("Ainda não. A sala \"%s\" é sobre %s. Tente outra sala.") % [Idioma.t(NOMES_SALAS[sel_lin][sel_col]), Idioma.t(SOBRE_SALAS[sel_lin][sel_col])]
 	_realcar_sala()
 	return false
 

@@ -18,7 +18,10 @@
       "narracao": "Um modelo de linguagem aprendeu com uma montanha de textos, até uma certa data. Tudo isso ficou guardado nos pesos da rede, como você viu no tema da rede neural. Mas o manual desta loja nunca esteve nessa montanha. O modelo não sabe que você existe.",
       "previsao": {
         "pergunta": "Se alguém perguntar ao modelo, sem o manual, qual é o prazo de troca desta loja, o que pode acontecer?",
-        "opcoes": ["Ele sempre diz que não sabe", "Ele pode inventar um prazo, com toda a confiança"],
+        "opcoes": [
+          "Ele sempre diz que não sabe",
+          "Ele pode inventar um prazo, com toda a confiança"
+        ],
         "comentario": "Ele pode inventar. O modelo foi treinado para escrever o texto mais provável, e um prazo de sete ou trinta dias soa muito provável. Isso se chama alucinação. Alguns modelos admitem que não sabem, mas não há garantia."
       }
     },
@@ -133,23 +136,43 @@
   "quiz": {
     "pergunta": "A loja mudou o prazo de troca. O que um sistema com RAG precisa fazer para responder certo?",
     "opcoes": [
-      "Trocar o trecho do manual e indexar de novo",
       "Treinar o modelo de linguagem do zero",
-      "Nada: o modelo descobre sozinho"
+      "Nada: o modelo descobre sozinho",
+      "Trocar o trecho do manual e indexar de novo"
     ],
-    "correta": 0,
+    "correta": 2,
     "acerto": "Isso! O conhecimento novo mora na estante, não nos pesos da rede.",
-    "erro": "Ainda não. Lembre-se do desafio dos sessenta dias: o que você trocou? Tente outra opção."
+    "erro": "Ainda não. Lembre-se do desafio dos sessenta dias: o que você trocou? Tente outra opção.",
+    "por_que": [
+      "Treinar do zero custaria muito tempo e dinheiro, e não é preciso: no RAG, o prazo novo mora no manual, não nos pesos do modelo.",
+      "O modelo não descobre sozinho: ele só lê os trechos que a busca entrega. Se o manual continuar com o prazo antigo, a resposta continua errada.",
+      ""
+    ],
+    "_ordem_original": [
+      1,
+      2,
+      0
+    ]
   },
   "revisao": {
     "pergunta": "Lembra do tema da rede neural? Onde fica guardado o que o modelo aprendeu no treino?",
     "opcoes": [
-      "Nos pesos da rede, ajustados descendo o vale do erro",
       "No banco vetorial",
+      "Nos pesos da rede, ajustados descendo o vale do erro",
       "No histórico da conversa"
     ],
-    "correta": 0,
+    "correta": 1,
     "acerto": "Isso! Os pesos guardam o que foi aprendido no treino. O RAG soma a isso uma estante que pode ser trocada a qualquer hora. Segure → para voltar à superfície.",
-    "erro": "Ainda não. Pense no vale do erro e no peso que descia até o fundo. Tente outra opção."
+    "erro": "Ainda não. Pense no vale do erro e no peso que descia até o fundo. Tente outra opção.",
+    "por_que": [
+      "O banco vetorial guarda os trechos do manual e os seus vetores: é a estante do RAG. O que o modelo aprendeu no treino fica nos pesos da rede.",
+      "",
+      "O histórico guarda só a conversa de agora e some quando ela acaba. O que foi aprendido no treino fica nos pesos da rede."
+    ],
+    "_ordem_original": [
+      1,
+      0,
+      2
+    ]
   }
 }

@@ -114,5 +114,9 @@
  "Estruturada": "Structured",
  "Frear": "Brake",
  "Perceber, decidir, agir. O mundo muda, e o ciclo recomeça.": "Perceive, decide, act. The world changes, and the cycle starts again.",
- "Próximo: portal 3": "Next: portal 3"
+ "Próximo: portal 3": "Next: portal 3",
+ "Ainda não. O quadrado %s está sujo: se ele sair agora, a sujeira fica para trás. Primeiro, aspirar.": "Not yet. Square %s is dirty: if it leaves now, the dirt stays behind. First, suck.",
+ "Ainda não. O quadrado %s já está limpo: aspirar de novo não muda nada. Ele precisa ir para o outro quadrado.": "Not yet. Square %s is already clean: sucking again changes nothing. It needs to go to the other square.",
+ "Ainda não. O A é o quadrado da esquerda: à esquerda dele há só parede. O B fica à direita.": "Not yet. A is the left square: to its left there's only wall. B is to the right.",
+ "Ainda não. O B é o quadrado da direita: à direita dele há só parede. O A fica à esquerda.": "Not yet. B is the right square: to its right there's only wall. A is to the left."
 }

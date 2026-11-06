@@ -29,7 +29,11 @@
       },
       "previsao": {
         "pergunta": "Before the fog lifts: do you think this is the highest point in the whole landscape?",
-        "opcoes": ["Yes, it's the highest", "No, there may be a higher one", "You can't tell from here"],
+        "opcoes": [
+          "Yes, it's the highest",
+          "No, there may be a higher one",
+          "You can't tell from here"
+        ],
         "comentario": "Hold on to your answer. Let's lift the fog."
       }
     },
@@ -87,7 +91,10 @@
       "narracao": "Second certainty to fall: the effect of actions. Remember the vacuum cleaner from portal 2? Now it has a fault. On a dirty square, it cleans, and sometimes it cleans the neighboring square too. On a clean square, it sometimes dirties the floor. Starting on the left, with both squares dirty, the plan is to suck, move right and suck again. Let's run this plan twice.",
       "previsao": {
         "pergunta": "Suck, move right and suck again: does this plan always leave everything clean?",
-        "opcoes": ["Yes, always", "No, sometimes it fails"],
+        "opcoes": [
+          "Yes, always",
+          "No, sometimes it fails"
+        ],
         "comentario": "See what happens in the two runs."
       }
     },
@@ -145,23 +152,43 @@
   "quiz": {
     "pergunta": "Why can hill climbing stop before the highest point?",
     "opcoes": [
-      "Because it only compares the current state with its neighbors",
       "Because it stores every path and runs out of memory",
+      "Because it only compares the current state with its neighbors",
       "Because it always picks a random neighbor"
     ],
-    "correta": 0,
+    "correta": 1,
     "acerto": "That's it! At a local maximum, all neighbors are worse, and it has no way of seeing the highest peak.",
-    "erro": "Not yet. Remember the fog: what could you see from where you were? Try another option."
+    "erro": "Not yet. Remember the fog: what could you see from where you were? Try another option.",
+    "por_que": [
+      "It's the opposite: hill climbing keeps no paths at all, only the current state. That's why it uses so little memory.",
+      "",
+      "The basic version picks the best neighbor, not a random one. Picking neighbors at random is actually one way to escape a false peak."
+    ],
+    "_ordem_original": [
+      1,
+      0,
+      2
+    ]
   },
   "revisao": {
     "pergunta": "Remember A* from portal 3? Why doesn't it work for planning before entering an unknown maze?",
     "opcoes": [
-      "Because it needs to know the results of actions before acting",
       "Because it never finds the shortest path",
-      "Because it doesn't use any estimate"
+      "Because it doesn't use any estimate",
+      "Because it needs to know the results of actions before acting"
     ],
-    "correta": 0,
+    "correta": 2,
     "acerto": "That's it! A* tries out paths in its head, and that requires a map. Hold → to go back to the surface.",
-    "erro": "Not yet. Think about what A* does before taking the first step. Try another option."
+    "erro": "Not yet. Think about what A* does before taking the first step. Try another option.",
+    "por_que": [
+      "With a heuristic that never overestimates, A* does find the shortest path. The problem is that it needs to know the map before acting.",
+      "A* does use an estimate: the heuristic. The problem is that it plans everything beforehand, which requires knowing what each action leads to.",
+      ""
+    ],
+    "_ordem_original": [
+      1,
+      2,
+      0
+    ]
   }
 }

@@ -18,7 +18,11 @@
       "narracao": "This is the wumpus world, the book's example: a cave of 4 by 4 rooms. In one of them lives the wumpus, a monster that eats anyone who comes in. Some rooms have bottomless pits. And one room has gold. The agent sees none of this. It only senses: a stench near the wumpus, a breeze near a pit and a glitter where the gold is. Falling into a pit or meeting the wumpus is the end.",
       "previsao": {
         "pergunta": "The agent starts in the corner and senses nothing. What can it conclude about the two neighboring rooms?",
-        "opcoes": ["That both are safe", "Nothing: there could be danger in either one", "That one of them has a pit"],
+        "opcoes": [
+          "That both are safe",
+          "Nothing: there could be danger in either one",
+          "That one of them has a pit"
+        ],
         "comentario": "With no breeze and no stench, no neighbor has a pit or the wumpus. Both are safe."
       }
     },
@@ -66,7 +70,11 @@
       "narracao": "In the three worlds left, the room above has no pit. So this conclusion is entailed by the clues: it's true in every world in which the clues are true. The diagonal room, on the other hand, has a pit in some worlds and not in others, so nothing can be concluded about it. This method is called model checking. It's sound, because it doesn't make anything up, and complete, because it finds every possible conclusion. The problem is that the number of worlds doubles with each new symbol.",
       "previsao": {
         "pergunta": "With these clues, can the agent conclude that the diagonal room has a pit?",
-        "opcoes": ["Yes", "No, but it can conclude that it's safe", "No: among the worlds left, there are both kinds"],
+        "opcoes": [
+          "Yes",
+          "No, but it can conclude that it's safe",
+          "No: among the worlds left, there are both kinds"
+        ],
         "comentario": "In some of the remaining worlds it has a pit, in others it doesn't. Logic concludes nothing: only probability, in chapter 13, will say how likely it is."
       }
     },
@@ -78,7 +86,11 @@
       "narracao": "Propositional logic is the simplest. Each symbol is a statement that can be true or false, like: there's a pit in this room. And connectives join statements: not, and, or, implies, and if and only if. The truth table says when each combination is true. Implies is the strangest: it's false only when the first part is true and the second is false.",
       "previsao": {
         "pergunta": "According to logic, is the sentence \"5 is even implies that Sam is smart\" true or false?",
-        "opcoes": ["True", "False", "It depends on Sam"],
+        "opcoes": [
+          "True",
+          "False",
+          "It depends on Sam"
+        ],
         "comentario": "It's true. Since 5 isn't even, implies says nothing about Sam, and it can't be false. Strange, but that's the rule."
       }
     },
@@ -122,7 +134,10 @@
       "narracao": "Another way is local search. WALKSAT starts with a guess and keeps flipping one symbol at a time, to reduce the false clauses. Sometimes it flips one at random, to escape dead ends. It's portal 6's min-conflicts, now with true and false. It's fast when a solution exists. But it has an important limit.",
       "previsao": {
         "pergunta": "WALKSAT searched for an hour and didn't find a world in which a room is dangerous. Is the room proven safe?",
-        "opcoes": ["Yes, it's proven", "No: it just didn't find one"],
+        "opcoes": [
+          "Yes, it's proven",
+          "No: it just didn't find one"
+        ],
         "comentario": "It isn't proven. Local search finds solutions, but it doesn't prove that they don't exist. To prove it, you need a complete method, like DPLL."
       }
     },
@@ -171,17 +186,37 @@
     ],
     "correta": 0,
     "acerto": "That's it! Entailment means being true in every world that matches the clues, not just in most of them.",
-    "erro": "Not yet. Remember the worlds you crossed out: what held in all of the ones left? Try another option."
+    "erro": "Not yet. Remember the worlds you crossed out: what held in all of the ones left? Try another option.",
+    "por_que": [
+      "",
+      "Most isn't enough: if even one possible world has a pit there, the agent could fall in. A safe room is free of danger in every world that's left.",
+      "The agent only senses what's in the room it's standing in, and sensing something in there would be too late. A new room is only safe if logic proves it from the neighbors' clues."
+    ],
+    "_ordem_original": [
+      0,
+      1,
+      2
+    ]
   },
   "revisao": {
     "pergunta": "Remember the Sudoku from portal 6? What does DPLL's unit clause have in common with the square with only one candidate?",
     "opcoes": [
-      "In both, only one option is left, and it's applied without guessing",
       "In both, every value has to be tested",
-      "In both, the answer is always true"
+      "In both, the answer is always true",
+      "In both, only one option is left, and it's applied without guessing"
     ],
-    "correta": 0,
+    "correta": 2,
     "acerto": "That's it! It's the same propagation: when only one possibility remains, it's forced. Hold → to go back to the surface.",
-    "erro": "Not yet. Think about what you did with the green square in the Sudoku. Try another option."
+    "erro": "Not yet. Think about what you did with the green square in the Sudoku. Try another option.",
+    "por_que": [
+      "It's the opposite: in both cases only one option is left, so nothing needs testing.",
+      "The value left over can be true or false, just as in Sudoku it can be any number. What matters is that only one is left.",
+      ""
+    ],
+    "_ordem_original": [
+      1,
+      2,
+      0
+    ]
   }
 }

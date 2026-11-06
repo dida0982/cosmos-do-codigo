@@ -69,6 +69,16 @@ A memória da série. Atualize ao fechar cada episódio. É isto que permite con
 - "Lembra?": a pergunta, o banco vetorial e o prompt do chatbot voltam iguais. A revisão liga aos pesos e ao vale do erro da rede neural.
 - Ativos reutilizáveis: manual da loja inventado com 8 trechos e vetores reais (`ia-rag.vetores.json`, modelo paraphrase-multilingual-mpnet-base-v2), mapa do significado em 2D, estante de vetores, linha do tempo do RAG.
 
+### Planeta do livro, portal 11: planejamento e ação no mundo real (em teste)
+
+- O que foi ensinado: ações com duração, escalonamento de oficina (job-shop), "planejar primeiro, escalonar depois", caminho crítico e folga, recursos reutilizáveis e consumíveis, por que o escalonamento com recursos é NP-difícil (ft10 de 1963, ótimo de 930 provado em 1989), planejamento hierárquico (ações de alto nível, refinamentos, ações simples), descrições do melhor e do pior caso, planos sem sensores e contingentes, replanejamento, monitoramento de ação, de plano e de objetivo, planejamento multiagente (tênis em dupla, convenção, comunicação, reconhecimento de plano), boids de Reynolds (separação, alinhamento e coesão) e o que mudou (SPIKE no Hubble, 1 milhão de robôs da Amazon e o DeepFleet).
+- O jogador é: uma tarefa com relógio, que vira ação de alto nível, lata de tinta, jogador de tênis e pássaro do bando.
+- Interação: escalonar os dois carros numa linha do tempo até 115 minutos (começar pelo caminho crítico dá 130), refinar a ida ao aeroporto vendo por que cada refinamento errado falha, ligar e desligar as regras do bando, duas previsões, um quiz e uma revisão.
+- "Lembra?": o pneu do portal 10, os problemas NP do portal 7 e o ambiente multiagente do portal 2.
+- Ativos reutilizáveis: linha do tempo de recursos (Gantt), guincho, estação de rodas, inspetores, cadeira e mesa, quadra de tênis, bando de boids, galpão com robôs.
+- Correções do livro: o ft10 tem 10 tarefas por serviço (o livro diz 100); na figura 11.1, as ações de rodas aparecem com nome de motor.
+- Sementes plantadas: "e como o agente organiza tudo o que sabe sobre o mundo, em categorias, objetos, eventos e tempo?" abre o portal 12.
+
 ### Planeta do livro, portal 10: planejamento clássico (em teste)
 
 - O que foi ensinado: estado como conjunto de fatos e mundo fechado, esquema de ação com precondição e efeito (acrescenta e apaga), PDDL, problema do pneu, carga aérea, busca para a frente (ações demais: ISBN), busca para trás (ações relevantes, com unificação), heurísticas por relaxamento (ignorar precondições: as pistas do quebra-cabeça de oito peças; ignorar o que apaga: FF), grafo de planejamento, mutex, Graphplan, mundo dos blocos e anomalia de Sussman, SATPLAN, restrições, cálculo de situações, ordem parcial, Remote Agent (1999) e o que mudou (Fast Downward, planejador a bordo do Perseverance, modelos de linguagem no PlanBench).
@@ -155,7 +165,7 @@ Modelo:
 
 ## Sementes abertas
 
-- Portal 10 do livro: "e se as ações tiverem duração, gastarem recursos, ou o mundo não sair como previsto?" abre o portal 11.
+- Portal 11 do livro: "e como o agente organiza tudo o que sabe sobre o mundo, em categorias, objetos, eventos e tempo?" abre o portal 12.
 
 Promessas feitas ao jogador e ainda não cumpridas:
 

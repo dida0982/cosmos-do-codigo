@@ -128,11 +128,21 @@
     "pergunta": "How does A* search choose the next node?",
     "opcoes": [
       "By what seems closest to the goal",
-      "By the lowest cost so far plus the estimate of what's left",
-      "By the last node that went onto the stack"
+      "By the last node that went onto the stack",
+      "By the lowest cost so far plus the estimate of what's left"
     ],
-    "correta": 1,
+    "correta": 2,
     "acerto": "That's it! f = g + h. With a clue that never overestimates, it finds the cheapest path. Hold → to go back to the surface.",
-    "erro": "Not yet. Remember the sum of how far you've come and how far is left. Try another option."
+    "erro": "Not yet. Remember the sum of how far you've come and how far is left. Try another option.",
+    "por_que": [
+      "Choosing only by what looks closest is greedy search. It ignores the path already traveled and can find a longer route.",
+      "Taking the last node pushed onto the stack is depth-first search. It uses neither cost nor estimate.",
+      ""
+    ],
+    "_ordem_original": [
+      0,
+      2,
+      1
+    ]
   }
 }

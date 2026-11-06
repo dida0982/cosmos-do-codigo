@@ -25,7 +25,11 @@
       "narracao": "Há pistas de que a língua influencia o pensamento. Os falantes de guugu yimithirr, uma língua da Austrália, não usam esquerda nem direita, só norte, sul, leste e oeste. E se orientam muito bem em campo aberto. Em um experimento clássico, de 1974, as pessoas viram o mesmo filme de uma batida de carros. Depois, a pergunta mudava uma única palavra.",
       "previsao": {
         "pergunta": "Trocar \"se tocaram\" por \"se espatifaram\" na pergunta muda a velocidade que as pessoas lembram?",
-        "opcoes": ["Não muda", "A velocidade lembrada sobe", "A velocidade lembrada cai"],
+        "opcoes": [
+          "Não muda",
+          "A velocidade lembrada sobe",
+          "A velocidade lembrada cai"
+        ],
         "comentario": "Sobe. Com \"se tocaram\", a média foi de 51 quilômetros por hora. Com \"se espatifaram\", 66. O filme era o mesmo."
       }
     },
@@ -69,7 +73,10 @@
       "narracao": "O outro quantificador é o existe. Para dizer que João tem uma coroa na cabeça, escrevemos: existe x tal que x é coroa e x está na cabeça de João. Basta um objeto servir. Repare na dupla: o para todo combina com o implica, e o existe combina com o e. Trocar os pares é o erro mais comum. E a ordem dos quantificadores muda tudo.",
       "previsao": {
         "pergunta": "\"Todo mundo ama alguém\" e \"existe alguém que todo mundo ama\" dizem a mesma coisa?",
-        "opcoes": ["Sim, é a mesma coisa", "Não"],
+        "opcoes": [
+          "Sim, é a mesma coisa",
+          "Não"
+        ],
         "comentario": "Não. Na primeira, cada pessoa pode amar uma pessoa diferente. Na segunda, há uma única pessoa amada por todas."
       }
     },
@@ -151,23 +158,43 @@
   "quiz": {
     "pergunta": "Por que \"para todo x, x é rei e x é pessoa\" não serve para dizer que todos os reis são pessoas?",
     "opcoes": [
-      "Porque obriga todos os objetos a serem reis e pessoas, até a coroa",
       "Porque o para todo só funciona com números",
+      "Porque obriga todos os objetos a serem reis e pessoas, até a coroa",
       "Porque falta dizer quem é o rei"
     ],
-    "correta": 0,
+    "correta": 1,
     "acerto": "Isso! Com o para todo, use o implica: a regra só diz algo sobre quem é rei.",
-    "erro": "Ainda não. Lembre-se do desafio: em que objeto a versão com o e falhou? Tente outra opção."
+    "erro": "Ainda não. Lembre-se do desafio: em que objeto a versão com o e falhou? Tente outra opção.",
+    "por_que": [
+      "O para todo vale para qualquer objeto: reis, pessoas e coroas. O problema está no e, que exige as duas coisas de todos.",
+      "",
+      "Não falta nome: a regra fala de todo x. O problema está no e, que obriga até a coroa a ser rei e pessoa."
+    ],
+    "_ordem_original": [
+      1,
+      0,
+      2
+    ]
   },
   "revisao": {
     "pergunta": "Lembra da caverna do portal 7? O que mudou nas regras de brisa da lógica proposicional para a de primeira ordem?",
     "opcoes": [
-      "Antes era uma regra para cada sala, e agora uma só regra vale para todas",
       "Antes não havia regras de brisa",
-      "Agora é preciso uma regra para cada poço"
+      "Agora é preciso uma regra para cada poço",
+      "Antes era uma regra para cada sala, e agora uma só regra vale para todas"
     ],
-    "correta": 0,
+    "correta": 2,
     "acerto": "Isso! O para todo junta as regras de todas as salas em uma. Segure → para voltar à superfície.",
-    "erro": "Ainda não. Pense em quantas regras de brisa a caverna precisava no portal 7. Tente outra opção."
+    "erro": "Ainda não. Pense em quantas regras de brisa a caverna precisava no portal 7. Tente outra opção.",
+    "por_que": [
+      "Havia, sim: no portal 7, cada sala tinha a sua regra de brisa, 16 ao todo.",
+      "É o contrário: agora uma só regra vale para toda sala, com um ∃ para qualquer poço vizinho.",
+      ""
+    ],
+    "_ordem_original": [
+      1,
+      2,
+      0
+    ]
   }
 }

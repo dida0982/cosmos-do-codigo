@@ -50,7 +50,10 @@
       "narracao": "O jeito direto de planejar é a busca do portal 3: partir do estado inicial e testar ações. O problema é a quantidade. Imagine comprar um livro pelo código ISBN, que tem dez dígitos. São dez bilhões de ações comprar possíveis. Uma busca para a frente, sem pista, testaria uma por uma.",
       "previsao": {
         "pergunta": "Para comprar um livro com um ISBN conhecido, qual busca acha a ação certa mais rápido?",
-        "opcoes": ["Para a frente, testando cada compra", "Para trás, partindo do objetivo"],
+        "opcoes": [
+          "Para a frente, testando cada compra",
+          "Para trás, partindo do objetivo"
+        ],
         "comentario": "Para trás. O objetivo é ter aquele livro, e só existe uma ação cujo efeito se encaixa nele: comprar aquele ISBN. É a unificação do portal 9 trabalhando."
       }
     },
@@ -83,7 +86,10 @@
       "narracao": "O grafo de planejamento cresce em níveis. O nível zero tem os fatos de agora: você tem um bolo. O nível seguinte tem as ações possíveis, como comer o bolo, e os fatos que elas podem criar. Ele também marca pares que não podem acontecer juntos, chamados mutex. Comer o bolo e ainda ter o bolo, por exemplo. Existe uma ação de assar, que exige não ter bolo.",
       "previsao": {
         "pergunta": "O objetivo é ter o bolo e também ter comido o bolo. Isso é possível?",
-        "opcoes": ["Não, nunca", "Sim, em dois passos"],
+        "opcoes": [
+          "Não, nunca",
+          "Sim, em dois passos"
+        ],
         "comentario": "Sim, em dois passos: comer o bolo e depois assar outro. No nível um do grafo, os dois fatos ainda se excluem. No nível dois, já não se excluem, e o grafo avisa que pode haver um plano."
       }
     },
@@ -137,13 +143,23 @@
   "quiz": {
     "pergunta": "Por que apagar precondições ajuda o planejador?",
     "opcoes": [
-      "Cria um problema mais fácil, cujo custo vira uma pista para o problema real",
       "Porque o plano final não precisa respeitar as precondições",
-      "Porque assim a busca sempre acha o plano mais curto sem pista nenhuma"
+      "Porque assim a busca sempre acha o plano mais curto sem pista nenhuma",
+      "Cria um problema mais fácil, cujo custo vira uma pista para o problema real"
     ],
-    "correta": 0,
+    "correta": 2,
     "acerto": "Isso! O problema relaxado é fácil de resolver, e o custo dele nunca passa do custo real, como as pistas do quebra-cabeça de oito peças.",
-    "erro": "Ainda não. Lembre-se das peças que pulavam direto para o lugar: para que servia contar esses pulos? Tente outra opção."
+    "erro": "Ainda não. Lembre-se das peças que pulavam direto para o lugar: para que servia contar esses pulos? Tente outra opção.",
+    "por_que": [
+      "O plano final respeita todas as precondições. O problema sem elas serve só para calcular a pista.",
+      "Apagar precondições serve justamente para criar uma pista: o custo do problema fácil. Sem pista, a busca se perde no meio de ações demais.",
+      ""
+    ],
+    "_ordem_original": [
+      1,
+      2,
+      0
+    ]
   },
   "revisao": {
     "pergunta": "Lembra da unificação do portal 9? Como a busca para trás usa ela?",
@@ -154,6 +170,16 @@
     ],
     "correta": 0,
     "acerto": "Isso! Como no ISBN: Possui do livro se encaixa no efeito de comprar, e a variável vira aquele código. Segure → para voltar à superfície.",
-    "erro": "Ainda não. Pense no livro com dez bilhões de códigos possíveis. Tente outra opção."
+    "erro": "Ainda não. Pense no livro com dez bilhões de códigos possíveis. Tente outra opção.",
+    "por_que": [
+      "",
+      "Quem confere o estado inicial é o fim da busca, não a unificação. Ela encaixa o objetivo no efeito de uma ação.",
+      "A unificação não garante o plano mais curto. Ela evita listar todas as versões de uma ação, como os dez bilhões de códigos de livro."
+    ],
+    "_ordem_original": [
+      0,
+      1,
+      2
+    ]
   }
 }

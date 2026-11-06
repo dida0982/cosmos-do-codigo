@@ -18,7 +18,10 @@
       "narracao": "A language model learned from a mountain of texts, up to a certain date. All of that was stored in the network's weights, as you saw in the neural network topic. But this store's manual was never in that mountain. The model doesn't know you exist.",
       "previsao": {
         "pergunta": "If someone asks the model, without the manual, what this store's exchange deadline is, what can happen?",
-        "opcoes": ["It always says it doesn't know", "It may make up a deadline, with full confidence"],
+        "opcoes": [
+          "It always says it doesn't know",
+          "It may make up a deadline, with full confidence"
+        ],
         "comentario": "It may make one up. The model was trained to write the most likely text, and a deadline of seven or thirty days sounds very likely. This is called hallucination. Some models admit they don't know, but there's no guarantee."
       }
     },
@@ -133,23 +136,43 @@
   "quiz": {
     "pergunta": "The store changed its exchange deadline. What does a RAG system need to do to answer correctly?",
     "opcoes": [
-      "Swap the manual passage and index it again",
       "Train the language model from scratch",
-      "Nothing: the model figures it out on its own"
+      "Nothing: the model figures it out on its own",
+      "Swap the manual passage and index it again"
     ],
-    "correta": 0,
+    "correta": 2,
     "acerto": "That's it! New knowledge lives on the shelf, not in the network's weights.",
-    "erro": "Not yet. Remember the sixty-day challenge: what did you swap? Try another option."
+    "erro": "Not yet. Remember the sixty-day challenge: what did you swap? Try another option.",
+    "por_que": [
+      "Training from scratch would cost a lot of time and money, and it isn't needed: with RAG, the new deadline lives in the manual, not in the model's weights.",
+      "The model doesn't figure it out by itself: it only reads the passages the search hands it. If the manual still has the old deadline, the answer stays wrong.",
+      ""
+    ],
+    "_ordem_original": [
+      1,
+      2,
+      0
+    ]
   },
   "revisao": {
     "pergunta": "Remember the neural network topic? Where is what the model learned in training stored?",
     "opcoes": [
-      "In the network's weights, adjusted by walking down the error valley",
       "In the vector database",
+      "In the network's weights, adjusted by walking down the error valley",
       "In the conversation history"
     ],
-    "correta": 0,
+    "correta": 1,
     "acerto": "That's it! The weights store what was learned in training. RAG adds a shelf that can be swapped at any time. Hold → to go back to the surface.",
-    "erro": "Not yet. Think of the error valley and the weight that went down to the bottom. Try another option."
+    "erro": "Not yet. Think of the error valley and the weight that went down to the bottom. Try another option.",
+    "por_que": [
+      "The vector database stores the manual's passages and their vectors: it's RAG's bookshelf. What the model learned in training lives in the network's weights.",
+      "",
+      "The history only keeps the current conversation and is gone when it ends. What was learned in training lives in the network's weights."
+    ],
+    "_ordem_original": [
+      1,
+      0,
+      2
+    ]
   }
 }

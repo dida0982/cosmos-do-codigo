@@ -261,6 +261,21 @@ msgstr "AI is building agents that act rationally"
 msgid "Próximo: portal 2"
 msgstr "Next: portal 2"
 
+msgid "Ainda não. A sala \"%s\" é sobre %s. Tente outra sala."
+msgstr "Not yet. The \"%s\" room is about %s. Try another room."
+
+msgid "imitar os passos da mente de uma pessoa, como faz a ciência cognitiva"
+msgstr "imitating the steps of a person's mind, as cognitive science does"
+
+msgid "chegar a conclusões certas usando as regras da lógica"
+msgstr "reaching correct conclusions with the rules of logic"
+
+msgid "se comportar como gente, a ponto de enganar quem conversa com a máquina"
+msgstr "behaving like a person, enough to fool whoever chats with the machine"
+
+msgid "fazer a melhor ação possível, com o que o agente sabe"
+msgstr "taking the best possible action with what the agent knows"
+
 msgid "Esquerda"
 msgstr "Left"
 
@@ -609,6 +624,18 @@ msgstr "Perceive, decide, act. The world changes, and the cycle starts again."
 msgid "Próximo: portal 3"
 msgstr "Next: portal 3"
 
+msgid "Ainda não. O quadrado %s está sujo: se ele sair agora, a sujeira fica para trás. Primeiro, aspirar."
+msgstr "Not yet. Square %s is dirty: if it leaves now, the dirt stays behind. First, suck."
+
+msgid "Ainda não. O quadrado %s já está limpo: aspirar de novo não muda nada. Ele precisa ir para o outro quadrado."
+msgstr "Not yet. Square %s is already clean: sucking again changes nothing. It needs to go to the other square."
+
+msgid "Ainda não. O A é o quadrado da esquerda: à esquerda dele há só parede. O B fica à direita."
+msgstr "Not yet. A is the left square: to its left there's only wall. B is to the right."
+
+msgid "Ainda não. O B é o quadrado da direita: à direita dele há só parede. O A fica à esquerda."
+msgstr "Not yet. B is the right square: to its right there's only wall. A is to the left."
+
 msgid "Bucareste"
 msgstr "Bucharest"
 
@@ -836,6 +863,9 @@ msgstr "Arad, Sibiu, Rimnicu Vilcea, Pitesti, Bucharest"
 
 msgid "E se a estrada estiver fechada?"
 msgstr "What if the road is closed?"
+
+msgid "Ainda não. %s tem f = %d, mas %s tem f = %d, que é menor. A A* sempre abre o nó de menor f da borda."
+msgstr "Not yet. %s has f = %d, but %s has f = %d, which is smaller. A* always opens the frontier node with the smallest f."
 
 msgid "Onde o mapa acaba"
 msgstr "Where the map ends"
@@ -3735,6 +3765,546 @@ msgstr "The finished plan"
 msgid "E se as ações tiverem duração, gastarem recursos, ou o mundo não sair como previsto?"
 msgstr "What if actions take time, use up resources, or the world doesn't turn out as predicted?"
 
+msgid "Motor 1"
+msgstr "Engine 1"
+
+msgid "Rodas 1"
+msgstr "Wheels 1"
+
+msgid "Inspeção 1"
+msgstr "Inspection 1"
+
+msgid "Motor 2"
+msgstr "Engine 2"
+
+msgid "Rodas 2"
+msgstr "Wheels 2"
+
+msgid "Inspeção 2"
+msgstr "Inspection 2"
+
+msgid "Ir(Casa, Aeroporto)"
+msgstr "Go(Home, Airport)"
+
+msgid "Dirigir(Casa, Aeroporto)"
+msgstr "Drive(Home, Airport)"
+
+msgid "O carro está na oficina: a precondição Tem(Carro) falta."
+msgstr "The car is at the repair shop: the precondition Have(Car) is missing."
+
+msgid "Táxi(Casa, Aeroporto)"
+msgstr "Taxi(Home, Airport)"
+
+msgid "O táxi até o aeroporto custa 60 reais, e a carteira tem só 20."
+msgstr "A taxi to the airport costs 60 reais, and the wallet has only 20."
+
+msgid "Ir(Casa, Ponto) + Ônibus(Ponto, Aeroporto)"
+msgstr "Go(Home, Stop) + Bus(Stop, Airport)"
+
+msgid "Ir(Casa, Ponto)"
+msgstr "Go(Home, Stop)"
+
+msgid "Bicicleta(Casa, Ponto)"
+msgstr "Bike(Home, Stop)"
+
+msgid "Não há bicicleta nesta casa: a precondição Tem(Bicicleta) falta."
+msgstr "There's no bike in this house: the precondition Have(Bike) is missing."
+
+msgid "Andar(Casa, Ponto)"
+msgstr "Walk(Home, Stop)"
+
+msgid "Táxi(Casa, Ponto)"
+msgstr "Taxi(Home, Stop)"
+
+msgid "Até o ponto, o táxi custa 15 reais. Sobrariam 5, e a passagem do ônibus custa 6."
+msgstr "To the stop, the taxi costs 15 reais. That would leave 5, and the bus fare is 6."
+
+msgid "Ônibus(Ponto, Aeroporto)"
+msgstr "Bus(Stop, Airport)"
+
+msgid "Pagar(6) + Embarcar + Descer(Aeroporto)"
+msgstr "Pay(6) + Board + GetOff(Airport)"
+
+msgid "Embarcar + Descer(Aeroporto)"
+msgstr "Board + GetOff(Airport)"
+
+msgid "Embarcar exige a passagem paga: a precondição Pago(Passagem) falta."
+msgstr "Boarding requires a paid fare: the precondition Paid(Fare) is missing."
+
+msgid "PassarCartão + Embarcar + Descer(Aeroporto)"
+msgstr "SwipeCard + Board + GetOff(Airport)"
+
+msgid "Não há cartão de transporte na carteira."
+msgstr "There's no transit card in the wallet."
+
+msgid "Pagar(6)"
+msgstr "Pay(6)"
+
+msgid "Embarcar"
+msgstr "Board"
+
+msgid "Descer(Aeroporto)"
+msgstr "GetOff(Airport)"
+
+msgid "Separação"
+msgstr "Separation"
+
+msgid "Alinhamento"
+msgstr "Alignment"
+
+msgid "Coesão"
+msgstr "Cohesion"
+
+msgid "minutos"
+msgstr "minutes"
+
+msgid "O plano encontra o relógio"
+msgstr "The plan meets the clock"
+
+msgid "Quando?"
+msgstr "When?"
+
+msgid "tempo e escalonamento"
+msgstr "time and scheduling"
+
+msgid "Como?"
+msgstr "How?"
+
+msgid "do grande ao detalhe"
+msgstr "from big to detailed"
+
+msgid "E se der errado?"
+msgstr "What if it goes wrong?"
+
+msgid "vigiar e refazer"
+msgstr "watch and redo"
+
+msgid "Com quem?"
+msgstr "With whom?"
+
+msgid "vários agentes"
+msgstr "several agents"
+
+msgid "Ações com duração"
+msgstr "Actions that take time"
+
+msgid "Carro %d"
+msgstr "Car %d"
+
+msgid "Planejar primeiro."
+msgstr "Plan first."
+
+msgid "Escalonar depois."
+msgstr "Schedule later."
+
+msgid "Exemplo do livro: dois carros na fábrica"
+msgstr "The book's example: two cars at the factory"
+
+msgid "O caminho crítico"
+msgstr "The critical path"
+
+msgid "Carro 2"
+msgstr "Car 2"
+
+msgid "Carro 1"
+msgstr "Car 1"
+
+msgid "folga: 15"
+msgstr "slack: 15"
+
+msgid "Caminho crítico"
+msgstr "Critical path"
+
+msgid "60 + 15 + 10 = 85 minutos"
+msgstr "60 + 15 + 10 = 85 minutes"
+
+msgid "Sem folga nenhuma"
+msgstr "No slack at all"
+
+msgid "Com máquinas de sobra"
+msgstr "With machines to spare"
+
+msgid "O que se gasta e o que volta"
+msgstr "What gets used up and what comes back"
+
+msgid "1 guincho"
+msgstr "1 hoist"
+
+msgid "1 estação de rodas"
+msgstr "1 wheel station"
+
+msgid "2 inspetores"
+msgstr "2 inspectors"
+
+msgid "Voltam ao terminar"
+msgstr "Come back when done"
+
+msgid "guincho, estação, inspetores"
+msgstr "hoist, station, inspectors"
+
+msgid "Se gastam"
+msgstr "Get used up"
+
+msgid "porcas: 500 no estoque"
+msgstr "lug nuts: 500 in stock"
+
+msgid "20 por jogo de rodas"
+msgstr "20 per set of wheels"
+
+msgid "A linha do tempo"
+msgstr "The timeline"
+
+msgid "Guincho"
+msgstr "Hoist"
+
+msgid "Estação de rodas"
+msgstr "Wheel station"
+
+msgid "Inspetores"
+msgstr "Inspectors"
+
+msgid "meta: 115"
+msgstr "goal: 115"
+
+msgid "Próxima tarefa"
+msgstr "Next task"
+
+msgid "Todas na linha do tempo"
+msgstr "All on the timeline"
+
+msgid "%s · %d min"
+msgstr "%s · %d min"
+
+msgid "%s · %d"
+msgstr "%s · %d"
+
+msgid "Tempo total: %d min"
+msgstr "Total time: %d min"
+
+msgid "fim: %d"
+msgstr "end: %d"
+
+msgid "Terminou em %d minutos. O motor de 60 segurou o guincho, e o carro 1 ficou parado esperando até os 60 minutos."
+msgstr "Finished in %d minutes. The 60-minute engine held the hoist, and car 1 sat waiting until minute 60."
+
+msgid "Terminou em %d minutos. As rodas do carro 1 ficaram prontas para começar aos 30 minutos, mas esperaram na fila da estação atrás das rodas do carro 2."
+msgstr "Finished in %d minutes. Car 1's wheels were ready to start at minute 30, but waited in the station's queue behind car 2's wheels."
+
+msgid "Dica: o motor curto passa primeiro pelo guincho, e as rodas do carro 1 entram na estação logo depois dele."
+msgstr "Hint: the short engine goes through the hoist first, and car 1's wheels enter the station right after it."
+
+msgid "Backspace desfaz, R recomeça."
+msgstr "Backspace undoes, R restarts."
+
+msgid "Tarefas na linha do tempo: %d de 6. Tempo total: %d min. Meta: 115."
+msgstr "Tasks on the timeline: %d of 6. Total time: %d min. Goal: 115."
+
+msgid "← e →: escolher a tarefa. Enter: pôr na linha do tempo. Backspace: desfazer."
+msgstr "← and →: choose the task. Enter: put it on the timeline. Backspace: undo."
+
+msgid "Por que escalonar é difícil"
+msgstr "Why scheduling is hard"
+
+msgid "10 serviços × 10 máquinas = 100 tarefas"
+msgstr "10 jobs × 10 machines = 100 tasks"
+
+msgid "Fisher e Thompson publicam o problema"
+msgstr "Fisher and Thompson publish the problem"
+
+msgid "Carlier e Pinson provam: 930 minutos é o ótimo"
+msgstr "Carlier and Pinson prove 930 minutes is optimal"
+
+msgid "Hoje"
+msgstr "Today"
+
+msgid "Programas gratuitos resolvem em segundos"
+msgstr "Free programs solve it in seconds"
+
+msgid "Correção"
+msgstr "Correction"
+
+msgid "O livro diz 100 tarefas por serviço: são 10"
+msgstr "The book says 100 tasks per job: it's 10"
+
+msgid "Ações de alto nível"
+msgstr "High-level actions"
+
+msgid "Ação de alto nível"
+msgstr "High-level action"
+
+msgid "Férias"
+msgstr "Vacation"
+
+msgid "Ir ao aeroporto"
+msgstr "Go to the airport"
+
+msgid "Voar"
+msgstr "Fly"
+
+msgid "Hotel"
+msgstr "Hotel"
+
+msgid "Refinamento"
+msgstr "Refinement"
+
+msgid "Andar"
+msgstr "Walk"
+
+msgid "Pagar"
+msgstr "Pay"
+
+msgid "Uma vida em músculos"
+msgstr "A lifetime in muscles"
+
+msgid "cerca de 600 músculos"
+msgstr "about 600 muscles"
+
+msgid "10 vezes por segundo"
+msgstr "10 times a second"
+
+msgid "trilhões de ações"
+msgstr "trillions of actions"
+
+msgid "Refinar até chegar"
+msgstr "Refine until you get there"
+
+msgid "Carro: na oficina"
+msgstr "Car: at the repair shop"
+
+msgid "Carteira: 20 reais"
+msgstr "Wallet: 20 reais"
+
+msgid "Passagem de ônibus: 6 reais"
+msgstr "Bus fare: 6 reais"
+
+msgid "Plano até agora"
+msgstr "Plan so far"
+
+msgid "Amarelo: alto nível. Verde: simples."
+msgstr "Yellow: high level. Green: simple."
+
+msgid "Refinar"
+msgstr "Refine"
+
+msgid "Plano pronto"
+msgstr "Plan ready"
+
+msgid "Esse refinamento não funciona neste mundo."
+msgstr "That refinement doesn't work in this world."
+
+msgid "Refinamentos feitos: %d de 3."
+msgstr "Refinements done: %d of 3."
+
+msgid "← e →: escolher o refinamento. Enter: confirmar."
+msgstr "← and →: choose the refinement. Enter: confirm."
+
+msgid "Prometer sem detalhar"
+msgstr "Promising without the details"
+
+msgid "Até o pior caso chega"
+msgstr "Even the worst case gets there"
+
+msgid "O plano já vale"
+msgstr "The plan already works"
+
+msgid "Nem o melhor caso chega"
+msgstr "Not even the best case gets there"
+
+msgid "Descarte de cara"
+msgstr "Discard it right away"
+
+msgid "Depende"
+msgstr "It depends"
+
+msgid "Refine para saber"
+msgstr "Refine to find out"
+
+msgid "Fábrica da Hitachi, anos 1990"
+msgstr "Hitachi factory, 1990s"
+
+msgid "350 produtos, 35 máquinas, mais de 2.000 operações"
+msgstr "350 products, 35 machines, over 2,000 operations"
+
+msgid "Plano montado com o O-PLAN, hierárquico"
+msgstr "Plan built with O-PLAN, a hierarchical planner"
+
+msgid "Quando o mundo não obedece"
+msgstr "When the world doesn't obey"
+
+msgid "Mesma cor?"
+msgstr "Same color?"
+
+msgid "Sem sensores"
+msgstr "Without sensors"
+
+msgid "Pintar as duas com a mesma lata"
+msgstr "Paint both with the same can"
+
+msgid "Plano contingente"
+msgstr "Contingent plan"
+
+msgid "Olhar a cor e decidir"
+msgstr "Look at the color and decide"
+
+msgid "Replanejar"
+msgstr "Replan"
+
+msgid "Refazer quando algo sai errado"
+msgstr "Redo it when something goes wrong"
+
+msgid "Vigiar o plano"
+msgstr "Watching the plan"
+
+msgid "Vigiar a ação"
+msgstr "Watch the action"
+
+msgid "Ela ainda pode acontecer?"
+msgstr "Can it still happen?"
+
+msgid "O resto ainda chega lá?"
+msgstr "Does the rest still get there?"
+
+msgid "Vigiar o objetivo"
+msgstr "Watch the goal"
+
+msgid "Há um atalho melhor agora?"
+msgstr "Is there a better shortcut now?"
+
+msgid "Dois jogadores, uma bola"
+msgstr "Two players, one ball"
+
+msgid "Convenção"
+msgstr "Convention"
+
+msgid "Cada um no seu lado"
+msgstr "Each one on their side"
+
+msgid "Comunicação"
+msgstr "Communication"
+
+msgid "Gritar \"minha!\""
+msgstr "Shout \"mine!\""
+
+msgid "Reconhecer o plano"
+msgstr "Recognize the plan"
+
+msgid "Ler o movimento do outro"
+msgstr "Read the other's movement"
+
+msgid "Um bando sem chefe"
+msgstr "A flock with no leader"
+
+msgid "Regras de cada pássaro"
+msgstr "Each bird's rules"
+
+msgid "%d. %s: %s %s"
+msgstr "%d. %s: %s %s"
+
+msgid "ligada"
+msgstr "on"
+
+msgid "desligada"
+msgstr "off"
+
+msgid "Alinhamento do bando: %d%%"
+msgstr "Flock alignment: %d%%"
+
+msgid "Sem separação, os pássaros se amontoam uns sobre os outros."
+msgstr "Without separation, the birds pile up on top of each other."
+
+msgid "Sem coesão, o bando se parte em grupinhos que se afastam."
+msgstr "Without cohesion, the flock breaks into small groups that drift apart."
+
+msgid "Sem alinhamento, cada um voa para um lado, mesmo perto dos outros."
+msgstr "Without alignment, each one flies its own way, even close to the others."
+
+msgid "Com as três regras, o bando voa junto."
+msgstr "With all three rules, the flock flies together."
+
+msgid "Ainda falta desligar: %s."
+msgstr "Still to turn off: %s."
+
+msgid "Agora ligue as três regras de novo e espere o bando se formar."
+msgstr "Now turn all three rules back on and wait for the flock to form."
+
+msgid "As três estão ligadas. Espere o bando se alinhar."
+msgstr "All three are on. Wait for the flock to line up."
+
+msgid "Amazon, 2025"
+msgstr "Amazon, 2025"
+
+msgid "1 milhão de robôs nos armazéns"
+msgstr "1 million robots in its warehouses"
+
+msgid "DeepFleet: cerca de 10% menos tempo de viagem"
+msgstr "DeepFleet: about 10% less travel time"
+
+msgid "estimativa da própria empresa"
+msgstr "the company's own estimate"
+
+msgid "SPIKE, citado no livro"
+msgstr "SPIKE, mentioned in the book"
+
+msgid "Ainda monta o plano de longo prazo do Hubble"
+msgstr "Still builds Hubble's long-term plan"
+
+msgid "Problema de 1963"
+msgstr "A 1963 problem"
+
+msgid "Hoje resolvido em segundos"
+msgstr "Solved in seconds today"
+
+msgid "O plano no mundo real"
+msgstr "The plan in the real world"
+
+msgid "Quando"
+msgstr "When"
+
+msgid "escalonamento"
+msgstr "scheduling"
+
+msgid "Como"
+msgstr "How"
+
+msgid "refinamento"
+msgstr "refinement"
+
+msgid "E se"
+msgstr "What if"
+
+msgid "monitoramento"
+msgstr "monitoring"
+
+msgid "Com quem"
+msgstr "With whom"
+
+msgid "coordenação"
+msgstr "coordination"
+
+msgid "E como o agente organiza tudo o que sabe sobre o mundo, em categorias, objetos, eventos e tempo?"
+msgstr "How does the agent organize everything it knows about the world, into categories, objects, events and time?"
+
+msgid "Pintar"
+msgstr "Paint"
+
+msgid "Cobriu? Não."
+msgstr "Covered? No."
+
+msgid "Pintar de novo"
+msgstr "Paint again"
+
+msgid "Cobriu? Sim."
+msgstr "Covered? Yes."
+
+msgid "Bum!"
+msgstr "Bump!"
+
+msgid "Minha!"
+msgstr "Mine!"
+
+msgid "R: rodas · I: inspeção"
+msgstr "R: wheels · I: inspection"
+
 msgid "Você pode trocar em até 30 dias, com a nota fiscal."
 msgstr "You can exchange it within 30 days, with the receipt."
 
@@ -4772,3 +5342,9 @@ msgstr "Understanding what you said..."
 
 msgid "Não entendi. Tente falar de novo, mais perto do microfone."
 msgstr "I didn't understand. Try speaking again, closer to the microphone."
+
+msgid "Ainda não."
+msgstr "Not yet."
+
+msgid "Tente outra opção."
+msgstr "Try another option."

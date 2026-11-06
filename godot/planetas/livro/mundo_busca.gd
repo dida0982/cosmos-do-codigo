@@ -433,7 +433,9 @@ func _tecla_a(tecla: Key) -> bool:
 			selecao = posmod(selecao + 1, n)
 		KEY_ENTER, KEY_KP_ENTER:
 			if selecao != indice_certo():
-				_aviso = "Ainda não. Procure o menor número da borda."
+				var borda: Array = PASSOS_A[passo_a]["borda"]
+				var certo: Array = borda[indice_certo()]
+				_aviso = Idioma.t("Ainda não. %s tem f = %d, mas %s tem f = %d, que é menor. A A* sempre abre o nó de menor f da borda.") % [borda[selecao][0], borda[selecao][1], certo[0], certo[1]]
 				efeito.emit("erro")
 				return false
 			var nome: String = PASSOS_A[passo_a]["certo"]

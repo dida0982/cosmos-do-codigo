@@ -23,10 +23,10 @@ const LINHAS_TABELA: Array[Dictionary] = [
 ## A resposta certa está em "certa": 0 é a primeira opção, e 1, a segunda.
 const PERGUNTAS: Array[Dictionary] = [
 	{"nome": "O que ele vê", "p": "O táxi vê o mundo inteiro?", "op": ["Completamente observável", "Parcialmente observável"], "certa": 1, "dica": "Ele não sabe o que os outros motoristas pensam."},
-	{"nome": "Quem mais age", "p": "Ele está sozinho no trânsito?", "op": ["Agente único", "Multiagente"], "certa": 1, "dica": "Há outros carros tomando decisões."},
+	{"nome": "Quem mais age", "p": "Ele está sozinho no trânsito?", "op": ["Multiagente", "Agente único"], "certa": 0, "dica": "Há outros carros tomando decisões."},
 	{"nome": "O acaso", "p": "O próximo estado é certo?", "op": ["Determinístico", "Estocástico"], "certa": 1, "dica": "Um pneu pode estourar sem aviso."},
-	{"nome": "As decisões", "p": "Uma decisão afeta as próximas?", "op": ["Episódico", "Sequencial"], "certa": 1, "dica": "Uma manobra agora muda o que vem depois."},
-	{"nome": "O tempo", "p": "O mundo muda enquanto ele pensa?", "op": ["Estático", "Dinâmico"], "certa": 1, "dica": "Os carros continuam andando."},
+	{"nome": "As decisões", "p": "Uma decisão afeta as próximas?", "op": ["Sequencial", "Episódico"], "certa": 0, "dica": "Uma manobra agora muda o que vem depois."},
+	{"nome": "O tempo", "p": "O mundo muda enquanto ele pensa?", "op": ["Dinâmico", "Estático"], "certa": 0, "dica": "Os carros continuam andando."},
 	{"nome": "As ações", "p": "As ações são passos separados?", "op": ["Discreto", "Contínuo"], "certa": 1, "dica": "O volante gira em qualquer ângulo."},
 ]
 
@@ -257,7 +257,7 @@ func _tecla_aspirador(tecla: Key) -> bool:
 					return true
 				efeito.emit("acerto")
 			else:
-				_aviso = "Ainda não. Se está sujo, o que ele deve fazer? Se está limpo, para onde ir?"
+				_aviso = _por_que_acao_errada(LINHAS_TABELA[linha_atual], selecao)
 				efeito.emit("erro")
 	return false
 
@@ -337,6 +337,18 @@ func _criar_ambientes() -> void:
 		var col := i % 3
 		var lin := int(i / 3.0)
 		_placas_ambiente.append(_placa([{"t": PERGUNTAS[i]["nome"], "tam": 62, "forte": true}, {"t": "?", "tam": 64}], 24.0, Vector3(-27 + col * 27, 19 - lin * 11, -9), {"altura": 290, "centro": true}))
+
+
+## Por que a ação escolhida na tabela do aspirador está errada.
+func _por_que_acao_errada(linha: Dictionary, escolhida: int) -> String:
+	var lugar: String = linha["lugar"]
+	if linha["estado"] == "Sujo":
+		return Idioma.t("Ainda não. O quadrado %s está sujo: se ele sair agora, a sujeira fica para trás. Primeiro, aspirar.") % lugar
+	if ACOES[escolhida] == "Aspirar":
+		return Idioma.t("Ainda não. O quadrado %s já está limpo: aspirar de novo não muda nada. Ele precisa ir para o outro quadrado.") % lugar
+	if lugar == "A":
+		return Idioma.t("Ainda não. O A é o quadrado da esquerda: à esquerda dele há só parede. O B fica à direita.")
+	return Idioma.t("Ainda não. O B é o quadrado da direita: à direita dele há só parede. O A fica à esquerda.")
 
 
 func _tecla_ambientes(tecla: Key) -> bool:

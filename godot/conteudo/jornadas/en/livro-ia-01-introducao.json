@@ -128,11 +128,21 @@
     "pergunta": "Which of these ideas does the book adopt as its main approach to AI?",
     "opcoes": [
       "Fooling a person in the Turing test",
-      "Building agents that act rationally",
-      "Copying the brain's workings step by step"
+      "Copying the brain's workings step by step",
+      "Building agents that act rationally"
     ],
-    "correta": 1,
+    "correta": 2,
     "acerto": "That's it! The rational agent is the thread that runs through the whole book. Hold → to go back to the surface.",
-    "erro": "Not yet. Remember the room the book chose. Try another option."
+    "erro": "Not yet. Remember the room the book chose. Try another option.",
+    "por_que": [
+      "The Turing test checks whether a machine passes for a person, but the book doesn't take it as the goal: it prefers agents that act rationally.",
+      "Imitating how the human mind works is the path of cognitive science. The book picks another one: agents that take the best possible action.",
+      ""
+    ],
+    "_ordem_original": [
+      0,
+      2,
+      1
+    ]
   }
 }

@@ -84,5 +84,10 @@
  "Lembra? Este modelo só viria depois": "Remember? This model would only come later",
  "Para este livro:": "For this book:",
  "IA é construir agentes que agem racionalmente": "AI is building agents that act rationally",
- "Próximo: portal 2": "Next: portal 2"
+ "Próximo: portal 2": "Next: portal 2",
+ "Ainda não. A sala \"%s\" é sobre %s. Tente outra sala.": "Not yet. The \"%s\" room is about %s. Try another room.",
+ "imitar os passos da mente de uma pessoa, como faz a ciência cognitiva": "imitating the steps of a person's mind, as cognitive science does",
+ "chegar a conclusões certas usando as regras da lógica": "reaching correct conclusions with the rules of logic",
+ "se comportar como gente, a ponto de enganar quem conversa com a máquina": "behaving like a person, enough to fool whoever chats with the machine",
+ "fazer a melhor ação possível, com o que o agente sabe": "taking the best possible action with what the agent knows"
 }

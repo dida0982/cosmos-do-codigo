@@ -126,6 +126,16 @@
     ],
     "correta": 1,
     "acerto": "That's it! With a goal, you just change the destination, without rewriting the rules. Hold → to go back to the surface.",
-    "erro": "Not yet. Remember the agent that thinks about the future. Try another option."
+    "erro": "Not yet. Remember the agent that thinks about the future. Try another option.",
+    "por_que": [
+      "The simple reflex agent only looks at the current percept and follows if-then rules. It doesn't know where it wants to go.",
+      "",
+      "A table with every situation would be far too big for a taxi, and it holds no destination: it only maps percepts to actions."
+    ],
+    "_ordem_original": [
+      0,
+      1,
+      2
+    ]
   }
 }

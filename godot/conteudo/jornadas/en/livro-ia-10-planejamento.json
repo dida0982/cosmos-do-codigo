@@ -50,7 +50,10 @@
       "narracao": "The direct way to plan is the search from portal 3: start from the initial state and try actions. The problem is the quantity. Imagine buying a book by its ISBN code, which has ten digits. That's ten billion possible buy actions. A forward search, with no clue, would try them one by one.",
       "previsao": {
         "pergunta": "To buy a book with a known ISBN, which search finds the right action faster?",
-        "opcoes": ["Forward, trying each purchase", "Backward, starting from the goal"],
+        "opcoes": [
+          "Forward, trying each purchase",
+          "Backward, starting from the goal"
+        ],
         "comentario": "Backward. The goal is to own that book, and there is only one action whose effect matches it: buying that ISBN. It's portal 9's unification at work."
       }
     },
@@ -83,7 +86,10 @@
       "narracao": "The planning graph grows in levels. Level zero has the facts of now: you have a cake. The next level has the possible actions, like eating the cake, and the facts they can create. It also marks pairs that can't happen together, called mutex. Eating the cake and still having the cake, for example. There's a bake action, which requires not having a cake.",
       "previsao": {
         "pergunta": "The goal is to have the cake and also to have eaten the cake. Is that possible?",
-        "opcoes": ["No, never", "Yes, in two steps"],
+        "opcoes": [
+          "No, never",
+          "Yes, in two steps"
+        ],
         "comentario": "Yes, in two steps: eat the cake and then bake another one. At level one of the graph, the two facts still exclude each other. At level two, they no longer do, and the graph signals that there may be a plan."
       }
     },
@@ -137,13 +143,23 @@
   "quiz": {
     "pergunta": "Why does deleting preconditions help the planner?",
     "opcoes": [
-      "It creates an easier problem whose cost becomes a clue for the real problem",
       "Because the final plan doesn't need to respect the preconditions",
-      "Because then the search always finds the shortest plan with no clue at all"
+      "Because then the search always finds the shortest plan with no clue at all",
+      "It creates an easier problem whose cost becomes a clue for the real problem"
     ],
-    "correta": 0,
+    "correta": 2,
     "acerto": "That's it! The relaxed problem is easy to solve, and its cost never exceeds the real cost, like the eight-puzzle clues.",
-    "erro": "Not yet. Remember the tiles that jumped straight to their places: what was counting those jumps for? Try another option."
+    "erro": "Not yet. Remember the tiles that jumped straight to their places: what was counting those jumps for? Try another option.",
+    "por_que": [
+      "The final plan respects every precondition. The problem without them is only used to compute the clue.",
+      "Deleting preconditions is exactly how the clue is made: the cost of the easy problem. Without a clue, the search gets lost among too many actions.",
+      ""
+    ],
+    "_ordem_original": [
+      1,
+      2,
+      0
+    ]
   },
   "revisao": {
     "pergunta": "Remember unification from portal 9? How does backward search use it?",
@@ -154,6 +170,16 @@
     ],
     "correta": 0,
     "acerto": "That's it! Like the ISBN: owning the book matches the effect of buying, and the variable becomes that code. Hold → to go back to the surface.",
-    "erro": "Not yet. Think of the book with ten billion possible codes. Try another option."
+    "erro": "Not yet. Think of the book with ten billion possible codes. Try another option.",
+    "por_que": [
+      "",
+      "Checking the initial state is how the search ends, not unification. Unification fits the goal into an action's effect.",
+      "Unification doesn't guarantee the shortest plan. It avoids listing every version of an action, like the ten billion book codes."
+    ],
+    "_ordem_original": [
+      0,
+      1,
+      2
+    ]
   }
 }

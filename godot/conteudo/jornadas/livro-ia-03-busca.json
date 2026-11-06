@@ -128,11 +128,21 @@
     "pergunta": "Como a busca A* escolhe o próximo nó?",
     "opcoes": [
       "Pelo que parece mais perto do objetivo",
-      "Pelo menor custo já percorrido mais a estimativa do que falta",
-      "Pelo último nó que entrou na pilha"
+      "Pelo último nó que entrou na pilha",
+      "Pelo menor custo já percorrido mais a estimativa do que falta"
     ],
-    "correta": 1,
+    "correta": 2,
     "acerto": "Isso! f = g + h. Com uma pista que nunca exagera, ela encontra o caminho mais barato. Segure → para voltar à superfície.",
-    "erro": "Ainda não. Lembre-se da soma do que já foi andado com o que falta. Tente outra opção."
+    "erro": "Ainda não. Lembre-se da soma do que já foi andado com o que falta. Tente outra opção.",
+    "por_que": [
+      "Escolher só pelo que parece mais perto é a busca gulosa. Ela ignora o caminho já andado e pode achar uma rota mais longa.",
+      "Pegar o último nó que entrou na pilha é a busca em profundidade. Ela não usa custo nem estimativa.",
+      ""
+    ],
+    "_ordem_original": [
+      0,
+      2,
+      1
+    ]
   }
 }

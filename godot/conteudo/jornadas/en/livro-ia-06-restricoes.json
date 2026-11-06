@@ -11,7 +11,11 @@
       "narracao": "Remember the question left at the end of tic-tac-toe? What if the problem is obeying many rules at the same time? Until now, each state was a closed box: search could only say whether it was the goal or not. Now, let's open the box. A state becomes made of pieces, the variables, and each one gets a value. You are now a variable, still without a value.",
       "previsao": {
         "pergunta": "You're going to color the map of Australia, and neighboring regions can't have the same color. How many colors are enough?",
-        "opcoes": ["2 colors", "3 colors", "4 colors"],
+        "opcoes": [
+          "2 colors",
+          "3 colors",
+          "4 colors"
+        ],
         "comentario": "Hold on to your answer. Let's paint."
       }
     },
@@ -55,7 +59,10 @@
       "narracao": "The most widely used propagation is called arc consistency. Take two variables linked by a rule. Each value of one must have at least one match in the other. If it doesn't, it's removed from the domain. Example: Y equals X squared, and both are digits from 0 to 9. 5 is removed from X, because 25 isn't a digit. In the end, X is left with 0, 1, 2 and 3, and Y with 0, 1, 4 and 9. The AC-3 algorithm repeats this with a queue of pairs, until nothing changes anymore.",
       "previsao": {
         "pergunta": "Now with only two colors for Australia. Does arc consistency notice that it's impossible?",
-        "opcoes": ["Yes, it notices", "No, it doesn't"],
+        "opcoes": [
+          "Yes, it notices",
+          "No, it doesn't"
+        ],
         "comentario": "It doesn't notice. For each color of one region, the neighbor always has the other one. The problem only shows up when looking at three regions together."
       }
     },
@@ -99,7 +106,11 @@
       "narracao": "Which variable should you decide first? The strongest rule is to choose the one with the fewest values left. If it has no way out, you find out right away. To break ties, choose the one with the most neighbors still without a value. And, for the value, choose the one that gets in the neighbors' way the least. At each choice, forward checking erases the forbidden values in the neighbors. Look at Western Australia red and Northern Territory green.",
       "previsao": {
         "pergunta": "With Western Australia red and Northern Territory green, which region do you decide now?",
-        "opcoes": ["South Australia, which has only one color left", "Queensland", "Tasmania"],
+        "opcoes": [
+          "South Australia, which has only one color left",
+          "Queensland",
+          "Tasmania"
+        ],
         "comentario": "South Australia only has blue. Deciding it first avoids dead ends. After it, Queensland, New South Wales and Victoria each have only one color left."
       }
     },
@@ -153,23 +164,43 @@
   "quiz": {
     "pergunta": "Why is it worth deciding first the variable with the fewest values left?",
     "opcoes": [
-      "Because, if it has no way out, the error shows up right away, before work is spent on the others",
       "Because it always has the color blue",
-      "Because the other variables stop having constraints"
+      "Because the other variables stop having constraints",
+      "Because, if it has no way out, the error shows up right away, before work is spent on the others"
     ],
-    "correta": 0,
+    "correta": 2,
     "acerto": "That's it! It's the closest to failing, and failing early saves the search from following a dead-end path.",
-    "erro": "Not yet. Remember South Australia, with only one color left. Try another option."
+    "erro": "Not yet. Remember South Australia, with only one color left. Try another option.",
+    "por_que": [
+      "The color doesn't matter: the rule works for any value. What matters is that the variable has few options left.",
+      "The other variables' constraints still apply. The advantage is finding out right away if the tightest variable has no way out.",
+      ""
+    ],
+    "_ordem_original": [
+      1,
+      2,
+      0
+    ]
   },
   "revisao": {
     "pergunta": "Remember hill climbing from portal 4? What does it have in common with min-conflicts?",
     "opcoes": [
-      "Both change a complete state, one step at a time, to a better neighbor",
       "Both always find the best possible solution",
+      "Both change a complete state, one step at a time, to a better neighbor",
       "Both store the whole search tree"
     ],
-    "correta": 0,
+    "correta": 1,
     "acerto": "That's it! Min-conflicts is a local search: fewer conflicts is like climbing the mountain. Hold → to go back to the surface.",
-    "erro": "Not yet. Think about how the queens moved: one move at a time, looking at the neighbors. Try another option."
+    "erro": "Not yet. Think about how the queens moved: one move at a time, looking at the neighbors. Try another option.",
+    "por_que": [
+      "Neither one guarantees the best solution: both can get stuck on a false peak.",
+      "",
+      "Both keep only the current state, not a search tree. That's why they use so little memory."
+    ],
+    "_ordem_original": [
+      1,
+      0,
+      2
+    ]
   }
 }

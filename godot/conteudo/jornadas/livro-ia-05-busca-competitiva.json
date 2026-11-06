@@ -11,7 +11,11 @@
       "narracao": "Lembra da pergunta que ficou em Marte? E se houver alguém tentando fazer você perder? Até aqui, o mundo era indiferente. Às vezes ele ajudava, às vezes atrapalhava, mas por acaso. Agora, do outro lado, há um adversário que pensa, e ele escolhe sempre o que for pior para você. Você agora é uma posição de jogo: um tabuleiro de jogo da velha, ainda vazio.",
       "previsao": {
         "pergunta": "Você vai jogar uma partida de jogo da velha contra uma IA. O que você acha que vai acontecer?",
-        "opcoes": ["Eu vou vencer", "Vai dar empate", "A IA vai vencer"],
+        "opcoes": [
+          "Eu vou vencer",
+          "Vai dar empate",
+          "A IA vai vencer"
+        ],
         "comentario": "Guarde sua resposta. Vamos jogar."
       }
     },
@@ -52,7 +56,11 @@
       },
       "previsao": {
         "pergunta": "Na próxima árvore, as mesmas folhas vão estar escondidas. Quantas você precisa descobrir para ter certeza da melhor escolha?",
-        "opcoes": ["Todas as 9", "Menos de 9", "Só 3, uma por caminho"],
+        "opcoes": [
+          "Todas as 9",
+          "Menos de 9",
+          "Só 3, uma por caminho"
+        ],
         "comentario": "Vamos descobrir na prática."
       }
     },
@@ -96,7 +104,11 @@
       "narracao": "Mesmo com a tesoura, o xadrez é grande demais. A saída, proposta por Claude Shannon em 1950, é parar a busca em certa profundidade e estimar quem está ganhando. Essa estimativa é a função de avaliação. Uma das mais simples soma o valor das peças: peão vale 1, cavalo e bispo valem 3, torre 5 e dama 9. Aqui, a avaliação diz que capturar este peão vale um ponto a mais.",
       "previsao": {
         "pergunta": "A avaliação olhou uma jogada à frente e diz que capturar o peão é bom. E se olharmos uma jogada além?",
-        "opcoes": ["Continua bom", "Fica ruim", "Não muda nada"],
+        "opcoes": [
+          "Continua bom",
+          "Fica ruim",
+          "Não muda nada"
+        ],
         "comentario": "Vamos ver a próxima jogada."
       }
     },
@@ -133,7 +145,10 @@
       "narracao": "E se houver sorte no jogo, como no gamão? Antes de cada vez, os dados decidem quais jogadas são possíveis. A árvore ganha nós de acaso, e o valor deles é a média dos resultados, pesada pela chance de cada um. Com dois dados, há 21 resultados diferentes. Um duplo, como 6 e 6, sai uma vez em 36. Os outros saem uma vez em 18. Esse cálculo se chama expectiminimax. Agora, uma pergunta. A jogada 1 leva a dois resultados igualmente prováveis, que valem 3 e 3. A jogada 2 leva a 1 ou 4. A média escolhe a jogada 1.",
       "previsao": {
         "pergunta": "Se trocarmos o 4 por 40, a ordem dos valores continua a mesma. A escolha muda?",
-        "opcoes": ["Não, a ordem é a mesma", "Sim, passa a ser a jogada 2"],
+        "opcoes": [
+          "Não, a ordem é a mesma",
+          "Sim, passa a ser a jogada 2"
+        ],
         "comentario": "A média da jogada 2 sobe para 20 e meio, e a escolha muda. Com acaso, não basta a avaliação pôr as posições em ordem: os números precisam ser proporcionais à chance de vencer."
       }
     },
@@ -145,7 +160,10 @@
       "narracao": "E se você não vir as peças do adversário? Existe uma versão do xadrez assim, o Kriegspiel. Lembra dos oito fantasmas do portal 4? Eles voltaram: cada fantasma é uma posição em que o adversário pode estar, e o conjunto é o seu estado de crença. Em jogos de cartas, um atalho é imaginar várias distribuições das cartas escondidas, resolver cada uma como se tudo estivesse à vista e tirar a média. Mas esse atalho tem uma falha. Imagine duas estradas. A leva a um pouco de ouro. B se divide em duas: um lado tem muito ouro, o outro, um ônibus. Você não sabe qual lado é qual.",
       "previsao": {
         "pergunta": "Sem saber o lado certo da bifurcação, qual estrada você toma?",
-        "opcoes": ["A, o pouco de ouro garantido", "B, a chance de muito ouro"],
+        "opcoes": [
+          "A, o pouco de ouro garantido",
+          "B, a chance de muito ouro"
+        ],
         "comentario": "O atalho da média escolheria B, porque imagina que vai saber o lado certo quando chegar à bifurcação. Não vai. Por isso, ele nunca gasta uma jogada para descobrir algo, nunca esconde informação e nunca blefa."
       }
     },
@@ -167,13 +185,23 @@
   "quiz": {
     "pergunta": "Por que a poda alfa-beta pode cortar galhos sem mudar a escolha do minimax?",
     "opcoes": [
-      "Porque os galhos cortados nunca seriam escolhidos em um jogo com os dois jogando bem",
       "Porque ela corta os galhos com os menores valores",
+      "Porque os galhos cortados nunca seriam escolhidos em um jogo com os dois jogando bem",
       "Porque ela olha só uma jogada à frente"
     ],
-    "correta": 0,
+    "correta": 1,
     "acerto": "Isso! Ela só corta o que um dos dois jogadores já sabe que vai evitar, então a resposta é a mesma.",
-    "erro": "Ainda não. Lembre-se da tesoura: quando você podia cortar o resto de um caminho? Tente outra opção."
+    "erro": "Ainda não. Lembre-se da tesoura: quando você podia cortar o resto de um caminho? Tente outra opção.",
+    "por_que": [
+      "A poda não corta pelo tamanho do valor. Ela corta quando um galho já não pode mudar a escolha, porque um adversário que joga bem nunca deixaria o jogo chegar lá.",
+      "",
+      "A alfa-beta olha tão fundo quanto o minimax. Ela economiza cortando galhos que não mudam a decisão, e não olhando menos à frente."
+    ],
+    "_ordem_original": [
+      1,
+      0,
+      2
+    ]
   },
   "revisao": {
     "pergunta": "Lembra da heurística da A*, no portal 3? A função de avaliação do xadrez se parece com ela porque...",
@@ -184,6 +212,16 @@
     ],
     "correta": 0,
     "acerto": "Isso! A heurística estima a distância até o objetivo. A avaliação estima quem está ganhando. Segure → para voltar à superfície.",
-    "erro": "Ainda não. Pense no que a heurística fazia quando a A* não sabia a distância real. Tente outra opção."
+    "erro": "Ainda não. Pense no que a heurística fazia quando a A* não sabia a distância real. Tente outra opção.",
+    "por_que": [
+      "",
+      "Nenhuma das duas é exata: as duas são estimativas. A função de avaliação calcula quem parece estar ganhando, sem jogar até o fim.",
+      "A heurística da A* serve para um agente sozinho, como no mapa. As duas se parecem porque estimam sem buscar até o fim."
+    ],
+    "_ordem_original": [
+      0,
+      1,
+      2
+    ]
   }
 }

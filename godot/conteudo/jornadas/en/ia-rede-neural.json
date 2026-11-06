@@ -81,12 +81,22 @@
   "quiz": {
     "pergunta": "What does backpropagation calculate?",
     "opcoes": [
-      "Which image comes next in training",
       "How much each weight contributed to the error",
+      "Which image comes next in training",
       "The network's final guess"
     ],
-    "correta": 1,
+    "correta": 0,
     "acerto": "That's it! With this information, gradient descent adjusts each weight. Hold → to go back to the surface.",
-    "erro": "Not yet. Remember the way back through the network. Try another option."
+    "erro": "Not yet. Remember the way back through the network. Try another option.",
+    "por_que": [
+      "",
+      "The order of the training images is chosen beforehand, not by backpropagation. It goes back through the network, measuring each weight's share of the error.",
+      "The guess is computed on the way forward, from input to output. Backpropagation is the way back: it measures how much each weight contributed to the error."
+    ],
+    "_ordem_original": [
+      1,
+      0,
+      2
+    ]
   }
 }

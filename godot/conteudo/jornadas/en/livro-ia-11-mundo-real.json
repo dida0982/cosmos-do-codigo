@@ -1,0 +1,172 @@
+{
+  "id": "livro-ia-11-mundo-real",
+  "planeta": 15,
+  "titulo": "Chapter 11: what happens when the real world complicates the plan?",
+  "estacoes": [
+    {
+      "id": "pergunta",
+      "titulo": "The plan meets the clock",
+      "forma": "tarefa",
+      "voce": "a task with a clock",
+      "narracao": "In the last portal, a plan was just a list of actions in the right order. A question was left hanging: what if actions take time, use up resources, or the world doesn't turn out as predicted? That's what chapter 11 is about. You are now a task holding a clock. Before knowing what to do, you'll need to know when, with what and with whom."
+    },
+    {
+      "id": "duracao",
+      "titulo": "Actions that take time",
+      "forma": "tarefa",
+      "voce": "an engine being fitted",
+      "narracao": "Remember the tire from portal 10? There, each action happened in an instant. In a factory, it doesn't. The book assembles two cars. Each one goes through three tasks, always in the same order: fit the engine, fit the wheels and inspect. The first car's engine takes 30 minutes, and the second's takes 60. The wheels take 30 and 15. Each inspection takes 10. This kind of problem is called job-shop scheduling. The book's idea is to plan first and schedule later: first decide the actions, then decide when each one starts."
+    },
+    {
+      "id": "critico",
+      "titulo": "The critical path",
+      "forma": "tarefa",
+      "voce": "a task with no slack",
+      "narracao": "If there were machines to spare, how long would everything take? Just add up each line. The second car takes 60, plus 15, plus 10: 85 minutes. The first takes 70. The longest line rules the total time, and that's why it's called the critical path. Its tasks have no slack: any delay delays everything. The first car's tasks have 15 minutes of slack. They can start a little later without changing the end. Computing this is fast, even with thousands of tasks."
+    },
+    {
+      "id": "recursos",
+      "titulo": "What gets used up and what comes back",
+      "forma": "tarefa",
+      "voce": "a task waiting for the hoist",
+      "narracao": "But the factory doesn't have machines to spare. There's a single engine hoist, a single wheel station and two inspectors. These resources come back: when a task finishes, the hoist is free for the next one. Other resources get used up, like lug nuts: each set of wheels uses 20, and the stock has 500. Now, two tasks that need the same hoist can't happen at the same time. Someone will have to wait.",
+      "previsao": {
+        "pergunta": "With a single hoist, does starting with the critical-path car, the one with the 60-minute engine, give the shortest total time?",
+        "opcoes": [
+          "Yes: the critical path always comes first",
+          "Not necessarily: the contested resource changes the math"
+        ],
+        "comentario": "Not necessarily. Without resources, the critical path rules. With a single hoist, whoever starts holds the hoist, and the other car sits waiting. The math changes. In the next challenge, you'll find out by how much."
+      }
+    },
+    {
+      "id": "escalonar",
+      "titulo": "The timeline",
+      "forma": "tarefa",
+      "voce": "a task on the timeline",
+      "narracao": "Now it's your turn. On the timeline, each lane is a resource: the hoist, the wheel station and the inspectors. Choose the next task, and it goes into its lane as early as possible, after the previous task of the same car and after whoever is already in that resource's queue. The goal is to finish both cars in 115 minutes, the shortest possible time with these resources.",
+      "desafio": {
+        "instrucao": "Use ← and → to choose the next task and Enter to put it on the timeline. R restarts.",
+        "sucesso": "Both cars done in 115 minutes, the minimum. The quick car went through the hoist first and freed up the wheel station early. Hold → to continue."
+      }
+    },
+    {
+      "id": "dificil",
+      "titulo": "Why scheduling is hard",
+      "forma": "tarefa",
+      "voce": "one of the hundred tasks",
+      "narracao": "With two cars, you can try everything. But each contested resource forces a choice of who goes first, and the choices multiply. With resources, scheduling is NP-hard, like the hard problems from portal 7. In 1963, Fisher and Thompson published a problem with 10 jobs and 10 machines: a hundred tasks in all. The book says a hundred tasks per job, but it's ten. The best schedule, 930 minutes, was only proven optimal in 1989, by Carlier and Pinson. Today, free optimization programs solve that same problem in seconds."
+    },
+    {
+      "id": "hierarquia",
+      "titulo": "High-level actions",
+      "forma": "acao",
+      "voce": "a high-level action",
+      "narracao": "The book does a curious calculation. A person has about 600 muscles and can move each one about 10 times a second. Over a lifetime, that adds up to trillions of actions. Nobody plans a vacation muscle by muscle. We think in big actions, like going to the airport, and only then decide how. That's hierarchical planning. A high-level action has refinements: different ways of doing it with smaller actions. You refine until you reach simple actions that the body or the machine knows how to carry out."
+    },
+    {
+      "id": "refinar",
+      "titulo": "Refine until you get there",
+      "forma": "acao",
+      "voce": "an action waiting to be refined",
+      "narracao": "Now it's your turn. The goal is to get from home to the airport. It's a made-up example. The car is at the repair shop, and the wallet has only 20 reais. Each high-level action shows up with its refinements. Pick one that works in this world. If you pick one that doesn't, you'll see what was missing. When every action is simple, the plan is ready.",
+      "desafio": {
+        "instrucao": "Use ← and → to choose the refinement and Enter to confirm.",
+        "sucesso": "Every action is simple now. You went from the big plan down to the details, one level at a time, discarding what didn't work. Hold → to continue."
+      }
+    },
+    {
+      "id": "promessas",
+      "titulo": "Promising without the details",
+      "forma": "acao",
+      "voce": "a promise of an action",
+      "narracao": "Can you tell whether a big plan works before detailing everything? Sometimes. A high-level action can describe the best and the worst of what its refinements reach. If even the worst case reaches the goal, the plan already works, without going down into the details. If not even the best case reaches it, you can throw it out right away. In between, you have to refine to find out. In industry, hierarchical planners have built factory plans with thousands of operations."
+    },
+    {
+      "id": "incerteza",
+      "titulo": "When the world doesn't obey",
+      "forma": "lata",
+      "voce": "a closed can of paint",
+      "narracao": "Until now, the world did exactly what the plan said. The book's example: a chair and a table need to end up the same color, and there are two cans of paint of unknown colors. There are three strategies. Without sensors, the agent acts blind. With sensors, it builds a contingent plan, which looks at the world and decides the next step. And, if something unexpected happens, it redoes the plan along the way.",
+      "previsao": {
+        "pergunta": "Without being able to see the colors, can you guarantee that the chair and the table end up the same color?",
+        "opcoes": [
+          "No: without seeing, you need luck",
+          "Yes: just paint both with the same can"
+        ],
+        "comentario": "Yes, you can. Open any can and paint both. Whatever the color, they end up the same. A sensorless plan works when the actions force the world into a known state."
+      }
+    },
+    {
+      "id": "monitorar",
+      "titulo": "Watching the plan",
+      "forma": "lata",
+      "voce": "a watched plan",
+      "narracao": "A smart agent checks the world while it acts. It can watch the next action: can it still happen? It can watch the whole plan: does the rest still reach the goal? Or it can watch just the goal: maybe there's a better shortcut now. If the paint didn't cover the chair, the agent notices and paints again. Repeating until it works becomes a loop, and that loop arises by itself from replanning."
+    },
+    {
+      "id": "multiagente",
+      "titulo": "Two players, one ball",
+      "forma": "agente",
+      "voce": "one of two players",
+      "narracao": "And when there's more than one agent? The book uses doubles tennis. The ball comes down the middle, and both partners run for it. Each has a good plan, but the two plans together end in a collision. To coordinate, there are several ways. A convention agreed beforehand: each one covers their side of the court, like always driving on the right. Communication: shouting \"mine!\". Or recognizing the other's plan just by watching their movement. Remember portal 2? An environment with other agents is much harder than one with a single agent."
+    },
+    {
+      "id": "bando",
+      "titulo": "A flock with no leader",
+      "forma": "passaro",
+      "voce": "a bird in the flock",
+      "narracao": "Sometimes coordination arises with no plan at all. In 1987, Craig Reynolds simulated flocks of birds with three rules, one for each bird. Separation: don't get too close to your neighbors. Alignment: fly in their average direction. Cohesion: head for the center of the group. Now it's your turn: turn each rule off and on and see what happens. To finish, leave all three on until the flock forms.",
+      "desafio": {
+        "instrucao": "Keys 1, 2 and 3: turn separation, alignment and cohesion on and off. Turn each rule off at least once and finish with all three on.",
+        "sucesso": "Flock formed. No bird knows the group's plan, and still the group flies together. A version of these rules animated the bats in the 1992 film Batman Returns. Hold → to continue."
+      }
+    },
+    {
+      "id": "hoje",
+      "titulo": "What has changed since the book",
+      "forma": "agente",
+      "voce": "a warehouse robot",
+      "narracao": "The book mentions SPIKE, which schedules the Hubble telescope's observations. According to the institute that operates the telescope, it still builds Hubble's long-term plan. In 2025, Amazon announced its one millionth robot in its warehouses and an AI model, DeepFleet, that coordinates the traffic of those robots. The company estimates it cuts the fleet's travel time by 10 percent. That's thousands of agents in the same building, each with a plan, without bumping into each other."
+    },
+    {
+      "id": "fim",
+      "titulo": "The plan in the real world",
+      "forma": "tarefa",
+      "voce": "a complete plan",
+      "narracao": "You learned that a real plan has a clock, resources, levels and surprises. Scheduling decides when, hierarchical refinement decides how, monitoring corrects the course, and coordination brings several agents together. But to plan all this, the agent needs a lot of knowledge about the world: what a car is, a can of paint, an airport, a minute. A question is left for the next portal: how does the agent organize everything it knows about the world, into categories, objects, events and time?"
+    }
+  ],
+  "quiz": {
+    "pergunta": "Why does a single hoist make the critical path no longer enough?",
+    "opcoes": [
+      "Because the critical path gains slack",
+      "Because the tasks competing for the hoist need an order, and that order changes the total time",
+      "Because the hoist makes tasks shorter"
+    ],
+    "correta": 1,
+    "acerto": "That's it! Without resources, you just add up the lines. With a contested resource, you have to choose who goes first, and the choices multiply.",
+    "erro": "Not yet. Remember the timeline: what happened to the other car while one was on the hoist? Try another option.",
+    "por_que": [
+      "It's the opposite: with the hoist contested, someone waits, and the lines get longer. Slack doesn't increase.",
+      "",
+      "The hoist doesn't change any task's duration: the engine takes 30 or 60 minutes either way. What changes is who waits."
+    ]
+  },
+  "revisao": {
+    "pergunta": "Remember the tire from portal 10? What did portal 11 add to actions?",
+    "opcoes": [
+      "Variables in actions",
+      "Preconditions and effects",
+      "Duration, resources and levels of detail"
+    ],
+    "correta": 2,
+    "acerto": "That's it! Portal 10's actions already had variables, preconditions and effects. The real world asked for a clock, resources and big actions that get refined. Hold → to go back to the surface.",
+    "erro": "Not yet. Think about what portal 10's tire already had and what was missing in a factory. Try another option.",
+    "por_que": [
+      "Variables were already in portal 10, as in Fly(p, from, to).",
+      "Preconditions and effects were already the heart of portal 10's actions.",
+      ""
+    ]
+  }
+}

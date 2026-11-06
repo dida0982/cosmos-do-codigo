@@ -18,7 +18,11 @@
       "narracao": "Este é o mundo de wumpus, o exemplo do livro: uma caverna de 4 por 4 salas. Em uma delas mora o wumpus, um monstro que devora quem entra. Algumas salas têm poços sem fundo. E em uma sala há ouro. O agente não vê nada disso. Ele só sente: um fedor perto do wumpus, uma brisa perto de um poço e um brilho onde está o ouro. Cair em um poço ou encontrar o wumpus é o fim.",
       "previsao": {
         "pergunta": "O agente começa no canto e não sente nada. O que ele pode concluir sobre as duas salas vizinhas?",
-        "opcoes": ["Que as duas são seguras", "Nada: pode haver perigo em qualquer uma", "Que uma delas tem um poço"],
+        "opcoes": [
+          "Que as duas são seguras",
+          "Nada: pode haver perigo em qualquer uma",
+          "Que uma delas tem um poço"
+        ],
         "comentario": "Sem brisa e sem fedor, nenhuma vizinha tem poço ou wumpus. As duas são seguras."
       }
     },
@@ -66,7 +70,11 @@
       "narracao": "Nos três mundos que sobraram, a sala de cima não tem poço. Por isso, essa conclusão é uma consequência lógica das pistas: ela é verdadeira em todo mundo em que as pistas são. Já a sala na diagonal tem poço em uns e não em outros, então nada se conclui sobre ela. Esse método se chama verificação de modelos. Ele é correto, porque não inventa nada, e completo, porque acha toda conclusão possível. O problema é que o número de mundos dobra a cada símbolo novo.",
       "previsao": {
         "pergunta": "Com essas pistas, o agente pode concluir que a sala na diagonal tem um poço?",
-        "opcoes": ["Sim", "Não, mas pode concluir que ela é segura", "Não: nos mundos que sobraram, há dos dois tipos"],
+        "opcoes": [
+          "Sim",
+          "Não, mas pode concluir que ela é segura",
+          "Não: nos mundos que sobraram, há dos dois tipos"
+        ],
         "comentario": "Em alguns mundos que sobraram ela tem poço, em outros não. A lógica não conclui nada: só a probabilidade, no capítulo 13, vai dizer o quanto é provável."
       }
     },
@@ -78,7 +86,11 @@
       "narracao": "A lógica proposicional é a mais simples. Cada símbolo é uma afirmação que pode ser verdadeira ou falsa, como: há poço nesta sala. E os conectivos juntam afirmações: não, e, ou, implica, e se e somente se. A tabela-verdade diz quando cada combinação é verdadeira. O implica é o mais estranho: ele só é falso quando a primeira parte é verdadeira e a segunda é falsa.",
       "previsao": {
         "pergunta": "Pela lógica, a frase \"5 é par implica que Sam é inteligente\" é verdadeira ou falsa?",
-        "opcoes": ["Verdadeira", "Falsa", "Depende de Sam"],
+        "opcoes": [
+          "Verdadeira",
+          "Falsa",
+          "Depende de Sam"
+        ],
         "comentario": "É verdadeira. Como 5 não é par, o implica não afirma nada sobre Sam, e não pode ser falso. Estranho, mas é a regra."
       }
     },
@@ -122,7 +134,10 @@
       "narracao": "Outra forma é a busca local. O WALKSAT começa com um palpite e vai trocando um símbolo por vez, para diminuir as cláusulas falsas. Às vezes troca ao acaso, para escapar de becos. São os conflitos mínimos do portal 6, agora com verdadeiro e falso. Ele é rápido quando existe solução. Mas tem um limite importante.",
       "previsao": {
         "pergunta": "O WALKSAT procurou por uma hora e não achou um mundo em que uma sala é perigosa. A sala está provada segura?",
-        "opcoes": ["Sim, está provada", "Não: ele só não encontrou"],
+        "opcoes": [
+          "Sim, está provada",
+          "Não: ele só não encontrou"
+        ],
         "comentario": "Não está provada. A busca local acha soluções, mas não prova que elas não existem. Para provar, é preciso um método completo, como o DPLL."
       }
     },
@@ -171,17 +186,37 @@
     ],
     "correta": 0,
     "acerto": "Isso! Consequência lógica é ser verdadeira em todos os mundos que combinam com as pistas, e não só na maioria.",
-    "erro": "Ainda não. Lembre-se dos mundos que você riscou: o que valia em todos os que sobraram? Tente outra opção."
+    "erro": "Ainda não. Lembre-se dos mundos que você riscou: o que valia em todos os que sobraram? Tente outra opção.",
+    "por_que": [
+      "",
+      "A maioria não basta: se em um único mundo possível houver um poço ali, o agente pode cair. Segura é a sala sem perigo em todos os mundos que sobraram.",
+      "O agente só sente o que há na sala em que está, e sentir algo lá dentro já seria tarde. Uma sala nova só é segura se a lógica provar, pelas pistas das vizinhas."
+    ],
+    "_ordem_original": [
+      0,
+      1,
+      2
+    ]
   },
   "revisao": {
     "pergunta": "Lembra do Sudoku do portal 6? O que a cláusula unitária do DPLL tem em comum com a casa de um candidato só?",
     "opcoes": [
-      "Nas duas, só sobra uma opção, e ela é aplicada sem chutar",
       "Nas duas, é preciso testar todos os valores",
-      "Nas duas, a resposta é sempre verdadeiro"
+      "Nas duas, a resposta é sempre verdadeiro",
+      "Nas duas, só sobra uma opção, e ela é aplicada sem chutar"
     ],
-    "correta": 0,
+    "correta": 2,
     "acerto": "Isso! É a mesma propagação: quando só resta uma possibilidade, ela é forçada. Segure → para voltar à superfície.",
-    "erro": "Ainda não. Pense no que você fazia com a casa verde do Sudoku. Tente outra opção."
+    "erro": "Ainda não. Pense no que você fazia com a casa verde do Sudoku. Tente outra opção.",
+    "por_que": [
+      "É o contrário: nos dois casos só sobra uma opção, então não é preciso testar nada.",
+      "O valor que sobra pode ser verdadeiro ou falso, assim como no Sudoku pode ser qualquer número. O que importa é que só sobra um.",
+      ""
+    ],
+    "_ordem_original": [
+      1,
+      2,
+      0
+    ]
   }
 }

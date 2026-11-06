@@ -128,11 +128,21 @@
     "pergunta": "Qual destas ideias o livro adota como abordagem principal da IA?",
     "opcoes": [
       "Enganar uma pessoa no teste de Turing",
-      "Construir agentes que agem racionalmente",
-      "Copiar passo a passo o funcionamento do cérebro"
+      "Copiar passo a passo o funcionamento do cérebro",
+      "Construir agentes que agem racionalmente"
     ],
-    "correta": 1,
+    "correta": 2,
     "acerto": "Isso! O agente racional é o fio condutor do livro inteiro. Segure → para voltar à superfície.",
-    "erro": "Ainda não. Lembre-se da sala que o livro escolheu. Tente outra opção."
+    "erro": "Ainda não. Lembre-se da sala que o livro escolheu. Tente outra opção.",
+    "por_que": [
+      "O teste de Turing confere se a máquina se passa por uma pessoa, mas o livro não o adota como objetivo: prefere agentes que agem racionalmente.",
+      "Imitar o funcionamento da mente humana é o caminho da ciência cognitiva. O livro escolhe outro: agentes que fazem a melhor ação possível.",
+      ""
+    ],
+    "_ordem_original": [
+      0,
+      2,
+      1
+    ]
   }
 }

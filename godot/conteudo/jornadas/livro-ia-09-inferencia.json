@@ -25,7 +25,10 @@
       "narracao": "O jeito mais simples é trocar cada variável por cada nome conhecido e voltar à lógica do portal 7. Isso funciona, mas tem um problema. Com uma função como pai, surgem nomes sem fim: o pai de João, o pai do pai de João, e assim por diante. Em 1930, Herbrand mostrou que, se a resposta for sim, uma quantidade finita desses nomes basta para a prova.",
       "previsao": {
         "pergunta": "E se a resposta for não? O computador sempre consegue terminar e dizer que não dá para provar?",
-        "opcoes": ["Sim, sempre", "Não: às vezes ele procura para sempre"],
+        "opcoes": [
+          "Sim, sempre",
+          "Não: às vezes ele procura para sempre"
+        ],
         "comentario": "Não. Em 1936, Turing e Church mostraram que não existe um método que sempre responda não. Se a conclusão segue, a prova aparece. Se não segue, a busca pode nunca terminar."
       }
     },
@@ -87,7 +90,10 @@
       "narracao": "O Prolog tenta as regras na ordem em que foram escritas, sempre descendo pela primeira opção. Isso o deixa rápido, mas tem um preço. Duas regras definem caminho em um mapa: existe caminho se houver uma ligação direta, ou se houver caminho até um ponto e uma ligação dali.",
       "previsao": {
         "pergunta": "Se trocarmos a ordem dessas duas regras, a resposta muda?",
-        "opcoes": ["Não muda nada", "Pode virar uma busca sem fim"],
+        "opcoes": [
+          "Não muda nada",
+          "Pode virar uma busca sem fim"
+        ],
         "comentario": "Pode virar uma busca sem fim. Com a regra recursiva primeiro, o Prolog tenta provar caminho para provar caminho, para sempre. A lógica é a mesma, mas a busca não é. Guardar as respostas já encontradas resolve boa parte disso."
       }
     },
@@ -150,17 +156,37 @@
     ],
     "correta": 0,
     "acerto": "Isso! Em vez de testar todos os nomes, ela encaixa as sentenças com a menor troca possível.",
-    "erro": "Ainda não. Lembre-se dos pares do desafio: o que você escolhia em cada um? Tente outra opção."
+    "erro": "Ainda não. Lembre-se dos pares do desafio: o que você escolhia em cada um? Tente outra opção.",
+    "por_que": [
+      "",
+      "A unificação não dispensa as regras: ela encaixa as sentenças nas regras. Sem regras, não há o que provar.",
+      "Ela não termina sempre: em primeira ordem, quando a resposta é não, a busca pode nunca acabar. A unificação só deixa a prova mais rápida."
+    ],
+    "_ordem_original": [
+      0,
+      1,
+      2
+    ]
   },
   "revisao": {
     "pergunta": "Lembra das cartas que se anulam do portal 7? O que muda na resolução com variáveis?",
     "opcoes": [
-      "Antes de cortar o par, as cartas precisam se encaixar pela unificação",
       "As cartas deixam de ter pares que se anulam",
+      "Antes de cortar o par, as cartas precisam se encaixar pela unificação",
       "A carta vazia deixa de ser uma contradição"
     ],
-    "correta": 0,
+    "correta": 1,
     "acerto": "Isso! É a mesma resolução, com um passo a mais: unificar. Segure → para voltar à superfície.",
-    "erro": "Ainda não. Pense no que você fazia no desafio de encaixar sentenças. Tente outra opção."
+    "erro": "Ainda não. Pense no que você fazia no desafio de encaixar sentenças. Tente outra opção.",
+    "por_que": [
+      "Os pares que se anulam continuam sendo o coração da resolução. O que muda é que, antes de cortar o par, as cartas precisam se encaixar.",
+      "",
+      "A carta vazia continua sendo a contradição que encerra a prova."
+    ],
+    "_ordem_original": [
+      1,
+      0,
+      2
+    ]
   }
 }

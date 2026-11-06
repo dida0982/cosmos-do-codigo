@@ -11,7 +11,11 @@
       "narracao": "Lembra da pergunta do fim do jogo da velha? E se o problema for obedecer a muitas regras ao mesmo tempo? Até aqui, cada estado era uma caixa fechada: a busca só sabia dizer se ele era o objetivo ou não. Agora, vamos abrir a caixa. Um estado passa a ser feito de peças, as variáveis, e cada uma recebe um valor. Você agora é uma variável, ainda sem valor.",
       "previsao": {
         "pergunta": "Você vai pintar o mapa da Austrália, e regiões vizinhas não podem ter a mesma cor. Quantas cores bastam?",
-        "opcoes": ["2 cores", "3 cores", "4 cores"],
+        "opcoes": [
+          "2 cores",
+          "3 cores",
+          "4 cores"
+        ],
         "comentario": "Guarde sua resposta. Vamos pintar."
       }
     },
@@ -55,7 +59,10 @@
       "narracao": "A propagação mais usada se chama consistência de arco. Pegue duas variáveis ligadas por uma regra. Cada valor de uma precisa ter pelo menos um par na outra. Se não tiver, ele sai do domínio. Exemplo: Y é igual a X ao quadrado, e os dois são dígitos de 0 a 9. O 5 sai do X, porque 25 não é um dígito. No fim, X fica com 0, 1, 2 e 3, e Y com 0, 1, 4 e 9. O algoritmo AC-3 repete isso com uma fila de pares, até nada mais mudar.",
       "previsao": {
         "pergunta": "Agora com só duas cores para a Austrália. A consistência de arco percebe que é impossível?",
-        "opcoes": ["Sim, percebe", "Não, não percebe"],
+        "opcoes": [
+          "Sim, percebe",
+          "Não, não percebe"
+        ],
         "comentario": "Ela não percebe. Para cada cor de uma região, a vizinha sempre tem a outra. O problema só aparece olhando três regiões juntas."
       }
     },
@@ -99,7 +106,11 @@
       "narracao": "Qual variável decidir primeiro? A regra mais forte é escolher a que tem menos valores sobrando. Se ela não tiver saída, você descobre logo. Para desempatar, escolha a que tem mais vizinhas ainda sem valor. E, para o valor, escolha o que menos atrapalha as vizinhas. A cada escolha, a verificação à frente apaga os valores proibidos nas vizinhas. Veja a Austrália Ocidental vermelha e o Território do Norte verde.",
       "previsao": {
         "pergunta": "Com a Austrália Ocidental vermelha e o Território do Norte verde, qual região você decide agora?",
-        "opcoes": ["Austrália Meridional, que só tem uma cor sobrando", "Queensland", "Tasmânia"],
+        "opcoes": [
+          "Austrália Meridional, que só tem uma cor sobrando",
+          "Queensland",
+          "Tasmânia"
+        ],
         "comentario": "A Austrália Meridional só tem o azul. Decidir por ela primeiro evita becos sem saída. Depois dela, Queensland, Nova Gales do Sul e Vitória ficam com uma cor só cada."
       }
     },
@@ -153,23 +164,43 @@
   "quiz": {
     "pergunta": "Por que vale a pena decidir primeiro a variável com menos valores sobrando?",
     "opcoes": [
-      "Porque, se ela não tiver saída, o erro aparece logo, antes de gastar trabalho nas outras",
       "Porque ela sempre tem a cor azul",
-      "Porque as outras variáveis deixam de ter restrições"
+      "Porque as outras variáveis deixam de ter restrições",
+      "Porque, se ela não tiver saída, o erro aparece logo, antes de gastar trabalho nas outras"
     ],
-    "correta": 0,
+    "correta": 2,
     "acerto": "Isso! Ela é a mais perto de falhar, e falhar cedo poupa a busca de seguir por um caminho sem saída.",
-    "erro": "Ainda não. Lembre-se da Austrália Meridional, com uma cor só sobrando. Tente outra opção."
+    "erro": "Ainda não. Lembre-se da Austrália Meridional, com uma cor só sobrando. Tente outra opção.",
+    "por_que": [
+      "A cor não importa: a regra vale para qualquer valor. O que importa é que sobraram poucas opções para aquela variável.",
+      "As restrições das outras variáveis continuam valendo. A vantagem é descobrir logo se a variável mais apertada não tem saída.",
+      ""
+    ],
+    "_ordem_original": [
+      1,
+      2,
+      0
+    ]
   },
   "revisao": {
     "pergunta": "Lembra da subida de encosta do portal 4? O que ela tem em comum com os conflitos mínimos?",
     "opcoes": [
-      "As duas mudam um estado completo, um passo por vez, para um vizinho melhor",
       "As duas sempre encontram a melhor solução possível",
+      "As duas mudam um estado completo, um passo por vez, para um vizinho melhor",
       "As duas guardam a árvore de busca inteira"
     ],
-    "correta": 0,
+    "correta": 1,
     "acerto": "Isso! Os conflitos mínimos são uma busca local: menos conflitos é como subir a montanha. Segure → para voltar à superfície.",
-    "erro": "Ainda não. Pense em como as rainhas mudavam: um movimento por vez, olhando os vizinhos. Tente outra opção."
+    "erro": "Ainda não. Pense em como as rainhas mudavam: um movimento por vez, olhando os vizinhos. Tente outra opção.",
+    "por_que": [
+      "Nenhuma das duas garante a melhor solução: as duas podem ficar presas em um pico falso.",
+      "",
+      "As duas guardam só o estado atual, não uma árvore de busca. Por isso gastam pouca memória."
+    ],
+    "_ordem_original": [
+      1,
+      0,
+      2
+    ]
   }
 }
