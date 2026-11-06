@@ -1,0 +1,175 @@
+{
+  "id": "livro-ia-06-restricoes",
+  "planeta": 15,
+  "titulo": "Capítulo 6: e quando tudo precisa obedecer a regras?",
+  "estacoes": [
+    {
+      "id": "regras",
+      "titulo": "Muitas regras ao mesmo tempo",
+      "forma": "variavel",
+      "voce": "uma variável sem valor",
+      "narracao": "Lembra da pergunta do fim do jogo da velha? E se o problema for obedecer a muitas regras ao mesmo tempo? Até aqui, cada estado era uma caixa fechada: a busca só sabia dizer se ele era o objetivo ou não. Agora, vamos abrir a caixa. Um estado passa a ser feito de peças, as variáveis, e cada uma recebe um valor. Você agora é uma variável, ainda sem valor.",
+      "previsao": {
+        "pergunta": "Você vai pintar o mapa da Austrália, e regiões vizinhas não podem ter a mesma cor. Quantas cores bastam?",
+        "opcoes": ["2 cores", "3 cores", "4 cores"],
+        "comentario": "Guarde sua resposta. Vamos pintar."
+      }
+    },
+    {
+      "id": "australia",
+      "titulo": "Pinte a Austrália",
+      "forma": "variavel",
+      "voce": "uma região do mapa",
+      "narracao": "Este é o mapa da Austrália, dividido em sete regiões, como no livro. Cada região é uma variável, e o valor dela é uma cor: vermelho, verde ou azul. A regra é uma só: regiões vizinhas não podem ter a mesma cor. Agora é com você: pinte o mapa inteiro sem quebrar a regra.",
+      "desafio": {
+        "instrucao": "Use ← e → para escolher a região, ↑ e ↓ para trocar a cor e Enter para pintar. Vizinhas não podem ter a mesma cor.",
+        "sucesso": "Mapa pintado, sem nenhuma regra quebrada! Segure → para continuar."
+      }
+    },
+    {
+      "id": "psr",
+      "titulo": "Um problema de restrições",
+      "forma": "variavel",
+      "voce": "uma variável com um domínio",
+      "narracao": "O que você resolveu tem nome: um problema de satisfação de restrições. Ele tem três partes. As variáveis, aqui as sete regiões. O domínio de cada uma, os valores possíveis, aqui as três cores. E as restrições, as regras, aqui nove pares de vizinhas. Uma solução dá um valor a cada variável sem quebrar nenhuma restrição. E o desenho das regiões ligadas pelas regras se chama grafo de restrições."
+    },
+    {
+      "id": "propagacao",
+      "titulo": "Uma escolha apaga possibilidades",
+      "forma": "variavel",
+      "voce": "um domínio que encolhe",
+      "narracao": "Por que isso ajuda? Porque cada escolha diz algo sobre as outras. Se a Austrália Meridional for azul, nenhuma das cinco vizinhas pode ser azul. Veja: o azul some de todas elas. Sem essa ideia, teríamos que testar 243 combinações para as vizinhas. Com ela, sobram 32, quase 87 por cento a menos. Isso se chama propagação de restrições."
+    },
+    {
+      "id": "tipos",
+      "titulo": "Muitos tipos de regra",
+      "forma": "variavel",
+      "voce": "uma variável com regras",
+      "narracao": "As regras podem ter muitas formas. Uma restrição unária fala de uma variável só, como: esta região não pode ser verde. Uma binária liga duas variáveis. E uma restrição global liga várias, como TodosDiferentes, que exige valores distintos. No quebra-cabeça TWO mais TWO igual a FOUR, cada letra é um dígito diferente, e a soma precisa fechar. As fábricas usam a mesma ideia para agendar tarefas, como montar um carro em trinta minutos. E há regras de preferência, que não proíbem, só custam pontos."
+    },
+    {
+      "id": "arco",
+      "titulo": "Consistência de arco",
+      "forma": "variavel",
+      "voce": "um valor sem par",
+      "narracao": "A propagação mais usada se chama consistência de arco. Pegue duas variáveis ligadas por uma regra. Cada valor de uma precisa ter pelo menos um par na outra. Se não tiver, ele sai do domínio. Exemplo: Y é igual a X ao quadrado, e os dois são dígitos de 0 a 9. O 5 sai do X, porque 25 não é um dígito. No fim, X fica com 0, 1, 2 e 3, e Y com 0, 1, 4 e 9. O algoritmo AC-3 repete isso com uma fila de pares, até nada mais mudar.",
+      "previsao": {
+        "pergunta": "Agora com só duas cores para a Austrália. A consistência de arco percebe que é impossível?",
+        "opcoes": ["Sim, percebe", "Não, não percebe"],
+        "comentario": "Ela não percebe. Para cada cor de uma região, a vizinha sempre tem a outra. O problema só aparece olhando três regiões juntas."
+      }
+    },
+    {
+      "id": "caminho",
+      "titulo": "Olhando três de uma vez",
+      "forma": "variavel",
+      "voce": "um trio de variáveis",
+      "narracao": "Austrália Ocidental, Território do Norte e Austrália Meridional são todas vizinhas entre si. Com duas cores, qualquer par sozinho funciona, mas o trio não. Olhar três variáveis juntas se chama consistência de caminho, e ela pega esse erro. Dá para ir além e olhar quatro, cinco, até todas, mas o custo cresce depressa. Na prática, quase sempre se usa a consistência de arco, e às vezes a de caminho."
+    },
+    {
+      "id": "sudoku",
+      "titulo": "Um Sudoku que se resolve",
+      "forma": "variavel",
+      "voce": "uma casa com candidatos",
+      "narracao": "O Sudoku é um problema de restrições: cada casa é uma variável, e cada linha, coluna e caixa precisa ter números diferentes. Este é um Sudoku pequeno, de 4 por 4. Os números pequenos em cada casa são os candidatos, o domínio que ainda sobra. Agora é com você: quando colocar um número, veja os candidatos das casas ligadas sumirem. Procure as casas com um candidato só.",
+      "desafio": {
+        "instrucao": "Use as setas para escolher a casa e os números 1 a 4 para preencher. Só vale um número que ainda é candidato.",
+        "sucesso": "Resolvido só com propagação, sem chutar! Segure → para continuar."
+      }
+    },
+    {
+      "id": "sudoku-real",
+      "titulo": "O Sudoku de verdade",
+      "forma": "variavel",
+      "voce": "uma das 81 casas",
+      "narracao": "O Sudoku de jornal tem 81 variáveis e 27 restrições TodosDiferentes: 9 linhas, 9 colunas e 9 caixas. Segundo o livro, um solucionador resolve até os mais difíceis em menos de um décimo de segundo. A consistência de arco sozinha só resolve os mais fáceis. Para os outros, é preciso inferir mais ou chutar. E uma curiosidade conferida hoje: em 2012, uma busca exaustiva em computador mostrou que um Sudoku com solução única precisa de pelo menos 17 números já preenchidos."
+    },
+    {
+      "id": "retrocesso",
+      "titulo": "Quando é preciso chutar",
+      "forma": "variavel",
+      "voce": "uma tentativa que pode voltar",
+      "narracao": "Nem todo problema se resolve só propagando. Às vezes, é preciso escolher um valor e ver no que dá. A busca com retrocesso faz isso: dá um valor a uma variável por vez e, se ficar sem saída, volta e troca a última escolha. Um detalhe economiza muito: a ordem das escolhas não muda o resultado. Por isso, basta decidir uma variável por nível da árvore. Na Austrália, isso reduz a árvore de 11 milhões de folhas para 2 mil 187."
+    },
+    {
+      "id": "ordem",
+      "titulo": "Quem escolher primeiro",
+      "forma": "variavel",
+      "voce": "a variável mais apertada",
+      "narracao": "Qual variável decidir primeiro? A regra mais forte é escolher a que tem menos valores sobrando. Se ela não tiver saída, você descobre logo. Para desempatar, escolha a que tem mais vizinhas ainda sem valor. E, para o valor, escolha o que menos atrapalha as vizinhas. A cada escolha, a verificação à frente apaga os valores proibidos nas vizinhas. Veja a Austrália Ocidental vermelha e o Território do Norte verde.",
+      "previsao": {
+        "pergunta": "Com a Austrália Ocidental vermelha e o Território do Norte verde, qual região você decide agora?",
+        "opcoes": ["Austrália Meridional, que só tem uma cor sobrando", "Queensland", "Tasmânia"],
+        "comentario": "A Austrália Meridional só tem o azul. Decidir por ela primeiro evita becos sem saída. Depois dela, Queensland, Nova Gales do Sul e Vitória ficam com uma cor só cada."
+      }
+    },
+    {
+      "id": "voltar-certo",
+      "titulo": "Voltar para o lugar certo",
+      "forma": "variavel",
+      "voce": "um conflito com causa",
+      "narracao": "E quando dá errado, para onde voltar? Voltar sempre para a última escolha pode ser tolice. Se a Austrália Meridional ficou sem cor, trocar a cor da Tasmânia não resolve nada: ela nem é vizinha. O retorno inteligente volta direto para uma das escolhas que causaram o conflito. E dá para aprender com o erro: guardar a combinação que não funciona, para nunca mais tentar a mesma."
+    },
+    {
+      "id": "rainhas",
+      "titulo": "Lembra das oito rainhas?",
+      "forma": "rainha",
+      "voce": "uma rainha em conflito",
+      "narracao": "Lembra das oito rainhas do portal 4? Elas voltaram, agora como variáveis: cada coluna é uma variável, e o valor é a linha da rainha. Outra forma de resolver é começar com todas as variáveis preenchidas e consertar. A regra se chama conflitos mínimos: escolha uma rainha em conflito e mova-a para a casa com menos ataques. Agora é com você: os números mostram quantas rainhas atacariam cada casa.",
+      "desafio": {
+        "instrucao": "Use ← e → para escolher a coluna e ↑ e ↓ para mover a rainha. Deixe nenhuma rainha sob ataque.",
+        "sucesso": "Nenhuma rainha sob ataque! Segure → para continuar."
+      }
+    },
+    {
+      "id": "consertar",
+      "titulo": "Consertar em vez de recomeçar",
+      "forma": "rainha",
+      "voce": "uma escala consertada",
+      "narracao": "Os conflitos mínimos são surpreendentes. Nas rainhas, o tempo quase não cresce com o tamanho do tabuleiro: em 1994, essa técnica resolveu 3 milhões de rainhas em menos de um minuto. Segundo o livro, ela também ajudou a programar as observações do telescópio Hubble. E serve para consertar: se uma tempestade bagunça a escala de voos de uma semana, dá para corrigi-la com poucas mudanças, em vez de refazer tudo."
+    },
+    {
+      "id": "estrutura",
+      "titulo": "A forma do problema",
+      "forma": "variavel",
+      "voce": "um pedaço independente",
+      "narracao": "A forma do grafo também ajuda. A Tasmânia não toca em ninguém, então é um problema separado. Dividir 80 variáveis de sim ou não em quatro grupos independentes troca um tempo maior que a idade do universo por menos de um segundo. Se o grafo não tiver ciclos, como uma árvore, ele se resolve em tempo linear. E a Austrália vira uma árvore se você fixar primeiro a Austrália Meridional."
+    },
+    {
+      "id": "hoje",
+      "titulo": "O que mudou desde o livro",
+      "forma": "variavel",
+      "voce": "uma restrição aprendida",
+      "narracao": "Essas ideias cresceram. Aprender com os erros virou o coração dos solucionadores modernos de lógica. O OR-Tools, do Google, que junta restrições e lógica, ganhou a maior parte das medalhas de ouro do MiniZinc Challenge, uma competição de solucionadores, nos últimos anos. E o teorema das quatro cores, provado em 1976 com ajuda de computador, ganhou em 2005 uma prova verificada passo a passo por um programa. Qualquer mapa no plano pode ser pintado com quatro cores."
+    },
+    {
+      "id": "fim",
+      "titulo": "Todas as regras cumpridas",
+      "forma": "variavel",
+      "voce": "uma variável com valor",
+      "narracao": "Você começou como uma variável sem valor e termina com um valor que respeita todas as regras. No caminho, pintou um mapa, viu escolhas apagarem possibilidades e consertou rainhas. As variáveis tinham cores e números. E se elas forem só verdadeiro ou falso, e as regras forem frases sobre o mundo? Isso nos espera no próximo portal. Antes de sair, responda às perguntas na tela."
+    }
+  ],
+  "quiz": {
+    "pergunta": "Por que vale a pena decidir primeiro a variável com menos valores sobrando?",
+    "opcoes": [
+      "Porque, se ela não tiver saída, o erro aparece logo, antes de gastar trabalho nas outras",
+      "Porque ela sempre tem a cor azul",
+      "Porque as outras variáveis deixam de ter restrições"
+    ],
+    "correta": 0,
+    "acerto": "Isso! Ela é a mais perto de falhar, e falhar cedo poupa a busca de seguir por um caminho sem saída.",
+    "erro": "Ainda não. Lembre-se da Austrália Meridional, com uma cor só sobrando. Tente outra opção."
+  },
+  "revisao": {
+    "pergunta": "Lembra da subida de encosta do portal 4? O que ela tem em comum com os conflitos mínimos?",
+    "opcoes": [
+      "As duas mudam um estado completo, um passo por vez, para um vizinho melhor",
+      "As duas sempre encontram a melhor solução possível",
+      "As duas guardam a árvore de busca inteira"
+    ],
+    "correta": 0,
+    "acerto": "Isso! Os conflitos mínimos são uma busca local: menos conflitos é como subir a montanha. Segure → para voltar à superfície.",
+    "erro": "Ainda não. Pense em como as rainhas mudavam: um movimento por vez, olhando os vizinhos. Tente outra opção."
+  }
+}
