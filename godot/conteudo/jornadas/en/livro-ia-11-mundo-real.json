@@ -118,7 +118,7 @@
       "voce": "a bird in the flock",
       "narracao": "Sometimes coordination arises with no plan at all. In 1987, Craig Reynolds simulated flocks of birds with three rules, one for each bird. Separation: don't get too close to your neighbors. Alignment: fly in their average direction. Cohesion: head for the center of the group. Now it's your turn: turn each rule off and on and see what happens. To finish, leave all three on until the flock forms.",
       "desafio": {
-        "instrucao": "Keys 1, 2 and 3: turn separation, alignment and cohesion on and off. Turn each rule off at least once and finish with all three on.",
+        "instrucao": "Arrows and Enter, or keys 1, 2 and 3: turn separation, alignment and cohesion on and off. Turn each rule off at least once and finish with all three on.",
         "sucesso": "Flock formed. No bird knows the group's plan, and still the group flies together. A version of these rules animated the bats in the 1992 film Batman Returns. Hold → to continue."
       }
     },

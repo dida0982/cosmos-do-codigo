@@ -66,7 +66,7 @@
       "voce": "uma ficha de aposta",
       "narracao": "Agora é com você. Um agente acredita que a tem chance 0,4, b tem chance 0,3, e a ou b tem chance 0,8. Mas a ou b não pode passar de 0,4 mais 0,3: essas crenças desobedecem às regras. Você vai apostar contra ele, no preço que ele mesmo acha justo. Para cada frase, escolha apostar que ela acontece ou que não acontece. Encontre a combinação que ganha dinheiro em todos os quatro mundos possíveis.",
       "desafio": {
-        "instrucao": "Teclas 1, 2 e 3: trocar o lado de cada aposta. Enter: fechar as apostas.",
+        "instrucao": "Setas e Enter, ou teclas 1, 2 e 3: trocar o lado de cada aposta.",
         "sucesso": "Você ganha em todos os mundos, aconteça o que acontecer. Crenças que desobedecem às regras da probabilidade sempre podem ser exploradas assim. Segure → para continuar."
       }
     },

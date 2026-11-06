@@ -1,0 +1,173 @@
+{
+  "id": "livro-ia-14-redes",
+  "planeta": 15,
+  "titulo": "Capítulo 14: e se o agente desenhar quem causa o quê?",
+  "estacoes": [
+    {
+      "id": "pergunta",
+      "titulo": "Quem causa o quê",
+      "forma": "no",
+      "voce": "uma bolha numa rede",
+      "narracao": "O portal passado terminou com uma pergunta: e se, em vez de uma tabela gigante, o agente desenhar quem causa o quê? É isso que este capítulo faz. Você agora é uma bolha numa rede. Cada bolha é uma pergunta de sim ou não, e cada seta diz quem influencia quem. Com esse desenho, a tabela gigante some."
+    },
+    {
+      "id": "rede",
+      "titulo": "Bolhas, setas e tabelas",
+      "forma": "no",
+      "voce": "a bolha da cárie",
+      "narracao": "Lembra do dentista? A cárie causa a dor de dente e faz o boticão prender no dente. Então saem duas setas da cárie. Entre a dor e o boticão não há seta: sabendo da cárie, um não diz nada sobre o outro. E o tempo fica sozinho, sem seta nenhuma, porque não liga para dentes. Isso é uma rede bayesiana: bolhas, setas sem voltar em círculo, e uma tabela pequena em cada bolha."
+    },
+    {
+      "id": "alarme",
+      "titulo": "O alarme de Pearl",
+      "forma": "no",
+      "voce": "o alarme da casa",
+      "narracao": "O exemplo mais famoso é de Judea Pearl, que morava em Los Angeles, terra de terremotos. Uma casa tem um alarme contra ladrões, que às vezes dispara com um tremor pequeno. Dois vizinhos prometem ligar quando ouvirem o alarme. João quase sempre liga, mas às vezes confunde o telefone com o alarme. Maria ouve música alta e às vezes nem escuta. Pela manhã, os dois ligaram. Qual a chance de ter havido um roubo?"
+    },
+    {
+      "id": "tabelas",
+      "titulo": "Uma tabela por bolha",
+      "forma": "no",
+      "voce": "uma tabela pequena",
+      "narracao": "Cada bolha guarda só a chance dela, dado o que vem das setas. O roubo, sozinho: um em mil. O terremoto: dois em mil. O alarme, conforme haja roubo, terremoto, os dois ou nenhum. E cada vizinho, conforme o alarme tocou ou não. Tudo isso cabe em dez números. A tabela completa das cinco perguntas precisaria de trinta e um. Os números deste exemplo são do livro."
+    },
+    {
+      "id": "montar",
+      "titulo": "Montar a rede",
+      "forma": "no",
+      "voce": "uma seta procurando lugar",
+      "narracao": "Agora é com você. As bolhas entram uma de cada vez, das causas para os efeitos: roubo, terremoto, alarme, João e Maria. Para cada uma, escolha quem são os pais, as bolhas que a influenciam diretamente. Se escolher um pai que não influencia direto, ou esquecer um que influencia, você vai ver por quê. A contagem de números aparece no painel.",
+      "desafio": {
+        "instrucao": "← e →: escolher uma bolha anterior. Enter: ligar ou desligar a seta. ↑: confirmar os pais.",
+        "sucesso": "Rede pronta, com dez números. Cada bolha olha só para quem a influencia diretamente. Segure → para continuar."
+      }
+    },
+    {
+      "id": "ordem",
+      "titulo": "A ordem importa",
+      "forma": "no",
+      "voce": "uma seta a mais",
+      "narracao": "E se as bolhas entrassem em outra ordem, começando pelos telefonemas? Maria ligou, então o alarme provavelmente tocou, então João tem mais chance de ligar: João ganha Maria como pai. O alarme ganha os dois. O roubo depende do alarme. E o terremoto depende do alarme e do roubo, porque um roubo explicaria o alarme. Surgem setas estranhas, difíceis de estimar.",
+      "previsao": {
+        "pergunta": "Começando pelos telefonemas, a rede precisa de mais ou de menos números que os dez da ordem das causas?",
+        "opcoes": ["Menos números", "Mais números"],
+        "comentario": "Mais: treze. E com uma ordem pior ainda, telefonemas, terremoto, roubo e alarme, chega a trinta e um, o mesmo que a tabela inteira. Ir das causas para os efeitos dá redes menores e números mais fáceis de estimar."
+      }
+    },
+    {
+      "id": "compacta",
+      "titulo": "Trinta bolhas",
+      "forma": "no",
+      "voce": "uma de trinta bolhas",
+      "narracao": "Por que isso importa tanto? Imagine trinta perguntas de sim ou não, cada uma influenciada por no máximo cinco outras. A rede precisa de 960 números. A tabela completa precisaria de mais de um bilhão. Na maior parte do mundo, cada coisa é influenciada diretamente por poucas outras. É isso que deixa o raciocínio com chances possível."
+    },
+    {
+      "id": "ruidoso",
+      "titulo": "O ou ruidoso",
+      "forma": "no",
+      "voce": "uma febre com três causas",
+      "narracao": "Às vezes, nem a tabela de uma bolha precisa ser escrita inteira. Resfriado, gripe e malária causam febre. Cada causa pode falhar sozinha: o resfriado falha seis em dez vezes, a gripe duas em dez, a malária uma em dez. Para não haver febre, todas as causas presentes precisam falhar. Basta multiplicar. Uma rede médica do livro, com 448 bolhas, precisou de 8.254 números em vez de mais de 133 milhões."
+    },
+    {
+      "id": "evidencia",
+      "titulo": "A evidência se espalha",
+      "forma": "no",
+      "voce": "uma pista nova",
+      "narracao": "Agora é com você. Cada pista que você liga muda a chance de roubo, calculada ao vivo pela rede. Siga os passos do painel. Primeiro, os dois vizinhos ligam. Depois, você sabe só que o alarme tocou. Por fim, descubra uma pista que faz a chance de roubo despencar, mesmo com o alarme tocando.",
+      "desafio": {
+        "instrucao": "Setas e Enter, ou teclas 1 a 4: ligar e desligar as pistas. Siga os passos do painel.",
+        "sucesso": "O terremoto explicou o alarme, e o roubo deixou de ser necessário. Uma causa tirou a força da outra. Segure → para continuar."
+      }
+    },
+    {
+      "id": "explicar",
+      "titulo": "Uma causa explica a outra",
+      "forma": "gota",
+      "voce": "uma gota na grama",
+      "narracao": "O mesmo vale para a grama do livro. Ela fica molhada se choveu ou se o irrigador ligou. Você acorda e vê a grama molhada. A chance de ter chovido sobe para uns 71 por cento.",
+      "previsao": {
+        "pergunta": "Depois você descobre que o irrigador estava ligado. A chance de ter chovido...",
+        "opcoes": ["Sobe ainda mais", "Cai", "Fica igual"],
+        "comentario": "Cai, para uns 32 por cento. O irrigador já explica a grama molhada, então a chuva deixa de ser necessária. Isso se chama explicar pelo outro lado. Regras do tipo se, então tropeçam nisso: elas aumentariam a crença na chuva."
+      }
+    },
+    {
+      "id": "eliminacao",
+      "titulo": "Não refazer contas",
+      "forma": "no",
+      "voce": "uma conta guardada",
+      "narracao": "Para responder, a rede soma mundos, como a tabela do portal 13, mas multiplicando números das tabelinhas. Muitas contas se repetem. A eliminação de variáveis faz cada conta uma vez e guarda o resultado. E percebe o que não importa: para saber se João liga quando há roubo, Maria nem precisa entrar na conta. Em redes sem caminhos duplicados, isso é rápido. No caso geral, é mais difícil que os problemas NP do portal 7."
+    },
+    {
+      "id": "amostras",
+      "titulo": "Sortear mundos",
+      "forma": "dado",
+      "voce": "um mundo sorteado",
+      "narracao": "Quando a conta exata pesa demais, dá para sortear mundos seguindo as setas: primeiro se está nublado, depois o irrigador e a chuva, depois a grama. Para saber a chance de chuva com o irrigador ligado, joga-se fora todo mundo sorteado com o irrigador desligado e conta-se a chuva nos que sobram. Agora é com você: sorteie mundos até a estimativa ficar boa. A resposta exata é 0,3.",
+      "desafio": {
+        "instrucao": "Enter: sortear mais 1.000 mundos. R recomeça.",
+        "sucesso": "Com muitos mundos sorteados, a estimativa chega perto de 0,3. Mas repare quantos foram jogados fora: por isso existem jeitos mais espertos de sortear. Segure → para continuar."
+      }
+    },
+    {
+      "id": "gibbs",
+      "titulo": "Passear entre mundos",
+      "forma": "dado",
+      "voce": "um mundo que muda aos poucos",
+      "narracao": "Um jeito mais esperto não começa do zero a cada sorteio. Ele parte de um mundo e muda uma bolha de cada vez, sorteando o valor dela a partir das vizinhas. Com o tempo, passa em cada mundo na proporção certa. Lembra da têmpera simulada do portal 4 e das trocas ao acaso do WalkSAT no portal 7? São da mesma família: as cadeias de Markov de Monte Carlo."
+    },
+    {
+      "id": "alternativas",
+      "titulo": "Outros caminhos",
+      "forma": "no",
+      "voce": "uma ideia que não pegou",
+      "narracao": "A IA tentou alternativas. Os fatores de certeza do MYCIN, um sistema médico dos anos 1970, davam um grau a cada regra, mas tropeçavam quando uma causa explicava a outra. A lógica difusa diz que alguém é alto com grau 0,6. Mas então ser alto e não ser alto, ao mesmo tempo, também teria grau 0,4. E a teoria de Dempster e Shafer separa não saber de ter dúvida, como na moeda tirada do bolso de um mágico."
+    },
+    {
+      "id": "hoje",
+      "titulo": "O que mudou desde o livro",
+      "forma": "no",
+      "voce": "uma rede que ganhou prêmio",
+      "narracao": "Em 2012, Judea Pearl recebeu o Prêmio Turing de 2011, o mais importante da computação, pelo cálculo do raciocínio com chances e com causas. Lembra do clipe que dava dicas no Office 97? Ele veio de um projeto da Microsoft que usava redes bayesianas para adivinhar o que a pessoa queria fazer. E redes bayesianas seguem em uso no diagnóstico médico, porque mostram de onde vem cada conclusão."
+    },
+    {
+      "id": "fim",
+      "titulo": "A rede pronta",
+      "forma": "no",
+      "voce": "uma rede completa",
+      "narracao": "Você aprendeu a desenhar o conhecimento incerto: bolhas, setas das causas para os efeitos, tabelas pequenas, a evidência se espalhando e uma causa explicando a outra. Mas a rede do alarme olha para um único momento. O mundo muda: o ladrão anda pela casa, o tempo passa, o paciente melhora ou piora. Fica a pergunta para o próximo portal: e se as coisas mudarem com o tempo, e o agente precisar acompanhar?"
+    }
+  ],
+  "quiz": {
+    "pergunta": "O alarme tocou. Por que saber que houve um terremoto faz a chance de roubo despencar?",
+    "opcoes": [
+      "Porque terremotos espantam os ladrões",
+      "Porque o alarme deixa de funcionar com o terremoto",
+      "Porque o terremoto já explica o alarme, e o roubo deixa de ser necessário"
+    ],
+    "correta": 2,
+    "acerto": "Isso! Duas causas disputam o mesmo efeito. Quando uma aparece, a outra perde força. Por isso a chance de roubo caiu de 37 por cento para menos de 1 por cento.",
+    "erro": "Ainda não. Lembre-se da grama molhada e do irrigador. Tente outra opção.",
+    "por_que": [
+      "A rede não diz nada sobre ladrões fugirem: roubo e terremoto são independentes. O que muda é a explicação para o alarme.",
+      "O alarme continua funcionando: com terremoto, ele toca 29 por cento das vezes, como na tabela. O que muda é quem explica o toque.",
+      ""
+    ]
+  },
+  "revisao": {
+    "pergunta": "Lembra da tabela do dentista, no portal 13? O que a rede bayesiana evita?",
+    "opcoes": [
+      "Escrever uma tabela com a chance de cada mundo, que cresce rápido demais",
+      "Usar probabilidades",
+      "Somar mundos para responder"
+    ],
+    "correta": 0,
+    "acerto": "Isso! A rede guarda tabelinhas, uma por bolha, e a tabela completa sai delas quando for preciso. Segure → para voltar à superfície.",
+    "erro": "Ainda não. Pense em 960 números contra mais de um bilhão. Tente outra opção.",
+    "por_que": [
+      "",
+      "A rede é feita de probabilidades: cada bolha tem a sua tabela de chances.",
+      "A rede ainda soma mundos para responder. A diferença é que ela não precisa guardar a tabela inteira."
+    ]
+  }
+}

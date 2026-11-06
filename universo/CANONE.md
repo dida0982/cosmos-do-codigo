@@ -69,6 +69,15 @@ A memória da série. Atualize ao fechar cada episódio. É isto que permite con
 - "Lembra?": a pergunta, o banco vetorial e o prompt do chatbot voltam iguais. A revisão liga aos pesos e ao vale do erro da rede neural.
 - Ativos reutilizáveis: manual da loja inventado com 8 trechos e vetores reais (`ia-rag.vetores.json`, modelo paraphrase-multilingual-mpnet-base-v2), mapa do significado em 2D, estante de vetores, linha do tempo do RAG.
 
+### Planeta do livro, portal 14: raciocínio probabilístico, redes bayesianas (em teste)
+
+- O que foi ensinado: rede bayesiana (bolhas, setas sem ciclo, uma tabela por bolha), o alarme de Judea Pearl, construção na ordem das causas, compacidade (10 números contra 31; 960 contra mais de 1 bilhão), a ordem ruim (13 e 31), o OU ruidoso e a rede CPCS, a evidência se espalhando (28,4%, 37,4% e 0,3%), explicar pelo outro lado (irrigador e chuva), eliminação de variáveis e variáveis irrelevantes, poliárvores e o caso geral #P-difícil, amostragem de rejeição, Gibbs e cadeias de Markov de Monte Carlo, alternativas (fatores de certeza, lógica difusa, Dempster-Shafer) e o que mudou (Pearl com o Prêmio Turing, o clipe do Office 97, medicina).
+- O jogador é: uma bolha numa rede (também gota e dado).
+- Interação: montar a rede do alarme escolhendo os pais de cada bolha, ligar pistas e ver a chance de roubo mudar ao vivo, sortear mundos até a estimativa chegar a 0,3, duas previsões, um quiz e uma revisão.
+- "Lembra?": o dentista e a tabela do portal 13, os problemas NP e o WalkSAT do portal 7, a têmpera simulada do portal 4.
+- Ativos reutilizáveis: rede do alarme com tabelas, rede do irrigador, barra de chance ao vivo, quadro de sorteios, clipe de papel.
+- Sementes plantadas: "e se as coisas mudarem com o tempo, e o agente precisar acompanhar?" abre o portal 15.
+
 ### Planeta do livro, portal 13: quantificando a incerteza (em teste)
 
 - O que foi ensinado: problema da qualificação, preguiça e ignorância teórica e prática, probabilidade como estado de conhecimento, teoria da decisão (probabilidade mais utilidade, utilidade esperada máxima), mundos com peso, probabilidade condicional, axiomas de Kolmogorov, apostas de de Finetti, tabela conjunta e soma de mundos, normalização, independência, regra de Bayes, taxa de base (meningite e exame), independência condicional, Bayes ingênuo, wumpus com probabilidade e o que mudou (modelos de linguagem calculam chances de palavras).
@@ -185,7 +194,7 @@ Modelo:
 
 ## Sementes abertas
 
-- Portal 13 do livro: "e se, em vez de uma tabela gigante, o agente desenhar quem causa o quê?" abre o portal 14.
+- Portal 14 do livro: "e se as coisas mudarem com o tempo, e o agente precisar acompanhar?" abre o portal 15.
 
 Promessas feitas ao jogador e ainda não cumpridas:
 

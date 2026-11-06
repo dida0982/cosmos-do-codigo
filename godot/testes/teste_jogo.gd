@@ -1755,18 +1755,142 @@ func _jogar_portal_13() -> void:
 	await espera(1.0)
 
 
+func _jogar_portal_14() -> void:
+	conferir(jogo.estado_do_jogo()["alvo_superficie"] == "cap14", "depois do portal 13, o destino é o portal 14")
+	tecla(KEY_F, true)
+	await espera(0.8)
+	tecla(KEY_F, false)
+	tecla(KEY_UP, true)
+	tecla(KEY_SHIFT, true)
+	var chegou := await ate_que(func(e): return e["perto_superficie"] == "cap14", 30.0)
+	tecla(KEY_SHIFT, false)
+	tecla(KEY_UP, false)
+	conferir(chegou, "seguindo a trilha, o personagem chega ao portal 14")
+	await espera(0.3)
+	await toque(KEY_ENTER)
+	conferir(await ate_que(func(e): return e["tema"] == "cap14" and e["estado"] == "jornada", 10.0), "o portal 14 abre o capítulo do livro")
+	await espera(1.5)
+	conferir(jogo.estado_do_jogo()["narrador_tocando"], "a narração do portal 14 toca")
+	var mundo: Node = jogo.jornada.mundo
+	conferir(absf(mundo.chance_roubo([true, true, false, false]) - 0.284) < 0.001, "com João e Maria ligando, a chance de roubo é 28,4%, como no livro")
+	conferir(mundo.chance_roubo([false, false, true, true]) < 0.01, "com alarme e terremoto, a chance de roubo despenca")
+	await foto("z00")
+	for i in range(1, 16):
+		tecla(KEY_RIGHT, true)
+		var chegou_parada := await ate_que(func(e): return e["indice"] == i, 40.0)
+		tecla(KEY_RIGHT, false)
+		if not chegou_parada:
+			conferir(false, "o jogador chega à parada %d do portal 14" % i)
+		await espera(1.0)
+		match i:
+			4:
+				await _jogar_montar(mundo)
+			5:
+				conferir("telefonemas" in jogo.estado_do_jogo()["dica"], "a previsão da ordem aparece")
+				conferir(not mundo._ordem_ruim.visible, "a rede na ordem ruim fica escondida até a previsão")
+				await toque(KEY_2)
+				await espera(0.5)
+				conferir(mundo._ordem_ruim.visible, "depois da previsão, a rede na ordem ruim aparece")
+			8:
+				await _jogar_evidencia(mundo)
+			9:
+				conferir("irrigador estava ligado" in jogo.estado_do_jogo()["dica"], "a previsão do irrigador aparece")
+				await toque(KEY_2)
+			11:
+				await _jogar_amostras(mundo)
+			2, 7:
+				await espera(5.0)
+			_:
+				await espera(2.0)
+		await espera(0.8)
+		await foto("z%02d" % i)
+	conferir("terremoto faz a chance de roubo despencar" in jogo.estado_do_jogo()["dica"] and jogo.estado_do_jogo()["quiz_pendente"], "o quiz do portal 14 aparece na tela")
+	await toque(_tecla_quiz(false))
+	conferir(jogo.estado_do_jogo()["quiz_pendente"] and "Ainda não." in jogo.estado_do_jogo()["dica"], "a resposta errada do portal 14 explica o erro")
+	await toque(_tecla_quiz(true))
+	conferir("tabela do dentista, no portal 13" in jogo.estado_do_jogo()["dica"] and jogo.estado_do_jogo()["quiz_pendente"], "depois do quiz, vem a revisão do portal 13")
+	await foto("z15_revisao")
+	await toque(_tecla_quiz(false))
+	conferir(jogo.estado_do_jogo()["quiz_pendente"], "a resposta errada mantém a revisão")
+	await toque(_tecla_quiz(true))
+	conferir(not jogo.estado_do_jogo()["quiz_pendente"], "a resposta certa libera a saída do portal 14")
+	await espera(0.3)
+	tecla(KEY_RIGHT, true)
+	var voltou := await ate_que(func(e): return e["estado"] == "superficie", 15.0)
+	tecla(KEY_RIGHT, false)
+	conferir(voltou and jogo.estado_do_jogo()["temas_feitos"].has("15:cap14"), "ao terminar, o portal 14 fica concluído")
+	await espera(1.0)
+
+
+func _jogar_montar(mundo: Node) -> void:
+	conferir(jogo.estado_do_jogo()["em_desafio"] and mundo.mt_no == 0, "a montagem começa pelo roubo")
+	await toque(KEY_UP)
+	conferir(mundo.mt_no == 1, "o roubo não tem pais")
+	# Erro de propósito: o terremoto não depende do roubo.
+	await toque(KEY_ENTER)
+	await toque(KEY_UP)
+	conferir(mundo.mt_no == 1 and "não causa tremor" in jogo.estado_do_jogo()["dica"], "pôr o roubo como pai do terremoto não vale e explica por quê")
+	await foto("z04_falha")
+	await toque(KEY_ENTER)
+	await toque(KEY_UP)
+	for n in ["Alarme", "JoãoLiga", "MariaLiga"]:
+		var certos: Array = mundo.PAIS_CERTOS[n]
+		var cand: Array = mundo._candidatos_mt()
+		for k in cand.size():
+			while mundo.mt_sel != k:
+				await toque(KEY_RIGHT)
+			if certos.has(cand[k]):
+				await toque(KEY_ENTER)
+		if n == "Alarme":
+			await foto("z04_meio")
+		await toque(KEY_UP)
+	conferir(not jogo.estado_do_jogo()["em_desafio"] and mundo.numeros_mt() == 10, "a rede montada na ordem das causas usa 10 números")
+	await espera(0.8)
+	await foto("z04_fim")
+
+
+func _jogar_evidencia(mundo: Node) -> void:
+	conferir(jogo.estado_do_jogo()["em_desafio"] and mundo.ev_passo == 0, "o desafio da evidência começa")
+	await toque(KEY_1)
+	await toque(KEY_2)
+	conferir(mundo.ev_passo == 1, "com as duas ligações, o primeiro passo se completa")
+	await foto("z08_ligacoes")
+	await toque(KEY_1)
+	await toque(KEY_2)
+	await toque(KEY_3)
+	conferir(mundo.ev_passo == 2 and "37,4" in jogo.estado_do_jogo()["dica"], "só com o alarme, a chance de roubo é 37,4%")
+	await toque(KEY_4)
+	conferir(not jogo.estado_do_jogo()["em_desafio"], "o terremoto explica o alarme e resolve o desafio")
+	await espera(0.8)
+	await foto("z08_fim")
+
+
+func _jogar_amostras(mundo: Node) -> void:
+	conferir(jogo.estado_do_jogo()["em_desafio"] and mundo.am_total == 0, "o sorteio começa vazio")
+	await toque(KEY_ENTER)
+	conferir("jogados fora" in jogo.estado_do_jogo()["dica"], "com poucos mundos, o jogo explica quantos foram jogados fora")
+	await foto("z11_poucos")
+	var guarda := 0
+	while jogo.estado_do_jogo()["em_desafio"] and guarda < 20:
+		await toque(KEY_ENTER)
+		guarda += 1
+	conferir(not jogo.estado_do_jogo()["em_desafio"] and absf(mundo.estimativa_am() - 0.3) < 0.03, "com mundos suficientes, a estimativa chega perto de 0,3")
+	await espera(0.8)
+	await foto("z11_fim")
+
+
 func _jogar_apostas(mundo: Node) -> void:
 	conferir(jogo.estado_do_jogo()["em_desafio"], "o desafio das apostas começa")
 	await foto("y08_inicio")
 	await toque(KEY_ENTER)
-	conferir(jogo.estado_do_jogo()["em_desafio"] and "você perde" in jogo.estado_do_jogo()["dica"], "apostas que perdem em algum mundo não fecham e o jogo diz onde perdem")
-	await toque(KEY_1)
+	conferir(jogo.estado_do_jogo()["em_desafio"] and "você perde" in jogo.estado_do_jogo()["dica"], "com Enter, a aposta escolhida troca de lado, e o jogo diz onde ainda se perde")
+	await foto("y08_perde")
 	await toque(KEY_2)
 	var g: Array = mundo.ganhos_ap()
 	conferir(g.all(func(x): return x > 0), "apostar em a, em b e em não (a ou b) ganha nos quatro mundos")
+	conferir(not jogo.estado_do_jogo()["em_desafio"], "a aposta que não perde resolve o desafio")
+	await espera(0.5)
 	await foto("y08_ganha")
-	await toque(KEY_ENTER)
-	conferir(not jogo.estado_do_jogo()["em_desafio"], "fechar a aposta que não perde resolve o desafio")
 	await espera(0.8)
 
 
@@ -1859,7 +1983,10 @@ func _jogar_intervalos(mundo: Node) -> void:
 
 func _jogar_padroes(mundo: Node) -> void:
 	conferir(jogo.estado_do_jogo()["em_desafio"] and mundo.df_passo == 0, "o desafio dos padrões começa")
-	await toque(KEY_2)
+	await toque(KEY_RIGHT)
+	conferir(mundo.df_sel == 1 and mundo.fatos_ligados.count(true) == 0, "as setas escolhem o fato sem ligar nada")
+	await toque(KEY_ENTER)
+	conferir(mundo.fatos_ligados[1], "Enter liga o fato escolhido")
 	conferir("pinguins não voam" in jogo.estado_do_jogo()["dica"], "ligar Pinguim primeiro explica por que o padrão não vale")
 	await toque(KEY_2)
 	await toque(KEY_1)
@@ -2117,6 +2244,7 @@ func _visitar_livro() -> void:
 	await _jogar_portal_11()
 	await _jogar_portal_12()
 	await _jogar_portal_13()
+	await _jogar_portal_14()
 	await toque(KEY_ESCAPE)
 	conferir(await ate_que(func(e): return e["estado"] == "cosmos", 10.0), "Esc decola do planeta do livro")
 	await espera(0.5)

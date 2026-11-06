@@ -164,6 +164,7 @@ var _tenis_rotulo: Label3D
 # Bando.
 var regras_ligadas: Array[bool] = [true, true, true]
 var regras_testadas: Array[bool] = [false, false, false]
+var bd_sel := 0
 var _passaros: Array[Node3D] = []
 var _pos_p: Array[Vector3] = []
 var _vel_p: Array[Vector3] = []
@@ -748,7 +749,7 @@ func _atualizar_bando_placa() -> void:
 	var linhas: Array = [{"t": "Regras de cada pássaro", "tam": 42, "forte": true, "cor": AZUL}]
 	for i in 3:
 		var marca := "✓" if regras_testadas[i] else "·"
-		linhas.append({"t": "%d. %s: %s %s" % [i + 1, Idioma.t(REGRAS[i]), Idioma.t("ligada") if regras_ligadas[i] else Idioma.t("desligada"), marca], "tam": 38, "forte": true, "cor": VERDE if regras_ligadas[i] else VERMELHO})
+		linhas.append({"t": ("▶ " if i == bd_sel else "") + "%d. %s: %s %s" % [i + 1, Idioma.t(REGRAS[i]), Idioma.t("ligada") if regras_ligadas[i] else Idioma.t("desligada"), marca], "tam": 38, "forte": true, "cor": VERDE if regras_ligadas[i] else VERMELHO})
 	linhas.append({"t": _efeito_regras(), "tam": 34, "cor": CLARO})
 	linhas.append({"t": "Alinhamento do bando: %d%%" % roundi(bando_ordem * 100.0), "tam": 36, "forte": true, "cor": AMARELO})
 	_escrever(_placa_bando, linhas)
@@ -820,13 +821,23 @@ func _simular_bando(dt: float) -> void:
 func _tecla_bando(tecla: Key) -> bool:
 	var i := -1
 	match tecla:
+		KEY_LEFT, KEY_A, KEY_UP, KEY_W:
+			bd_sel = posmod(bd_sel - 1, 3)
+		KEY_RIGHT, KEY_D, KEY_DOWN, KEY_S:
+			bd_sel = posmod(bd_sel + 1, 3)
+		KEY_ENTER, KEY_KP_ENTER:
+			i = bd_sel
 		KEY_1, KEY_KP_1:
 			i = 0
 		KEY_2, KEY_KP_2:
 			i = 1
 		KEY_3, KEY_KP_3:
 			i = 2
+	if i < 0:
+		_atualizar_bando_placa()
+		return false
 	if i >= 0:
+		bd_sel = i
 		regras_ligadas[i] = not regras_ligadas[i]
 		if not regras_ligadas[i]:
 			regras_testadas[i] = true

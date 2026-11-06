@@ -34,7 +34,7 @@
   "McCarthy": "Macárti",
   "Lisp": "Lísp",
   "Herbert Simon": "Hérbert Sáimon",
-  "MYCIN": "Mai cin",
+  "MYCIN": "Máicin",
   "R1": "érre um",
   "Deep Blue": "Dip Blu",
   "Garry Kasparov": "Gári Kaspárov",
@@ -163,5 +163,10 @@
   "Kolmogorov": "Colmogórov",
   "Finetti": "Finéti",
   "Fermat": "Fermá",
-  "Thomas": "Tômas"
+  "Thomas": "Tômas",
+  "Judea": "Judéia",
+  "Pearl": "Pérl",
+  "Dempster": "Dêmpster",
+  "Shafer": "Shêifer",
+  "Office": "Ófis"
 }

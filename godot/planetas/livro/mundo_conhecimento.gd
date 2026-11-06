@@ -159,6 +159,7 @@ var _placa_iv: Placa
 # Valores padrão.
 var fatos_ligados: Array[bool] = [false, false, false, false]
 var df_passo := 0
+var df_sel := 0
 var df_aviso := ""
 var _df_antes: Array[String] = []
 var _df_retiradas: Array[String] = []
@@ -748,7 +749,7 @@ func conclusoes() -> Dictionary:
 func _atualizar_df() -> void:
 	var fl: Array = [{"t": "Fatos", "tam": 46, "forte": true, "cor": AZUL}]
 	for i in FATOS.size():
-		fl.append({"t": "%d. %s %s" % [i + 1, Idioma.t(FATOS[i]), "●" if fatos_ligados[i] else "○"], "tam": 42, "forte": fatos_ligados[i], "cor": Color.WHITE if fatos_ligados[i] else ESCURO * 2.0})
+		fl.append({"t": ("▶ " if i == df_sel else "") + "%d. %s %s" % [i + 1, Idioma.t(FATOS[i]), "●" if fatos_ligados[i] else "○"], "tam": 42, "forte": fatos_ligados[i], "cor": Color.WHITE if fatos_ligados[i] else ESCURO * 2.0})
 	_escrever(_placa_fatos, fl)
 	var c := conclusoes()
 	var cl: Array = [{"t": "Conclusões e motivos", "tam": 46, "forte": true, "cor": VERDE}]
@@ -764,6 +765,12 @@ func _atualizar_df() -> void:
 func _tecla_df(tecla: Key) -> bool:
 	var i := -1
 	match tecla:
+		KEY_LEFT, KEY_A, KEY_UP, KEY_W:
+			df_sel = posmod(df_sel - 1, FATOS.size())
+		KEY_RIGHT, KEY_D, KEY_DOWN, KEY_S:
+			df_sel = posmod(df_sel + 1, FATOS.size())
+		KEY_ENTER, KEY_KP_ENTER:
+			i = df_sel
 		KEY_1, KEY_KP_1:
 			i = 0
 		KEY_2, KEY_KP_2:
@@ -773,7 +780,9 @@ func _tecla_df(tecla: Key) -> bool:
 		KEY_4, KEY_KP_4:
 			i = 3
 	if i < 0:
+		_atualizar_df()
 		return false
+	df_sel = i
 	var antes := conclusoes()
 	fatos_ligados[i] = not fatos_ligados[i]
 	var depois := conclusoes()
@@ -812,7 +821,7 @@ func _texto_df() -> String:
 		"Passo 3 de 3: Nixon era quacre e republicano. Ligue os dois fatos dele.",
 	]
 	var base: String = Idioma.t(passos[mini(df_passo, 2)])
-	var fim := df_aviso if df_aviso != "" else Idioma.t("Teclas 1 a 4: ligar e desligar fatos.")
+	var fim := df_aviso if df_aviso != "" else Idioma.t("Setas: escolher o fato. Enter: ligar ou desligar.")
 	return base + "\n" + fim
 
 

@@ -1,0 +1,180 @@
+{
+  "id": "livro-ia-14-redes",
+  "planeta": 15,
+  "titulo": "Chapter 14: what if the agent draws what causes what?",
+  "estacoes": [
+    {
+      "id": "pergunta",
+      "titulo": "What causes what",
+      "forma": "no",
+      "voce": "a bubble in a network",
+      "narracao": "The last portal ended with a question: what if, instead of a giant table, the agent draws what causes what? That's what this chapter does. You are now a bubble in a network. Each bubble is a yes-or-no question, and each arrow says who influences whom. With this drawing, the giant table disappears."
+    },
+    {
+      "id": "rede",
+      "titulo": "Bubbles, arrows and tables",
+      "forma": "no",
+      "voce": "the cavity bubble",
+      "narracao": "Remember the dentist? The cavity causes the toothache and makes the probe catch on the tooth. So two arrows leave the cavity. There's no arrow between the toothache and the probe: once you know about the cavity, one tells you nothing about the other. And the weather sits alone, with no arrows, because it doesn't care about teeth. That's a Bayesian network: bubbles, arrows that never loop back, and a small table in each bubble."
+    },
+    {
+      "id": "alarme",
+      "titulo": "Pearl's alarm",
+      "forma": "no",
+      "voce": "the house alarm",
+      "narracao": "The most famous example is Judea Pearl's, who lived in Los Angeles, earthquake country. A house has a burglar alarm, which sometimes goes off with a small tremor. Two neighbors promise to call when they hear the alarm. John almost always calls, but sometimes mistakes the phone for the alarm. Mary listens to loud music and sometimes doesn't even hear it. In the morning, both called. What's the chance there was a burglary?"
+    },
+    {
+      "id": "tabelas",
+      "titulo": "One table per bubble",
+      "forma": "no",
+      "voce": "a small table",
+      "narracao": "Each bubble only keeps its own chance, given what comes in through the arrows. Burglary, on its own: one in a thousand. Earthquake: two in a thousand. The alarm, depending on whether there's a burglary, an earthquake, both or neither. And each neighbor, depending on whether the alarm rang. All of this fits in ten numbers. The full table of the five questions would need thirty-one. The numbers in this example are from the book."
+    },
+    {
+      "id": "montar",
+      "titulo": "Building the network",
+      "forma": "no",
+      "voce": "an arrow looking for a place",
+      "narracao": "Now it's your turn. The bubbles come in one at a time, from causes to effects: burglary, earthquake, alarm, John and Mary. For each one, choose its parents, the bubbles that influence it directly. If you choose a parent that doesn't influence it directly, or forget one that does, you'll see why. The count of numbers shows up on the panel.",
+      "desafio": {
+        "instrucao": "← and →: choose an earlier bubble. Enter: turn the arrow on or off. ↑: confirm the parents.",
+        "sucesso": "Network done, with ten numbers. Each bubble only looks at what directly influences it. Hold → to continue."
+      }
+    },
+    {
+      "id": "ordem",
+      "titulo": "Order matters",
+      "forma": "no",
+      "voce": "an extra arrow",
+      "narracao": "What if the bubbles came in another order, starting with the phone calls? Mary called, so the alarm probably rang, so John is more likely to call: John gets Mary as a parent. The alarm gets both. Burglary depends on the alarm. And the earthquake depends on the alarm and the burglary, because a burglary would explain the alarm. Strange arrows show up, hard to estimate.",
+      "previsao": {
+        "pergunta": "Starting with the phone calls, does the network need more or fewer numbers than the ten of the causal order?",
+        "opcoes": [
+          "Fewer numbers",
+          "More numbers"
+        ],
+        "comentario": "More: thirteen. And with an even worse order, phone calls, earthquake, burglary and alarm, it reaches thirty-one, the same as the whole table. Going from causes to effects gives smaller networks and numbers that are easier to estimate."
+      }
+    },
+    {
+      "id": "compacta",
+      "titulo": "Thirty bubbles",
+      "forma": "no",
+      "voce": "one of thirty bubbles",
+      "narracao": "Why does this matter so much? Imagine thirty yes-or-no questions, each influenced by at most five others. The network needs 960 numbers. The full table would need more than a billion. In most of the world, each thing is directly influenced by only a few others. That's what makes reasoning with chances possible."
+    },
+    {
+      "id": "ruidoso",
+      "titulo": "The noisy or",
+      "forma": "no",
+      "voce": "a fever with three causes",
+      "narracao": "Sometimes, not even one bubble's table needs to be written in full. A cold, the flu and malaria cause fever. Each cause can fail on its own: the cold fails six times in ten, the flu two in ten, malaria one in ten. For there to be no fever, every cause present has to fail. Just multiply. A medical network in the book, with 448 bubbles, needed 8,254 numbers instead of more than 133 million."
+    },
+    {
+      "id": "evidencia",
+      "titulo": "The evidence spreads",
+      "forma": "no",
+      "voce": "a new clue",
+      "narracao": "Now it's your turn. Each clue you turn on changes the chance of a burglary, computed live by the network. Follow the steps on the panel. First, both neighbors call. Then, you only know the alarm rang. Finally, find a clue that makes the chance of a burglary plummet, even with the alarm ringing.",
+      "desafio": {
+        "instrucao": "Arrows and Enter, or keys 1 to 4: turn clues on and off. Follow the steps on the panel.",
+        "sucesso": "The earthquake explained the alarm, and the burglary was no longer needed. One cause took the strength out of the other. Hold → to continue."
+      }
+    },
+    {
+      "id": "explicar",
+      "titulo": "One cause explains the other",
+      "forma": "gota",
+      "voce": "a drop on the grass",
+      "narracao": "The same goes for the book's lawn. It gets wet if it rained or if the sprinkler came on. You wake up and see the grass is wet. The chance that it rained rises to about 71 percent.",
+      "previsao": {
+        "pergunta": "Then you find out the sprinkler was on. The chance that it rained...",
+        "opcoes": [
+          "Goes up even more",
+          "Goes down",
+          "Stays the same"
+        ],
+        "comentario": "Goes down, to about 32 percent. The sprinkler already explains the wet grass, so the rain is no longer needed. That's called explaining away. If-then rules stumble on this: they would increase the belief in rain."
+      }
+    },
+    {
+      "id": "eliminacao",
+      "titulo": "Not redoing the math",
+      "forma": "no",
+      "voce": "a saved calculation",
+      "narracao": "To answer, the network adds up worlds, like the table in portal 13, but multiplying numbers from the small tables. Many calculations repeat. Variable elimination does each calculation once and saves the result. And it notices what doesn't matter: to know whether John calls when there's a burglary, Mary doesn't even need to enter the calculation. In networks without duplicate paths, this is fast. In general, it's harder than the NP problems from portal 7."
+    },
+    {
+      "id": "amostras",
+      "titulo": "Drawing worlds",
+      "forma": "dado",
+      "voce": "a drawn world",
+      "narracao": "When the exact calculation is too heavy, you can draw worlds by following the arrows: first whether it's cloudy, then the sprinkler and the rain, then the grass. To know the chance of rain with the sprinkler on, throw out every world drawn with the sprinkler off and count the rain in the ones left. Now it's your turn: draw worlds until the estimate is good. The exact answer is 0.3.",
+      "desafio": {
+        "instrucao": "Enter: draw 1,000 more worlds. R restarts.",
+        "sucesso": "With many worlds drawn, the estimate gets close to 0.3. But notice how many were thrown out: that's why there are smarter ways to draw. Hold → to continue."
+      }
+    },
+    {
+      "id": "gibbs",
+      "titulo": "Wandering between worlds",
+      "forma": "dado",
+      "voce": "a world that changes little by little",
+      "narracao": "A smarter way doesn't start from scratch with each draw. It starts from one world and changes one bubble at a time, drawing its value from its neighbors. Over time, it visits each world in the right proportion. Remember simulated annealing from portal 4 and WalkSAT's random flips from portal 7? They belong to the same family: Markov chain Monte Carlo."
+    },
+    {
+      "id": "alternativas",
+      "titulo": "Other paths",
+      "forma": "no",
+      "voce": "an idea that didn't catch on",
+      "narracao": "AI tried alternatives. The certainty factors of MYCIN, a medical system from the 1970s, gave a degree to each rule, but stumbled when one cause explained another. Fuzzy logic says someone is tall to degree 0.6. But then being tall and not tall at the same time would also have degree 0.4. And Dempster and Shafer's theory separates not knowing from being in doubt, as with a coin taken from a magician's pocket."
+    },
+    {
+      "id": "hoje",
+      "titulo": "What has changed since the book",
+      "forma": "no",
+      "voce": "a network that won a prize",
+      "narracao": "In 2012, Judea Pearl received the 2011 Turing Award, computing's most important prize, for the calculus of reasoning with chances and with causes. Remember the paperclip that gave tips in Office 97? It came from a Microsoft project that used Bayesian networks to guess what the person wanted to do. And Bayesian networks are still used in medical diagnosis, because they show where each conclusion comes from."
+    },
+    {
+      "id": "fim",
+      "titulo": "The finished network",
+      "forma": "no",
+      "voce": "a complete network",
+      "narracao": "You learned to draw uncertain knowledge: bubbles, arrows from causes to effects, small tables, evidence spreading and one cause explaining another. But the alarm network looks at a single moment. The world changes: the burglar moves through the house, time passes, the patient gets better or worse. A question is left for the next portal: what if things change over time, and the agent has to keep up?"
+    }
+  ],
+  "quiz": {
+    "pergunta": "The alarm rang. Why does learning there was an earthquake make the chance of a burglary plummet?",
+    "opcoes": [
+      "Because earthquakes scare burglars away",
+      "Because the alarm stops working with the earthquake",
+      "Because the earthquake already explains the alarm, and the burglary is no longer needed"
+    ],
+    "correta": 2,
+    "acerto": "That's it! Two causes compete for the same effect. When one shows up, the other loses strength. That's why the chance of a burglary dropped from 37 percent to less than 1 percent.",
+    "erro": "Not yet. Remember the wet grass and the sprinkler. Try another option.",
+    "por_que": [
+      "The network says nothing about burglars running away: burglary and earthquake are independent. What changes is the explanation for the alarm.",
+      "The alarm keeps working: with an earthquake, it rings 29 percent of the time, as in the table. What changes is who explains the ringing.",
+      ""
+    ]
+  },
+  "revisao": {
+    "pergunta": "Remember the dentist's table, in portal 13? What does the Bayesian network avoid?",
+    "opcoes": [
+      "Writing a table with the chance of every world, which grows too fast",
+      "Using probabilities",
+      "Adding up worlds to answer"
+    ],
+    "correta": 0,
+    "acerto": "That's it! The network keeps small tables, one per bubble, and the full table comes out of them when needed. Hold → to go back to the surface.",
+    "erro": "Not yet. Think of 960 numbers against more than a billion. Try another option.",
+    "por_que": [
+      "",
+      "The network is made of probabilities: each bubble has its own table of chances.",
+      "The network still adds up worlds to answer. The difference is that it doesn't need to keep the whole table."
+    ]
+  }
+}

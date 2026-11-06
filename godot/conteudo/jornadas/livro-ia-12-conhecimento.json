@@ -112,7 +112,7 @@
       "voce": "uma conclusão provisória",
       "narracao": "Pássaros voam. Tweety é um pássaro, então Tweety voa. Mas, se você souber que Tweety é um pinguim, a conclusão cai. Na lógica dos portais 7 a 9, um fato novo nunca derrubava uma conclusão. Aqui derruba, e por isso esse raciocínio se chama não monotônico. Um sistema de manutenção da verdade guarda o motivo de cada conclusão, para saber o que retirar quando algo muda. Agora é com você: ligue e desligue fatos e veja as conclusões nascerem e caírem.",
       "desafio": {
-        "instrucao": "Teclas 1 a 4: ligar e desligar fatos. Siga os passos do painel.",
+        "instrucao": "Setas e Enter, ou teclas 1 a 4: ligar e desligar fatos. Siga os passos do painel.",
         "sucesso": "Você viu uma conclusão nascer de um padrão, cair com um fato novo, e um caso em que dois padrões empatam e nada se conclui. Segure → para continuar."
       }
     },

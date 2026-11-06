@@ -44,3 +44,12 @@ Teste 22: 458 ok e 0 falhas. Passaram as conferências novas:
 - a música da superfície continua com o menu fechado;
 - dentro do tema não toca música;
 - a música do espaço volta ao decolar.
+
+## Correção: "parece tocar várias músicas juntas"
+
+O Guilherme ouviu as faixas novas e achou que tocavam várias músicas ao mesmo tempo, e não uma de cada vez.
+
+1. **O jogo:** há um único tocador de música (`musica`, com polifonia 1), e cada faixa nova substitui a anterior. Duas faixas não tocam juntas.
+2. **A harmonia:** medi quanto da melodia fica fora do acorde de cada compasso. Ficou entre 3% e 16%, com no máximo duas notas longas fora. Não é dissonância.
+3. **A causa era o eco:** a melodia e o arpejo se repetiam seis vezes, três colcheias depois (retorno 0,34, mistura 0,5). No andamento lento das faixas novas, a repetição da melodia caía sobre as notas seguintes e soava como uma segunda música tocando junto.
+4. **Correção** (`gerar_musica.py`): nas faixas novas, a melodia ficou sem eco, e o arpejo ganhou só um eco leve (duas colcheias, retorno 0,2, mistura 0,22). A primeira música (`espaco`) ficou como era. As cinco faixas foram geradas de novo e convertidas para Ogg.

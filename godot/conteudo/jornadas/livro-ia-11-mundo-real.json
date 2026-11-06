@@ -112,7 +112,7 @@
       "voce": "um pássaro do bando",
       "narracao": "Às vezes, a coordenação nasce sem plano nenhum. Em 1987, Craig Reynolds simulou bandos de pássaros com três regras, uma para cada pássaro. Separação: não chegue perto demais dos vizinhos. Alinhamento: voe na direção média deles. Coesão: vá para o centro do grupo. Agora é com você: ligue e desligue cada regra e veja o que acontece. Para terminar, deixe as três ligadas até o bando se formar.",
       "desafio": {
-        "instrucao": "Teclas 1, 2 e 3: ligar e desligar separação, alinhamento e coesão. Desligue cada regra pelo menos uma vez e termine com as três ligadas.",
+        "instrucao": "Setas e Enter, ou teclas 1, 2 e 3: ligar e desligar separação, alinhamento e coesão. Desligue cada regra pelo menos uma vez e termine com as três ligadas.",
         "sucesso": "Bando formado. Nenhum pássaro conhece o plano do grupo, e mesmo assim o grupo voa junto. Uma versão dessas regras animou os morcegos do filme Batman, o retorno, de 1992. Segure → para continuar."
       }
     },

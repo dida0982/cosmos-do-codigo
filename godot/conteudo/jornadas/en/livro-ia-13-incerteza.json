@@ -66,7 +66,7 @@
       "voce": "a betting chip",
       "narracao": "Now it's your turn. An agent believes a has a chance of 0.4, b has a chance of 0.3, and a or b has a chance of 0.8. But a or b can't be more than 0.4 plus 0.3: these beliefs break the rules. You'll bet against it, at the price it thinks is fair. For each sentence, choose to bet that it happens or that it doesn't. Find the combination that wins money in all four possible worlds.",
       "desafio": {
-        "instrucao": "Keys 1, 2 and 3: switch the side of each bet. Enter: place the bets.",
+        "instrucao": "Arrows and Enter, or keys 1, 2 and 3: switch the side of each bet.",
         "sucesso": "You win in every world, whatever happens. Beliefs that break the rules of probability can always be exploited like this. Hold → to continue."
       }
     },

@@ -247,6 +247,10 @@ def gerar(nome, saida):
     amostras = int(round(total * colcheia * TAXA))
     seco = np.zeros(amostras)
     com_eco = np.zeros(amostras)
+    melodia = np.zeros(amostras)
+    # A primeira música tinha eco forte em tudo. Nas outras, o eco longo soava como uma segunda música
+    # tocando junto (pedido do Guilherme, 06/11/2026): a melodia fica sem eco e o arpejo tem só um eco leve.
+    eco_forte = nome == "espaco"
     for n in range(total):
         t = n * colcheia
         compasso, dentro = divmod(n, 8)
@@ -257,9 +261,12 @@ def gerar(nome, saida):
                 tocar(seco, t, m, colcheia * 7.5, "seno", 0.028, colcheia)
         tocar(com_eco, t, acorde[c["arpejo"][dentro]] + 12, colcheia * 1.2, "triangulo", c["volume_arpejo"], colcheia)
     for inicio, midi, duracao in c["melodia"]:
-        tocar(com_eco, inicio * colcheia, midi, duracao * colcheia, c["timbre_melodia"], c["volume_melodia"], colcheia, vibrato=True)
+        tocar(com_eco if eco_forte else melodia, inicio * colcheia, midi, duracao * colcheia, c["timbre_melodia"], c["volume_melodia"], colcheia, vibrato=True)
 
-    mistura = seco + com_eco + eco_circular(com_eco, colcheia * 3, 0.34, 0.5)
+    if eco_forte:
+        mistura = seco + com_eco + eco_circular(com_eco, colcheia * 3, 0.34, 0.5)
+    else:
+        mistura = seco + com_eco + melodia + eco_circular(com_eco, colcheia * 2, 0.2, 0.22)
     pico = np.abs(mistura).max()
     mistura = mistura / pico * c["volume"]
     sf.write(saida, mistura, TAXA, subtype="PCM_16")

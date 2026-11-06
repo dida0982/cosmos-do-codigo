@@ -4914,6 +4914,9 @@ msgstr "each half: butter"
 msgid "cada metade: não é um tamanduá"
 msgstr "each half: not an aardvark"
 
+msgid "Setas: escolher o fato. Enter: ligar ou desligar."
+msgstr "Arrows: choose the fact. Enter: turn it on or off."
+
 msgid "não a"
 msgstr "not a"
 
@@ -5384,6 +5387,405 @@ msgstr "smaller tables"
 
 msgid "E se, em vez de uma tabela gigante, o agente desenhar quem causa o quê?"
 msgstr "What if, instead of a giant table, the agent draws what causes what?"
+
+msgid "Setas: escolher a aposta. Enter: trocar o lado dela."
+msgstr "Arrows: choose the bet. Enter: switch its side."
+
+msgid "Roubo"
+msgstr "Burglary"
+
+msgid "Terremoto"
+msgstr "Earthquake"
+
+msgid "Alarme"
+msgstr "Alarm"
+
+msgid "JoãoLiga"
+msgstr "JohnCalls"
+
+msgid "MariaLiga"
+msgstr "MaryCalls"
+
+msgid "Quem causa o quê"
+msgstr "What causes what"
+
+msgid "causa"
+msgstr "cause"
+
+msgid "efeito"
+msgstr "effect"
+
+msgid "Bolhas, setas e tabelas"
+msgstr "Bubbles, arrows and tables"
+
+msgid "Boticão"
+msgstr "Probe"
+
+msgid "sem seta: sabendo da cárie, um não diz nada do outro"
+msgstr "no arrow: knowing the cavity, one says nothing about the other"
+
+msgid "sozinho: não liga para dentes"
+msgstr "alone: doesn't care about teeth"
+
+msgid "Lembra do portal 13?"
+msgstr "Remember portal 13?"
+
+msgid "o dentista virou desenho"
+msgstr "the dentist became a drawing"
+
+msgid "O alarme de Pearl"
+msgstr "Pearl's alarm"
+
+msgid "Os dois vizinhos ligaram."
+msgstr "Both neighbors called."
+
+msgid "Houve roubo?"
+msgstr "Was there a burglary?"
+
+msgid "Uma tabela por bolha"
+msgstr "One table per bubble"
+
+msgid "P = 0,001"
+msgstr "P = 0.001"
+
+msgid "P = 0,002"
+msgstr "P = 0.002"
+
+msgid "R e T: 0,95"
+msgstr "B and E: 0.95"
+
+msgid "R: 0,94"
+msgstr "B: 0.94"
+
+msgid "T: 0,29"
+msgstr "E: 0.29"
+
+msgid "nenhum: 0,001"
+msgstr "neither: 0.001"
+
+msgid "alarme: 0,90"
+msgstr "alarm: 0.90"
+
+msgid "sem: 0,05"
+msgstr "none: 0.05"
+
+msgid "alarme: 0,70"
+msgstr "alarm: 0.70"
+
+msgid "sem: 0,01"
+msgstr "none: 0.01"
+
+msgid "10 números"
+msgstr "10 numbers"
+
+msgid "a tabela inteira: 31"
+msgstr "the whole table: 31"
+
+msgid "Montar a rede"
+msgstr "Building the network"
+
+msgid "Bolha nova: %s"
+msgstr "New bubble: %s"
+
+msgid "Não há bolhas antes dela."
+msgstr "There are no bubbles before it."
+
+msgid "Rede pronta"
+msgstr "Network done"
+
+msgid "Números até agora: %d"
+msgstr "Numbers so far: %d"
+
+msgid "Roubo e terremoto não influenciam um ao outro: um ladrão não causa tremor."
+msgstr "Burglary and earthquake don't influence each other: a burglar doesn't cause a tremor."
+
+msgid "João e Maria não combinam as ligações: sabendo do alarme, a ligação de um não muda a do outro."
+msgstr "John and Mary don't coordinate their calls: knowing the alarm, one's call doesn't change the other's."
+
+msgid "%s não vê o roubo nem sente o tremor: só ouve o alarme. Sabendo do alarme, %s não muda nada."
+msgstr "%s doesn't see the burglary or feel the tremor: only hears the alarm. Knowing the alarm, %s changes nothing."
+
+msgid "Falta %s: ele também dispara o alarme."
+msgstr "%s is missing: it also sets off the alarm."
+
+msgid "Falta o alarme: é ele que faz o vizinho ligar."
+msgstr "The alarm is missing: it's what makes the neighbor call."
+
+msgid "← e →: escolher uma bolha anterior. Enter: ligar ou desligar a seta. ↑: confirmar os pais."
+msgstr "← and →: choose an earlier bubble. Enter: turn the arrow on or off. ↑: confirm the parents."
+
+msgid "Quais bolhas influenciam %s diretamente?"
+msgstr "Which bubbles directly influence %s?"
+
+msgid "Das causas para os efeitos: 10 números"
+msgstr "From causes to effects: 10 numbers"
+
+msgid "Começando pelos telefonemas: 13 números"
+msgstr "Starting with the phone calls: 13 numbers"
+
+msgid "Trinta bolhas"
+msgstr "Thirty bubbles"
+
+msgid "Rede"
+msgstr "Network"
+
+msgid "960 números"
+msgstr "960 numbers"
+
+msgid "Tabela inteira"
+msgstr "Whole table"
+
+msgid "mais de 1 bilhão"
+msgstr "more than 1 billion"
+
+msgid "30 perguntas"
+msgstr "30 questions"
+
+msgid "cada uma com até 5 pais"
+msgstr "each with up to 5 parents"
+
+msgid "O ou ruidoso"
+msgstr "The noisy or"
+
+msgid "Resfriado"
+msgstr "Cold"
+
+msgid "falha 0,6"
+msgstr "fails 0.6"
+
+msgid "Gripe"
+msgstr "Flu"
+
+msgid "falha 0,2"
+msgstr "fails 0.2"
+
+msgid "Malária"
+msgstr "Malaria"
+
+msgid "falha 0,1"
+msgstr "fails 0.1"
+
+msgid "Febre"
+msgstr "Fever"
+
+msgid "Gripe e malária juntas"
+msgstr "Flu and malaria together"
+
+msgid "sem febre: 0,2 × 0,1 = 0,02"
+msgstr "no fever: 0.2 × 0.1 = 0.02"
+
+msgid "Rede médica CPCS"
+msgstr "CPCS medical network"
+
+msgid "448 bolhas"
+msgstr "448 bubbles"
+
+msgid "8.254 números em vez de 133.931.430"
+msgstr "8,254 numbers instead of 133,931,430"
+
+msgid "A evidência se espalha"
+msgstr "The evidence spreads"
+
+msgid "chance de roubo"
+msgstr "chance of burglary"
+
+msgid "%s%%"
+msgstr "%s%%"
+
+msgid "Chance de roubo: %s%%"
+msgstr "Chance of burglary: %s%%"
+
+msgid "A chance de roubo foi de %s%% para %s%%."
+msgstr "The chance of burglary went from %s%% to %s%%."
+
+msgid "Passo 1 de 3: os dois vizinhos ligaram. Ligue só as duas ligações."
+msgstr "Step 1 of 3: both neighbors called. Turn on only the two calls."
+
+msgid "Passo 2 de 3: agora você sabe só que o alarme tocou. Deixe só o alarme ligado."
+msgstr "Step 2 of 3: now you only know the alarm rang. Leave only the alarm on."
+
+msgid "Passo 3 de 3: o alarme tocou. Que outra pista faz a chance de roubo despencar?"
+msgstr "Step 3 of 3: the alarm rang. Which other clue makes the chance of burglary plummet?"
+
+msgid "Teclas 1 a 4: ligar e desligar as pistas."
+msgstr "Keys 1 to 4: turn clues on and off."
+
+msgid "Uma causa explica a outra"
+msgstr "One cause explains the other"
+
+msgid "Grama molhada"
+msgstr "Wet grass"
+
+msgid "Nublado"
+msgstr "Cloudy"
+
+msgid "Irrigador"
+msgstr "Sprinkler"
+
+msgid "grama molhada: 71%"
+msgstr "wet grass: 71%"
+
+msgid "+ irrigador ligado: 32%"
+msgstr "+ sprinkler on: 32%"
+
+msgid "chance de ter chovido"
+msgstr "chance that it rained"
+
+msgid "Não refazer contas"
+msgstr "Not redoing the math"
+
+msgid "Eliminação de variáveis"
+msgstr "Variable elimination"
+
+msgid "cada conta uma vez, guardada"
+msgstr "each calculation once, saved"
+
+msgid "Bolhas que não importam"
+msgstr "Bubbles that don't matter"
+
+msgid "para João, dado roubo: Maria fica fora"
+msgstr "for John, given burglary: Mary is left out"
+
+msgid "Sem caminhos duplicados"
+msgstr "No duplicate paths"
+
+msgid "rápido: cresce com o tamanho da rede"
+msgstr "fast: grows with the size of the network"
+
+msgid "Caso geral"
+msgstr "General case"
+
+msgid "mais difícil que os problemas NP"
+msgstr "harder than NP problems"
+
+msgid "Lembra do portal 7? Lá estavam os problemas NP"
+msgstr "Remember portal 7? That's where the NP problems were"
+
+msgid "Sortear mundos"
+msgstr "Drawing worlds"
+
+msgid "exato: 0,3"
+msgstr "exact: 0.3"
+
+msgid "Mundos sorteados: %d"
+msgstr "Worlds drawn: %d"
+
+msgid "Jogados fora (irrigador desligado): %d"
+msgstr "Thrown out (sprinkler off): %d"
+
+msgid "Com irrigador: %d, com chuva: %d"
+msgstr "With sprinkler: %d, with rain: %d"
+
+msgid "Estimativa: %s"
+msgstr "Estimate: %s"
+
+msgid "Resposta exata: 0,3"
+msgstr "Exact answer: 0.3"
+
+msgid "Ainda poucos: só %d mundos tinham o irrigador ligado. Os outros %d foram jogados fora. Sorteie mais."
+msgstr "Still too few: only %d worlds had the sprinkler on. The other %d were thrown out. Draw more."
+
+msgid "A estimativa está em %s, ainda longe de 0,3. Sorteie mais."
+msgstr "The estimate is at %s, still far from 0.3. Draw more."
+
+msgid "Enter: sortear mais 1.000 mundos. R recomeça."
+msgstr "Enter: draw 1,000 more worlds. R restarts."
+
+msgid "Estime P(Chuva | Irrigador) com pelo menos 1.000 mundos que sirvam."
+msgstr "Estimate P(Rain | Sprinkler) with at least 1,000 usable worlds."
+
+msgid "Passear entre mundos"
+msgstr "Wandering between worlds"
+
+msgid "Uma bolha por vez"
+msgstr "One bubble at a time"
+
+msgid "sorteada a partir das vizinhas"
+msgstr "drawn from its neighbors"
+
+msgid "Mesma família"
+msgstr "Same family"
+
+msgid "têmpera simulada (portal 4)"
+msgstr "simulated annealing (portal 4)"
+
+msgid "WalkSAT (portal 7)"
+msgstr "WalkSAT (portal 7)"
+
+msgid "Fatores de certeza"
+msgstr "Certainty factors"
+
+msgid "MYCIN, anos 1970"
+msgstr "MYCIN, 1970s"
+
+msgid "Lógica difusa"
+msgstr "Fuzzy logic"
+
+msgid "alto e não alto: 0,4?"
+msgstr "tall and not tall: 0.4?"
+
+msgid "Dempster e Shafer"
+msgstr "Dempster and Shafer"
+
+msgid "a moeda do mágico"
+msgstr "the magician's coin"
+
+msgid "Tropeçavam quando uma causa explica a outra"
+msgstr "They stumbled when one cause explains the other"
+
+msgid "Judea Pearl"
+msgstr "Judea Pearl"
+
+msgid "Prêmio Turing de 2011"
+msgstr "2011 Turing Award"
+
+msgid "raciocínio com chances e com causas"
+msgstr "reasoning with chances and with causes"
+
+msgid "Office 97"
+msgstr "Office 97"
+
+msgid "o clipe veio de um projeto com redes bayesianas"
+msgstr "the paperclip came from a project with Bayesian networks"
+
+msgid "Medicina"
+msgstr "Medicine"
+
+msgid "apoio ao diagnóstico, mostrando de onde vem cada conclusão"
+msgstr "diagnosis support, showing where each conclusion comes from"
+
+msgid "A rede pronta"
+msgstr "The finished network"
+
+msgid "Bolhas"
+msgstr "Bubbles"
+
+msgid "e setas"
+msgstr "and arrows"
+
+msgid "Tabelas"
+msgstr "Tables"
+
+msgid "pequenas"
+msgstr "small ones"
+
+msgid "Evidência"
+msgstr "Evidence"
+
+msgid "que se espalha"
+msgstr "that spreads"
+
+msgid "Sorteios"
+msgstr "Draws"
+
+msgid "quando pesa"
+msgstr "when it's heavy"
+
+msgid "E se as coisas mudarem com o tempo, e o agente precisar acompanhar?"
+msgstr "What if things change over time, and the agent has to keep up?"
+
+msgid "Setas: escolher a pista. Enter: ligar ou desligar."
+msgstr "Arrows: choose the clue. Enter: turn it on or off."
 
 msgid "Você pode trocar em até 30 dias, com a nota fiscal."
 msgstr "You can exchange it within 30 days, with the receipt."

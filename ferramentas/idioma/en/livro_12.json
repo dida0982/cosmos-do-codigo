@@ -201,5 +201,6 @@
  "T(Cheia(Banheira), t) ✓": "T(Full(Bathtub), t) ✓",
  "T(Cheia(Banheira), t) ✗": "T(Full(Bathtub), t) ✗",
  "cada metade: manteiga": "each half: butter",
- "cada metade: não é um tamanduá": "each half: not an aardvark"
+ "cada metade: não é um tamanduá": "each half: not an aardvark",
+ "Setas: escolher o fato. Enter: ligar ou desligar.": "Arrows: choose the fact. Enter: turn it on or off."
 }

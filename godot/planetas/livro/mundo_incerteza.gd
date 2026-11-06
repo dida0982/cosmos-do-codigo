@@ -104,6 +104,7 @@ var _revelar: Array[Dictionary] = []
 # Apostas: true = aposta que a frase acontece; false = que não acontece.
 var ap_lados: Array[bool] = [false, false, false]
 var ap_aviso := ""
+var ap_sel := 0
 var _placa_ap: Placa
 
 # Tabela.
@@ -391,7 +392,7 @@ func _atualizar_ap() -> void:
 	var linhas: Array = [{"t": "Suas apostas", "tam": 36, "forte": true, "cor": AMARELO}]
 	for i in CRENCAS.size():
 		var c: Dictionary = CRENCAS[i]
-		linhas.append({"t": "%d. %s: %s" % [i + 1, Idioma.t("apostar em"), Idioma.t(c["nome"]) if ap_lados[i] else Idioma.t(c["neg"])], "tam": 32, "forte": true})
+		linhas.append({"t": ("▶ " if i == ap_sel else "") + "%d. %s: %s" % [i + 1, Idioma.t("apostar em"), Idioma.t(c["nome"]) if ap_lados[i] else Idioma.t(c["neg"])], "tam": 32, "forte": true})
 	linhas.append({"t": "Seu ganho em cada mundo", "tam": 32, "forte": true, "cor": CLARO})
 	var g := ganhos_ap()
 	for i in 4:
@@ -409,26 +410,30 @@ func _tecla_ap(tecla: Key) -> bool:
 			i = 1
 		KEY_3, KEY_KP_3:
 			i = 2
+		KEY_LEFT, KEY_A, KEY_UP, KEY_W:
+			ap_sel = posmod(ap_sel - 1, CRENCAS.size())
+		KEY_RIGHT, KEY_D, KEY_DOWN, KEY_S:
+			ap_sel = posmod(ap_sel + 1, CRENCAS.size())
 		KEY_ENTER, KEY_KP_ENTER:
-			var g := ganhos_ap()
-			var pior := 0
-			for k in 4:
-				if g[k] < g[pior]:
-					pior = k
-			if g[pior] > 0:
-				_atualizar_ap()
-				return true
-			ap_aviso = Idioma.t("Ainda não. No mundo %s, você perde %s. Troque o lado de alguma aposta.") % [_nome_mundo(pior), _num(-g[pior], 0)]
-			efeito.emit("erro")
+			i = ap_sel
 	if i >= 0:
+		ap_sel = i
 		ap_lados[i] = not ap_lados[i]
-		ap_aviso = ""
+		var g := ganhos_ap()
+		var pior := 0
+		for k in 4:
+			if g[k] < g[pior]:
+				pior = k
+		if g[pior] > 0:
+			_atualizar_ap()
+			return true
+		ap_aviso = Idioma.t("Ainda não. No mundo %s, você perde %s. Troque o lado de alguma aposta.") % [_nome_mundo(pior), _num(-g[pior], 0)]
 	_atualizar_ap()
 	return false
 
 
 func _texto_ap() -> String:
-	var fim := ap_aviso if ap_aviso != "" else Idioma.t("Teclas 1, 2 e 3: trocar o lado de cada aposta. Enter: fechar as apostas.")
+	var fim := ap_aviso if ap_aviso != "" else Idioma.t("Setas: escolher a aposta. Enter: trocar o lado dela.")
 	return Idioma.t("Ganhe nos quatro mundos.") + "\n" + fim
 
 
@@ -458,7 +463,7 @@ func _criar_tabela() -> void:
 	for i in CAIXAS.size():
 		var g := Node3D.new()
 		var c: Dictionary = CAIXAS[i]
-		g.add_child(Kit.caixa(7.6, 7.0, 0.4, Kit.solido(VIOLETA if c["c"] else AZUL, 0.35, 0.6, 0.1), Vector3(0, 0, -0.3)))
+		g.add_child(Kit.caixa(7.6, 7.0, 0.4, Kit.solido(Color("#3a2a5e") if c["c"] else Color("#1e3a5a"), 0.0, 0.9, 0.0), Vector3(0, 0, -0.3)))
 		var r := Kit.rotulo(_nome_caixa(i), 1.0, Color.WHITE)
 		r.pixel_size = 0.8 / 96.0
 		r.width = 900
@@ -495,7 +500,7 @@ func _atualizar_tb() -> void:
 		_tb_caixas[i].scale = Vector3.ONE * (1.08 if marcada else 1.0)
 		var m := (_tb_caixas[i].get_child(0) as MeshInstance3D)
 		m.transparency = 0.75 if fora else 0.0
-		m.material_override = Kit.solido(Color("#1f7a48") if marcada else (VIOLETA if CAIXAS[i]["c"] else AZUL), 0.6 if marcada else 0.35, 0.6, 0.1)
+		m.material_override = Kit.solido(Color("#1d5e3a") if marcada else (Color("#3a2a5e") if CAIXAS[i]["c"] else Color("#1e3a5a")), 0.0, 0.9, 0.0)
 	var linhas: Array = []
 	if tb_pergunta == 0:
 		linhas.append({"t": "P(cárie ou dor de dente)", "tam": 42, "forte": true, "cor": AMARELO})

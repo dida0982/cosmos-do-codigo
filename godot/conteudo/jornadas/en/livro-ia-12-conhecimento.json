@@ -118,7 +118,7 @@
       "voce": "a provisional conclusion",
       "narracao": "Birds fly. Tweety is a bird, so Tweety flies. But if you learn that Tweety is a penguin, the conclusion falls. In the logic of portals 7 to 9, a new fact never knocked down a conclusion. Here it does, and that's why this reasoning is called nonmonotonic. A truth maintenance system keeps the reason for each conclusion, so it knows what to retract when something changes. Now it's your turn: turn facts on and off and watch conclusions appear and fall.",
       "desafio": {
-        "instrucao": "Keys 1 to 4: turn facts on and off. Follow the steps on the panel.",
+        "instrucao": "Arrows and Enter, or keys 1 to 4: turn facts on and off. Follow the steps on the panel.",
         "sucesso": "You saw a conclusion come from a default, fall with a new fact, and a case where two defaults tie and nothing is concluded. Hold → to continue."
       }
     },
