@@ -61,6 +61,15 @@ A memória da série. Atualize ao fechar cada episódio. É isto que permite con
 - Ativos reutilizáveis: montanha em colunas, terreno com temperatura, editor de planos, oito fantasmas, labirinto oculto, robô em Marte.
 - Sementes plantadas: "e se houver alguém tentando fazer você perder?" abre o portal 5.
 
+### Planeta do livro, portal 6: problemas de satisfação de restrições (em teste)
+
+- O que foi ensinado: estado fatorado, variáveis, domínios e restrições, solução, grafo de restrições, propagação de restrições, restrições unárias, binárias, globais (TodosDiferentes) e de preferência, consistência de arco (AC-3), consistência de caminho, Sudoku como PSR, busca com retrocesso, comutatividade, variável mais restrita, grau, valor menos restritivo, verificação à frente, retorno inteligente, aprendizado de restrições, conflitos mínimos, reparar escalas, estrutura do problema (subproblemas independentes, árvores, conjunto de corte) e o que mudou (solucionadores com aprendizado, OR-Tools, Sudoku de 17 pistas, prova formal das quatro cores).
+- O jogador é: uma variável sem valor, que termina com um valor que respeita todas as regras.
+- Interação: pintar a Austrália antes da explicação, um Sudoku 4 por 4 em que os candidatos somem ao vivo, conflitos mínimos com as oito rainhas, três previsões, um quiz e uma revisão.
+- "Lembra?": as oito rainhas e o tabuleiro do portal 4 voltam iguais, agora como variáveis. A revisão liga os conflitos mínimos à subida de encosta.
+- Ativos reutilizáveis: mapa da Austrália com bolinhas de domínio, grafo de restrições, Sudoku 4 por 4 com candidatos, tabuleiro das rainhas com números de conflito.
+- Sementes plantadas: "e se as variáveis forem só verdadeiro ou falso, e as regras forem frases?" abre o portal 7.
+
 ### Planeta do livro, portal 5: busca competitiva (em teste)
 
 - O que foi ensinado: jogo como problema de busca, MAX e MIN, soma zero, árvore de jogo, estratégia contra um adversário, minimax, poda alfa-beta, ordenação de jogadas, tabela de transposição, função de avaliação, corte da busca, quiescência, efeito de horizonte, tabelas de abertura e de finais, jogos resolvidos, nós de acaso e expectiminimax, escala da avaliação com acaso, observação parcial (Kriegspiel), média sobre clarividência e o que mudou desde o livro (AlphaGo, Pluribus, Cicero, a estratégia contra o KataGo).
@@ -100,7 +109,7 @@ Modelo:
 
 ## Sementes abertas
 
-- Portal 5 do livro: "e se o problema for obedecer a muitas regras ao mesmo tempo?" abre o portal 6.
+- Portal 6 do livro: "e se as variáveis forem só verdadeiro ou falso, e as regras forem frases?" abre o portal 7.
 
 Promessas feitas ao jogador e ainda não cumpridas:
 

@@ -1080,6 +1080,7 @@ func _visitar_livro() -> void:
 	await _jogar_portal_3()
 	await _jogar_portal_4()
 	await _jogar_portal_5()
+	await _jogar_portal_6()
 	await toque(KEY_ESCAPE)
 	conferir(await ate_que(func(e): return e["estado"] == "cosmos", 10.0), "Esc decola do planeta do livro")
 	await espera(0.5)
