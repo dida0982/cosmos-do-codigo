@@ -14,6 +14,7 @@ const MUNDOS := {
 	"livro-ia-02-agentes": preload("res://planetas/livro/mundo_agentes.gd"),
 	"livro-ia-03-busca": preload("res://planetas/livro/mundo_busca.gd"),
 	"livro-ia-04-alem-da-busca": preload("res://planetas/livro/mundo_alem_da_busca.gd"),
+	"livro-ia-05-busca-competitiva": preload("res://planetas/livro/mundo_busca_competitiva.gd"),
 }
 const VOLUME_MUSICA_DB := -3.0
 

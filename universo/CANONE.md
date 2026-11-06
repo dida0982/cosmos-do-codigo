@@ -61,6 +61,15 @@ A memória da série. Atualize ao fechar cada episódio. É isto que permite con
 - Ativos reutilizáveis: montanha em colunas, terreno com temperatura, editor de planos, oito fantasmas, labirinto oculto, robô em Marte.
 - Sementes plantadas: "e se houver alguém tentando fazer você perder?" abre o portal 5.
 
+### Planeta do livro, portal 5: busca competitiva (em teste)
+
+- O que foi ensinado: jogo como problema de busca, MAX e MIN, soma zero, árvore de jogo, estratégia contra um adversário, minimax, poda alfa-beta, ordenação de jogadas, tabela de transposição, função de avaliação, corte da busca, quiescência, efeito de horizonte, tabelas de abertura e de finais, jogos resolvidos, nós de acaso e expectiminimax, escala da avaliação com acaso, observação parcial (Kriegspiel), média sobre clarividência e o que mudou desde o livro (AlphaGo, Pluribus, Cicero, a estratégia contra o KataGo).
+- O jogador é: uma posição de jogo, que vira um valor subindo a árvore e sai como a jogada escolhida.
+- Interação: a primeira IA que joga contra o jogador (jogo da velha com minimax completo), levar os valores até o topo da árvore, a tesoura da poda alfa-beta, a revanche contra uma IA que enxerga 1 jogada, cinco previsões, um quiz e uma revisão.
+- "Lembra?": a árvore E-OU do portal 4 (OU vira MAX, E vira MIN), os oito fantasmas do portal 4, o conjunto explorado do portal 3 e as redes neurais do planeta IA.
+- Ativos reutilizáveis: tabuleiro de jogo da velha com IA, árvore de minimax com tesoura, peças de xadrez simples com valor, dados, estradas do ouro e do ônibus.
+- Sementes plantadas: "e se o problema for obedecer a muitas regras ao mesmo tempo?" abre o portal 6.
+
 ### Planeta do livro, portal 3: busca (em teste)
 
 - O que foi ensinado: formulação de problemas, abstração, árvore de busca, borda, conjunto explorado, critérios de comparação, busca em largura, de custo uniforme, em profundidade, aprofundamento iterativo, bidirecional, heurística, gulosa, A*, admissibilidade, heurísticas relaxadas e aprendidas.
@@ -91,7 +100,7 @@ Modelo:
 
 ## Sementes abertas
 
-- Portal 4 do livro: "e se houver alguém tentando fazer você perder?" abre o portal 5.
+- Portal 5 do livro: "e se o problema for obedecer a muitas regras ao mesmo tempo?" abre o portal 6.
 
 Promessas feitas ao jogador e ainda não cumpridas:
 

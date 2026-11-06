@@ -20,7 +20,7 @@
       "titulo": "Uma partida contra a IA",
       "forma": "posicao",
       "voce": "um tabuleiro em disputa",
-      "narracao": "Você joga com o X e começa. A IA joga com o O. Ela não tem pressa, não se distrai e enxerga a partida inteira até o fim. Agora é com você: tente vencer. Se perder, o tabuleiro se limpa e você tenta de novo. Para seguir, basta não perder.",
+      "narracao": "Você joga com o X e começa. A IA joga com a bolinha. Ela não tem pressa, não se distrai e enxerga a partida inteira até o fim. Agora é com você: tente vencer. Se perder, o tabuleiro se limpa e você tenta de novo. Para seguir, basta não perder.",
       "desafio": {
         "instrucao": "Use as setas para escolher uma casa e Enter para marcar o X. Para seguir, termine uma partida sem perder.",
         "sucesso": "Empate! Contra esta IA, é o melhor resultado possível. Segure → para continuar."
@@ -70,7 +70,7 @@
       "voce": "um valor com limites",
       "narracao": "Esta é a mesma árvore, mas agora as folhas estão escondidas, e descobrir cada uma custa tempo. Você recebe uma tesoura. Quando já souber o bastante para ter certeza de que um caminho nunca será escolhido, corte o que sobra dele, sem olhar. Agora é com você: descubra a melhor escolha olhando o mínimo de folhas.",
       "desafio": {
-        "instrucao": "Use ← e → para escolher uma folha, Enter para descobri-la e Espaço para cortar o resto de um caminho. Só corte o que não pode mudar a escolha.",
+        "instrucao": "Enter descobre a próxima folha, da esquerda para a direita. C corta o resto do caminho atual. Só corte o que não pode mudar a escolha.",
         "sucesso": "Mesma resposta, com menos folhas descobertas. Segure → para continuar."
       }
     },

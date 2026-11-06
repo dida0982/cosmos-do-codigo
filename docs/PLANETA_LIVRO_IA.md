@@ -69,7 +69,7 @@ O capítulo 19 da 3ª, Conhecimento em aprendizagem, não aparece como capítulo
 | 2 | Agentes inteligentes | I | 61-94 | Uma percepção, que entra no agente e vira ação | Pronto para jogar |
 | 3 | Resolução de problemas por meio de busca | II | 96-157 | Um nó da árvore de busca | Pronto para jogar |
 | 4 | Além da busca clássica | II | 158-202 | Um estado subindo uma encosta | Pronto para jogar |
-| 5 | Busca competitiva | II | 203-247 | Uma posição de jogo, que vira um valor subindo a árvore e sai como a jogada escolhida | Roteiro proposto, aguarda aprovação |
+| 5 | Busca competitiva | II | 203-247 | Uma posição de jogo, que vira um valor subindo a árvore e sai como a jogada escolhida | Pronto para jogar |
 | 6 | Problemas de satisfação de restrições | II | 248-282 | Uma variável procurando valor | A fazer |
 | 7 | Agentes lógicos | III | 284-340 | Uma sentença | A fazer |
 | 8 | Lógica de primeira ordem | III | 341-383 | Um objeto ligado por relações | A fazer |

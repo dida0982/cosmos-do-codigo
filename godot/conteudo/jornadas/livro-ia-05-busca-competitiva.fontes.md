@@ -90,7 +90,23 @@ São simulações minhas, feitas para ajustar os desafios. Não são dados do li
 | Jogo da velha contra um minimax de profundidade limitada, com a avaliação do exercício 5.9 e desempate pela primeira casa | Profundidade 1: o jogador que começa pode vencer. Profundidade 2: não pode. Profundidade 3: pode. Profundidade 4 ou mais: não pode |
 | Exemplo próprio dos dados: jogada 1 com (3, 3), jogada 2 com (1, 4) | Média 3 contra 2,5: jogada 1. Trocando 4 por 40: 3 contra 20,5, jogada 2 |
 
-A profundidade não melhora a IA de forma regular: a de profundidade 3 pode ser vencida, e a de 2, não. Por isso, a revanche usa só a profundidade 1 e não promete que "enxergar mais sempre ajuda" em profundidades pequenas. O resultado depende da regra de desempate. Antes de programar, vou simular a revanche com o desempate que o jogo usar, contar quantas aberturas levam à vitória e escolher as dicas.
+A profundidade não melhora a IA de forma regular: a de profundidade 3 pode ser vencida, e a de 2, não. Por isso, a revanche usa só a profundidade 1 e não promete que "enxergar mais sempre ajuda" em profundidades pequenas. O resultado depende da regra de desempate.
+
+Simulação da revanche, com as regras do jogo (desempate pela primeira casa livre):
+
+| O que foi simulado | Resultado |
+|---|---|
+| Cada uma das 9 primeiras jogadas, contra a IA de profundidade 1 | Todas podem levar à vitória |
+| As mesmas 9, contra a IA completa | Nenhuma vence. O melhor é o empate |
+| 3.000 partidas com jogadas ao acaso, contra a IA de profundidade 1 | 73 vitórias, 225 empates, 2.702 derrotas |
+| 3.000 partidas com jogadas ao acaso, contra a IA completa | 0 vitórias, 583 empates, 2.417 derrotas |
+| 3.000 partidas de um jogador que só ganha quando pode e bloqueia quando precisa, contra a profundidade 1 | 1.050 vitórias, 1.773 empates, 177 derrotas |
+| Jogar sempre na primeira casa livre | Perde para as duas IAs. O teste automático usa isso para conferir as dicas |
+| Uma vitória contra a profundidade 1 | X no canto de cima à esquerda, IA no centro. X no meio de baixo, IA no canto de cima à direita. X no canto de baixo à esquerda, com duas ameaças. X vence |
+
+Como só uma em três partidas termina em vitória para quem joga com cuidado mas sem plano, as dicas vêm em degraus: depois da 1ª falha, "duas ameaças"; depois da 2ª, "comece por um canto"; da 3ª em diante, as casas que levam à vitória ficam verdes.
+
+**Tesoura:** se o jogador pudesse escolher a ordem das folhas, começar pelo segundo ou pelo terceiro caminho poderia exigir as 9 folhas. Por isso, as folhas são descobertas da esquerda para a direita, como no livro, e a resposta com 7 folhas é sempre possível. Quem descobre as 9 vê a resposta certa, mas recomeça com uma dica.
 
 O peão defendido da estação `horizonte` é um exemplo inventado, com uma posição simples a ser desenhada no mundo.
 

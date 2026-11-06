@@ -49,7 +49,7 @@
       "id": "cap05",
       "titulo": "5. Busca competitiva",
       "subtitulo": "Parte II do livro",
-      "jornada": null,
+      "jornada": "livro-ia-05-busca-competitiva",
       "azimute": 228.75,
       "distancia": 1.014,
       "cor": "#4cc9ff"
