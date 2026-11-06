@@ -61,7 +61,7 @@ O capítulo 19 da 3ª, Conhecimento em aprendizagem, não aparece como capítulo
 
 ## Os 27 portais
 
-"O jogador é" é só uma ideia inicial. **Só o capítulo 1 foi lido até agora**, e as demais serão revistas ao ler cada capítulo.
+"O jogador é" é só uma ideia inicial. **Os capítulos 1 a 5 já foram lidos**, e as demais ideias serão revistas ao ler cada capítulo.
 
 | Portal | Capítulo | Parte | Páginas do PDF | O jogador é (ideia inicial) | Situação |
 |--------|----------|-------|----------------|-----------------------------|----------|
@@ -69,7 +69,7 @@ O capítulo 19 da 3ª, Conhecimento em aprendizagem, não aparece como capítulo
 | 2 | Agentes inteligentes | I | 61-94 | Uma percepção, que entra no agente e vira ação | Pronto para jogar |
 | 3 | Resolução de problemas por meio de busca | II | 96-157 | Um nó da árvore de busca | Pronto para jogar |
 | 4 | Além da busca clássica | II | 158-202 | Um estado subindo uma encosta | Pronto para jogar |
-| 5 | Busca competitiva | II | 203-247 | Uma posição de jogo | A fazer |
+| 5 | Busca competitiva | II | 203-247 | Uma posição de jogo, que vira um valor subindo a árvore e sai como a jogada escolhida | Roteiro proposto, aguarda aprovação |
 | 6 | Problemas de satisfação de restrições | II | 248-282 | Uma variável procurando valor | A fazer |
 | 7 | Agentes lógicos | III | 284-340 | Uma sentença | A fazer |
 | 8 | Lógica de primeira ordem | III | 341-383 | Um objeto ligado por relações | A fazer |

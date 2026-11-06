@@ -1,0 +1,189 @@
+{
+  "id": "livro-ia-05-busca-competitiva",
+  "planeta": 15,
+  "titulo": "Capítulo 5: e quando alguém joga contra você?",
+  "estacoes": [
+    {
+      "id": "adversario",
+      "titulo": "Alguém do outro lado",
+      "forma": "posicao",
+      "voce": "uma posição de jogo",
+      "narracao": "Lembra da pergunta que ficou em Marte? E se houver alguém tentando fazer você perder? Até aqui, o mundo era indiferente. Às vezes ele ajudava, às vezes atrapalhava, mas por acaso. Agora, do outro lado, há um adversário que pensa, e ele escolhe sempre o que for pior para você. Você agora é uma posição de jogo: um tabuleiro de jogo da velha, ainda vazio.",
+      "previsao": {
+        "pergunta": "Você vai jogar uma partida de jogo da velha contra uma IA. O que você acha que vai acontecer?",
+        "opcoes": ["Eu vou vencer", "Vai dar empate", "A IA vai vencer"],
+        "comentario": "Guarde sua resposta. Vamos jogar."
+      }
+    },
+    {
+      "id": "partida",
+      "titulo": "Uma partida contra a IA",
+      "forma": "posicao",
+      "voce": "um tabuleiro em disputa",
+      "narracao": "Você joga com o X e começa. A IA joga com o O. Ela não tem pressa, não se distrai e enxerga a partida inteira até o fim. Agora é com você: tente vencer. Se perder, o tabuleiro se limpa e você tenta de novo. Para seguir, basta não perder.",
+      "desafio": {
+        "instrucao": "Use as setas para escolher uma casa e Enter para marcar o X. Para seguir, termine uma partida sem perder.",
+        "sucesso": "Empate! Contra esta IA, é o melhor resultado possível. Segure → para continuar."
+      }
+    },
+    {
+      "id": "jogo",
+      "titulo": "O que é um jogo",
+      "forma": "arvore",
+      "voce": "um nó da árvore de jogo",
+      "narracao": "Por que você não conseguiu vencer? Para a IA, um jogo é um problema de busca com um detalhe a mais: os jogadores se revezam. Ele tem um estado inicial, as jogadas válidas, o resultado de cada jogada, um teste que diz quando acabou e uma pontuação no fim. Chamamos os jogadores de MAX, que quer a pontuação mais alta, e de MIN, que quer a mais baixa. Quando um ganha exatamente o que o outro perde, o jogo é de soma zero. Todas as partidas possíveis formam uma árvore. No jogo da velha, ela tem 255 mil 168 partidas. Parece muito, mas a IA percorre tudo em um instante."
+    },
+    {
+      "id": "e-ou",
+      "titulo": "Lembra do plano com e se?",
+      "forma": "arvore",
+      "voce": "um plano contra um adversário",
+      "narracao": "Lembra da árvore E-OU do portal 4, em que você montou o plano do aspirador com defeito? Ela voltou. Nos nós OU, você escolhia a ação. Nos nós E, o mundo escolhia o resultado, e o seu plano precisava funcionar em todos. Aqui é igual: você é o MAX, nos nós OU. O adversário é o MIN, nos nós E. A diferença é que o mundo escolhia ao acaso, e o adversário escolhe de propósito. Por isso, a solução não é uma sequência de jogadas, mas uma estratégia: uma resposta para cada jogada que ele fizer."
+    },
+    {
+      "id": "minimax",
+      "titulo": "O valor sobe pela árvore",
+      "forma": "valor",
+      "voce": "um valor subindo a árvore",
+      "narracao": "Agora você vira um número. Esta é uma árvore pequena: você escolhe um dos três caminhos, e depois o adversário responde. Os números lá embaixo são a sua pontuação no fim. Para saber quanto vale cada caminho, comece por baixo. Nos nós do adversário, suba com o menor valor, porque ele vai escolher o pior para você. No topo, que é sua vez, suba com o maior. Agora é com você: leve os valores até o topo.",
+      "desafio": {
+        "instrucao": "Use ← e → para escolher qual valor sobe em cada nó, e Enter para confirmar. Nos nós do adversário, ele escolhe o menor. No topo, você escolhe o maior.",
+        "sucesso": "O topo vale 6: o primeiro caminho é o melhor que você consegue garantir. Segure → para continuar."
+      },
+      "previsao": {
+        "pergunta": "Na próxima árvore, as mesmas folhas vão estar escondidas. Quantas você precisa descobrir para ter certeza da melhor escolha?",
+        "opcoes": ["Todas as 9", "Menos de 9", "Só 3, uma por caminho"],
+        "comentario": "Vamos descobrir na prática."
+      }
+    },
+    {
+      "id": "minimax-nome",
+      "titulo": "Minimax",
+      "forma": "valor",
+      "voce": "o valor minimax",
+      "narracao": "O que você fez se chama minimax. Ele supõe que o adversário joga perfeitamente. Se o adversário errar, você só pode ganhar mais. Foi assim que a IA jogou o jogo da velha com você: ela olhou cada partida possível até o fim. O problema é o tamanho. No xadrez, há em média cerca de 35 jogadas por vez, e a árvore de uma partida tem perto de 10 elevado a 154 nós. Nenhum computador percorre isso. Então, como jogar bem sem olhar tudo?"
+    },
+    {
+      "id": "tesoura",
+      "titulo": "A tesoura",
+      "forma": "valor",
+      "voce": "um valor com limites",
+      "narracao": "Esta é a mesma árvore, mas agora as folhas estão escondidas, e descobrir cada uma custa tempo. Você recebe uma tesoura. Quando já souber o bastante para ter certeza de que um caminho nunca será escolhido, corte o que sobra dele, sem olhar. Agora é com você: descubra a melhor escolha olhando o mínimo de folhas.",
+      "desafio": {
+        "instrucao": "Use ← e → para escolher uma folha, Enter para descobri-la e Espaço para cortar o resto de um caminho. Só corte o que não pode mudar a escolha.",
+        "sucesso": "Mesma resposta, com menos folhas descobertas. Segure → para continuar."
+      }
+    },
+    {
+      "id": "alfa-beta",
+      "titulo": "Poda alfa-beta",
+      "forma": "valor",
+      "voce": "um valor com limites",
+      "narracao": "A sua tesoura tem nome: poda alfa-beta. Alfa é o melhor que você já garantiu. Beta é o melhor que o adversário já garantiu. Quando um caminho não pode superar esses limites, ele é cortado, e a resposta é sempre a mesma do minimax. A ordem importa muito. Veja: se a melhor resposta do adversário aparecer primeiro, a tesoura corta mais cedo. Com a ordem ideal, no xadrez, é como se houvesse 6 jogadas por vez, e não 35. Em um mesmo tempo, dá para olhar quase o dobro de jogadas à frente."
+    },
+    {
+      "id": "transposicao",
+      "titulo": "Caminhos diferentes, mesma posição",
+      "forma": "tabuleiro",
+      "voce": "uma posição já vista",
+      "narracao": "Lembra do conjunto explorado da busca, no portal 3? Nos jogos, ele também existe. Ordens diferentes de jogadas podem chegar à mesma posição. Por isso, o programa guarda o valor das posições já calculadas em uma tabela, a tabela de transposição. Assim, ele não calcula de novo o que já sabe. No xadrez, isso pode até dobrar a profundidade que a busca alcança."
+    },
+    {
+      "id": "horizonte",
+      "titulo": "Até onde a vista alcança",
+      "forma": "tabuleiro",
+      "voce": "uma posição avaliada",
+      "narracao": "Mesmo com a tesoura, o xadrez é grande demais. A saída, proposta por Claude Shannon em 1950, é parar a busca em certa profundidade e estimar quem está ganhando. Essa estimativa é a função de avaliação. Uma das mais simples soma o valor das peças: peão vale 1, cavalo e bispo valem 3, torre 5 e dama 9. Aqui, a avaliação diz que capturar este peão vale um ponto a mais.",
+      "previsao": {
+        "pergunta": "A avaliação olhou uma jogada à frente e diz que capturar o peão é bom. E se olharmos uma jogada além?",
+        "opcoes": ["Continua bom", "Fica ruim", "Não muda nada"],
+        "comentario": "Vamos ver a próxima jogada."
+      }
+    },
+    {
+      "id": "alem-do-horizonte",
+      "titulo": "Além do horizonte",
+      "forma": "tabuleiro",
+      "voce": "uma posição que parecia boa",
+      "narracao": "Uma jogada além, o adversário captura sua torre. Você ganhou 1 e perdeu 5. A avaliação só enxergava até o horizonte. Por isso, os programas continuam a busca enquanto ainda houver capturas no ar, até a posição se acalmar. É a busca de quiescência. Mas há um problema mais difícil, o efeito de horizonte: um programa pode adiar uma perda inevitável com jogadas inúteis, só para empurrá-la para onde não consegue ver."
+    },
+    {
+      "id": "revanche",
+      "titulo": "Revanche",
+      "forma": "posicao",
+      "voce": "uma armadilha",
+      "narracao": "Hora da revanche. A IA é a mesma, com o mesmo minimax. A única diferença é que agora ela só enxerga uma jogada à frente e usa uma função de avaliação no lugar do fim da partida. Você consegue montar uma armadilha que ela não veja? Dica: duas ameaças ao mesmo tempo não podem ser bloqueadas com uma jogada só.",
+      "desafio": {
+        "instrucao": "Use as setas e Enter para jogar. Desta vez, vença a IA. Se empacar, uma dica aparece.",
+        "sucesso": "Você venceu! A armadilha estava além do horizonte dela. Segure → para continuar."
+      }
+    },
+    {
+      "id": "tabelas",
+      "titulo": "Quando a busca vira consulta",
+      "forma": "tabuleiro",
+      "voce": "uma posição consultada",
+      "narracao": "No começo e no fim da partida, muitos programas não buscam: consultam. As aberturas vêm da experiência de pessoas. Os finais, o computador resolve de trás para a frente, começando pelos xeques-mates. Hoje, todos os finais de xadrez com até 7 peças estão resolvidos, e um deles exige 549 lances até o mate. Alguns jogos inteiros foram resolvidos assim. Nas damas, em 2007, e no Othello, em 2023: nos dois, com jogo perfeito dos dois lados, a partida termina empatada. Como o seu jogo da velha."
+    },
+    {
+      "id": "dados",
+      "titulo": "Quando os dados decidem",
+      "forma": "dados",
+      "voce": "um nó de acaso",
+      "narracao": "E se houver sorte no jogo, como no gamão? Antes de cada vez, os dados decidem quais jogadas são possíveis. A árvore ganha nós de acaso, e o valor deles é a média dos resultados, pesada pela chance de cada um. Com dois dados, há 21 resultados diferentes. Um duplo, como 6 e 6, sai uma vez em 36. Os outros saem uma vez em 18. Esse cálculo se chama expectiminimax. Agora, uma pergunta. A jogada 1 leva a dois resultados igualmente prováveis, que valem 3 e 3. A jogada 2 leva a 1 ou 4. A média escolhe a jogada 1.",
+      "previsao": {
+        "pergunta": "Se trocarmos o 4 por 40, a ordem dos valores continua a mesma. A escolha muda?",
+        "opcoes": ["Não, a ordem é a mesma", "Sim, passa a ser a jogada 2"],
+        "comentario": "A média da jogada 2 sobe para 20 e meio, e a escolha muda. Com acaso, não basta a avaliação pôr as posições em ordem: os números precisam ser proporcionais à chance de vencer."
+      }
+    },
+    {
+      "id": "neblina",
+      "titulo": "Jogar sem ver",
+      "forma": "fantasmas",
+      "voce": "todas as posições possíveis",
+      "narracao": "E se você não vir as peças do adversário? Existe uma versão do xadrez assim, o Kriegspiel. Lembra dos oito fantasmas do portal 4? Eles voltaram: cada fantasma é uma posição em que o adversário pode estar, e o conjunto é o seu estado de crença. Em jogos de cartas, um atalho é imaginar várias distribuições das cartas escondidas, resolver cada uma como se tudo estivesse à vista e tirar a média. Mas esse atalho tem uma falha. Imagine duas estradas. A leva a um pouco de ouro. B se divide em duas: um lado tem muito ouro, o outro, um ônibus. Você não sabe qual lado é qual.",
+      "previsao": {
+        "pergunta": "Sem saber o lado certo da bifurcação, qual estrada você toma?",
+        "opcoes": ["A, o pouco de ouro garantido", "B, a chance de muito ouro"],
+        "comentario": "O atalho da média escolheria B, porque imagina que vai saber o lado certo quando chegar à bifurcação. Não vai. Por isso, ele nunca gasta uma jogada para descobrir algo, nunca esconde informação e nunca blefa."
+      }
+    },
+    {
+      "id": "hoje",
+      "titulo": "O que mudou desde o livro",
+      "forma": "arvore",
+      "voce": "a jogada escolhida",
+      "narracao": "O livro é de 2013, e diz que as pessoas ainda venciam no Go e no pôquer. Isso mudou. Em 2016, o AlphaGo venceu Lee Sedol, um dos melhores jogadores de Go, por 4 a 1. Ele junta a busca de Monte Carlo, que o livro já descreve, com redes neurais como as do planeta IA. O Pluribus venceu profissionais de pôquer em mesas de seis, em 2019, e o Cicero chegou ao nível humano no Diplomacy, um jogo de alianças e negociação, em 2022. Mas nenhum é perfeito: em 2023, um jogador amador venceu uma IA de Go de nível sobre-humano usando uma estratégia que explora um ponto cego dela."
+    },
+    {
+      "id": "fim",
+      "titulo": "A jogada escolhida",
+      "forma": "arvore",
+      "voce": "a jogada escolhida",
+      "narracao": "Você começou como um tabuleiro vazio, virou um valor que sobe pela árvore e sai como a jogada escolhida. No caminho, enfrentou um adversário que nunca erra, cortou galhos sem olhar, viu o horizonte enganar uma avaliação e venceu uma IA que enxergava pouco. Até aqui, o problema era chegar a algum lugar, mesmo contra alguém. E se o problema for outro: obedecer a muitas regras ao mesmo tempo? Isso nos espera no próximo portal. Antes de sair, responda às perguntas na tela."
+    }
+  ],
+  "quiz": {
+    "pergunta": "Por que a poda alfa-beta pode cortar galhos sem mudar a escolha do minimax?",
+    "opcoes": [
+      "Porque os galhos cortados nunca seriam escolhidos em um jogo com os dois jogando bem",
+      "Porque ela corta os galhos com os menores valores",
+      "Porque ela olha só uma jogada à frente"
+    ],
+    "correta": 0,
+    "acerto": "Isso! Ela só corta o que um dos dois jogadores já sabe que vai evitar, então a resposta é a mesma.",
+    "erro": "Ainda não. Lembre-se da tesoura: quando você podia cortar o resto de um caminho? Tente outra opção."
+  },
+  "revisao": {
+    "pergunta": "Lembra da heurística da A*, no portal 3? A função de avaliação do xadrez se parece com ela porque...",
+    "opcoes": [
+      "As duas estimam, sem buscar até o fim, algo que custaria caro calcular",
+      "As duas garantem a resposta exata",
+      "As duas só funcionam com dois jogadores"
+    ],
+    "correta": 0,
+    "acerto": "Isso! A heurística estima a distância até o objetivo. A avaliação estima quem está ganhando. Segure → para voltar à superfície.",
+    "erro": "Ainda não. Pense no que a heurística fazia quando a A* não sabia a distância real. Tente outra opção."
+  }
+}

@@ -57,5 +57,5 @@ Conexões reais entre os conceitos, usadas nos momentos "lembra?":
 - **Motor:** Godot 4 com GDScript (veja [docs/DECISAO_MOTOR.md](../docs/DECISAO_MOTOR.md)).
 - **Voz:** Kokoro `pm_alex`, escolhida pelo Guilherme em 04/11/2026.
 - **Planeta do livro:** pedido do Guilherme, com um portal por capítulo, ao longo de meses. Plano em [docs/PLANETA_LIVRO_IA.md](../docs/PLANETA_LIVRO_IA.md).
-- **Próximo passo:** propor o roteiro do portal 5, Busca competitiva. O Guilherme jogou o portal 4 e aprovou os desafios. O prompt para continuar está em `prompt/continuar-projeto.md`.
+- **Próximo passo:** o Guilherme avalia o roteiro do portal 5, Busca competitiva, em `godot/conteudo/jornadas/livro-ia-05-busca-competitiva.json`. Depois da aprovação, vêm a voz e o mundo. O portal 4 foi jogado e aprovado.
 - **Pendente:** levar o desafio e o quiz ao tema do chatbot.
