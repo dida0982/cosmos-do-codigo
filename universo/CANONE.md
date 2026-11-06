@@ -61,6 +61,15 @@ A memória da série. Atualize ao fechar cada episódio. É isto que permite con
 - Ativos reutilizáveis: montanha em colunas, terreno com temperatura, editor de planos, oito fantasmas, labirinto oculto, robô em Marte.
 - Sementes plantadas: "e se houver alguém tentando fazer você perder?" abre o portal 5.
 
+### Planeta do livro, portal 7: agentes lógicos (em teste)
+
+- O que foi ensinado: agente baseado em conhecimento, base de conhecimento, informar e perguntar, inferência, mundo de wumpus, sintaxe e semântica, modelos, consequência lógica, verificação de modelos, correção e completude, lógica proposicional, conectivos e tabela-verdade, validade, satisfatibilidade, SAT e NP-completude, prova por contradição, resolução e cláusula vazia, cláusulas de Horn, encadeamento para a frente e para trás, DPLL, cláusula unitária, WALKSAT, limiar de satisfatibilidade, fluentes, problema do quadro, agente híbrido, estado de crença e o que mudou (ternos pitagóricos, limiar provado para k grande, wumpus de 1973).
+- O jogador é: uma percepção, que vira sentença, mundo possível e cláusula, e termina como uma conclusão provada.
+- Interação: explorar uma caverna entrando só em salas provadas seguras, riscar mundos que contradizem as pistas, combinar cartas de cláusulas até a carta vazia, quatro previsões, um quiz e uma revisão.
+- "Lembra?": o Sudoku do portal 6 (casa de um candidato só = cláusula unitária), a árvore E-OU e os fantasmas do portal 4, a A* do portal 3 e os conflitos mínimos do portal 6.
+- Ativos reutilizáveis: caverna do wumpus com inferência por modelos, cartões de mundos possíveis, cartas de resolução, grafo de regras de Horn.
+- Sementes plantadas: "e se desse para dizer, de uma vez, para toda sala?" abre o portal 8.
+
 ### Planeta do livro, portal 6: problemas de satisfação de restrições (em teste)
 
 - O que foi ensinado: estado fatorado, variáveis, domínios e restrições, solução, grafo de restrições, propagação de restrições, restrições unárias, binárias, globais (TodosDiferentes) e de preferência, consistência de arco (AC-3), consistência de caminho, Sudoku como PSR, busca com retrocesso, comutatividade, variável mais restrita, grau, valor menos restritivo, verificação à frente, retorno inteligente, aprendizado de restrições, conflitos mínimos, reparar escalas, estrutura do problema (subproblemas independentes, árvores, conjunto de corte) e o que mudou (solucionadores com aprendizado, OR-Tools, Sudoku de 17 pistas, prova formal das quatro cores).
@@ -109,7 +118,7 @@ Modelo:
 
 ## Sementes abertas
 
-- Portal 6 do livro: "e se as variáveis forem só verdadeiro ou falso, e as regras forem frases?" abre o portal 7.
+- Portal 7 do livro: "e se desse para dizer, de uma vez, para toda sala?" abre o portal 8.
 
 Promessas feitas ao jogador e ainda não cumpridas:
 

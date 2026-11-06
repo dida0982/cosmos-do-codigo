@@ -1,0 +1,187 @@
+{
+  "id": "livro-ia-07-agentes-logicos",
+  "planeta": 15,
+  "titulo": "Capítulo 7: e quando as regras são frases?",
+  "estacoes": [
+    {
+      "id": "frases",
+      "titulo": "Regras que são frases",
+      "forma": "sentenca",
+      "voce": "uma percepção",
+      "narracao": "Lembra da pergunta do fim das rainhas? E se as variáveis forem só verdadeiro ou falso, e as regras forem frases sobre o mundo? É disso que vive um agente lógico. Ele guarda frases sobre o mundo e, a partir delas, deduz frases novas, que nunca viu. Você agora é uma percepção, um fato simples que um agente acabou de notar: aqui tem uma brisa."
+    },
+    {
+      "id": "caverna",
+      "titulo": "A caverna do wumpus",
+      "forma": "sentenca",
+      "voce": "uma percepção na caverna",
+      "narracao": "Este é o mundo de wumpus, o exemplo do livro: uma caverna de 4 por 4 salas. Em uma delas mora o wumpus, um monstro que devora quem entra. Algumas salas têm poços sem fundo. E em uma sala há ouro. O agente não vê nada disso. Ele só sente: um fedor perto do wumpus, uma brisa perto de um poço e um brilho onde está o ouro. Cair em um poço ou encontrar o wumpus é o fim.",
+      "previsao": {
+        "pergunta": "O agente começa no canto e não sente nada. O que ele pode concluir sobre as duas salas vizinhas?",
+        "opcoes": ["Que as duas são seguras", "Nada: pode haver perigo em qualquer uma", "Que uma delas tem um poço"],
+        "comentario": "Sem brisa e sem fedor, nenhuma vizinha tem poço ou wumpus. As duas são seguras."
+      }
+    },
+    {
+      "id": "explorar",
+      "titulo": "Provar antes de pisar",
+      "forma": "agente",
+      "voce": "um agente que deduz",
+      "narracao": "Agora você é o agente, nesta caverna, que é diferente da do livro. A regra é rígida: você só entra em uma sala que conseguir provar que é segura. As marcas no chão mostram o que já está provado: OK é seguro, um ponto de interrogação é uma suspeita, e um ponto de exclamação é uma certeza. Agora é com você: chegue até o ouro sem arriscar nada.",
+      "desafio": {
+        "instrucao": "Use as setas para andar. Você só entra em salas provadas seguras. Chegue até o ouro.",
+        "sucesso": "Ouro! Você chegou lá sem nenhum chute. Segure → para continuar."
+      }
+    },
+    {
+      "id": "deducao",
+      "titulo": "Como você soube?",
+      "forma": "agente",
+      "voce": "um agente com certezas",
+      "narracao": "Repare no passo mais esperto. Na primeira sala acima do começo, havia fedor: o wumpus estava na sala de cima ou na da direita dela. Na primeira sala à direita do começo, também havia fedor: o wumpus estava na sala de cima ou na da direita dela. A única sala que serve para as duas pistas é a da diagonal do começo. Só existe um wumpus, então ele está ali. Juntar pistas de lugares e momentos diferentes é o que faz o raciocínio lógico. E, se as pistas estiverem certas, a conclusão também estará."
+    },
+    {
+      "id": "base",
+      "titulo": "A base de conhecimento",
+      "forma": "sentenca",
+      "voce": "uma sentença na base",
+      "narracao": "Por dentro, o agente tem uma base de conhecimento: uma coleção de sentenças sobre o mundo. Ele faz duas coisas com ela. Informar: acrescentar o que percebeu e o que fez. E perguntar: o que devo fazer agora? Para responder, a base deduz sentenças novas a partir das antigas. Isso é inferência. A regra de ouro é que a inferência não pode inventar nada: a resposta precisa decorrer do que foi informado."
+    },
+    {
+      "id": "mundos",
+      "titulo": "Mundos possíveis",
+      "forma": "modelo",
+      "voce": "um mundo possível",
+      "narracao": "Como saber se uma conclusão decorre das pistas? Imagine todos os mundos possíveis. Neste exemplo do livro, o agente não sentiu nada na primeira sala e sentiu brisa na sala à direita. Três salas podem ter poço, então há 8 mundos possíveis. Agora é com você: risque os mundos que contradizem as pistas.",
+      "desafio": {
+        "instrucao": "Use ← e → para escolher um mundo e Enter para riscá-lo. Risque só os que contradizem as pistas.",
+        "sucesso": "Sobraram 3 mundos. Em todos eles, a sala de cima não tem poço. Segure → para continuar."
+      }
+    },
+    {
+      "id": "consequencia",
+      "titulo": "Consequência lógica",
+      "forma": "modelo",
+      "voce": "uma conclusão garantida",
+      "narracao": "Nos três mundos que sobraram, a sala de cima não tem poço. Por isso, essa conclusão é uma consequência lógica das pistas: ela é verdadeira em todo mundo em que as pistas são. Já a sala na diagonal tem poço em uns e não em outros, então nada se conclui sobre ela. Esse método se chama verificação de modelos. Ele é correto, porque não inventa nada, e completo, porque acha toda conclusão possível. O problema é que o número de mundos dobra a cada símbolo novo.",
+      "previsao": {
+        "pergunta": "Com essas pistas, o agente pode concluir que a sala na diagonal tem um poço?",
+        "opcoes": ["Sim", "Não, mas pode concluir que ela é segura", "Não: nos mundos que sobraram, há dos dois tipos"],
+        "comentario": "Em alguns mundos que sobraram ela tem poço, em outros não. A lógica não conclui nada: só a probabilidade, no capítulo 13, vai dizer o quanto é provável."
+      }
+    },
+    {
+      "id": "conectivos",
+      "titulo": "A lógica mais simples",
+      "forma": "sentenca",
+      "voce": "uma sentença com conectivos",
+      "narracao": "A lógica proposicional é a mais simples. Cada símbolo é uma afirmação que pode ser verdadeira ou falsa, como: há poço nesta sala. E os conectivos juntam afirmações: não, e, ou, implica, e se e somente se. A tabela-verdade diz quando cada combinação é verdadeira. O implica é o mais estranho: ele só é falso quando a primeira parte é verdadeira e a segunda é falsa.",
+      "previsao": {
+        "pergunta": "Pela lógica, a frase \"5 é par implica que Sam é inteligente\" é verdadeira ou falsa?",
+        "opcoes": ["Verdadeira", "Falsa", "Depende de Sam"],
+        "comentario": "É verdadeira. Como 5 não é par, o implica não afirma nada sobre Sam, e não pode ser falso. Estranho, mas é a regra."
+      }
+    },
+    {
+      "id": "sat",
+      "titulo": "Válida, satisfatível, impossível",
+      "forma": "sentenca",
+      "voce": "uma sentença testada",
+      "narracao": "Uma sentença é válida se é verdadeira em todos os mundos, como: chove ou não chove. É satisfatível se é verdadeira em pelo menos um. E é impossível se não é verdadeira em nenhum. Descobrir se uma sentença é satisfatível é o problema SAT, o primeiro que se provou ser NP-completo, por Stephen Cook, em 1971. E há um truque antigo: para provar algo, suponha o contrário e mostre que isso leva a uma contradição."
+    },
+    {
+      "id": "resolucao",
+      "titulo": "Cartas que se anulam",
+      "forma": "clausula",
+      "voce": "uma cláusula",
+      "narracao": "Esse truque vira um algoritmo chamado resolução. Cada sentença vira uma cláusula: uma lista de alternativas ligadas por ou. Quando duas cláusulas têm uma afirmação e o seu contrário, você junta as duas e corta o par que se anula. Queremos provar que há um poço em uma sala. Então começamos supondo que não há. Agora é com você: combine as cartas até sobrar uma carta vazia. A carta vazia é uma contradição, e prova o que queríamos.",
+      "desafio": {
+        "instrucao": "Use ← e → para escolher uma carta e Enter para marcá-la. Marque duas cartas com um par que se anula.",
+        "sucesso": "Carta vazia: contradição! Então há mesmo um poço ali. Segure → para continuar."
+      }
+    },
+    {
+      "id": "horn",
+      "titulo": "Regras do tipo se, então",
+      "forma": "clausula",
+      "voce": "uma regra que dispara",
+      "narracao": "Muitas bases têm só regras do tipo se isto e aquilo, então aquilo outro. São as cláusulas de Horn. Com elas, há um jeito rápido e natural de pensar. No encadeamento para a frente, você parte dos fatos e dispara toda regra cujas condições já valem. No encadeamento para trás, você parte da pergunta e procura o que precisa ser verdade. Lembra da árvore E-OU do portal 4? Essas regras formam o mesmo tipo de árvore, e as duas formas de raciocinar levam um tempo que cresce só na proporção do tamanho da base."
+    },
+    {
+      "id": "dpll",
+      "titulo": "Lembra do Sudoku?",
+      "forma": "clausula",
+      "voce": "uma cláusula unitária",
+      "narracao": "Para testar se algo é satisfatível, o algoritmo DPLL faz uma busca com retrocesso, como a do portal 6, mais esperta. Ele para cedo quando já sabe a resposta. Uma cláusula unitária é aquela em que só sobrou uma opção, e ela é aplicada sem chutar. Lembra da casa do Sudoku com um candidato só? É a mesma ideia. Com aprendizado dos erros e reinícios, solucionadores assim lidam com milhões de variáveis e verificam chips antes de serem fabricados."
+    },
+    {
+      "id": "walksat",
+      "titulo": "Tentar sem garantia",
+      "forma": "clausula",
+      "voce": "um palpite que muda",
+      "narracao": "Outra forma é a busca local. O WALKSAT começa com um palpite e vai trocando um símbolo por vez, para diminuir as cláusulas falsas. Às vezes troca ao acaso, para escapar de becos. São os conflitos mínimos do portal 6, agora com verdadeiro e falso. Ele é rápido quando existe solução. Mas tem um limite importante.",
+      "previsao": {
+        "pergunta": "O WALKSAT procurou por uma hora e não achou um mundo em que uma sala é perigosa. A sala está provada segura?",
+        "opcoes": ["Sim, está provada", "Não: ele só não encontrou"],
+        "comentario": "Não está provada. A busca local acha soluções, mas não prova que elas não existem. Para provar, é preciso um método completo, como o DPLL."
+      }
+    },
+    {
+      "id": "limiar",
+      "titulo": "Onde moram os problemas difíceis",
+      "forma": "clausula",
+      "voce": "um problema no limite",
+      "narracao": "Com poucas cláusulas para cada variável, o problema é fácil: quase todo palpite funciona. Com muitas, também é fácil perceber que é impossível. Os problemas mais difíceis ficam no meio, em uma faixa estreita, perto de 4,3 cláusulas por variável, no caso de cláusulas com três símbolos. O livro dizia que essa mudança brusca não estava provada. Em 2014, pesquisadores provaram que ela existe quando as cláusulas são longas o bastante. Para cláusulas de três símbolos, a questão continua aberta."
+    },
+    {
+      "id": "tempo",
+      "titulo": "O mundo muda",
+      "forma": "agente",
+      "voce": "um fato com data",
+      "narracao": "Há um problema: o mundo muda. Se o agente anda, ele não está mais onde estava. Por isso, as sentenças ganham um tempo, como: o agente está nesta sala no passo 3. Mas como dizer tudo o que não muda? Que a flecha continua na aljava, que o wumpus continua vivo? Esse é o famoso problema do quadro. O livro o chama de problema de persistência. A solução é escrever, para cada fato, quando ele passa a valer e quando deixa de valer."
+    },
+    {
+      "id": "hibrido",
+      "titulo": "Lógica e mapa juntos",
+      "forma": "agente",
+      "voce": "um agente híbrido",
+      "narracao": "Na prática, o agente do livro é híbrido. Ele usa a lógica para saber quais salas são seguras, e a busca A estrela do portal 3 para traçar a rota até elas. Lembra dos oito fantasmas do portal 4? Aqui eles são as salas onde o wumpus ainda pode estar, o estado de crença. Guardar a crença exata pode exigir fórmulas gigantes. Então o agente guarda só o que tem certeza e aceita perder alguma informação."
+    },
+    {
+      "id": "hoje",
+      "titulo": "O que mudou desde o livro",
+      "forma": "sentenca",
+      "voce": "uma sentença provada",
+      "narracao": "Os solucionadores de satisfatibilidade continuam crescendo. Em 2016, um deles resolveu uma pergunta de matemática em aberto, sobre colorir os números de 1 a 7825 de duas cores, e a prova ocupou quase 200 terabytes. E dois detalhes sobre o wumpus. O jogo original é de 1973, e suas salas ficavam nos vértices de um dodecaedro. E, segundo o livro, cerca de um em cada cinco mundos é injusto, com o ouro em um poço ou cercado por eles. Na nossa simulação, contando todo ouro bloqueado por poços, passa de um em cada quatro."
+    },
+    {
+      "id": "fim",
+      "titulo": "De percepção a conclusão",
+      "forma": "sentenca",
+      "voce": "uma conclusão provada",
+      "narracao": "Você começou como uma percepção, virou uma sentença na base, um mundo possível e uma carta que se anula, e termina como uma conclusão provada. Mas repare: para dizer que toda sala com poço causa brisa ao lado, foi preciso escrever uma regra para cada sala. Numa caverna de 100 por 100, seriam milhões de frases. E se desse para dizer, de uma vez, para toda sala? Isso nos espera no próximo portal. Antes de sair, responda às perguntas na tela."
+    }
+  ],
+  "quiz": {
+    "pergunta": "Por que o agente lógico pode entrar em uma sala que provou ser segura?",
+    "opcoes": [
+      "Porque ela não tem poço nem wumpus em nenhum dos mundos possíveis que combinam com o que ele percebeu",
+      "Porque ela não tem poço nem wumpus na maioria dos mundos possíveis",
+      "Porque ele ainda não sentiu fedor nem brisa naquela sala"
+    ],
+    "correta": 0,
+    "acerto": "Isso! Consequência lógica é ser verdadeira em todos os mundos que combinam com as pistas, e não só na maioria.",
+    "erro": "Ainda não. Lembre-se dos mundos que você riscou: o que valia em todos os que sobraram? Tente outra opção."
+  },
+  "revisao": {
+    "pergunta": "Lembra do Sudoku do portal 6? O que a cláusula unitária do DPLL tem em comum com a casa de um candidato só?",
+    "opcoes": [
+      "Nas duas, só sobra uma opção, e ela é aplicada sem chutar",
+      "Nas duas, é preciso testar todos os valores",
+      "Nas duas, a resposta é sempre verdadeiro"
+    ],
+    "correta": 0,
+    "acerto": "Isso! É a mesma propagação: quando só resta uma possibilidade, ela é forçada. Segure → para voltar à superfície.",
+    "erro": "Ainda não. Pense no que você fazia com a casa verde do Sudoku. Tente outra opção."
+  }
+}
