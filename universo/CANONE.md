@@ -69,6 +69,16 @@ A memória da série. Atualize ao fechar cada episódio. É isto que permite con
 - "Lembra?": a pergunta, o banco vetorial e o prompt do chatbot voltam iguais. A revisão liga aos pesos e ao vale do erro da rede neural.
 - Ativos reutilizáveis: manual da loja inventado com 8 trechos e vetores reais (`ia-rag.vetores.json`, modelo paraphrase-multilingual-mpnet-base-v2), mapa do significado em 2D, estante de vetores, linha do tempo do RAG.
 
+### Planeta do livro, 4ª edição, portal 1: e se a máquina fizer exatamente o que pedimos? (em teste)
+
+- O que foi ensinado: as quatro abordagens organizadas por duas perguntas, o modelo padrão (e seus nomes no controle, na estatística e na economia), a racionalidade limitada, o rei Midas e o alinhamento de valores (com a nota do livro sobre os botões de desfazer e pausar), a máquina de xadrez que leva o objetivo a sério demais, máquinas benéficas que não sabem ao certo o que queremos, o botão de desligar, os oito fundamentos, os ciclos de euforia e inverno, a virada da lógica para a probabilidade e das regras para os dados, o que mudou depois de 2020 (ChatGPT, os Nobel de 2024), riscos e benefícios e a lei europeia de IA.
+- O jogador é: um robô recém-ligado (também moeda de ouro e ficha da linha do tempo).
+- Interação: escolher quanto pensar antes de uma entrega, arrumar uma sala agindo quando tem certeza e perguntando quando tem dúvida, montar a linha do tempo da IA com os anos escondidos, três previsões, um quiz e uma revisão.
+- "Lembra?": as quatro salas do portal 1 da 3ª edição, a utilidade esperada do portal 13 da 3ª edição, a lógica e a probabilidade dos portais 7 e 13 da 3ª edição, o chatbot do planeta da IA.
+- Feito a partir das fotos do resumo e do sumário (o Guilherme não fotografou as páginas do capítulo).
+- Ativos reutilizáveis: robô com olho de luz, gráfico de barras de tempo pensando e tempo de estrada, sala com lixeira e mesa, fichas da linha do tempo, tabuleiro de xadrez, botão de desligar.
+- Sementes plantadas: "o que é um agente, e em que tipo de mundo ele vive?" abre o portal 2 da 4ª edição. O livro promete, e o portal repete, que os capítulos 16, 18 e 22 mostram o botão de desligar, os jogos de assistência e o aprendizado das preferências humanas.
+
 ### Planeta do livro, portal 14: raciocínio probabilístico, redes bayesianas (em teste)
 
 - O que foi ensinado: rede bayesiana (bolhas, setas sem ciclo, uma tabela por bolha), o alarme de Judea Pearl, construção na ordem das causas, compacidade (10 números contra 31; 960 contra mais de 1 bilhão), a ordem ruim (13 e 31), o OU ruidoso e a rede CPCS, a evidência se espalhando (28,4%, 37,4% e 0,3%), explicar pelo outro lado (irrigador e chuva), eliminação de variáveis e variáveis irrelevantes, poliárvores e o caso geral #P-difícil, amostragem de rejeição, Gibbs e cadeias de Markov de Monte Carlo, alternativas (fatores de certeza, lógica difusa, Dempster-Shafer) e o que mudou (Pearl com o Prêmio Turing, o clipe do Office 97, medicina).
@@ -195,6 +205,8 @@ Modelo:
 ## Sementes abertas
 
 - Portal 14 do livro: "e se as coisas mudarem com o tempo, e o agente precisar acompanhar?" abre o portal 15.
+- Portal 1 da 4ª edição: "o que é um agente, e em que tipo de mundo ele vive?" abre o portal 2 da 4ª edição.
+- Portal 1 da 4ª edição: os capítulos 16 (o botão de desligar), 18 (jogos de assistência) e 22 (aprender as preferências humanas) foram prometidos.
 
 Promessas feitas ao jogador e ainda não cumpridas:
 

@@ -1,9 +1,11 @@
 # Joga o Cosmos do Código no Godot com teclas simuladas e salva capturas de tela.
-# Uso: powershell -File ferramentas/teste/testar_godot.ps1 -Pasta <capturas> [-Estacoes] [-Limite 300]
+# Uso: powershell -File ferramentas/teste/testar_godot.ps1 -Pasta <capturas> [-Estacoes] [-Livro4] [-Limite 300]
+# -Livro4 joga apenas o planeta da 4a edicao do livro, para conferir um portal novo em poucos minutos.
 # O som vai para um dispositivo vazio, então o teste não toca nada nas caixas de som.
 param(
     [Parameter(Mandatory = $true)][string]$Pasta,
     [switch]$Estacoes,
+    [switch]$Livro4,
     [int]$Limite = 300
 )
 $raiz = Resolve-Path (Join-Path $PSScriptRoot '..\..')
@@ -15,6 +17,7 @@ $saida = Join-Path $pastaAbs 'saida.txt'
 $erros = Join-Path $pastaAbs 'erros.txt'
 $argumentos = @('--path', "`"$raiz\godot`"", '--audio-driver', 'Dummy', '--resolution', '1600x900', '--', "--teste=`"$pastaAbs`"")
 if ($Estacoes) { $argumentos += @('--so-estacoes', '--jornada=ia-chatbot') }
+if ($Livro4) { $argumentos += @('--so-livro4') }
 & $godot --headless --path "$raiz\godot" --import *> $null
 $p = Start-Process -FilePath $godot -ArgumentList $argumentos -RedirectStandardOutput $saida -RedirectStandardError $erros -PassThru -WindowStyle Hidden
 # Com erro de compilacao o jogo nao termina sozinho: aborta em vez de esperar o limite.

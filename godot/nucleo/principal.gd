@@ -5,6 +5,7 @@ extends Node
 const PLANETAS_JOGAVEIS := {
 	14: "res://conteudo/planetas/ia.json",
 	15: "res://conteudo/planetas/livro-ia.json",
+	16: "res://conteudo/planetas/livro-ia-4.json",
 }
 ## Para adicionar um tema: crie a jornada e o mundo, registre aqui e aponte para ela no JSON do planeta.
 const MUNDOS := {
@@ -25,6 +26,7 @@ const MUNDOS := {
 	"livro-ia-12-conhecimento": preload("res://planetas/livro/mundo_conhecimento.gd"),
 	"livro-ia-13-incerteza": preload("res://planetas/livro/mundo_incerteza.gd"),
 	"livro-ia-14-redes": preload("res://planetas/livro/mundo_redes.gd"),
+	"livro4-01-introducao": preload("res://planetas/livro4/mundo4_introducao.gd"),
 }
 const VOLUME_MUSICA_DB := -3.0
 

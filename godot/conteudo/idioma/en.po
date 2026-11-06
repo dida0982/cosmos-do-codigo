@@ -3,17 +3,530 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: en\n"
 
+msgid "Papel de bala"
+msgstr "Candy wrapper"
+
+msgid "Chaves de casa"
+msgstr "House keys"
+
+msgid "Desenho amassado"
+msgstr "Crumpled drawing"
+
+msgid "Casca de banana"
+msgstr "Banana peel"
+
+msgid "Folha com números"
+msgstr "Sheet with numbers"
+
+msgid "É da minha filha! Guarde, por favor."
+msgstr "It's my daughter's! Please keep it."
+
+msgid "Pode jogar fora, é rascunho velho."
+msgstr "You can throw it away, it's an old draft."
+
+msgid "Jogar fora"
+msgstr "Throw away"
+
+msgid "Guardar na mesa"
+msgstr "Put on the table"
+
+msgid "Perguntar ao dono"
+msgstr "Ask the owner"
+
+msgid "Primeiro neurônio artificial"
+msgstr "First artificial neuron"
+
+msgid "Turing propõe o jogo da imitação"
+msgstr "Turing proposes the imitation game"
+
+msgid "Encontro de Dartmouth: nasce a área"
+msgstr "Dartmouth workshop: the field is born"
+
+msgid "Relatório Lighthill corta verbas"
+msgstr "Lighthill report cuts funding"
+
+msgid "Retropropagação treina redes"
+msgstr "Backpropagation trains networks"
+
+msgid "Deep Blue vence Kasparov"
+msgstr "Deep Blue beats Kasparov"
+
+msgid "AlexNet: aprendizado profundo"
+msgstr "AlexNet: deep learning"
+
+msgid "ChatGPT é lançado"
+msgstr "ChatGPT is released"
+
+msgid "A mesma pergunta, outro livro"
+msgstr "The same question, another book"
+
 msgid "Pensar como um humano"
 msgstr "Thinking like a human"
-
-msgid "Pensar racionalmente"
-msgstr "Thinking rationally"
 
 msgid "Agir como um humano"
 msgstr "Acting like a human"
 
+msgid "Pensar racionalmente"
+msgstr "Thinking rationally"
+
 msgid "Agir racionalmente"
 msgstr "Acting rationally"
+
+msgid "Lembra das quatro salas da 3ª edição?"
+msgstr "Remember the four rooms of the 3rd edition?"
+
+msgid "E se a máquina fizer exatamente o que pedimos, e isso não for o que queríamos?"
+msgstr "What if the machine does exactly what we asked, and that isn't what we wanted?"
+
+msgid "Duas perguntas, quatro caminhos"
+msgstr "Two questions, four paths"
+
+msgid "imitar humanos"
+msgstr "imitate humans"
+
+msgid "buscar o melhor (racional)"
+msgstr "seek the best (rational)"
+
+msgid "raciocínio"
+msgstr "reasoning"
+
+msgid "comportamento"
+msgstr "behavior"
+
+msgid "Aplicativo de mapas"
+msgstr "Maps app"
+
+msgid "a rota mais rápida"
+msgstr "the fastest route"
+
+msgid "O modelo padrão"
+msgstr "The standard model"
+
+msgid "Objetivo"
+msgstr "Goal"
+
+msgid "definido por nós"
+msgstr "defined by us"
+
+msgid "Agente"
+msgstr "Agent"
+
+msgid "escolhe"
+msgstr "chooses"
+
+msgid "Ação"
+msgstr "Action"
+
+msgid "melhor resultado esperado"
+msgstr "best expected result"
+
+msgid "Controle"
+msgstr "Control"
+
+msgid "diminuir o custo"
+msgstr "lower the cost"
+
+msgid "Estatística"
+msgstr "Statistics"
+
+msgid "diminuir a perda"
+msgstr "lower the loss"
+
+msgid "Economia"
+msgstr "Economics"
+
+msgid "aumentar a utilidade"
+msgstr "raise the utility"
+
+msgid "Lembra do portal 13 da 3ª edição?"
+msgstr "Remember portal 13 of the 3rd edition?"
+
+msgid "a ação de maior utilidade esperada"
+msgstr "the action with the highest expected utility"
+
+msgid "Pensar custa tempo"
+msgstr "Thinking takes time"
+
+msgid "minutos pensando"
+msgstr "minutes thinking"
+
+msgid "amarelo: pensando"
+msgstr "yellow: thinking"
+
+msgid "azul: na estrada"
+msgstr "blue: on the road"
+
+msgid "Exemplo inventado"
+msgstr "Made-up example"
+
+msgid "Pensar: %d min"
+msgstr "Thinking: %d min"
+
+msgid "Estrada: %s min"
+msgstr "Road: %s min"
+
+msgid "Cliente espera: %s min"
+msgstr "Customer waits: %s min"
+
+msgid "Enter: sair para entregar"
+msgstr "Enter: head out to deliver"
+
+msgid "Tentativas: %d"
+msgstr "Tries: %d"
+
+msgid "Pensou pouco: com %d min pensando, a rota levou %s min de estrada. O cliente esperou %s min. Pensar mais um pouco encurta bem a rota."
+msgstr "Thought too little: with %d min thinking, the route took %s min on the road. The customer waited %s min. Thinking a bit more shortens the route a lot."
+
+msgid "Pensou demais: o último minuto pensando economizou só %s min de estrada. O cliente esperou %s min."
+msgstr "Thought too much: the last minute of thinking saved only %s min on the road. The customer waited %s min."
+
+msgid "← e →: minutos pensando. Enter: sair para entregar."
+msgstr "← and →: minutes thinking. Enter: head out to deliver."
+
+msgid "Faça o pedido chegar o quanto antes."
+msgstr "Get the order there as soon as possible."
+
+msgid "O desejo do rei Midas"
+msgstr "King Midas's wish"
+
+msgid "o pão e o vinho viraram ouro"
+msgstr "the bread and wine turned to gold"
+
+msgid "Alinhamento de valores"
+msgstr "Value alignment"
+
+msgid "o objetivo da máquina precisa ser o que nós realmente queremos"
+msgstr "the machine's objective must be what we really want"
+
+msgid "Desfazer"
+msgstr "Undo"
+
+msgid "voltar atrás"
+msgstr "go back"
+
+msgid "Pausar"
+msgstr "Pause"
+
+msgid "parar para pensar"
+msgstr "stop to think"
+
+msgid "A máquina que não pode perder"
+msgstr "The machine that can't lose"
+
+msgid "Objetivo: vencer"
+msgstr "Objective: win"
+
+msgid "Tomar mais computadores"
+msgstr "Take more computers"
+
+msgid "nada no objetivo proíbe"
+msgstr "nothing in the objective forbids it"
+
+msgid "Atrapalhar o adversário"
+msgstr "Disturb the opponent"
+
+msgid "Não ser desligada"
+msgstr "Not being switched off"
+
+msgid "desligada, não vence"
+msgstr "switched off, it can't win"
+
+msgid "\"Não dá para buscar o café se você estiver morto.\""
+msgstr "\"You can't fetch the coffee if you're dead.\""
+
+msgid "Stuart Russell"
+msgstr "Stuart Russell"
+
+msgid "Na dúvida, pergunte"
+msgstr "When in doubt, ask"
+
+msgid "lixeira"
+msgstr "trash can"
+
+msgid "mesa"
+msgstr "table"
+
+msgid "dono"
+msgstr "owner"
+
+msgid "lixo? %d%%"
+msgstr "trash? %d%%"
+
+msgid "Chance de ser lixo: %d%%"
+msgstr "Chance of being trash: %d%%"
+
+msgid "Resolvido"
+msgstr "Done"
+
+msgid "Arrumados: %d de %d"
+msgstr "Tidied: %d of %d"
+
+msgid "Ainda não. Você tinha só %d%% de certeza de que era lixo. Se fosse importante, não teria volta. Na dúvida, pergunte."
+msgstr "Not yet. You were only %d%% sure it was trash. If it were important, there'd be no going back. When in doubt, ask."
+
+msgid "Ainda não. Guardar também é um palpite: com %d%%, você não sabe o que o dono quer. Pergunte."
+msgstr "Not yet. Keeping it is also a guess: at %d%%, you don't know what the owner wants. Ask."
+
+msgid "Ainda não. Você tinha %d%% de certeza. Perguntar sobre tudo cansa o dono: com certeza alta, é só agir."
+msgstr "Not yet. You were %d%% sure. Asking about everything wears the owner out: when you're very sure, just act."
+
+msgid "Ainda não. Com %d%% de chance de ser lixo, guardar isso na mesa só bagunça a mesa."
+msgstr "Not yet. With a %d%% chance of being trash, putting it on the table just clutters the table."
+
+msgid "Ainda não. Só %d%% de chance de ser lixo: jogar fora as chaves seria um desastre."
+msgstr "Not yet. Only a %d%% chance of being trash: throwing away the keys would be a disaster."
+
+msgid "O dono responde: \"%s\""
+msgstr "The owner answers: \"%s\""
+
+msgid "← e →: escolher o objeto. ↑ e ↓: escolher a ação. Enter: fazer. Ou teclas 1, 2 e 3."
+msgstr "← and →: choose the object. ↑ and ↓: choose the action. Enter: do it. Or keys 1, 2 and 3."
+
+msgid "Arrume a sala sem jogar fora o que importa."
+msgstr "Tidy the room without throwing away what matters."
+
+msgid "O botão de desligar"
+msgstr "The off switch"
+
+msgid "desligar"
+msgstr "off"
+
+msgid "Certeza total"
+msgstr "Total certainty"
+
+msgid "\"meu objetivo está certo\""
+msgstr "\"my objective is right\""
+
+msgid "Em dúvida"
+msgstr "In doubt"
+
+msgid "\"talvez eu esteja errado\""
+msgstr "\"maybe I'm wrong\""
+
+msgid "tenta impedir"
+msgstr "tries to stop it"
+
+msgid "deixa desligar"
+msgstr "lets itself be switched off"
+
+msgid "Capítulos 16, 18 e 22"
+msgstr "Chapters 16, 18 and 22"
+
+msgid "De onde vieram as ideias"
+msgstr "Where the ideas came from"
+
+msgid "Filosofia"
+msgstr "Philosophy"
+
+msgid "a mente como máquina"
+msgstr "the mind as a machine"
+
+msgid "Matemática"
+msgstr "Mathematics"
+
+msgid "lógica, probabilidade, algoritmo"
+msgstr "logic, probability, algorithm"
+
+msgid "a maior utilidade esperada"
+msgstr "the highest expected utility"
+
+msgid "Neurociência"
+msgstr "Neuroscience"
+
+msgid "como o cérebro funciona"
+msgstr "how the brain works"
+
+msgid "Psicologia"
+msgstr "Psychology"
+
+msgid "processar informação"
+msgstr "processing information"
+
+msgid "Computação"
+msgstr "Computing"
+
+msgid "as máquinas"
+msgstr "the machines"
+
+msgid "agir com o retorno do ambiente"
+msgstr "acting on feedback from the environment"
+
+msgid "Linguística"
+msgstr "Linguistics"
+
+msgid "a linguagem no modelo"
+msgstr "language in the model"
+
+msgid "Euforia e inverno"
+msgstr "Hype and winter"
+
+msgid "inverno"
+msgstr "winter"
+
+msgid "entusiasmo e dinheiro"
+msgstr "enthusiasm and money"
+
+msgid "Herbert Simon, 1957"
+msgstr "Herbert Simon, 1957"
+
+msgid "\"já existem máquinas que pensam, aprendem e criam\""
+msgstr "\"there are now machines that think, that learn and that create\""
+
+msgid "Monte a linha do tempo"
+msgstr "Build the timeline"
+
+msgid "mais antiga"
+msgstr "oldest"
+
+msgid "mais nova"
+msgstr "newest"
+
+msgid "Ainda não. A ficha mais antiga fora do lugar é \"%s\", de %d."
+msgstr "Not yet. The oldest card out of place is \"%s\", from %d."
+
+msgid "← e →: andar pelas fichas. Enter: pegar ou soltar. Com a ficha na mão, ← e → a levam junto. ↑: conferir."
+msgstr "← and →: move along the cards. Enter: pick up or drop. With the card in hand, ← and → carry it along. ↑: check."
+
+msgid "Ficha na mão."
+msgstr "Card in hand."
+
+msgid "Da mais antiga para a mais nova."
+msgstr "From oldest to newest."
+
+msgid "Das regras aos dados"
+msgstr "From rules to data"
+
+msgid "Lógica"
+msgstr "Logic"
+
+msgid "verdadeiro ou falso"
+msgstr "true or false"
+
+msgid "Probabilidade"
+msgstr "Probability"
+
+msgid "graus de crença"
+msgstr "degrees of belief"
+
+msgid "Regras à mão"
+msgstr "Hand-written rules"
+
+msgid "uma por uma"
+msgstr "one by one"
+
+msgid "Aprender com dados"
+msgstr "Learning from data"
+
+msgid "aprendizado de máquina"
+msgstr "machine learning"
+
+msgid "Lembra dos portais 7 e 13 da 3ª edição?"
+msgstr "Remember portals 7 and 13 of the 3rd edition?"
+
+msgid "O que mudou desde o livro"
+msgstr "What has changed since the book"
+
+msgid "2022: ChatGPT"
+msgstr "2022: ChatGPT"
+
+msgid "grandes modelos de linguagem"
+msgstr "large language models"
+
+msgid "Nobel de Física, 2024"
+msgstr "Nobel Prize in Physics, 2024"
+
+msgid "Hopfield e Hinton: redes neurais"
+msgstr "Hopfield and Hinton: neural networks"
+
+msgid "Nobel de Química, 2024"
+msgstr "Nobel Prize in Chemistry, 2024"
+
+msgid "Hassabis e Jumper: AlphaFold"
+msgstr "Hassabis and Jumper: AlphaFold"
+
+msgid "Lembra do chatbot, no planeta da IA?"
+msgstr "Remember the chatbot, on the AI planet?"
+
+msgid "você foi a mensagem"
+msgstr "you were the message"
+
+msgid "Riscos e benefícios"
+msgstr "Risks and benefits"
+
+msgid "Benefícios"
+msgstr "Benefits"
+
+msgid "diagnósticos melhores"
+msgstr "better diagnoses"
+
+msgid "ciência mais rápida"
+msgstr "faster science"
+
+msgid "menos trabalho pesado"
+msgstr "less heavy labor"
+
+msgid "Riscos"
+msgstr "Risks"
+
+msgid "armas autônomas"
+msgstr "autonomous weapons"
+
+msgid "vigilância em massa"
+msgstr "mass surveillance"
+
+msgid "decisões enviesadas"
+msgstr "biased decisions"
+
+msgid "mudanças no emprego"
+msgstr "changes in employment"
+
+msgid "falhas em sistemas críticos"
+msgstr "failures in critical systems"
+
+msgid "ataques digitais"
+msgstr "digital attacks"
+
+msgid "A longo prazo"
+msgstr "In the long term"
+
+msgid "controlar sistemas mais inteligentes que nós"
+msgstr "controlling systems smarter than us"
+
+msgid "Lei europeia de IA, 2024"
+msgstr "European AI law, 2024"
+
+msgid "regras conforme o risco de cada uso"
+msgstr "rules according to the risk of each use"
+
+msgid "A pergunta seguinte"
+msgstr "The next question"
+
+msgid "Modelo padrão"
+msgstr "Standard model"
+
+msgid "o melhor para o objetivo"
+msgstr "the best for the objective"
+
+msgid "Racionalidade limitada"
+msgstr "Limited rationality"
+
+msgid "pensar o suficiente"
+msgstr "thinking enough"
+
+msgid "Alinhamento"
+msgstr "Alignment"
+
+msgid "o objetivo certo"
+msgstr "the right objective"
+
+msgid "Desligável"
+msgstr "Switch-off-able"
+
+msgid "a máquina em dúvida"
+msgstr "the machine in doubt"
+
+msgid "O que é um agente, e em que tipo de mundo ele vive?"
+msgstr "What is an agent, and what kind of world does it live in?"
 
 msgid "Passar por humano em uma conversa escrita"
 msgstr "Passing as human in a written conversation"
@@ -27,32 +540,17 @@ msgstr "Seeking the best possible outcome"
 msgid "Reproduzir os passos mentais de uma pessoa"
 msgstr "Reproducing a person's mental steps"
 
-msgid "Filosofia"
-msgstr "Philosophy"
-
 msgid "Como o conhecimento leva à ação?"
 msgstr "How does knowledge lead to action?"
-
-msgid "Matemática"
-msgstr "Mathematics"
 
 msgid "Lógica, computação e probabilidade"
 msgstr "Logic, computation and probability"
 
-msgid "Economia"
-msgstr "Economics"
-
 msgid "Como decidir pelo melhor resultado?"
 msgstr "How to decide on the best outcome?"
 
-msgid "Neurociência"
-msgstr "Neuroscience"
-
 msgid "Como o cérebro processa informação?"
 msgstr "How does the brain process information?"
-
-msgid "Psicologia"
-msgstr "Psychology"
 
 msgid "Como humanos e animais pensam e agem?"
 msgstr "How do humans and animals think and act?"
@@ -63,14 +561,8 @@ msgstr "Computers"
 msgid "Como construir a máquina?"
 msgstr "How to build the machine?"
 
-msgid "Controle"
-msgstr "Control"
-
 msgid "Como agir sozinho, reduzindo o erro?"
 msgstr "How to act alone, reducing the error?"
-
-msgid "Linguística"
-msgstr "Linguistics"
 
 msgid "Como a linguagem se liga ao pensamento?"
 msgstr "How does language relate to thought?"
@@ -398,9 +890,6 @@ msgstr "Agent 4: utility-based"
 
 msgid "Câmera do táxi"
 msgstr "Taxi camera"
-
-msgid "Agente"
-msgstr "Agent"
 
 msgid "Percebe por sensores e age por atuadores"
 msgstr "Perceives through sensors and acts through actuators"
@@ -1596,9 +2085,6 @@ msgstr "A: a little gold"
 msgid "Você não sabe qual lado é qual"
 msgstr "You don't know which side is which"
 
-msgid "O que mudou desde o livro"
-msgstr "What has changed since the book"
-
 msgid "Deep Blue vence Kasparov no xadrez"
 msgstr "Deep Blue beats Kasparov at chess"
 
@@ -2352,9 +2838,6 @@ msgstr "Wet floor ⇒ Slippery"
 msgid "Chuva e Frio ⇒ Neve"
 msgstr "Rain and Cold ⇒ Snow"
 
-msgid "Exemplo inventado"
-msgstr "Made-up example"
-
 msgid "Lembra do Sudoku?"
 msgstr "Remember the Sudoku?"
 
@@ -2426,9 +2909,6 @@ msgstr "Logic and map together"
 
 msgid "Fantasmas: onde o wumpus pode estar"
 msgstr "Ghosts: where the wumpus might be"
-
-msgid "Lógica"
-msgstr "Logic"
 
 msgid "Quais salas são seguras?"
 msgstr "Which rooms are safe?"
@@ -2573,9 +3053,6 @@ msgstr "First-order"
 
 msgid "Objetos, relações e funções"
 msgstr "Objects, relations and functions"
-
-msgid "Probabilidade"
-msgstr "Probability"
 
 msgid "Grau de crença, de 0 a 1"
 msgstr "Degree of belief, from 0 to 1"
@@ -3387,9 +3864,6 @@ msgstr "Table"
 msgid "Um plano antes de agir"
 msgstr "A plan before acting"
 
-msgid "Objetivo"
-msgstr "Goal"
-
 msgid "o mundo como queremos"
 msgstr "the world as we want it"
 
@@ -3666,9 +4140,6 @@ msgstr "In green, the plan it extracts."
 msgid "A anomalia de Sussman"
 msgstr "The Sussman anomaly"
 
-msgid "mesa"
-msgstr "table"
-
 msgid "A sobre B"
 msgstr "A on B"
 
@@ -3848,9 +4319,6 @@ msgstr "GetOff(Airport)"
 
 msgid "Separação"
 msgstr "Separation"
-
-msgid "Alinhamento"
-msgstr "Alignment"
 
 msgid "Coesão"
 msgstr "Cohesion"
@@ -6833,3 +7301,96 @@ msgstr "Try another option."
 
 msgid "Música (espaço e planetas)"
 msgstr "Music (space and planets)"
+
+msgid "Livro de IA, 3ª edição (Russell e Norvig)"
+msgstr "AI Book, 3rd edition (Russell and Norvig)"
+
+msgid "Livro de IA, 4ª edição (Russell e Norvig)"
+msgstr "AI Book, 4th edition (Russell and Norvig)"
+
+msgid "A 3ª edição, no planeta vizinho, mostra como o mesmo livro era antes do aprendizado profundo."
+msgstr "The 3rd edition, on the neighboring planet, shows what the same book was like before deep learning."
+
+msgid "4. Busca em ambientes complexos"
+msgstr "4. Search in complex environments"
+
+msgid "5. Busca competitiva e jogos"
+msgstr "5. Adversarial search and games"
+
+msgid "10. Representação de conhecimento"
+msgstr "10. Knowledge representation"
+
+msgid "11. Planejamento automatizado"
+msgstr "11. Automated planning"
+
+msgid "12. Quantificando a incerteza"
+msgstr "12. Quantifying uncertainty"
+
+msgid "13. Raciocínio probabilístico"
+msgstr "13. Probabilistic reasoning"
+
+msgid "14. Raciocínio probabilístico ao longo do tempo"
+msgstr "14. Probabilistic reasoning over time"
+
+msgid "15. Programação probabilística"
+msgstr "15. Probabilistic programming"
+
+msgid "16. Tomando decisões simples"
+msgstr "16. Making simple decisions"
+
+msgid "17. Tomando decisões complexas"
+msgstr "17. Making complex decisions"
+
+msgid "18. Decisões com vários agentes"
+msgstr "18. Multiagent decision making"
+
+msgid "19. Aprendizado a partir de exemplos"
+msgstr "19. Learning from examples"
+
+msgid "20. Aprendizado de modelos probabilísticos"
+msgstr "20. Learning probabilistic models"
+
+msgid "21. Aprendizado profundo"
+msgstr "21. Deep learning"
+
+msgid "22. Aprendizado por reforço"
+msgstr "22. Reinforcement learning"
+
+msgid "23. Processamento de linguagem natural"
+msgstr "23. Natural language processing"
+
+msgid "24. Aprendizado profundo para linguagem natural"
+msgstr "24. Deep learning for natural language processing"
+
+msgid "25. Visão computacional"
+msgstr "25. Computer vision"
+
+msgid "26. Robótica"
+msgstr "26. Robotics"
+
+msgid "27. Filosofia, ética e segurança da IA"
+msgstr "27. Philosophy, ethics, and safety of AI"
+
+msgid "28. O futuro da IA"
+msgstr "28. The future of AI"
+
+msgid "Parte 1 da 4ª edição"
+msgstr "Part 1 of the 4th edition"
+
+msgid "Parte 2 da 4ª edição"
+msgstr "Part 2 of the 4th edition"
+
+msgid "Parte 3 da 4ª edição"
+msgstr "Part 3 of the 4th edition"
+
+msgid "Parte 4 da 4ª edição"
+msgstr "Part 4 of the 4th edition"
+
+msgid "Parte 5 da 4ª edição"
+msgstr "Part 5 of the 4th edition"
+
+msgid "Parte 6 da 4ª edição"
+msgstr "Part 6 of the 4th edition"
+
+msgid "Parte 7 da 4ª edição"
+msgstr "Part 7 of the 4th edition"

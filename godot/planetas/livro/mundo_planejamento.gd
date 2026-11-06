@@ -895,7 +895,7 @@ func atualizar(dt: float, t: float, jornada: Node) -> void:
 		_aviao_esquema.position = Vector3(x, 7.0 + sin(f * PI) * 6.0, -9)
 	if _indice == E_PNEU:
 		for no in [_pneu_furado, _pneu_bom]:
-			var alvo = no.get_meta("alvo", null)
+			var alvo = no.get_meta("alvo") if no.has_meta("alvo") else null
 			if alvo == null:
 				no.scale = no.scale.lerp(Vector3.ONE * 0.01, k)
 				if no.scale.x < 0.05:

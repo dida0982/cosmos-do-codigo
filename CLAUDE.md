@@ -24,7 +24,8 @@ O usuário é o Guilherme, brasileiro, programador (C#, .NET, Angular, PHP, Java
 5. [docs/PEDIDO_ORIGINAL.md](docs/PEDIDO_ORIGINAL.md): o pedido do Guilherme, nas palavras dele
 6. [docs/DECISAO_MOTOR.md](docs/DECISAO_MOTOR.md): por que vamos migrar para o Godot 4 e como construir para durar
 7. [docs/RECURSOS_3D.md](docs/RECURSOS_3D.md): onde achar modelos e texturas livres, separados pelo Guilherme
-8. [docs/PLANETA_LIVRO_IA.md](docs/PLANETA_LIVRO_IA.md): plano do planeta do livro, com um portal por capítulo
+8. [docs/PLANETA_LIVRO_IA.md](docs/PLANETA_LIVRO_IA.md): plano do planeta do livro (3ª edição), com um portal por capítulo
+   [docs/PLANETA_LIVRO_IA_4.md](docs/PLANETA_LIVRO_IA_4.md): plano do planeta da 4ª edição, feito a partir de fotos do livro físico
 9. [docs/PESQUISA_JOGOS_EDUCATIVOS.md](docs/PESQUISA_JOGOS_EDUCATIVOS.md): o que faz um jogo educativo funcionar e as regras para cada portal novo
 
 ## Regras do projeto
@@ -35,6 +36,7 @@ O usuário é o Guilherme, brasileiro, programador (C#, .NET, Angular, PHP, Java
 - **Precisão acima de tudo.** Verifique afirmações técnicas em fontes primárias e liste as fontes em `godot/conteudo/jornadas/<jornada>.fontes.md`. Não invente dados. Exemplos fictícios precisam estar marcados como tais.
 - **O jogador controla o tempo.** A animação não depende da duração do áudio: cada estação fica parada até ele apertar a seta.
 - **Jogue o que você fez.** Antes de mostrar ao Guilherme, rode `ferramentas/teste/testar_godot.ps1` e olhe as capturas com a ferramenta Read. Teste automático não avalia a sensação de jogar nem a pronúncia: isso é com ele.
+- **Livro de IA, 4ª edição:** o Guilherme manda fotos de cada capítulo e do resumo. As fotos ficam em `referencias/livro-ia-4/` (fora do Git). Leia todas antes do roteiro, peça de novo as que faltarem ou estiverem ilegíveis, use palavras próprias e traga mecânicas diferentes das do portal equivalente da 3ª edição.
 - **Livro de IA:** usamos a 3ª edição do PDF, por decisão do Guilherme. O PDF e o texto extraído ficam fora do Git, e a narração usa palavras próprias. Leia o capítulo inteiro antes de propor o roteiro do portal e **confira sempre se a informação continua correta hoje**, corrigindo a narração e registrando a fonte.
 - **Só ativos livres.** Nada sem licença clara. Vídeos do Branch Education são apenas referência: nunca copie cenas, textos ou modelos, e nunca os coloque no repositório.
 - **Pronúncia:** termos em inglês são corrigidos em `ferramentas/voz/pronuncia.json`.
@@ -49,6 +51,8 @@ O usuário é o Guilherme, brasileiro, programador (C#, .NET, Angular, PHP, Java
 # Testar jogando, com teclas simuladas e capturas. Depois, olhe as imagens com a ferramenta Read.
 powershell -NoProfile -ExecutionPolicy Bypass -File ferramentas\teste\testar_godot.ps1 -Pasta <capturas>
 powershell -NoProfile -ExecutionPolicy Bypass -File ferramentas\teste\testar_godot.ps1 -Pasta <capturas> -Estacoes
+# Só o planeta da 4ª edição do livro (uns 3 minutos), para conferir um portal novo antes do teste completo
+powershell -NoProfile -ExecutionPolicy Bypass -File ferramentas\teste\testar_godot.ps1 -Pasta <capturas> -Livro4
 
 # Narração de um tema. Rode de dentro de ferramentas\voz. A voz é o Kokoro pm_alex, escolhida pelo Guilherme: não troque sem ele pedir.
 uv run --no-project --python 3.11 --with "kokoro>=0.9" --with soundfile --with numpy python gerar_jornada.py ..\..\godot\conteudo\jornadas\<jornada>.json ..\..\godot\conteudo\audio\<jornada>

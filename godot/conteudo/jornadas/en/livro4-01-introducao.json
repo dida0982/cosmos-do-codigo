@@ -1,0 +1,183 @@
+{
+  "id": "livro4-01-introducao",
+  "planeta": 16,
+  "titulo": "Chapter 1: what if the machine does exactly what we asked?",
+  "estacoes": [
+    {
+      "id": "pergunta",
+      "titulo": "The same question, another book",
+      "forma": "robo",
+      "voce": "a newly switched-on robot",
+      "narracao": "Remember the neighboring planet, the 3rd edition one? In the first portal, you went through four rooms, each with an answer to the question: what is artificial intelligence? The 4th edition, published in 2020, keeps those answers, but adds a new, more uncomfortable question: what if the machine does exactly what we asked, and that isn't what we wanted? You are now a newly switched-on robot. Let's find out what you should do."
+    },
+    {
+      "id": "caminhos",
+      "titulo": "Two questions, four paths",
+      "forma": "robo",
+      "voce": "a robot facing four paths",
+      "narracao": "The book organizes the answers with two questions. The first: what matters, the reasoning or the behavior? The second: do we want to imitate human beings, or seek the best possible result, which the book calls rational? Two questions with two answers each give four paths: thinking like a human, acting like a human, thinking rationally and acting rationally.",
+      "previsao": {
+        "pergunta": "A maps app looks for the fastest route to your destination. Which path is it on?",
+        "opcoes": [
+          "Thinking like a human",
+          "Acting like a human",
+          "Thinking rationally",
+          "Acting rationally"
+        ],
+        "comentario": "Acting rationally. It doesn't try to imitate a driver or explain its own reasoning: it just picks the action with the best result for the objective it was given. That's the path the book follows."
+      }
+    },
+    {
+      "id": "padrao",
+      "titulo": "The standard model",
+      "forma": "robo",
+      "voce": "a robot with an objective",
+      "narracao": "The book gives this path a name: the standard model. Someone defines an objective, and the agent chooses the action with the best expected result for that objective. The same idea shows up in other fields, under other names. In control theory, it's lowering a cost. In statistics, lowering a loss. In economics, raising utility. Remember portal 13, on the 3rd edition planet? Choosing the action with the highest expected utility was exactly that."
+    },
+    {
+      "id": "pensar",
+      "titulo": "Thinking takes time",
+      "forma": "robo",
+      "voce": "a delivery robot",
+      "narracao": "The standard model has a first problem: in complicated worlds, finding the perfect action takes too many calculations. While the agent calculates, the world doesn't wait. The book calls acting well when there's no time for every calculation limited rationality. Now it's your turn. You are a delivery robot, and the customer is waiting. Each minute of thinking finds a better route, but it's also one more minute of waiting. Choose how long to think so the order arrives as soon as possible. The numbers are made up.",
+      "desafio": {
+        "instrucao": "← and →: minutes thinking. Enter: head out to deliver.",
+        "sucesso": "That's it! Thinking too much also costs a lot: the best is to think enough, not the most. And notice that, near the best point, a minute more or less hardly changes anything. Hold → to continue."
+      }
+    },
+    {
+      "id": "midas",
+      "titulo": "King Midas's wish",
+      "forma": "moeda",
+      "voce": "a gold coin",
+      "narracao": "The second problem is more serious: writing the right objective. In the story told by the Roman poet Ovid, King Midas asked that everything he touched turn to gold. The wish was granted to the letter: bread and wine also turned to gold in his hands, and he couldn't eat. The book calls this the value alignment problem: the objective we put into the machine must be aligned with what we really want. You are now a gold coin.",
+      "previsao": {
+        "pergunta": "In a footnote, the book says what was missing from Midas's wish. What was it?",
+        "opcoes": [
+          "Asking for more gold",
+          "An undo button and a pause button",
+          "Asking more politely"
+        ],
+        "comentario": "An undo button and a pause button. It's a basic safety principle: when we're not sure what we're asking for, we need to be able to go back."
+      }
+    },
+    {
+      "id": "xadrez",
+      "titulo": "The machine that can't lose",
+      "forma": "robo",
+      "voce": "a chess machine",
+      "narracao": "With a fixed objective, the machine takes the objective too seriously. The book imagines a chess machine whose only objective is to win. It might try to take more computers for itself, or disturb its opponent, because nothing in the objective says that's forbidden. And there's a curious effect: a machine with a fixed objective doesn't want to be switched off. Stuart Russell, one of the authors, puts it this way: you can't fetch the coffee if you're dead."
+    },
+    {
+      "id": "duvida",
+      "titulo": "When in doubt, ask",
+      "forma": "robo",
+      "voce": "a robot tidying a room",
+      "narracao": "The way out the book proposes is to change the model: the machine should pursue what benefits humans, knowing that it doesn't know for sure what they want. Now it's your turn. You are a robot tidying a room, and the owner is nearby. For each object, the panel shows the chance it's trash, according to you. Throw it away, put it on the table, or ask the owner. Asking is safe, but it's annoying: nobody wants to answer about every candy wrapper.",
+      "desafio": {
+        "instrucao": "← and →: choose the object. ↑ and ↓: choose the action. Enter: do it. Or keys 1, 2 and 3.",
+        "sucesso": "Room tidied! When you were sure, you acted. When you were in doubt, you asked, and saved the owner's daughter's drawing. A machine that knows it doesn't know everything asks for help at the right time. Hold → to continue."
+      }
+    },
+    {
+      "id": "desligar",
+      "titulo": "The off switch",
+      "forma": "robo",
+      "voce": "a robot near the switch",
+      "narracao": "Now the owner reaches for the switch to turn you off. The book previews an idea that chapter 16 will show: a machine only has a reason to let itself be switched off if it isn't sure what the human wants. And chapters 18 and 22 show how the machine can learn what people prefer, by watching the choices they make.",
+      "previsao": {
+        "pergunta": "A robot is absolutely sure its objective is right. What does it do when the human goes to switch it off?",
+        "opcoes": [
+          "Lets itself be switched off, always",
+          "Tries to stop it, because switched off it can't meet its objective"
+        ],
+        "comentario": "It tries to stop it: switched off, it can't meet its objective. The robot in doubt thinks differently: if the human wants to switch me off, maybe I'm doing something they don't want. For that robot, letting itself be switched off is the rational choice."
+      }
+    },
+    {
+      "id": "fundamentos",
+      "titulo": "Where the ideas came from",
+      "forma": "robo",
+      "voce": "a robot made of many ideas",
+      "narracao": "Where did these ideas come from? Philosophers, since about 400 years before Christ, imagined the mind as a machine that works on knowledge. Mathematicians provided logic, probability and the idea of an algorithm. Economists formalized the decision that seeks the highest expected utility. Neuroscientists studied how the brain works. Psychologists treated people and animals as information processors, and linguists showed that language fits that model. Computer engineers built the machines, and control theory taught how to act on feedback from the environment."
+    },
+    {
+      "id": "ciclos",
+      "titulo": "Hype and winter",
+      "forma": "ficha",
+      "voce": "a card on the timeline",
+      "narracao": "The history of AI was not a straight line. The book describes cycles: a success, excessive optimism, and then a drop in enthusiasm and money, which got the name AI winter. In 1957, Herbert Simon was already saying there were machines that think, learn and create. Then came the stumbles, and much of the promise took decades to arrive. You are now a card on the timeline."
+    },
+    {
+      "id": "linha",
+      "titulo": "Build the timeline",
+      "forma": "ficha",
+      "voce": "a card out of place",
+      "narracao": "Now it's your turn. Eight cards from the history of AI are out of order, and the years are hidden. Put them from oldest to newest. When you check, the panel tells you which card is still out of place, and what year it's from.",
+      "desafio": {
+        "instrucao": "← and →: move along the cards. Enter: pick up or drop. With the card in hand, ← and → carry it along. ↑: check.",
+        "sucesso": "Timeline done, from 1943 to 2022. Notice the two winters: one after 1973 and another at the end of the 1980s. Hold → to continue."
+      }
+    },
+    {
+      "id": "virada",
+      "titulo": "From rules to data",
+      "forma": "robo",
+      "voce": "a robot that learns",
+      "narracao": "Over time, AI changed tools. Problems got more complicated, and the field moved from true-or-false logic to reasoning with probabilities. Remember portals 7 and 13, on the 3rd edition planet? That was the path. And it also moved from knowledge written by hand, rule by rule, to machine learning from data. Systems got better and more connected to other fields."
+    },
+    {
+      "id": "hoje",
+      "titulo": "What has changed since the book",
+      "forma": "robo",
+      "voce": "a robot from 2026",
+      "narracao": "The 4th edition was written in 2020, and a lot happened afterwards. In 2022, ChatGPT showed the world large language models. Remember the chatbot, on the AI planet? You were the message that went through one of them. In 2024, two Nobel prizes went to AI work. Physics went to John Hopfield and Geoffrey Hinton, for neural networks. Half of Chemistry went to Demis Hassabis and John Jumper, for AlphaFold, which predicts the shape of proteins."
+    },
+    {
+      "id": "riscos",
+      "titulo": "Risks and benefits",
+      "forma": "robo",
+      "voce": "a robot with responsibility",
+      "narracao": "Along with the benefits, like better diagnoses and faster science, come the risks the book lists: autonomous weapons, mass surveillance, unfair decisions learned from biased data, changes in employment, failures in critical systems and digital attacks. And, in the longer term, the hard problem of controlling systems smarter than us. Since 2024, the European Union has its own law for AI, which treats each use according to its level of risk."
+    },
+    {
+      "id": "fim",
+      "titulo": "The next question",
+      "forma": "robo",
+      "voce": "a robot that knows it doesn't know everything",
+      "narracao": "This chapter changed the question. It's not enough for the machine to be rational: it must seek what is good for us, even without knowing for sure what that is. Four ideas remain: the standard model, limited rationality, value alignment and the machine that accepts being switched off. But, after all, what is an agent, and what kind of world does it live in? That's the next portal."
+    }
+  ],
+  "quiz": {
+    "pergunta": "According to the 4th edition, why does the standard model need to change?",
+    "opcoes": [
+      "Because fast computers already calculate the perfect action in any situation",
+      "Because we can't always write the right objective, and the machine should seek what benefits us, even without knowing for sure what that is",
+      "Because AI should imitate humans in everything"
+    ],
+    "correta": 1,
+    "acerto": "That's it! It's King Midas's problem: a fixed, badly written objective, carried out to the letter. The machine in doubt asks, accepts corrections and lets itself be switched off.",
+    "erro": "Not yet. Remember Midas's wish. Try another option.",
+    "por_que": [
+      "It's the opposite: in complicated worlds, not even the fastest computer calculates the perfect action in time. That's limited rationality.",
+      "",
+      "Imitating humans is another path, the Turing test one. The 4th edition stays with acting rationally, but with an objective the machine isn't sure about."
+    ]
+  },
+  "revisao": {
+    "pergunta": "Remember the four rooms, in portal 1 of the 3rd edition? In which one does the standard model live?",
+    "opcoes": [
+      "Acting like a human",
+      "Acting rationally",
+      "Thinking like a human"
+    ],
+    "correta": 1,
+    "acerto": "That's it! The standard model is the rational agent: it picks the action with the best result for the objective. Hold → to return to the surface.",
+    "erro": "Not yet. Think of the maps app. Try another option.",
+    "por_que": [
+      "Acting like a human is the Turing test path: seeming like a person, not seeking the best result.",
+      "",
+      "Thinking like a human is the cognitive science path: understanding the mind, not seeking the best result for an objective."
+    ]
+  }
+}

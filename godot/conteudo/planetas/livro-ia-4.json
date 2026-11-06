@@ -1,0 +1,265 @@
+{
+  "planeta": 16,
+  "livro": "Russell e Norvig, Inteligência Artificial, 4ª edição (livro físico do Guilherme)",
+  "cenario": "livros",
+  "trilha": true,
+  "exige_todos": true,
+  "saida": {
+    "proximo": 15,
+    "ponte": "A 3ª edição, no planeta vizinho, mostra como o mesmo livro era antes do aprendizado profundo."
+  },
+  "temas": [
+    {
+      "id": "cap01",
+      "titulo": "1. Introdução",
+      "subtitulo": "Parte 1 da 4ª edição",
+      "jornada": "livro4-01-introducao",
+      "azimute": 0.0,
+      "distancia": 0.62,
+      "cor": "#7fd1c7"
+    },
+    {
+      "id": "cap02",
+      "titulo": "2. Agentes inteligentes",
+      "subtitulo": "Parte 1 da 4ª edição",
+      "jornada": null,
+      "azimute": 65.07,
+      "distancia": 0.732,
+      "cor": "#7fd1c7"
+    },
+    {
+      "id": "cap03",
+      "titulo": "3. Resolução de problemas por meio de busca",
+      "subtitulo": "Parte 2 da 4ª edição",
+      "jornada": null,
+      "azimute": 121.82,
+      "distancia": 0.83,
+      "cor": "#4cc9ff"
+    },
+    {
+      "id": "cap04",
+      "titulo": "4. Busca em ambientes complexos",
+      "subtitulo": "Parte 2 da 4ª edição",
+      "jornada": null,
+      "azimute": 173.34,
+      "distancia": 0.919,
+      "cor": "#4cc9ff"
+    },
+    {
+      "id": "cap05",
+      "titulo": "5. Busca competitiva e jogos",
+      "subtitulo": "Parte 2 da 4ª edição",
+      "jornada": null,
+      "azimute": 221.22,
+      "distancia": 1.001,
+      "cor": "#4cc9ff"
+    },
+    {
+      "id": "cap06",
+      "titulo": "6. Problemas de satisfação de restrições",
+      "subtitulo": "Parte 2 da 4ª edição",
+      "jornada": null,
+      "azimute": 266.46,
+      "distancia": 1.079,
+      "cor": "#4cc9ff"
+    },
+    {
+      "id": "cap07",
+      "titulo": "7. Agentes lógicos",
+      "subtitulo": "Parte 3 da 4ª edição",
+      "jornada": null,
+      "azimute": 309.69,
+      "distancia": 1.153,
+      "cor": "#b388ff"
+    },
+    {
+      "id": "cap08",
+      "titulo": "8. Lógica de primeira ordem",
+      "subtitulo": "Parte 3 da 4ª edição",
+      "jornada": null,
+      "azimute": 351.4,
+      "distancia": 1.225,
+      "cor": "#b388ff"
+    },
+    {
+      "id": "cap09",
+      "titulo": "9. Inferência em lógica de primeira ordem",
+      "subtitulo": "Parte 3 da 4ª edição",
+      "jornada": null,
+      "azimute": 31.93,
+      "distancia": 1.295,
+      "cor": "#b388ff"
+    },
+    {
+      "id": "cap10",
+      "titulo": "10. Representação de conhecimento",
+      "subtitulo": "Parte 3 da 4ª edição",
+      "jornada": null,
+      "azimute": 71.58,
+      "distancia": 1.363,
+      "cor": "#b388ff"
+    },
+    {
+      "id": "cap11",
+      "titulo": "11. Planejamento automatizado",
+      "subtitulo": "Parte 3 da 4ª edição",
+      "jornada": null,
+      "azimute": 110.57,
+      "distancia": 1.43,
+      "cor": "#b388ff"
+    },
+    {
+      "id": "cap12",
+      "titulo": "12. Quantificando a incerteza",
+      "subtitulo": "Parte 4 da 4ª edição",
+      "jornada": null,
+      "azimute": 149.11,
+      "distancia": 1.497,
+      "cor": "#45e08a"
+    },
+    {
+      "id": "cap13",
+      "titulo": "13. Raciocínio probabilístico",
+      "subtitulo": "Parte 4 da 4ª edição",
+      "jornada": null,
+      "azimute": 187.37,
+      "distancia": 1.563,
+      "cor": "#45e08a"
+    },
+    {
+      "id": "cap14",
+      "titulo": "14. Raciocínio probabilístico ao longo do tempo",
+      "subtitulo": "Parte 4 da 4ª edição",
+      "jornada": null,
+      "azimute": 225.54,
+      "distancia": 1.628,
+      "cor": "#45e08a"
+    },
+    {
+      "id": "cap15",
+      "titulo": "15. Programação probabilística",
+      "subtitulo": "Parte 4 da 4ª edição",
+      "jornada": null,
+      "azimute": 263.76,
+      "distancia": 1.694,
+      "cor": "#45e08a"
+    },
+    {
+      "id": "cap16",
+      "titulo": "16. Tomando decisões simples",
+      "subtitulo": "Parte 4 da 4ª edição",
+      "jornada": null,
+      "azimute": 302.21,
+      "distancia": 1.76,
+      "cor": "#45e08a"
+    },
+    {
+      "id": "cap17",
+      "titulo": "17. Tomando decisões complexas",
+      "subtitulo": "Parte 4 da 4ª edição",
+      "jornada": null,
+      "azimute": 341.06,
+      "distancia": 1.827,
+      "cor": "#45e08a"
+    },
+    {
+      "id": "cap18",
+      "titulo": "18. Decisões com vários agentes",
+      "subtitulo": "Parte 4 da 4ª edição",
+      "jornada": null,
+      "azimute": 20.5,
+      "distancia": 1.895,
+      "cor": "#45e08a"
+    },
+    {
+      "id": "cap19",
+      "titulo": "19. Aprendizado a partir de exemplos",
+      "subtitulo": "Parte 5 da 4ª edição",
+      "jornada": null,
+      "azimute": 60.75,
+      "distancia": 1.965,
+      "cor": "#ff8a3d"
+    },
+    {
+      "id": "cap20",
+      "titulo": "20. Aprendizado de modelos probabilísticos",
+      "subtitulo": "Parte 5 da 4ª edição",
+      "jornada": null,
+      "azimute": 102.04,
+      "distancia": 2.036,
+      "cor": "#ff8a3d"
+    },
+    {
+      "id": "cap21",
+      "titulo": "21. Aprendizado profundo",
+      "subtitulo": "Parte 5 da 4ª edição",
+      "jornada": null,
+      "azimute": 144.68,
+      "distancia": 2.109,
+      "cor": "#ff8a3d"
+    },
+    {
+      "id": "cap22",
+      "titulo": "22. Aprendizado por reforço",
+      "subtitulo": "Parte 5 da 4ª edição",
+      "jornada": null,
+      "azimute": 189.05,
+      "distancia": 2.186,
+      "cor": "#ff8a3d"
+    },
+    {
+      "id": "cap23",
+      "titulo": "23. Processamento de linguagem natural",
+      "subtitulo": "Parte 6 da 4ª edição",
+      "jornada": null,
+      "azimute": 235.66,
+      "distancia": 2.266,
+      "cor": "#ff6fa8"
+    },
+    {
+      "id": "cap24",
+      "titulo": "24. Aprendizado profundo para linguagem natural",
+      "subtitulo": "Parte 6 da 4ª edição",
+      "jornada": null,
+      "azimute": 285.18,
+      "distancia": 2.351,
+      "cor": "#ff6fa8"
+    },
+    {
+      "id": "cap25",
+      "titulo": "25. Visão computacional",
+      "subtitulo": "Parte 6 da 4ª edição",
+      "jornada": null,
+      "azimute": 338.62,
+      "distancia": 2.443,
+      "cor": "#ff6fa8"
+    },
+    {
+      "id": "cap26",
+      "titulo": "26. Robótica",
+      "subtitulo": "Parte 6 da 4ª edição",
+      "jornada": null,
+      "azimute": 37.57,
+      "distancia": 2.545,
+      "cor": "#ff6fa8"
+    },
+    {
+      "id": "cap27",
+      "titulo": "27. Filosofia, ética e segurança da IA",
+      "subtitulo": "Parte 7 da 4ª edição",
+      "jornada": null,
+      "azimute": 104.77,
+      "distancia": 2.66,
+      "cor": "#f2e394"
+    },
+    {
+      "id": "cap28",
+      "titulo": "28. O futuro da IA",
+      "subtitulo": "Parte 7 da 4ª edição",
+      "jornada": null,
+      "azimute": 185.81,
+      "distancia": 2.8,
+      "cor": "#f2e394"
+    }
+  ]
+}

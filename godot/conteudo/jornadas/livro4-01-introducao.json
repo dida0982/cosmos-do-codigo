@@ -1,0 +1,183 @@
+{
+  "id": "livro4-01-introducao",
+  "planeta": 16,
+  "titulo": "Capítulo 1: e se a máquina fizer exatamente o que pedimos?",
+  "estacoes": [
+    {
+      "id": "pergunta",
+      "titulo": "A mesma pergunta, outro livro",
+      "forma": "robo",
+      "voce": "um robô recém-ligado",
+      "narracao": "Lembra do planeta vizinho, o da 3ª edição? No primeiro portal, você passou por quatro salas, cada uma com uma resposta para a pergunta: o que é inteligência artificial? A 4ª edição, publicada em 2020, mantém essas respostas, mas acrescenta uma pergunta nova, mais incômoda: e se a máquina fizer exatamente o que pedimos, e isso não for o que queríamos? Você agora é um robô recém-ligado. Vamos descobrir o que você deveria fazer."
+    },
+    {
+      "id": "caminhos",
+      "titulo": "Duas perguntas, quatro caminhos",
+      "forma": "robo",
+      "voce": "um robô diante de quatro caminhos",
+      "narracao": "O livro organiza as respostas com duas perguntas. A primeira: o que importa é o raciocínio ou o comportamento? A segunda: queremos imitar os seres humanos, ou buscar o melhor resultado possível, que o livro chama de racional? Duas perguntas com duas respostas cada dão quatro caminhos: pensar como um humano, agir como um humano, pensar racionalmente e agir racionalmente.",
+      "previsao": {
+        "pergunta": "Um aplicativo de mapas procura a rota mais rápida até o seu destino. Em qual caminho ele está?",
+        "opcoes": [
+          "Pensar como um humano",
+          "Agir como um humano",
+          "Pensar racionalmente",
+          "Agir racionalmente"
+        ],
+        "comentario": "Agir racionalmente. Ele não tenta imitar um motorista nem explicar o próprio raciocínio: só escolhe a ação com o melhor resultado para o objetivo que recebeu. É esse o caminho que o livro segue."
+      }
+    },
+    {
+      "id": "padrao",
+      "titulo": "O modelo padrão",
+      "forma": "robo",
+      "voce": "um robô com um objetivo",
+      "narracao": "O livro dá um nome a esse caminho: o modelo padrão. Alguém define um objetivo, e o agente escolhe a ação com o melhor resultado esperado para esse objetivo. A mesma ideia aparece em outras áreas, com outros nomes. Na teoria de controle, é diminuir um custo. Na estatística, diminuir uma perda. Na economia, aumentar a utilidade. Lembra do portal 13, no planeta da 3ª edição? Escolher a ação de maior utilidade esperada era exatamente isso."
+    },
+    {
+      "id": "pensar",
+      "titulo": "Pensar custa tempo",
+      "forma": "robo",
+      "voce": "um robô de entregas",
+      "narracao": "O modelo padrão tem um primeiro problema: em mundos complicados, achar a ação perfeita exige contas demais. Enquanto o agente calcula, o mundo não espera. O livro chama de racionalidade limitada agir bem quando não há tempo para todas as contas. Agora é com você. Você é um robô de entregas, e o cliente está esperando. Cada minuto pensando acha uma rota melhor, mas também é um minuto a mais de espera. Escolha quanto pensar para o pedido chegar o quanto antes. Os números são inventados.",
+      "desafio": {
+        "instrucao": "← e →: minutos pensando. Enter: sair para entregar.",
+        "sucesso": "Isso! Pensar demais também custa caro: o melhor é pensar o suficiente, não o máximo. E repare que, perto do melhor ponto, um minuto a mais ou a menos quase não muda nada. Segure → para continuar."
+      }
+    },
+    {
+      "id": "midas",
+      "titulo": "O desejo do rei Midas",
+      "forma": "moeda",
+      "voce": "uma moeda de ouro",
+      "narracao": "O segundo problema é mais sério: escrever o objetivo certo. Na história contada pelo poeta romano Ovídio, o rei Midas pediu que tudo o que tocasse virasse ouro. O pedido foi atendido ao pé da letra: o pão e o vinho também viravam ouro em suas mãos, e ele não conseguia comer. O livro chama isso de problema do alinhamento de valores: o objetivo que colocamos na máquina precisa estar alinhado com o que nós realmente queremos. Você agora é uma moeda de ouro.",
+      "previsao": {
+        "pergunta": "Numa nota de rodapé, o livro diz o que faltou no desejo de Midas. O que foi?",
+        "opcoes": [
+          "Pedir mais ouro",
+          "Um botão de desfazer e um de pausar",
+          "Pedir com mais educação"
+        ],
+        "comentario": "Um botão de desfazer e um de pausar. É um princípio básico de segurança: quando não temos certeza do que estamos pedindo, precisamos poder voltar atrás."
+      }
+    },
+    {
+      "id": "xadrez",
+      "titulo": "A máquina que não pode perder",
+      "forma": "robo",
+      "voce": "uma máquina de xadrez",
+      "narracao": "Com um objetivo fixo, a máquina leva o objetivo a sério demais. O livro imagina uma máquina de xadrez cujo único objetivo é vencer. Ela poderia tentar tomar mais computadores para si, ou atrapalhar o adversário, porque nada no objetivo diz que isso é proibido. E há um efeito curioso: uma máquina com objetivo fixo não quer ser desligada. Stuart Russell, um dos autores, resume assim: não dá para buscar o café se você estiver morto."
+    },
+    {
+      "id": "duvida",
+      "titulo": "Na dúvida, pergunte",
+      "forma": "robo",
+      "voce": "um robô arrumando uma sala",
+      "narracao": "A saída que o livro propõe é mudar o modelo: a máquina deve buscar o que beneficia os humanos, sabendo que não conhece ao certo o que eles querem. Agora é com você. Você é um robô arrumando uma sala, e o dono está por perto. Para cada objeto, o painel mostra a chance de ser lixo, segundo você. Jogue fora, guarde na mesa, ou pergunte ao dono. Perguntar é seguro, mas incomoda: ninguém quer responder sobre cada papel de bala.",
+      "desafio": {
+        "instrucao": "← e →: escolher o objeto. ↑ e ↓: escolher a ação. Enter: fazer. Ou teclas 1, 2 e 3.",
+        "sucesso": "Sala arrumada! Quando tinha certeza, você agiu. Quando estava em dúvida, perguntou, e salvou o desenho da filha do dono. Uma máquina que sabe que não sabe tudo pede ajuda na hora certa. Segure → para continuar."
+      }
+    },
+    {
+      "id": "desligar",
+      "titulo": "O botão de desligar",
+      "forma": "robo",
+      "voce": "um robô perto do botão",
+      "narracao": "Agora o dono estende a mão para o botão de desligar você. O livro adianta uma ideia que o capítulo 16 vai mostrar: uma máquina só tem motivo para se deixar desligar se não tiver certeza sobre o que o humano quer. E os capítulos 18 e 22 mostram como a máquina pode aprender o que as pessoas preferem, observando as escolhas que elas fazem.",
+      "previsao": {
+        "pergunta": "Um robô tem certeza absoluta de que o seu objetivo está certo. O que ele faz quando o humano vai desligá-lo?",
+        "opcoes": [
+          "Deixa desligar, sempre",
+          "Tenta impedir, porque desligado não cumpre o objetivo"
+        ],
+        "comentario": "Tenta impedir: desligado, ele não cumpre o objetivo. O robô em dúvida pensa diferente: se o humano quer me desligar, talvez eu esteja fazendo algo que ele não quer. Para esse robô, deixar-se desligar é a escolha racional."
+      }
+    },
+    {
+      "id": "fundamentos",
+      "titulo": "De onde vieram as ideias",
+      "forma": "robo",
+      "voce": "um robô feito de muitas ideias",
+      "narracao": "De onde vieram essas ideias? Os filósofos, desde uns 400 anos antes de Cristo, imaginaram a mente como uma máquina que trabalha sobre o conhecimento. Os matemáticos deram a lógica, a probabilidade e a ideia de algoritmo. Os economistas formalizaram a decisão que busca a maior utilidade esperada. Os neurocientistas estudaram como o cérebro funciona. Os psicólogos trataram pessoas e animais como processadores de informação, e os linguistas mostraram que a linguagem cabe nesse modelo. Os engenheiros de computação construíram as máquinas, e a teoria de controle ensinou a agir com o retorno do ambiente."
+    },
+    {
+      "id": "ciclos",
+      "titulo": "Euforia e inverno",
+      "forma": "ficha",
+      "voce": "uma ficha na linha do tempo",
+      "narracao": "A história da IA não foi uma linha reta. O livro descreve ciclos: um sucesso, um otimismo exagerado, e depois uma queda no entusiasmo e no dinheiro, que ganhou o nome de inverno da IA. Em 1957, Herbert Simon já dizia que existiam máquinas que pensam, aprendem e criam. Vieram os tropeços, e boa parte da promessa levou décadas para chegar. Você agora é uma ficha na linha do tempo."
+    },
+    {
+      "id": "linha",
+      "titulo": "Monte a linha do tempo",
+      "forma": "ficha",
+      "voce": "uma ficha fora do lugar",
+      "narracao": "Agora é com você. Oito fichas da história da IA estão fora de ordem, e os anos estão escondidos. Coloque-as da mais antiga para a mais nova. Quando você conferir, o painel conta qual ficha ainda está fora do lugar, e de que ano ela é.",
+      "desafio": {
+        "instrucao": "← e →: andar pelas fichas. Enter: pegar ou soltar. Com a ficha na mão, ← e → a levam junto. ↑: conferir.",
+        "sucesso": "Linha do tempo pronta, de 1943 a 2022. Repare nos dois invernos: um depois de 1973 e outro no fim dos anos 1980. Segure → para continuar."
+      }
+    },
+    {
+      "id": "virada",
+      "titulo": "Das regras aos dados",
+      "forma": "robo",
+      "voce": "um robô que aprende",
+      "narracao": "Com o tempo, a IA trocou de ferramentas. Os problemas ficaram mais complicados, e a área passou da lógica de verdadeiro ou falso para o raciocínio com probabilidades. Lembra dos portais 7 e 13, no planeta da 3ª edição? Foi esse o caminho. E passou também do conhecimento escrito à mão, regra por regra, para o aprendizado de máquina a partir de dados. Os sistemas ficaram melhores e mais ligados a outras áreas."
+    },
+    {
+      "id": "hoje",
+      "titulo": "O que mudou desde o livro",
+      "forma": "robo",
+      "voce": "um robô de 2026",
+      "narracao": "A 4ª edição foi escrita em 2020, e muita coisa aconteceu depois. Em 2022, o ChatGPT mostrou ao mundo os grandes modelos de linguagem. Lembra do chatbot, no planeta da IA? Você foi a mensagem que atravessou um deles. Em 2024, dois prêmios Nobel passaram pela IA. O de Física foi para John Hopfield e Geoffrey Hinton, pelas redes neurais. Metade do de Química foi para Demis Hassabis e John Jumper, pelo AlphaFold, que prevê a forma das proteínas."
+    },
+    {
+      "id": "riscos",
+      "titulo": "Riscos e benefícios",
+      "forma": "robo",
+      "voce": "um robô com responsabilidade",
+      "narracao": "Junto com os benefícios, como diagnósticos melhores e ciência mais rápida, vêm os riscos que o livro lista: armas autônomas, vigilância em massa, decisões injustas aprendidas de dados enviesados, mudanças no emprego, falhas em sistemas críticos e ataques digitais. E, a mais longo prazo, o difícil problema de controlar sistemas mais inteligentes que nós. Desde 2024, a União Europeia tem uma lei própria para a IA, que trata cada uso conforme o seu nível de risco."
+    },
+    {
+      "id": "fim",
+      "titulo": "A pergunta seguinte",
+      "forma": "robo",
+      "voce": "um robô que sabe que não sabe tudo",
+      "narracao": "Este capítulo trocou a pergunta. Não basta a máquina ser racional: ela precisa buscar o que é bom para nós, mesmo sem saber ao certo o que é. Ficam quatro ideias: o modelo padrão, a racionalidade limitada, o alinhamento de valores e a máquina que aceita ser desligada. Mas, afinal, o que é um agente, e em que tipo de mundo ele vive? Esse é o próximo portal."
+    }
+  ],
+  "quiz": {
+    "pergunta": "Segundo a 4ª edição, por que o modelo padrão precisa mudar?",
+    "opcoes": [
+      "Porque os computadores rápidos já calculam a ação perfeita em qualquer situação",
+      "Porque nem sempre sabemos escrever o objetivo certo, e a máquina deve buscar o que nos beneficia, mesmo sem saber ao certo o que é",
+      "Porque a IA deveria imitar os humanos em tudo"
+    ],
+    "correta": 1,
+    "acerto": "Isso! É o problema do rei Midas: um objetivo fixo e mal escrito, cumprido ao pé da letra. A máquina em dúvida pergunta, aceita correções e se deixa desligar.",
+    "erro": "Ainda não. Lembre-se do desejo de Midas. Tente outra opção.",
+    "por_que": [
+      "É o contrário: em mundos complicados, nem o computador mais rápido calcula a ação perfeita a tempo. Isso é a racionalidade limitada.",
+      "",
+      "Imitar os humanos é outro caminho, o do teste de Turing. A 4ª edição continua no agir racionalmente, mas com um objetivo do qual a máquina não tem certeza."
+    ]
+  },
+  "revisao": {
+    "pergunta": "Lembra das quatro salas, no portal 1 da 3ª edição? Em qual delas mora o modelo padrão?",
+    "opcoes": [
+      "Agir como um humano",
+      "Agir racionalmente",
+      "Pensar como um humano"
+    ],
+    "correta": 1,
+    "acerto": "Isso! O modelo padrão é o agente racional: ele escolhe a ação com o melhor resultado para o objetivo. Segure → para voltar à superfície.",
+    "erro": "Ainda não. Pense no aplicativo de mapas. Tente outra opção.",
+    "por_que": [
+      "Agir como um humano é o caminho do teste de Turing: parecer uma pessoa, e não buscar o melhor resultado.",
+      "",
+      "Pensar como um humano é o caminho da ciência cognitiva: entender a mente, e não buscar o melhor resultado para um objetivo."
+    ]
+  }
+}
