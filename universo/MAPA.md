@@ -18,7 +18,7 @@
 | 12 | Código Limpo | O Ofício | Jardim bem cuidado ao lado de uma selva de código abandonada | 7, 8, 13 | ⬜ A fazer |
 | 13 | Engenharia de Software | O Ofício | Estaleiro orbital: equipes, requisitos, testes e entregas construindo naves | 8, 12 | ⬜ A fazer |
 | 14 | Inteligência Artificial | Fronteira | Planeta de neurônios luminosos que aprende e muda de forma | 2, 5, 6, 7 | 🟨 Superfície e 2 de 5 temas prontos |
-| 15 | Livro de IA (Russell e Norvig) | Fronteira | Planeta cor de papel antigo, com pilhas de livros gigantes e uma trilha que liga 27 portais, um por capítulo | 1, 6, 14 | 🟨 Superfície pronta, 4 de 27 portais |
+| 15 | Livro de IA (Russell e Norvig) | Fronteira | Planeta cor de papel antigo, com pilhas de livros gigantes e uma trilha que liga 27 portais, um por capítulo | 1, 6, 14 | 🟨 Superfície pronta, 5 de 27 portais |
 
 Status: ⬜ A fazer · 🟨 Em produção · ✅ Concluído
 
@@ -57,5 +57,6 @@ Conexões reais entre os conceitos, usadas nos momentos "lembra?":
 - **Motor:** Godot 4 com GDScript (veja [docs/DECISAO_MOTOR.md](../docs/DECISAO_MOTOR.md)).
 - **Voz:** Kokoro `pm_alex`, escolhida pelo Guilherme em 04/11/2026.
 - **Planeta do livro:** pedido do Guilherme, com um portal por capítulo, ao longo de meses. Plano em [docs/PLANETA_LIVRO_IA.md](../docs/PLANETA_LIVRO_IA.md).
-- **Próximo passo:** o Guilherme avalia o roteiro do portal 5, Busca competitiva, em `godot/conteudo/jornadas/livro-ia-05-busca-competitiva.json`. Depois da aprovação, vêm a voz e o mundo. O portal 4 foi jogado e aprovado.
+- **05/11/2026:** o Guilherme aprovou de antemão todos os portais do livro até o fim, sempre com a opção recomendada. O Claude segue um portal por vez, sem esperar aprovação.
+- **Próximo passo:** portal 6, Problemas de satisfação de restrições. O portal 5 está pronto para jogar.
 - **Pendente:** levar o desafio e o quiz ao tema do chatbot.
