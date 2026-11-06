@@ -61,6 +61,16 @@ A memória da série. Atualize ao fechar cada episódio. É isto que permite con
 - Ativos reutilizáveis: montanha em colunas, terreno com temperatura, editor de planos, oito fantasmas, labirinto oculto, robô em Marte.
 - Sementes plantadas: "e se houver alguém tentando fazer você perder?" abre o portal 5.
 
+### Planeta do livro, portal 8: lógica de primeira ordem (em teste)
+
+- O que foi ensinado: limites da lógica proposicional e da língua natural (contexto, ambiguidade, língua e pensamento), compromissos ontológicos e epistemológicos, objetos, relações e funções, modelos e interpretações, constantes, predicados e funções, termos, quantificadores para todo e existe (e os pares com implica e com e), ordem dos quantificadores, igualdade, semântica de banco de dados, perguntas com variáveis e substituição, axiomas, definições e teoremas, axiomas de Peano, o wumpus em primeira ordem, engenharia de conhecimento e o circuito somador.
+- O jogador é: um objeto sem nome, que termina descrito por nomes, relações e regras para todos.
+- Interação: a regra "para todo" visitando cada objeto (com implica e com e), sinais passando pelo circuito somador, duas previsões, um quiz e uma revisão.
+- "Lembra?": a caverna do portal 7, com as 16 regras de brisa virando uma só.
+- Ativos reutilizáveis: modelo de Ricardo e João (pessoas, pernas, coroa), circuito somador com fios que acendem, cadeia de sucessores, família inventada.
+- Correções do livro: João reinou até 1216; a conta de 137,5 bilhões de modelos não segue a definição do livro (são mais de 2 trilhões).
+- Sementes plantadas: "como o computador prova sozinho, a partir de regras gerais?" abre o portal 9.
+
 ### Planeta do livro, portal 7: agentes lógicos (em teste)
 
 - O que foi ensinado: agente baseado em conhecimento, base de conhecimento, informar e perguntar, inferência, mundo de wumpus, sintaxe e semântica, modelos, consequência lógica, verificação de modelos, correção e completude, lógica proposicional, conectivos e tabela-verdade, validade, satisfatibilidade, SAT e NP-completude, prova por contradição, resolução e cláusula vazia, cláusulas de Horn, encadeamento para a frente e para trás, DPLL, cláusula unitária, WALKSAT, limiar de satisfatibilidade, fluentes, problema do quadro, agente híbrido, estado de crença e o que mudou (ternos pitagóricos, limiar provado para k grande, wumpus de 1973).
@@ -118,7 +128,7 @@ Modelo:
 
 ## Sementes abertas
 
-- Portal 7 do livro: "e se desse para dizer, de uma vez, para toda sala?" abre o portal 8.
+- Portal 8 do livro: "como o computador prova sozinho, a partir de regras gerais?" abre o portal 9.
 
 Promessas feitas ao jogador e ainda não cumpridas:
 

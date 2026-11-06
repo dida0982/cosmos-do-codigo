@@ -18,7 +18,7 @@
 | 12 | Código Limpo | O Ofício | Jardim bem cuidado ao lado de uma selva de código abandonada | 7, 8, 13 | ⬜ A fazer |
 | 13 | Engenharia de Software | O Ofício | Estaleiro orbital: equipes, requisitos, testes e entregas construindo naves | 8, 12 | ⬜ A fazer |
 | 14 | Inteligência Artificial | Fronteira | Planeta de neurônios luminosos que aprende e muda de forma | 2, 5, 6, 7 | 🟨 Superfície e 2 de 5 temas prontos |
-| 15 | Livro de IA (Russell e Norvig) | Fronteira | Planeta cor de papel antigo, com pilhas de livros gigantes e uma trilha que liga 27 portais, um por capítulo | 1, 6, 14 | 🟨 Superfície pronta, 7 de 27 portais |
+| 15 | Livro de IA (Russell e Norvig) | Fronteira | Planeta cor de papel antigo, com pilhas de livros gigantes e uma trilha que liga 27 portais, um por capítulo | 1, 6, 14 | 🟨 Superfície pronta, 8 de 27 portais |
 
 Status: ⬜ A fazer · 🟨 Em produção · ✅ Concluído
 
@@ -58,5 +58,5 @@ Conexões reais entre os conceitos, usadas nos momentos "lembra?":
 - **Voz:** Kokoro `pm_alex`, escolhida pelo Guilherme em 04/11/2026.
 - **Planeta do livro:** pedido do Guilherme, com um portal por capítulo, ao longo de meses. Plano em [docs/PLANETA_LIVRO_IA.md](../docs/PLANETA_LIVRO_IA.md).
 - **05/11/2026:** o Guilherme aprovou de antemão todos os portais do livro até o fim, sempre com a opção recomendada. O Claude segue um portal por vez, sem esperar aprovação.
-- **Próximo passo:** portal 8, Lógica de primeira ordem. Os portais 5, 6 e 7 estão prontos para jogar.
+- **Próximo passo:** portal 9, Inferência em lógica de primeira ordem. Os portais 5 a 8 estão prontos para jogar.
 - **Pendente:** levar o desafio e o quiz ao tema do chatbot.
