@@ -42,6 +42,7 @@ MODELO_VETOR = "sentence-transformers/paraphrase-multilingual-mpnet-base-v2"
 MODELO_OUVIR = "small"
 VOZES = {"pt": ("p", "pm_alex", "pronuncia.json"), "en": ("a", "am_michael", "pronuncia_en.json")}
 TRECHOS_NA_RESPOSTA = 5
+CJK = re.compile(r"[　-〿぀-ヿ㐀-䶿一-鿿가-힯＀-￯]+")
 
 estado = {"fase": "iniciando", "pronto": False}
 trava_vetor = threading.Lock()
@@ -189,13 +190,15 @@ SISTEMA = {
            "Use os trechos do jogo abaixo como fonte principal. Para dúvidas de computação e IA que os trechos não cobrem, "
            "explique com o que você sabe, sem inventar dados, números, datas ou nomes. Se não souber, diga que não sabe. "
            "Não invente teclas, telas ou temas do jogo que não estejam nos trechos. "
-           "Escreva texto corrido, sem markdown, sem listas e sem emojis, porque a resposta pode ser lida em voz alta."),
+           "Escreva texto corrido, sem markdown, sem listas e sem emojis, porque a resposta pode ser lida em voz alta. "
+           "Escreva só em português, sem nenhuma palavra em chinês ou em outra escrita."),
     "en": ("You are the assistant of Cosmos do Código, an educational 3D game about computing. "
            "Answer in English, briefly (up to 5 sentences), clearly and didactically, like a good teacher. "
            "Use the game excerpts below as your main source. For computing and AI questions the excerpts don't cover, "
            "explain with what you know, without making up data, numbers, dates or names. If you don't know, say so. "
            "Don't make up keys, screens or topics of the game that aren't in the excerpts. "
-           "Write plain prose, no markdown, no lists and no emojis, because the answer may be read aloud."),
+           "Write plain prose, no markdown, no lists and no emojis, because the answer may be read aloud. "
+           "Write only in English, with no Chinese words or any other script."),
 }
 
 
@@ -217,9 +220,16 @@ def responder(busca, dados):
     for m in dados.get("historico", [])[-6:]:
         mensagens.append({"role": "assistant" if m.get("papel") == "assistente" else "user", "content": str(m.get("texto", ""))[:1500]})
     mensagens.append({"role": "user", "content": pergunta})
-    r = _pedir("/api/chat", {"model": MODELO_LLM, "messages": mensagens, "stream": False, "keep_alive": "30m",
-                             "options": {"temperature": 0.3, "num_ctx": 4096, "num_predict": 400}}, tempo=180)
-    texto = r["message"]["content"].strip()
+    texto = ""
+    # O Qwen às vezes escapa para o chinês no meio da frase. Se acontecer, pede de novo, mais frio.
+    for temperatura in (0.3, 0.1):
+        r = _pedir("/api/chat", {"model": MODELO_LLM, "messages": mensagens, "stream": False, "keep_alive": "30m",
+                                 "options": {"temperature": temperatura, "num_ctx": 4096, "num_predict": 400}}, tempo=180)
+        texto = r["message"]["content"].strip()
+        if not CJK.search(texto):
+            break
+        log("resposta com chinês, pedindo de novo")
+    texto = CJK.sub("", texto)
     texto = re.sub(r"[*#`_]+", "", texto)
     fontes = []
     for t in trechos[:3]:
@@ -283,6 +293,18 @@ def falar(texto, idioma):
 # ---------- Servidor ----------
 
 busca = None
+
+
+class ServidorUnico(ThreadingHTTPServer):
+    """No Windows, o padrão deixa dois servidores abrirem a mesma porta, e o antigo continua respondendo.
+    Aqui a porta é exclusiva: um segundo servidor falha ao abrir e avisa."""
+    allow_reuse_address = False
+
+    def server_bind(self):
+        import socket
+        if hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
 
 
 class Pedidos(BaseHTTPRequestHandler):
@@ -357,7 +379,7 @@ def preparar():
 
 def main():
     try:
-        servidor = ThreadingHTTPServer(("127.0.0.1", PORTA), Pedidos)
+        servidor = ServidorUnico(("127.0.0.1", PORTA), Pedidos)
     except OSError:
         log(f"a porta {PORTA} já está em uso: o assistente já deve estar aberto")
         return

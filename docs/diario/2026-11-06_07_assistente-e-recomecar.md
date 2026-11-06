@@ -84,3 +84,15 @@ Teste 15: 371 ok e 1 falha, de tradução, registrada no diário 06. Passaram as
 - F1 abre e fecha o assistente.
 - Com o assistente aberto, as teclas não mexem no jogo.
 - Em português, nenhum texto cai no inglês.
+
+## Correção do assistente, à tarde
+
+- **O erro 500 da manhã tinha outra causa.** Um servidor antigo continuava vivo (o `TaskStop` encerrou o `uv`, mas não o Python filho). No Windows, o `ThreadingHTTPServer` usa `SO_REUSEADDR`, que deixa dois processos abrirem a mesma porta, e o antigo continuava respondendo, sem o portal 11 na base. Agora a porta é exclusiva (`SO_EXCLUSIVEADDRUSE`): um segundo servidor falha ao abrir e avisa.
+- **Caracteres chineses no meio da resposta.** Isso é comum no Qwen. Na pergunta "O que significa RAG?", ele escreveu "RAG é o缩写...". Agora:
+  - as instruções pedem só português (ou só inglês);
+  - se aparecer escrita chinesa, japonesa ou coreana, o servidor pede de novo com temperatura 0,1;
+  - se ainda sobrar, ele apaga esses caracteres.
+- **Teste de novo, com a placa de vídeo livre:**
+  - "o que estou vendo aqui?" na linha do tempo do portal 11: resposta certa sobre a linha do tempo, com a estação como primeira fonte, em 4,5 s;
+  - "What does the R key do?": certa, em inglês, em 2,2 s;
+  - "O que significa RAG?": Retrieval-Augmented Generation, sem chinês, em 6,1 s.
