@@ -64,7 +64,8 @@ func _montar(linhas: Array) -> void:
 	for item in linhas:
 		var l: Dictionary = {"t": item} if item is String else item
 		var rotulo_linha := Label.new()
-		rotulo_linha.text = l["t"]
+		rotulo_linha.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		rotulo_linha.text = Idioma.traduzir(l["t"])
 		rotulo_linha.autowrap_mode = TextServer.AUTOWRAP_OFF if l.get("codigo", false) else TextServer.AUTOWRAP_WORD_SMART
 		rotulo_linha.custom_minimum_size.x = LARGURA_PIXELS - 76
 		rotulo_linha.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER if centro else HORIZONTAL_ALIGNMENT_LEFT

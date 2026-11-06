@@ -61,6 +61,33 @@ A memória da série. Atualize ao fechar cada episódio. É isto que permite con
 - Ativos reutilizáveis: montanha em colunas, terreno com temperatura, editor de planos, oito fantasmas, labirinto oculto, robô em Marte.
 - Sementes plantadas: "e se houver alguém tentando fazer você perder?" abre o portal 5.
 
+### Planeta IA, tema: RAG, a prova com consulta (em teste)
+
+- O que foi ensinado: alucinação, prova com consulta, recuperar, aumentar e gerar, corte em trechos (tamanho certo), embeddings e o mapa do significado, banco vetorial, indexar antes da pergunta, busca pelo mais próximo (similaridade de cosseno), prompt com instruções, trechos e pergunta, "dizer que não sabe", "Lost in the Middle", citação da fonte, atualizar o conhecimento trocando os documentos, origem (DrQA 2017, REALM fevereiro de 2020, RAG de Lewis e colegas em maio de 2020, com DPR e BART), o teste dos 82 líderes, busca híbrida e reordenação.
+- O jogador é: o trecho do manual que diz o prazo de troca, que vira vetor, é achado pela pergunta e termina como a fonte citada.
+- Interação: escolher o tamanho do corte, marcar os 3 trechos mais próximos no mapa real, trocar o trecho de 30 por 60 dias, testar perguntas com notas calculadas ao vivo, uma previsão, um quiz e uma revisão.
+- "Lembra?": a pergunta, o banco vetorial e o prompt do chatbot voltam iguais. A revisão liga aos pesos e ao vale do erro da rede neural.
+- Ativos reutilizáveis: manual da loja inventado com 8 trechos e vetores reais (`ia-rag.vetores.json`, modelo paraphrase-multilingual-mpnet-base-v2), mapa do significado em 2D, estante de vetores, linha do tempo do RAG.
+
+### Planeta do livro, portal 10: planejamento clássico (em teste)
+
+- O que foi ensinado: estado como conjunto de fatos e mundo fechado, esquema de ação com precondição e efeito (acrescenta e apaga), PDDL, problema do pneu, carga aérea, busca para a frente (ações demais: ISBN), busca para trás (ações relevantes, com unificação), heurísticas por relaxamento (ignorar precondições: as pistas do quebra-cabeça de oito peças; ignorar o que apaga: FF), grafo de planejamento, mutex, Graphplan, mundo dos blocos e anomalia de Sussman, SATPLAN, restrições, cálculo de situações, ordem parcial, Remote Agent (1999) e o que mudou (Fast Downward, planejador a bordo do Perseverance, modelos de linguagem no PlanBench).
+- O jogador é: um plano vazio, que ganha ações até levar o mundo ao objetivo.
+- Interação: montar o plano do pneu e só depois executar, mover blocos com um braço na anomalia de Sussman, duas previsões, um quiz e uma revisão.
+- "Lembra?": o quebra-cabeça de oito peças do portal 3, o robô em Marte do portal 4, o Prolog e a unificação do portal 9.
+- Ativos reutilizáveis: carro com pneus e eixo, braço com três blocos, grafo do bolo em níveis, linha do tempo do plano parcial.
+- Correções do livro: a conta de 10^155 estados da carga aérea deveria dar cerca de 10^405; "Fast Downward" foi traduzido como "rápido em diagonal decrescente".
+- Sementes plantadas: "e se as ações tiverem duração, gastarem recursos, ou o mundo não sair como previsto?" abre o portal 11.
+
+### Planeta do livro, portal 9: inferência em lógica de primeira ordem (em teste)
+
+- O que foi ensinado: instanciação e proposicionalização, teorema de Herbrand, semidecidibilidade (Turing e Church), unificação e renomear variáveis, verificação de ocorrência, Modus Ponens generalizado, encadeamento para a frente e ponto fixo, sistemas de produção (XCON, rete), o mapa da Austrália como uma regra, encadeamento para trás como busca E-OU, Prolog (listas, mundo fechado, contas sem prova, ordem das regras e laço infinito), programação em lógica com restrições, resolução com unificação, skolemização, o gato Atum, completude da resolução, incompletude de Gödel, provadores no trabalho (Robbins e o EQP) e o que mudou (Vampire em 2025, AlphaProof em 2024).
+- O jogador é: uma pergunta que desce pelas regras até os fatos e volta como a resposta "x é West".
+- Interação: encaixar sentenças (unificação), provar de trás para a frente fazendo a árvore crescer, duas previsões, um quiz e uma revisão.
+- "Lembra?": a árvore E-OU do portal 4, o mapa da Austrália do portal 6 e as cartas de resolução do portal 7.
+- Ativos reutilizáveis: árvore de prova do caso West, placas de Prolog, laço sem fim animado, triângulo com restrições.
+- Sementes plantadas: "e se o agente precisar decidir o que fazer, montando uma sequência de ações?" abre o portal 10.
+
 ### Planeta do livro, portal 8: lógica de primeira ordem (em teste)
 
 - O que foi ensinado: limites da lógica proposicional e da língua natural (contexto, ambiguidade, língua e pensamento), compromissos ontológicos e epistemológicos, objetos, relações e funções, modelos e interpretações, constantes, predicados e funções, termos, quantificadores para todo e existe (e os pares com implica e com e), ordem dos quantificadores, igualdade, semântica de banco de dados, perguntas com variáveis e substituição, axiomas, definições e teoremas, axiomas de Peano, o wumpus em primeira ordem, engenharia de conhecimento e o circuito somador.
@@ -128,7 +155,7 @@ Modelo:
 
 ## Sementes abertas
 
-- Portal 8 do livro: "como o computador prova sozinho, a partir de regras gerais?" abre o portal 9.
+- Portal 10 do livro: "e se as ações tiverem duração, gastarem recursos, ou o mundo não sair como previsto?" abre o portal 11.
 
 Promessas feitas ao jogador e ainda não cumpridas:
 

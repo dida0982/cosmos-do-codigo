@@ -23,8 +23,10 @@ PAUSA_FRASE = 0.35
 PAUSA_PARAGRAFO = 0.8
 
 
-def aplicar_pronuncia(texto):
-    regras = json.loads((AQUI / "pronuncia.json").read_text(encoding="utf-8"))
+def aplicar_pronuncia(texto, arquivo="pronuncia.json"):
+    if not (AQUI / arquivo).exists():
+        return texto
+    regras = json.loads((AQUI / arquivo).read_text(encoding="utf-8"))
     for termo in sorted(regras, key=len, reverse=True):
         texto = re.sub(rf"\b{re.escape(termo)}\b", regras[termo], texto)
     return texto
@@ -52,10 +54,10 @@ def motor_chatterbox():
     return falar
 
 
-def motor_kokoro(voz="pm_alex"):
+def motor_kokoro(voz="pm_alex", lingua="p"):
     from kokoro import KPipeline
 
-    pipeline = KPipeline(lang_code="p")
+    pipeline = KPipeline(lang_code=lingua)
 
     def falar(frase):
         partes = [np.asarray(a) for _, _, a in pipeline(frase, voice=voz, speed=0.95)]

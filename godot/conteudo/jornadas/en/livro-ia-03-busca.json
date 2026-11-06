@@ -1,0 +1,138 @@
+{
+  "id": "livro-ia-03-busca",
+  "planeta": 15,
+  "titulo": "Chapter 3: how does an agent find the way?",
+  "estacoes": [
+    {
+      "id": "arad",
+      "titulo": "A ticket for tomorrow",
+      "forma": "no",
+      "voce": "an agent in Arad",
+      "narracao": "Remember the taxi that needed to know where to go? Now let's see how it finds the way. You are in Arad, in Romania, and you have a flight leaving from Bucharest tomorrow. Suddenly, everything becomes simple: the goal is to get there. Three roads leave from here, and none of them reaches the destination. Luckily, you have a map, and you can try out the route in your head before driving."
+    },
+    {
+      "id": "problema",
+      "titulo": "Five pieces of a problem",
+      "forma": "no",
+      "voce": "the initial state",
+      "narracao": "For a computer to search, the problem needs five parts: the initial state; the possible actions; what each action causes; the test that recognizes the goal; and the path cost. Notice what was left out: the radio, the scenery, the weather. Removing what doesn't matter is called abstraction. Without it, an agent would be swamped by the details of the world."
+    },
+    {
+      "id": "exemplos",
+      "titulo": "The same idea in many worlds",
+      "forma": "no",
+      "voce": "a state in any problem",
+      "narracao": "This recipe works for many things. Remember the vacuum cleaner? With two squares, it has only 8 states. It works for the eight-puzzle and for the eight queens. And it works for the real world too: routes and flights, chip design and robot navigation."
+    },
+    {
+      "id": "arvore",
+      "titulo": "A tree grows over the map",
+      "forma": "no",
+      "voce": "a node of the search tree",
+      "narracao": "Now you become a node: a state, plus the path that led to it. Expanding a node means generating its neighbors. The nodes waiting their turn form the frontier. The essence of search is following one option now and keeping the others for later. Careful: you might go back to Arad and walk in circles. That's why the algorithm keeps a set of places already explored."
+    },
+    {
+      "id": "criterios",
+      "titulo": "How to compare searches",
+      "forma": "no",
+      "voce": "a node being measured",
+      "narracao": "Each search strategy differs in one thing: which node to expand next. To compare them, we ask four questions. Does it always find a solution, if one exists? Is that solution the best? How long does it take? How much memory does it use?"
+    },
+    {
+      "id": "largura",
+      "titulo": "Breadth-first search",
+      "forma": "no",
+      "voce": "a node in a queue",
+      "narracao": "First strategy, with no clue about the destination. Breadth-first search uses a queue: first in, first out. It moves forward in waves, one level at a time. It finds the solution with the fewest steps, but the cost explodes. In the book's example, with ten options per node, depth 12 needs 1 petabyte of memory, and depth 16 would take 350 years. Faster computers help little against this growth."
+    },
+    {
+      "id": "custo-uniforme",
+      "titulo": "Uniform-cost search",
+      "forma": "no",
+      "voce": "a node with an accumulated cost",
+      "narracao": "Fewer steps doesn't mean fewer kilometers. Uniform-cost search always expands the node with the lowest accumulated cost, called g. From Sibiu, it finds Bucharest through Fagaras, at 310 kilometers, but it doesn't stop there. It keeps going, because there might still be something cheaper, and it finds the path through Pitesti, at 278. It only accepts a goal when the goal's turn comes in the queue."
+    },
+    {
+      "id": "profundidade",
+      "titulo": "Depth-first search",
+      "forma": "no",
+      "voce": "a node on top of a stack",
+      "narracao": "Depth-first search uses a stack: last in, first out. It dives to the end of one path and only then comes back. Its big advantage is memory: in the book's example, 156 kilobytes, where breadth-first search would need 10 exabytes. In exchange, it may not find the best solution, and on an endless path, it never comes back."
+    },
+    {
+      "id": "aprofundamento",
+      "titulo": "Iterative deepening and bidirectional search",
+      "forma": "no",
+      "voce": "a node that comes back several times",
+      "narracao": "What if we combine the best of both? Iterative deepening dives with a limit: one level, two, three, until it finds the goal. It sounds wasteful, but almost all nodes are on the last level, so repeating the beginning costs little. Another idea is to search from both sides, from the start and from the goal, until they meet in the middle. When it can be used, the savings are huge."
+    },
+    {
+      "id": "heuristica",
+      "titulo": "A clue: the heuristic",
+      "forma": "pista",
+      "voce": "a node with a clue",
+      "narracao": "Until now, the search was walking blind. Now it gets a clue, called a heuristic: an estimate of how far it still is to the goal. Here, the clue is the straight-line distance to Bucharest. From Arad, it's 366 kilometers. This information isn't in the rules of the problem: it's extra knowledge, and it changes everything."
+    },
+    {
+      "id": "gulosa",
+      "titulo": "Greedy search",
+      "forma": "pista",
+      "voce": "a node in a hurry",
+      "narracao": "Greedy search always goes to the node that seems closest to the goal. From Arad, to Sibiu. From Sibiu, to Fagaras. From Fagaras, to Bucharest. Fast, and without a single detour! But this route is 450 kilometers long, and there's another one 32 kilometers shorter. Looking only at what's left can be misleading."
+    },
+    {
+      "id": "a-estrela",
+      "titulo": "A star: how far I've come and how far is left",
+      "forma": "pista",
+      "voce": "a node with an f score",
+      "narracao": "A star search looks both ways. It adds g, the cost of what has already been traveled, to h, the estimate of what's left. The result is the f score, and the lowest f is expanded first. Now it's your turn: be the algorithm. At each step, choose the node on the frontier with the lowest f, until you reach Bucharest.",
+      "desafio": {
+        "instrucao": "Use ← and → to choose the node with the lowest f and confirm with Enter.",
+        "sucesso": "That's it! Arad, Sibiu, Rimnicu Vilcea, Pitesti, Bucharest: 418 kilometers, the shortest route. Hold → to continue."
+      }
+    },
+    {
+      "id": "otimista",
+      "titulo": "Why it works: the optimistic clue",
+      "forma": "pista",
+      "voce": "an optimistic estimate",
+      "narracao": "Notice that Bucharest appeared on the frontier with f equal to 450, but you didn't stop there, because Pitesti had 417. This only works if the clue never overestimates the real cost. A heuristic like that is called admissible. The straight line is a good example: no road is shorter than it. A star's usual problem is memory, and that's why there are variants that use less, like IDA star and SMA star."
+    },
+    {
+      "id": "pecas",
+      "titulo": "Where do good clues come from?",
+      "forma": "pista",
+      "voce": "a piece of a puzzle",
+      "narracao": "Where does a good clue come from? One way is to relax the rules. If a tile could pass through the others, the sum of the distances would be the exact number of moves, and that becomes a good clue for the real game. Another way is to store answers to pieces of the problem. And another is to learn from experience. Now it's your turn: solve this puzzle and watch the clue change with every move.",
+      "desafio": {
+        "instrucao": "Use the arrows to slide the tiles until the puzzle is in order.",
+        "sucesso": "That's it! You saw the sum of the distances drop to zero. Hold → to continue."
+      }
+    },
+    {
+      "id": "hoje",
+      "titulo": "Search today",
+      "forma": "pista",
+      "voce": "a route on a real map",
+      "narracao": "These ideas are still alive. On a map of a whole continent, techniques with a lot of preparation in advance compute routes in milliseconds or less. And the chapter's last idea has grown: in 2019, researchers trained a neural network to evaluate Rubik's cube positions and combined it with a tree search. Search and learning work together."
+    },
+    {
+      "id": "bucareste",
+      "titulo": "Bucharest",
+      "forma": "no",
+      "voce": "the solution",
+      "narracao": "We've reached Bucharest. You started as a node in Arad and end as a solution: a sequence of actions, ready to be carried out with your eyes closed. But we could only do this because the world was simple and predictable. What if the map is wrong, or a road is closed? That awaits us in the next portal. Before you leave, answer the question on the screen."
+    }
+  ],
+  "quiz": {
+    "pergunta": "How does A* search choose the next node?",
+    "opcoes": [
+      "By what seems closest to the goal",
+      "By the lowest cost so far plus the estimate of what's left",
+      "By the last node that went onto the stack"
+    ],
+    "correta": 1,
+    "acerto": "That's it! f = g + h. With a clue that never overestimates, it finds the cheapest path. Hold → to go back to the surface.",
+    "erro": "Not yet. Remember the sum of how far you've come and how far is left. Try another option."
+  }
+}

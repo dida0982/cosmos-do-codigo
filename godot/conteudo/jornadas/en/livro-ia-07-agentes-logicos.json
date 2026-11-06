@@ -1,0 +1,187 @@
+{
+  "id": "livro-ia-07-agentes-logicos",
+  "planeta": 15,
+  "titulo": "Chapter 7: what if the rules are sentences?",
+  "estacoes": [
+    {
+      "id": "frases",
+      "titulo": "Rules that are sentences",
+      "forma": "sentenca",
+      "voce": "a percept",
+      "narracao": "Remember the question left at the end of the queens? What if the variables are only true or false, and the rules are sentences about the world? That's what a logical agent lives on. It stores sentences about the world and, from them, deduces new sentences it has never seen. You are now a percept, a simple fact an agent has just noticed: there's a breeze here."
+    },
+    {
+      "id": "caverna",
+      "titulo": "The wumpus cave",
+      "forma": "sentenca",
+      "voce": "a percept in the cave",
+      "narracao": "This is the wumpus world, the book's example: a cave of 4 by 4 rooms. In one of them lives the wumpus, a monster that eats anyone who comes in. Some rooms have bottomless pits. And one room has gold. The agent sees none of this. It only senses: a stench near the wumpus, a breeze near a pit and a glitter where the gold is. Falling into a pit or meeting the wumpus is the end.",
+      "previsao": {
+        "pergunta": "The agent starts in the corner and senses nothing. What can it conclude about the two neighboring rooms?",
+        "opcoes": ["That both are safe", "Nothing: there could be danger in either one", "That one of them has a pit"],
+        "comentario": "With no breeze and no stench, no neighbor has a pit or the wumpus. Both are safe."
+      }
+    },
+    {
+      "id": "explorar",
+      "titulo": "Prove before you step",
+      "forma": "agente",
+      "voce": "an agent that deduces",
+      "narracao": "Now you are the agent, in this cave, which is different from the book's. The rule is strict: you only go into a room you can prove is safe. The marks on the floor show what's already proven: OK is safe, a question mark is a suspicion, and an exclamation mark is a certainty. Now it's your turn: reach the gold without taking any risk.",
+      "desafio": {
+        "instrucao": "Use the arrows to walk. You only go into rooms proven safe. Reach the gold.",
+        "sucesso": "Gold! You got there without a single guess. Hold → to continue."
+      }
+    },
+    {
+      "id": "deducao",
+      "titulo": "How did you know?",
+      "forma": "agente",
+      "voce": "an agent with certainties",
+      "narracao": "Notice the smartest step. In the first room above the start, there was a stench: the wumpus was in the room above it or in the one to its right. In the first room to the right of the start, there was also a stench: the wumpus was in the room above it or in the one to its right. The only room that fits both clues is the one diagonal from the start. There's only one wumpus, so it's there. Combining clues from different places and moments is what logical reasoning does. And, if the clues are right, the conclusion will be too."
+    },
+    {
+      "id": "base",
+      "titulo": "The knowledge base",
+      "forma": "sentenca",
+      "voce": "a sentence in the base",
+      "narracao": "Inside, the agent has a knowledge base: a collection of sentences about the world. It does two things with it. Tell: add what it perceived and what it did. And ask: what should I do now? To answer, the base deduces new sentences from the old ones. That's inference. The golden rule is that inference can't make anything up: the answer must follow from what was told."
+    },
+    {
+      "id": "mundos",
+      "titulo": "Possible worlds",
+      "forma": "modelo",
+      "voce": "a possible world",
+      "narracao": "How do we know whether a conclusion follows from the clues? Imagine all possible worlds. In this example from the book, the agent sensed nothing in the first room and sensed a breeze in the room to the right. Three rooms might have a pit, so there are 8 possible worlds. Now it's your turn: cross out the worlds that contradict the clues.",
+      "desafio": {
+        "instrucao": "Use ← and → to choose a world and Enter to cross it out. Cross out only the ones that contradict the clues.",
+        "sucesso": "3 worlds are left. In all of them, the room above has no pit. Hold → to continue."
+      }
+    },
+    {
+      "id": "consequencia",
+      "titulo": "Logical entailment",
+      "forma": "modelo",
+      "voce": "a guaranteed conclusion",
+      "narracao": "In the three worlds left, the room above has no pit. So this conclusion is entailed by the clues: it's true in every world in which the clues are true. The diagonal room, on the other hand, has a pit in some worlds and not in others, so nothing can be concluded about it. This method is called model checking. It's sound, because it doesn't make anything up, and complete, because it finds every possible conclusion. The problem is that the number of worlds doubles with each new symbol.",
+      "previsao": {
+        "pergunta": "With these clues, can the agent conclude that the diagonal room has a pit?",
+        "opcoes": ["Yes", "No, but it can conclude that it's safe", "No: among the worlds left, there are both kinds"],
+        "comentario": "In some of the remaining worlds it has a pit, in others it doesn't. Logic concludes nothing: only probability, in chapter 13, will say how likely it is."
+      }
+    },
+    {
+      "id": "conectivos",
+      "titulo": "The simplest logic",
+      "forma": "sentenca",
+      "voce": "a sentence with connectives",
+      "narracao": "Propositional logic is the simplest. Each symbol is a statement that can be true or false, like: there's a pit in this room. And connectives join statements: not, and, or, implies, and if and only if. The truth table says when each combination is true. Implies is the strangest: it's false only when the first part is true and the second is false.",
+      "previsao": {
+        "pergunta": "According to logic, is the sentence \"5 is even implies that Sam is smart\" true or false?",
+        "opcoes": ["True", "False", "It depends on Sam"],
+        "comentario": "It's true. Since 5 isn't even, implies says nothing about Sam, and it can't be false. Strange, but that's the rule."
+      }
+    },
+    {
+      "id": "sat",
+      "titulo": "Valid, satisfiable, impossible",
+      "forma": "sentenca",
+      "voce": "a tested sentence",
+      "narracao": "A sentence is valid if it's true in every world, like: it's raining or it's not raining. It's satisfiable if it's true in at least one. And it's impossible if it's true in none. Finding out whether a sentence is satisfiable is the SAT problem, the first one proven to be NP-complete, by Stephen Cook, in 1971. And there's an old trick: to prove something, assume the opposite and show that it leads to a contradiction."
+    },
+    {
+      "id": "resolucao",
+      "titulo": "Cards that cancel out",
+      "forma": "clausula",
+      "voce": "a clause",
+      "narracao": "This trick becomes an algorithm called resolution. Each sentence becomes a clause: a list of alternatives joined by or. When two clauses have a statement and its opposite, you join the two and cut out the pair that cancels. We want to prove that there's a pit in a room. So we start by assuming there isn't. Now it's your turn: combine the cards until an empty card is left. The empty card is a contradiction, and it proves what we wanted.",
+      "desafio": {
+        "instrucao": "Use ← and → to choose a card and Enter to mark it. Mark two cards with a pair that cancels out.",
+        "sucesso": "Empty card: contradiction! So there really is a pit there. Hold → to continue."
+      }
+    },
+    {
+      "id": "horn",
+      "titulo": "If-then rules",
+      "forma": "clausula",
+      "voce": "a rule that fires",
+      "narracao": "Many bases have only rules of the form if this and that, then something else. These are Horn clauses. With them, there's a fast and natural way to think. In forward chaining, you start from the facts and fire every rule whose conditions already hold. In backward chaining, you start from the question and look for what needs to be true. Remember the AND-OR tree from portal 4? These rules form the same kind of tree, and both ways of reasoning take time that grows only in proportion to the size of the base."
+    },
+    {
+      "id": "dpll",
+      "titulo": "Remember the Sudoku?",
+      "forma": "clausula",
+      "voce": "a unit clause",
+      "narracao": "To test whether something is satisfiable, the DPLL algorithm runs a backtracking search, like the one in portal 6, but smarter. It stops early when it already knows the answer. A unit clause is one with only one option left, and it's applied without guessing. Remember the Sudoku square with only one candidate? It's the same idea. With learning from mistakes and restarts, solvers like this handle millions of variables and check chips before they're manufactured."
+    },
+    {
+      "id": "walksat",
+      "titulo": "Trying without a guarantee",
+      "forma": "clausula",
+      "voce": "a guess that changes",
+      "narracao": "Another way is local search. WALKSAT starts with a guess and keeps flipping one symbol at a time, to reduce the false clauses. Sometimes it flips one at random, to escape dead ends. It's portal 6's min-conflicts, now with true and false. It's fast when a solution exists. But it has an important limit.",
+      "previsao": {
+        "pergunta": "WALKSAT searched for an hour and didn't find a world in which a room is dangerous. Is the room proven safe?",
+        "opcoes": ["Yes, it's proven", "No: it just didn't find one"],
+        "comentario": "It isn't proven. Local search finds solutions, but it doesn't prove that they don't exist. To prove it, you need a complete method, like DPLL."
+      }
+    },
+    {
+      "id": "limiar",
+      "titulo": "Where the hard problems live",
+      "forma": "clausula",
+      "voce": "a problem at the edge",
+      "narracao": "With few clauses per variable, the problem is easy: almost any guess works. With many, it's also easy to see that it's impossible. The hardest problems are in the middle, in a narrow band, near 4.3 clauses per variable, for clauses with three symbols. The book said this sudden change wasn't proven. In 2014, researchers proved that it exists when the clauses are long enough. For three-symbol clauses, the question is still open."
+    },
+    {
+      "id": "tempo",
+      "titulo": "The world changes",
+      "forma": "agente",
+      "voce": "a dated fact",
+      "narracao": "There's a problem: the world changes. If the agent walks, it's no longer where it was. That's why sentences get a time, like: the agent is in this room at step 3. But how do you say everything that doesn't change? That the arrow is still in the quiver, that the wumpus is still alive? This is the famous frame problem. The solution is to write, for each fact, when it starts to hold and when it stops holding."
+    },
+    {
+      "id": "hibrido",
+      "titulo": "Logic and map together",
+      "forma": "agente",
+      "voce": "a hybrid agent",
+      "narracao": "In practice, the book's agent is hybrid. It uses logic to know which rooms are safe, and the A star search from portal 3 to plan the route to them. Remember the eight ghosts from portal 4? Here they are the rooms where the wumpus might still be, the belief state. Keeping the exact belief can require giant formulas. So the agent keeps only what it's sure of and accepts losing some information."
+    },
+    {
+      "id": "hoje",
+      "titulo": "What has changed since the book",
+      "forma": "sentenca",
+      "voce": "a proven sentence",
+      "narracao": "Satisfiability solvers keep growing. In 2016, one of them settled an open math question, about coloring the numbers from 1 to 7825 with two colors, and the proof took up almost 200 terabytes. And two details about the wumpus. The original game is from 1973, and its rooms were at the corners of a dodecahedron. And, according to the book, about one in five worlds is unfair, with the gold in a pit or surrounded by them. In our simulation, counting all gold blocked by pits, it's more than one in four."
+    },
+    {
+      "id": "fim",
+      "titulo": "From percept to conclusion",
+      "forma": "sentenca",
+      "voce": "a proven conclusion",
+      "narracao": "You started as a percept, became a sentence in the base, a possible world and a card that cancels out, and you end as a proven conclusion. But notice: to say that every room with a pit causes a breeze next to it, a rule had to be written for each room. In a cave of 100 by 100, that would be millions of sentences. What if you could say it, all at once, for every room? That awaits us in the next portal. Before you leave, answer the questions on the screen."
+    }
+  ],
+  "quiz": {
+    "pergunta": "Why can the logical agent enter a room it has proven safe?",
+    "opcoes": [
+      "Because it has no pit or wumpus in any of the possible worlds that match what it perceived",
+      "Because it has no pit or wumpus in most of the possible worlds",
+      "Because it hasn't sensed a stench or breeze in that room yet"
+    ],
+    "correta": 0,
+    "acerto": "That's it! Entailment means being true in every world that matches the clues, not just in most of them.",
+    "erro": "Not yet. Remember the worlds you crossed out: what held in all of the ones left? Try another option."
+  },
+  "revisao": {
+    "pergunta": "Remember the Sudoku from portal 6? What does DPLL's unit clause have in common with the square with only one candidate?",
+    "opcoes": [
+      "In both, only one option is left, and it's applied without guessing",
+      "In both, every value has to be tested",
+      "In both, the answer is always true"
+    ],
+    "correta": 0,
+    "acerto": "That's it! It's the same propagation: when only one possibility remains, it's forced. Hold → to go back to the surface.",
+    "erro": "Not yet. Think about what you did with the green square in the Sudoku. Try another option."
+  }
+}

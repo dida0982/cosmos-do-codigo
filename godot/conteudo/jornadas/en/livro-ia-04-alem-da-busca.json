@@ -1,0 +1,167 @@
+{
+  "id": "livro-ia-04-alem-da-busca",
+  "planeta": 15,
+  "titulo": "Chapter 4: what if the world isn't predictable?",
+  "estacoes": [
+    {
+      "id": "fim-do-mapa",
+      "titulo": "Where the map ends",
+      "forma": "estado",
+      "voce": "a state with no path",
+      "narracao": "Remember the question left in Bucharest? What if the map is wrong? Here, we'll take away the certainties one by one. First, the path stops mattering. In the eight queens, only the final position counts, not the order of the moves. So you don't even need to remember where you've been. Now you are a state: you keep almost nothing and look only at your neighbors."
+    },
+    {
+      "id": "paisagem",
+      "titulo": "A landscape of states",
+      "forma": "estado",
+      "voce": "a point in the landscape",
+      "narracao": "Imagine all possible states as a landscape. Each place is a state, and its height says how good it is. Looking for the best solution means looking for the highest point. If the height measures a cost, just flip it and look for the deepest valley. This idea is called local search, and it works for giant problems, like designing chips and building work schedules."
+    },
+    {
+      "id": "nevoa",
+      "titulo": "Climbing in the fog",
+      "forma": "estado",
+      "voce": "a state climbing a slope",
+      "narracao": "The simplest rule is this: take a step to the highest neighbor, and repeat. But there is a thick fog, and you can only see the next step on each side. Now it's your turn: find the highest point you can and plant your flag.",
+      "desafio": {
+        "instrucao": "Use ← and → to walk in the fog. When you think you've reached the top, plant the flag with Enter.",
+        "sucesso": "Flag planted! Hold → to continue."
+      },
+      "previsao": {
+        "pergunta": "Before the fog lifts: do you think this is the highest point in the whole landscape?",
+        "opcoes": ["Yes, it's the highest", "No, there may be a higher one", "You can't tell from here"],
+        "comentario": "Hold on to your answer. Let's lift the fog."
+      }
+    },
+    {
+      "id": "revelacao",
+      "titulo": "The fog lifts",
+      "forma": "estado",
+      "voce": "a state on a peak",
+      "narracao": "Look at the whole landscape. Whoever only walks uphill stops at the first peak they find, even if there is a higher one. That smaller peak is a local maximum, and the highest of all is the global maximum. There are other traps: on a ridge, peaks follow one another with no direct connection. And on a plateau, everything is flat, and there's nowhere to climb. From inside the fog, none of this shows."
+    },
+    {
+      "id": "rainhas",
+      "titulo": "Eight queens, many attempts",
+      "forma": "rainhas",
+      "voce": "a board with eight queens",
+      "narracao": "Let's look at the book's numbers. In the eight queens, there are about 17 million states. Starting from a random board, simple hill climbing takes few steps, but it solves only 14 percent of cases. Allowing up to 100 steps on flat ground, it reaches 94 percent. And there's another way out: if you get stuck, start again from a random place. On average, about seven attempts are enough. Local search techniques of this kind solve up to three million queens in under a minute."
+    },
+    {
+      "id": "agitar",
+      "titulo": "Shake the world",
+      "forma": "bola",
+      "voce": "a ball on bumpy ground",
+      "narracao": "Now, swap the mountain for ground full of holes, where the best place is the deepest hole. You are a ball. If you just roll, you fall into the first hole and stay there. But if the ground is shaken, the ball can jump out. Shaking a little isn't enough. Shaking too much knocks the ball out even of the best hole. Now it's your turn: control the temperature and let the ball settle in the deepest hole.",
+      "desafio": {
+        "instrucao": "Use → to heat up and ← to cool down. With the ground cold, the ball must settle in the deepest hole.",
+        "sucesso": "That's it! Heat up to escape, cool down to stay. Hold → to continue."
+      }
+    },
+    {
+      "id": "recozimento",
+      "titulo": "Simulated annealing",
+      "forma": "bola",
+      "voce": "a randomly chosen step",
+      "narracao": "What you did has a name: simulated annealing. The name comes from the annealing of metals, which are heated and cooled slowly. The rule is this: pick a random neighbor. If it's better, go. If it's worse, maybe go, with a chance that drops the worse it is and the colder it gets. Cooling slowly enough, the chance of finding the best point approaches one hundred percent. The technique took off in chip design in the 1980s, and it's still used as a reference in that field today."
+    },
+    {
+      "id": "populacao",
+      "titulo": "Many states at once",
+      "forma": "populacao",
+      "voce": "an individual in a population",
+      "narracao": "What if there are several of you? In beam search, several states search together, and the best ones pull the others along. The genetic algorithm goes further: it combines two parents into a child, makes random mutations and favors whoever has the best score. In 2006, an antenna created by evolution in a computer went to space on three NASA satellites. But it isn't magic: in the comparisons cited in the book, it usually reaches the answer more slowly than other methods."
+    },
+    {
+      "id": "vale",
+      "titulo": "Remember the valley?",
+      "forma": "vale",
+      "voce": "a weight going down the valley",
+      "narracao": "Remember the neural network's valley, where you took a weight to the lowest point? It was this same idea, now with continuous values: the slope points to the direction of the next step. With a step that's too small, you take too long. Too big, and you jump over the valley. And one detail changed our view: in networks with many weights, researchers argue that the biggest obstacle is usually something else, saddle points and plateaus, more than local minima."
+    },
+    {
+      "id": "defeito",
+      "titulo": "The faulty vacuum cleaner",
+      "forma": "aspirador",
+      "voce": "a faulty vacuum cleaner",
+      "narracao": "Second certainty to fall: the effect of actions. Remember the vacuum cleaner from portal 2? Now it has a fault. On a dirty square, it cleans, and sometimes it cleans the neighboring square too. On a clean square, it sometimes dirties the floor. Starting on the left, with both squares dirty, the plan is to suck, move right and suck again. Let's run this plan twice.",
+      "previsao": {
+        "pergunta": "Suck, move right and suck again: does this plan always leave everything clean?",
+        "opcoes": ["Yes, always", "No, sometimes it fails"],
+        "comentario": "See what happens in the two runs."
+      }
+    },
+    {
+      "id": "plano",
+      "titulo": "A plan with what ifs",
+      "forma": "aspirador",
+      "voce": "a plan that branches",
+      "narracao": "In the second run, the plan failed. And it isn't bad luck: in this world, no fixed sequence guarantees the result. The solution is a plan that looks at what happened and decides. In programming terms, it's an if, then, else. Now it's your turn: build this plan. At each step, you choose the action, and the world chooses the result. That's why you need to cover every possible result.",
+      "desafio": {
+        "instrucao": "Choose an action for each open situation. Every branch must end with both squares clean.",
+        "sucesso": "Your plan worked for every possible result! Hold → to continue."
+      }
+    },
+    {
+      "id": "tentar",
+      "titulo": "Trees and new attempts",
+      "forma": "aspirador",
+      "voce": "a tree-shaped plan",
+      "narracao": "What you built is an AND-OR tree. At OR nodes, you choose an action, and one that works is enough. At AND nodes, the world chooses, and every result must have a solution. Sometimes the plan needs a loop: if the action failed, try again. But how many times? If a hotel key card doesn't open the door after many tries, maybe the problem is the card. This shows that your model of the world can also be wrong."
+    },
+    {
+      "id": "crenca",
+      "titulo": "Eight ghosts",
+      "forma": "fantasmas",
+      "voce": "all the places you could be",
+      "narracao": "Third certainty to fall: knowing where you are. Imagine the vacuum cleaner repaired, but without any sensor. It could be in any of the 8 states. Each ghost is a possibility, and the set of them is the belief state. Look: moving right eliminates half of them. Sucking, moving left and sucking again leaves only one, with everything clean, without ever looking. With sensors, it's even better: acting can spread the doubt, and perceiving reduces it. The real world is almost always like this."
+    },
+    {
+      "id": "labirinto",
+      "titulo": "The map draws itself as you walk",
+      "forma": "labirinto",
+      "voce": "an agent in an unknown maze",
+      "narracao": "The last certainty to fall: the map itself. Until now, search could think first and act later. In an unknown place, that's impossible: you only find out what an action does after doing it. This is online search. You act, observe and only then decide the next step. Now it's your turn: find the exit. The map only draws itself where you've already been.",
+      "desafio": {
+        "instrucao": "Use the arrows to explore the maze until you find the exit.",
+        "sucesso": "You got out! Compare your path with the shortest one. Hold → to continue."
+      }
+    },
+    {
+      "id": "preco",
+      "titulo": "The price of not knowing",
+      "forma": "labirinto",
+      "voce": "a path compared to the best one",
+      "narracao": "This comparison has a name: competitive ratio, the cost of your path divided by the cost of the best path. In some environments, no algorithm guarantees a good value, and an action with no way back can even trap you forever. That's why many methods assume you can always go back. An agent can also learn along the way: LRTA star corrects its estimates at every place it visits and escapes local minima. And whatever it hasn't tried yet, it assumes is good, which encourages it to explore."
+    },
+    {
+      "id": "marte",
+      "titulo": "No map, on Mars",
+      "forma": "estado",
+      "voce": "the solution to an uncertain world",
+      "narracao": "Today, this idea runs even on Mars. The Perseverance rover builds a 3D map of the terrain with its own cameras and decides by itself how to avoid obstacles, thinking while it drives. People on Earth set the stops, and it decides how to get there. You went through the same path: you lost the map, the predictions and the certainty of where you were, and still found a way out. But so far the world wasn't against you. What if someone is trying to make you lose? That awaits us in the next portal. Before you leave, answer the questions on the screen."
+    }
+  ],
+  "quiz": {
+    "pergunta": "Why can hill climbing stop before the highest point?",
+    "opcoes": [
+      "Because it only compares the current state with its neighbors",
+      "Because it stores every path and runs out of memory",
+      "Because it always picks a random neighbor"
+    ],
+    "correta": 0,
+    "acerto": "That's it! At a local maximum, all neighbors are worse, and it has no way of seeing the highest peak.",
+    "erro": "Not yet. Remember the fog: what could you see from where you were? Try another option."
+  },
+  "revisao": {
+    "pergunta": "Remember A* from portal 3? Why doesn't it work for planning before entering an unknown maze?",
+    "opcoes": [
+      "Because it needs to know the results of actions before acting",
+      "Because it never finds the shortest path",
+      "Because it doesn't use any estimate"
+    ],
+    "correta": 0,
+    "acerto": "That's it! A* tries out paths in its head, and that requires a map. Hold → to go back to the surface.",
+    "erro": "Not yet. Think about what A* does before taking the first step. Try another option."
+  }
+}

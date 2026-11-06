@@ -73,7 +73,7 @@
       "voce": "uma casa com candidatos",
       "narracao": "O Sudoku é um problema de restrições: cada casa é uma variável, e cada linha, coluna e caixa precisa ter números diferentes. Este é um Sudoku pequeno, de 4 por 4. Os números pequenos em cada casa são os candidatos, o domínio que ainda sobra. Agora é com você: quando colocar um número, veja os candidatos das casas ligadas sumirem. Procure as casas com um candidato só.",
       "desafio": {
-        "instrucao": "Use as setas para escolher a casa e os números 1 a 4 para preencher. Só vale um número que ainda é candidato.",
+        "instrucao": "Use as setas para escolher a casa e Enter para preencher a casa que tem um candidato só. Também dá para digitar o número, de 1 a 4.",
         "sucesso": "Resolvido só com propagação, sem chutar! Segure → para continuar."
       }
     },

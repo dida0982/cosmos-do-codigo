@@ -85,7 +85,7 @@
       "id": "cap09",
       "titulo": "9. Inferência em lógica de primeira ordem",
       "subtitulo": "Parte III do livro",
-      "jornada": null,
+      "jornada": "livro-ia-09-inferencia",
       "azimute": 44.72,
       "distancia": 1.317,
       "cor": "#b388ff"
@@ -94,7 +94,7 @@
       "id": "cap10",
       "titulo": "10. Planejamento clássico",
       "subtitulo": "Parte III do livro",
-      "jornada": null,
+      "jornada": "livro-ia-10-planejamento",
       "azimute": 85.65,
       "distancia": 1.388,
       "cor": "#b388ff"

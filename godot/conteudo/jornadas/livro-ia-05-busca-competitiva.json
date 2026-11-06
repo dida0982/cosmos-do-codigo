@@ -70,7 +70,7 @@
       "voce": "um valor com limites",
       "narracao": "Esta é a mesma árvore, mas agora as folhas estão escondidas, e descobrir cada uma custa tempo. Você recebe uma tesoura. Quando já souber o bastante para ter certeza de que um caminho nunca será escolhido, corte o que sobra dele, sem olhar. Agora é com você: descubra a melhor escolha olhando o mínimo de folhas.",
       "desafio": {
-        "instrucao": "Enter descobre a próxima folha, da esquerda para a direita. C corta o resto do caminho atual. Só corte o que não pode mudar a escolha.",
+        "instrucao": "Use ← e → para escolher uma folha do caminho e Enter para descobri-la. C ou ↓ corta o resto do caminho. Só corte o que não pode mudar a escolha.",
         "sucesso": "Mesma resposta, com menos folhas descobertas. Segure → para continuar."
       }
     },

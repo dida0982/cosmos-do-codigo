@@ -1,0 +1,92 @@
+{
+  "id": "ia-rede-neural",
+  "planeta": 14,
+  "titulo": "How a neural network learns",
+  "estacoes": [
+    {
+      "id": "imagem",
+      "titulo": "A handwritten seven",
+      "forma": "imagem",
+      "voce": "a 28 by 28 pixel image",
+      "narracao": "Someone wrote a seven by hand. You are that image: a grid of 28 by 28 pixels, and each pixel is just a number that says how dark it is. The network can't read yet. Let's teach it, by going through it."
+    },
+    {
+      "id": "entrada",
+      "titulo": "The input layer",
+      "forma": "numeros",
+      "voce": "784 numbers",
+      "narracao": "Each pixel goes into a neuron in the first layer. Since 28 times 28 is 784, you are now a row of 784 numbers."
+    },
+    {
+      "id": "pesos",
+      "titulo": "Weights",
+      "forma": "numeros",
+      "voce": "numbers going through the weights",
+      "narracao": "Every connection has a weight. A neuron multiplies what arrives by the weights, adds it all up and decides how much to pass on. These weights start with random values."
+    },
+    {
+      "id": "ocultas",
+      "titulo": "The hidden layers",
+      "forma": "numeros",
+      "voce": "new sets of numbers",
+      "narracao": "At each layer, you become a new set of numbers. Nobody programmed a rule saying that a seven has a stroke at the top. There are only weights, and for now they know nothing."
+    },
+    {
+      "id": "palpite",
+      "titulo": "The guess",
+      "forma": "palpite",
+      "voce": "the network's guess",
+      "narracao": "The last layer has ten neurons, one for each digit. The most active one is the network's guess. It bet on three, and it was wrong."
+    },
+    {
+      "id": "perda",
+      "titulo": "The loss function",
+      "forma": "erro",
+      "voce": "the size of the error",
+      "narracao": "The loss function sums up the error in a single number. The bigger it is, the worse the guess. For the network, learning means making this number smaller."
+    },
+    {
+      "id": "retropropagacao",
+      "titulo": "Backpropagation",
+      "forma": "erro",
+      "voce": "the error going back through the network",
+      "narracao": "Now you take the way back, layer by layer. This is called backpropagation. It calculates how much each weight contributed to the error, and in which direction each one should change."
+    },
+    {
+      "id": "descida",
+      "titulo": "Gradient descent",
+      "forma": "erro",
+      "voce": "a small adjustment to each weight",
+      "narracao": "Each weight gets a small adjustment in the direction that reduces the error. It's like walking down a hill in the dark, feeling the slope under your feet. The size of each step is the learning rate. Now it's your turn: use the arrows to take this weight to the lowest point.",
+      "desafio": {
+        "instrucao": "Use ← and → to take the weight to the lowest point of the valley.",
+        "sucesso": "Well done! The error got close to the minimum. Hold → to continue."
+      }
+    },
+    {
+      "id": "repeticao",
+      "titulo": "Thousands of examples",
+      "forma": "lotes",
+      "voce": "thousands of images",
+      "narracao": "A single example teaches very little. Training repeats all of this with thousands of images, in small batches. Each full pass through the set of images is called an epoch."
+    },
+    {
+      "id": "acerto",
+      "titulo": "Again, now trained",
+      "forma": "imagem",
+      "voce": "the same seven",
+      "narracao": "You go in again. The same pixels cross the adjusted weights, and now the neuron for seven is the most active. Remember the chatbot's language model? It is also made of weights adjusted like this, on a much larger scale. Before you leave, answer the question on the screen."
+    }
+  ],
+  "quiz": {
+    "pergunta": "What does backpropagation calculate?",
+    "opcoes": [
+      "Which image comes next in training",
+      "How much each weight contributed to the error",
+      "The network's final guess"
+    ],
+    "correta": 1,
+    "acerto": "That's it! With this information, gradient descent adjusts each weight. Hold → to go back to the surface.",
+    "erro": "Not yet. Remember the way back through the network. Try another option."
+  }
+}

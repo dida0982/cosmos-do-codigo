@@ -17,6 +17,7 @@ var perto = null
 var rumo := 0.0
 var inclinacao := 0.0
 var vel := 0.0
+var tempo_acelerando := 0.0
 var cam_pos := Vector3.ZERO
 var cam_olhar := Vector3.ZERO
 
@@ -191,19 +192,22 @@ func atualizar(dt: float, ativo: bool) -> void:
 		rumo += giro
 	if direita:
 		rumo -= giro
-	if ativo and Input.is_physical_key_pressed(KEY_W):
+	# As setas fazem o mesmo que W, A, S e D: ← → viram, ↑ ↓ sobem e descem.
+	if ativo and (Input.is_physical_key_pressed(KEY_W) or Input.is_physical_key_pressed(KEY_UP)):
 		inclinacao = minf(inclinacao + giro * 0.7, 1.2)
-	if ativo and Input.is_physical_key_pressed(KEY_S):
+	if ativo and (Input.is_physical_key_pressed(KEY_S) or Input.is_physical_key_pressed(KEY_DOWN)):
 		inclinacao = maxf(inclinacao - giro * 0.7, -1.2)
 	if ativo and Input.is_physical_key_pressed(KEY_F):
 		apontar_para(alvo()["pos"], minf(1.0, dt * 3.0))
 
-	var turbo := TURBO if ativo and Input.is_physical_key_pressed(KEY_SHIFT) else 1.0
+	# Shift é o acelerador. Segurando por mais de um segundo, a nave ganha velocidade até o turbo.
+	# Soltando, ela desacelera até parar.
 	var vel_alvo := 0.0
-	if ativo and Input.is_physical_key_pressed(KEY_UP):
-		vel_alvo = VELOCIDADE * turbo
-	if ativo and Input.is_physical_key_pressed(KEY_DOWN):
-		vel_alvo = -VELOCIDADE * 0.5
+	if ativo and Input.is_physical_key_pressed(KEY_SHIFT):
+		tempo_acelerando += dt
+		vel_alvo = VELOCIDADE * lerpf(1.0, TURBO, clampf((tempo_acelerando - 1.0) / 1.5, 0.0, 1.0))
+	else:
+		tempo_acelerando = 0.0
 	vel += (vel_alvo - vel) * minf(1.0, dt * 2.2)
 
 	var f := frente()

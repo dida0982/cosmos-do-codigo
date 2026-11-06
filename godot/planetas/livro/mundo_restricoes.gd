@@ -640,6 +640,25 @@ func _tecla_sudoku(tecla: Key) -> bool:
 			numero = 3
 		KEY_4, KEY_KP_4:
 			numero = 4
+		KEY_ENTER, KEY_KP_ENTER:
+			# Enter preenche a casa escolhida quando sobra um candidato só.
+			var cs := su_candidatos(su_cursor)
+			if sudoku[su_cursor.y][su_cursor.x] != 0:
+				su_aviso = "Essa casa já está preenchida."
+				efeito.emit("erro")
+				return false
+			if cs.size() != 1:
+				su_recusas += 1
+				var lista: Array[String] = []
+				for v in cs:
+					lista.append(str(v))
+				su_aviso = "Esta casa ainda tem %d candidatos (%s). Procure uma casa com um candidato só." % [cs.size(), " e ".join(lista)]
+				if su_recusas >= 2:
+					su_aviso += "\nDica: a casa verde tem um candidato só."
+				efeito.emit("erro")
+				_atualizar_sudoku()
+				return false
+			numero = cs[0]
 		_:
 			return false
 	if numero == 0:
@@ -669,7 +688,7 @@ func _tecla_sudoku(tecla: Key) -> bool:
 
 
 func _texto_sudoku() -> String:
-	var fim := su_aviso if su_aviso != "" else "Setas: escolher a casa. 1 a 4: preencher."
+	var fim := su_aviso if su_aviso != "" else "Setas: escolher a casa. Enter: preencher a casa com um candidato só. Ou use 1 a 4."
 	var faltam := 0
 	for linha in sudoku:
 		faltam += linha.count(0)

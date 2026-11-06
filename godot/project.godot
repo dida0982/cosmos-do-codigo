@@ -18,3 +18,11 @@ window/stretch/aspect="expand"
 
 renderer/rendering_method="forward_plus"
 anti_aliasing/quality/msaa_3d=2
+
+[audio]
+
+driver/enable_input=true
+
+[internationalization]
+
+locale/fallback="pt"

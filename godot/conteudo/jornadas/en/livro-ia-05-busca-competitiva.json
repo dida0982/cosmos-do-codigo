@@ -1,0 +1,189 @@
+{
+  "id": "livro-ia-05-busca-competitiva",
+  "planeta": 15,
+  "titulo": "Chapter 5: what if someone plays against you?",
+  "estacoes": [
+    {
+      "id": "adversario",
+      "titulo": "Someone on the other side",
+      "forma": "posicao",
+      "voce": "a game position",
+      "narracao": "Remember the question left on Mars? What if someone is trying to make you lose? Until now, the world was indifferent. Sometimes it helped, sometimes it got in the way, but by chance. Now, on the other side, there's an opponent who thinks, and they always choose whatever is worst for you. You are now a game position: a tic-tac-toe board, still empty.",
+      "previsao": {
+        "pergunta": "You're going to play a game of tic-tac-toe against an AI. What do you think will happen?",
+        "opcoes": ["I'll win", "It'll be a draw", "The AI will win"],
+        "comentario": "Hold on to your answer. Let's play."
+      }
+    },
+    {
+      "id": "partida",
+      "titulo": "A game against the AI",
+      "forma": "posicao",
+      "voce": "a contested board",
+      "narracao": "You play X and go first. The AI plays O. It's never in a hurry, never gets distracted and sees the whole game through to the end. Now it's your turn: try to win. If you lose, the board clears and you try again. To move on, just don't lose.",
+      "desafio": {
+        "instrucao": "Use the arrows to choose a square and Enter to place your X. To move on, finish a game without losing.",
+        "sucesso": "A draw! Against this AI, that's the best possible result. Hold → to continue."
+      }
+    },
+    {
+      "id": "jogo",
+      "titulo": "What a game is",
+      "forma": "arvore",
+      "voce": "a node in the game tree",
+      "narracao": "Why couldn't you win? For the AI, a game is a search problem with one extra detail: the players take turns. It has an initial state, the legal moves, the result of each move, a test that says when it's over and a score at the end. We call the players MAX, who wants the highest score, and MIN, who wants the lowest. When one gains exactly what the other loses, the game is zero-sum. All the possible games form a tree. In tic-tac-toe, it has 255,168 games. That sounds like a lot, but the AI goes through all of it in an instant."
+    },
+    {
+      "id": "e-ou",
+      "titulo": "Remember the plan with what ifs?",
+      "forma": "arvore",
+      "voce": "a plan against an opponent",
+      "narracao": "Remember the AND-OR tree from portal 4, where you built the plan for the faulty vacuum cleaner? It's back. At OR nodes, you chose the action. At AND nodes, the world chose the result, and your plan had to work for all of them. Here it's the same: you are MAX, at the OR nodes. The opponent is MIN, at the AND nodes. The difference is that the world chose by chance, and the opponent chooses on purpose. That's why the solution isn't a sequence of moves, but a strategy: an answer to every move they make."
+    },
+    {
+      "id": "minimax",
+      "titulo": "The value climbs the tree",
+      "forma": "valor",
+      "voce": "a value climbing the tree",
+      "narracao": "Now you become a number. This is a small tree: you choose one of three paths, and then the opponent responds. The numbers at the bottom are your score at the end. To find out how much each path is worth, start from the bottom. At the opponent's nodes, carry up the smallest value, because they'll choose what's worst for you. At the top, which is your turn, carry up the largest. Now it's your turn: take the values all the way to the top.",
+      "desafio": {
+        "instrucao": "Use ← and → to choose which value goes up at each node, and Enter to confirm. At the opponent's nodes, they choose the smallest. At the top, you choose the largest.",
+        "sucesso": "The top is worth 6: the first path is the best you can guarantee. Hold → to continue."
+      },
+      "previsao": {
+        "pergunta": "In the next tree, the same leaves will be hidden. How many do you need to uncover to be sure of the best choice?",
+        "opcoes": ["All 9", "Fewer than 9", "Only 3, one per path"],
+        "comentario": "Let's find out in practice."
+      }
+    },
+    {
+      "id": "minimax-nome",
+      "titulo": "Minimax",
+      "forma": "valor",
+      "voce": "the minimax value",
+      "narracao": "What you did is called minimax. It assumes the opponent plays perfectly. If the opponent makes a mistake, you can only gain more. That's how the AI played tic-tac-toe with you: it looked at every possible game to the end. The problem is size. In chess, there are on average about 35 moves at a time, and the tree of a game has close to 10 to the power of 154 nodes. No computer can go through that. So, how do you play well without looking at everything?"
+    },
+    {
+      "id": "tesoura",
+      "titulo": "The scissors",
+      "forma": "valor",
+      "voce": "a value with bounds",
+      "narracao": "This is the same tree, but now the leaves are hidden, and uncovering each one costs time. You get a pair of scissors. Once you know enough to be sure a path will never be chosen, cut off what's left of it, without looking. Now it's your turn: find the best choice by looking at as few leaves as possible.",
+      "desafio": {
+        "instrucao": "Use ← and → to choose a leaf on the path and Enter to uncover it. C or ↓ cuts the rest of the path. Only cut what can't change the choice.",
+        "sucesso": "Same answer, with fewer leaves uncovered. Hold → to continue."
+      }
+    },
+    {
+      "id": "alfa-beta",
+      "titulo": "Alpha-beta pruning",
+      "forma": "valor",
+      "voce": "a value with bounds",
+      "narracao": "Your scissors have a name: alpha-beta pruning. Alpha is the best you've already guaranteed. Beta is the best the opponent has already guaranteed. When a path can't beat these bounds, it's cut, and the answer is always the same as minimax. Order matters a lot. Look: if the opponent's best reply shows up first, the scissors cut earlier. With the ideal order, in chess, it's as if there were 6 moves at a time, not 35. In the same time, you can look almost twice as many moves ahead."
+    },
+    {
+      "id": "transposicao",
+      "titulo": "Different paths, same position",
+      "forma": "tabuleiro",
+      "voce": "a position seen before",
+      "narracao": "Remember the explored set from search, in portal 3? It exists in games too. Different orders of moves can reach the same position. That's why the program stores the value of positions already calculated in a table, the transposition table. That way, it doesn't recalculate what it already knows. In chess, this can even double the depth the search reaches."
+    },
+    {
+      "id": "horizonte",
+      "titulo": "As far as the eye can see",
+      "forma": "tabuleiro",
+      "voce": "an evaluated position",
+      "narracao": "Even with the scissors, chess is too big. The way out, proposed by Claude Shannon in 1950, is to stop the search at a certain depth and estimate who is winning. This estimate is the evaluation function. One of the simplest adds up the value of the pieces: a pawn is worth 1, a knight and a bishop are worth 3, a rook 5 and a queen 9. Here, the evaluation says that capturing this pawn is worth one more point.",
+      "previsao": {
+        "pergunta": "The evaluation looked one move ahead and says capturing the pawn is good. What if we look one move further?",
+        "opcoes": ["Still good", "It turns bad", "Nothing changes"],
+        "comentario": "Let's see the next move."
+      }
+    },
+    {
+      "id": "alem-do-horizonte",
+      "titulo": "Beyond the horizon",
+      "forma": "tabuleiro",
+      "voce": "a position that looked good",
+      "narracao": "One move further, the opponent captures your rook. You gained 1 and lost 5. The evaluation could only see up to the horizon. That's why programs keep searching while there are still captures in the air, until the position calms down. This is quiescence search. But there's a harder problem, the horizon effect: a program can postpone an unavoidable loss with useless moves, just to push it to where it can't see."
+    },
+    {
+      "id": "revanche",
+      "titulo": "Rematch",
+      "forma": "posicao",
+      "voce": "a trap",
+      "narracao": "Time for a rematch. The AI is the same, with the same minimax. The only difference is that now it only sees one move ahead and uses an evaluation function instead of the end of the game. Can you set a trap it won't see? Hint: two threats at the same time can't be blocked with a single move.",
+      "desafio": {
+        "instrucao": "Use the arrows and Enter to play. This time, beat the AI. If you get stuck, a hint appears.",
+        "sucesso": "You won! The trap was beyond its horizon. Hold → to continue."
+      }
+    },
+    {
+      "id": "tabelas",
+      "titulo": "When search becomes lookup",
+      "forma": "tabuleiro",
+      "voce": "a looked-up position",
+      "narracao": "At the beginning and the end of the game, many programs don't search: they look things up. Openings come from people's experience. Endgames are solved by the computer backwards, starting from the checkmates. Today, all chess endgames with up to 7 pieces are solved, and one of them takes 549 moves to mate. Some whole games have been solved this way. Checkers, in 2007, and Othello, in 2023: in both, with perfect play on both sides, the game ends in a draw. Like your tic-tac-toe."
+    },
+    {
+      "id": "dados",
+      "titulo": "When dice decide",
+      "forma": "dados",
+      "voce": "a chance node",
+      "narracao": "What if there's luck in the game, like in backgammon? Before each turn, the dice decide which moves are possible. The tree gains chance nodes, and their value is the average of the results, weighted by the chance of each one. With two dice, there are 21 different results. A double, like 6 and 6, comes up once in 36. The others come up once in 18. This calculation is called expectiminimax. Now, a question. Move 1 leads to two equally likely results, worth 3 and 3. Move 2 leads to 1 or 4. The average picks move 1.",
+      "previsao": {
+        "pergunta": "If we change the 4 to 40, the order of the values stays the same. Does the choice change?",
+        "opcoes": ["No, the order is the same", "Yes, it becomes move 2"],
+        "comentario": "The average of move 2 rises to 20 and a half, and the choice changes. With chance, it isn't enough for the evaluation to put positions in order: the numbers must be proportional to the chance of winning."
+      }
+    },
+    {
+      "id": "neblina",
+      "titulo": "Playing without seeing",
+      "forma": "fantasmas",
+      "voce": "every possible position",
+      "narracao": "What if you can't see the opponent's pieces? There's a version of chess like that, Kriegspiel. Remember the eight ghosts from portal 4? They're back: each ghost is a position the opponent could be in, and the set is your belief state. In card games, a shortcut is to imagine several deals of the hidden cards, solve each one as if everything were visible and take the average. But this shortcut has a flaw. Imagine two roads. A leads to a little gold. B splits in two: one side has a lot of gold, the other, a bus. You don't know which side is which.",
+      "previsao": {
+        "pergunta": "Without knowing the right side of the fork, which road do you take?",
+        "opcoes": ["A, the guaranteed bit of gold", "B, the chance of a lot of gold"],
+        "comentario": "The averaging shortcut would choose B, because it imagines it will know the right side when it reaches the fork. It won't. That's why it never spends a move to find something out, never hides information and never bluffs."
+      }
+    },
+    {
+      "id": "hoje",
+      "titulo": "What has changed since the book",
+      "forma": "arvore",
+      "voce": "the chosen move",
+      "narracao": "The book is from 2013, and it says people still won at Go and poker. That has changed. In 2016, AlphaGo beat Lee Sedol, one of the best Go players, 4 to 1. It combines Monte Carlo search, which the book already describes, with neural networks like those on the AI planet. Pluribus beat poker professionals at six-player tables in 2019, and Cicero reached human level at Diplomacy, a game of alliances and negotiation, in 2022. But none of them is perfect: in 2023, an amateur player beat a superhuman Go AI using a strategy that exploits one of its blind spots."
+    },
+    {
+      "id": "fim",
+      "titulo": "The chosen move",
+      "forma": "arvore",
+      "voce": "the chosen move",
+      "narracao": "You started as an empty board, became a value climbing the tree and leave as the chosen move. Along the way, you faced an opponent that never makes mistakes, cut branches without looking, saw the horizon fool an evaluation and beat an AI that couldn't see far. So far, the problem was getting somewhere, even against someone. What if the problem is different: obeying many rules at the same time? That awaits us in the next portal. Before you leave, answer the questions on the screen."
+    }
+  ],
+  "quiz": {
+    "pergunta": "Why can alpha-beta pruning cut branches without changing minimax's choice?",
+    "opcoes": [
+      "Because the cut branches would never be chosen in a game where both play well",
+      "Because it cuts the branches with the lowest values",
+      "Because it looks only one move ahead"
+    ],
+    "correta": 0,
+    "acerto": "That's it! It only cuts what one of the two players already knows they'll avoid, so the answer is the same.",
+    "erro": "Not yet. Remember the scissors: when could you cut the rest of a path? Try another option."
+  },
+  "revisao": {
+    "pergunta": "Remember A*'s heuristic, in portal 3? The chess evaluation function is like it because...",
+    "opcoes": [
+      "Both estimate, without searching to the end, something that would be expensive to calculate",
+      "Both guarantee the exact answer",
+      "Both only work with two players"
+    ],
+    "correta": 0,
+    "acerto": "That's it! The heuristic estimates the distance to the goal. The evaluation estimates who is winning. Hold → to go back to the surface.",
+    "erro": "Not yet. Think about what the heuristic did when A* didn't know the real distance. Try another option."
+  }
+}

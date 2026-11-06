@@ -10,6 +10,7 @@ const PLANETAS_JOGAVEIS := {
 const MUNDOS := {
 	"ia-chatbot": preload("res://planetas/ia/mundo_chatbot.gd"),
 	"ia-rede-neural": preload("res://planetas/ia/mundo_rede_neural.gd"),
+	"ia-rag": preload("res://planetas/ia/mundo_rag.gd"),
 	"livro-ia-01-introducao": preload("res://planetas/livro/mundo_introducao.gd"),
 	"livro-ia-02-agentes": preload("res://planetas/livro/mundo_agentes.gd"),
 	"livro-ia-03-busca": preload("res://planetas/livro/mundo_busca.gd"),
@@ -18,6 +19,8 @@ const MUNDOS := {
 	"livro-ia-06-restricoes": preload("res://planetas/livro/mundo_restricoes.gd"),
 	"livro-ia-07-agentes-logicos": preload("res://planetas/livro/mundo_agentes_logicos.gd"),
 	"livro-ia-08-primeira-ordem": preload("res://planetas/livro/mundo_primeira_ordem.gd"),
+	"livro-ia-09-inferencia": preload("res://planetas/livro/mundo_inferencia.gd"),
+	"livro-ia-10-planejamento": preload("res://planetas/livro/mundo_planejamento.gd"),
 }
 const VOLUME_MUSICA_DB := -3.0
 
@@ -25,6 +28,7 @@ const VOLUME_MUSICA_DB := -3.0
 var arquivo_progresso := "user://progresso.json"
 var arquivo_opcoes := "user://opcoes.json"
 var menu := MenuOpcoes.new()
+var assistente := Assistente.new()
 var planetas: Array = []
 var construidos := {}
 var jornadas := {}
@@ -46,6 +50,10 @@ var efeitos := AudioStreamPlayer.new()
 var quiz_tentados: Array = []
 ## "quiz" ou "revisao": a pergunta da vez na última estação.
 var quiz_etapa := "quiz"
+## A pergunta da estação espera a voz terminar, para não disputar a atenção com a explicação.
+var pergunta_adiada := Callable()
+## O teste automático desliga essa espera para não ficar ouvindo cada narração.
+var perguntas_esperam_voz := true
 ## A estação mudou com o som desligado: a narração dela ainda não foi ouvida.
 var narracao_pendente := false
 
@@ -62,20 +70,21 @@ func ler_json(caminho: String) -> Variant:
 
 
 func _ready() -> void:
+	Idioma.definir("pt")
 	planetas = ler_json("res://conteudo/planetas.json")
 	for id in PLANETAS_JOGAVEIS:
-		var def: Dictionary = ler_json(PLANETAS_JOGAVEIS[id])
-		construidos[id] = def
-		for tema in def["temas"]:
-			if tema["jornada"] != null:
-				jornadas[tema["jornada"]] = ler_json("res://conteudo/jornadas/%s.json" % tema["jornada"])
+		construidos[id] = ler_json(PLANETAS_JOGAVEIS[id])
 	carregar_progresso()
 
 	add_child(hud)
 	add_child(menu)
+	add_child(assistente)
+	assistente.contexto = _contexto_assistente
+	assistente.mudou_aberto.connect(_ao_abrir_assistente)
 	menu.abrir_pedido.connect(abrir_menu)
 	menu.fechar_pedido.connect(fechar_menu)
 	menu.mudou.connect(_ao_mudar_opcoes)
+	menu.idioma_pedido.connect(mudar_idioma)
 	hud.opcao_escolhida.connect(_ao_escolher_opcao)
 	add_child(narrador)
 	add_child(musica)
@@ -85,6 +94,7 @@ func _ready() -> void:
 	musica.stream = trilha
 	musica.volume_db = -60.0
 	carregar_opcoes()
+	_carregar_jornadas()
 
 	cosmos = Cosmos.new(planetas, construidos)
 	cosmos.aplicar_progresso(planetas_concluidos())
@@ -102,8 +112,12 @@ func _tratar_argumentos() -> void:
 	if args.has("teste"):
 		arquivo_progresso = "user://progresso_teste.json"
 		arquivo_opcoes = "user://opcoes_teste.json"
+		assistente.pode_ligar = false
 		temas_feitos = []
 		menu.carregar(true, 1.0)
+		Idioma.definir("pt")
+		_carregar_jornadas()
+		menu._atualizar()
 		cosmos.aplicar_progresso(planetas_concluidos())
 	if args.has("jornada"):
 		for id in construidos:
@@ -117,6 +131,49 @@ func _tratar_argumentos() -> void:
 		var teste: Node = load("res://testes/teste_jogo.gd").new()
 		teste.configurar(self, args["teste"], args.has("so-estacoes"))
 		add_child(teste)
+
+
+## As jornadas no idioma atual (as que ainda não foram traduzidas ficam em português).
+func _carregar_jornadas() -> void:
+	jornadas.clear()
+	for id in construidos:
+		for tema in construidos[id]["temas"]:
+			if tema["jornada"] != null:
+				jornadas[tema["jornada"]] = ler_json(Idioma.caminho_jornada(tema["jornada"]))
+
+
+## Troca o idioma. Dentro de um tema, ele é aberto de novo na mesma estação, já traduzido.
+func mudar_idioma(codigo: String) -> void:
+	Idioma.definir(codigo)
+	_carregar_jornadas()
+	menu._atualizar()
+	salvar_opcoes()
+	if estado == "jornada" and jornada != null:
+		var tema := tema_atual
+		var indice: int = jornada.indice
+		voltar_do_tema(false)
+		entrar_no_tema(tema, indice)
+		narrador.stream_paused = true
+	elif estado == "superficie":
+		_montar_lista()
+
+## R: o exercício da estação atual volta ao começo. O tema é aberto de novo na mesma estação,
+## e só o desafio desta estação deixa de contar como feito.
+func recomecar_exercicio() -> void:
+	if jornada == null or not jornada.mundo.estacoes[jornada.indice].has("desafio"):
+		hud.avisar(Idioma.t("Esta estação não tem exercício para recomeçar."))
+		return
+	var tema := tema_atual
+	var indice: int = jornada.indice
+	var feitos: Dictionary = jornada.desafios_feitos.duplicate()
+	var quiz: bool = jornada.quiz_pendente
+	feitos.erase(indice)
+	voltar_do_tema(false)
+	entrar_no_tema(tema, indice)
+	jornada.desafios_feitos = feitos
+	jornada.quiz_pendente = quiz
+	narrador.stream_paused = true
+	hud.avisar(Idioma.t("Exercício recomeçado. Espaço ouve a explicação de novo."))
 
 
 func carregar_progresso() -> void:
@@ -133,11 +190,14 @@ func carregar_opcoes() -> void:
 	var salvo = ler_json(arquivo_opcoes)
 	if salvo is Dictionary and salvo.has("musica_volume"):
 		menu.carregar(salvo.get("musica_ligada", true), float(salvo["musica_volume"]))
+	if salvo is Dictionary and salvo.has("idioma"):
+		Idioma.definir(str(salvo["idioma"]))
+		menu._atualizar()
 
 
 func salvar_opcoes() -> void:
 	var f := FileAccess.open(arquivo_opcoes, FileAccess.WRITE)
-	f.store_string(JSON.stringify({"versao": 1, "musica_ligada": menu.ligada, "musica_volume": menu.volume}))
+	f.store_string(JSON.stringify({"versao": 1, "musica_ligada": menu.ligada, "musica_volume": menu.volume, "idioma": Idioma.atual}))
 
 
 ## F5 fecha e abre o jogo de novo, e assim ele carrega o que mudou nos arquivos.
@@ -153,8 +213,24 @@ func reiniciar_jogo() -> void:
 	get_tree().quit()
 
 
+## O que o assistente precisa saber de onde o jogador está.
+func _contexto_assistente() -> Dictionary:
+	if estado == "jornada" and jornada != null:
+		return {"jornada": tema_atual["jornada"], "estacao": jornada.indice}
+	if superficie != null and estado == "superficie":
+		return {"lugar": Idioma.t("na superfície do planeta %s") % Idioma.t(superficie.planeta["nome"])}
+	return {"lugar": Idioma.t("pilotando a nave no espaço")}
+
+
+func _ao_abrir_assistente(aberto: bool) -> void:
+	if aberto:
+		narrador.stream_paused = true
+	elif not menu.aberto:
+		narrador.stream_paused = not som_ligado
+
+
 func abrir_menu() -> void:
-	if estado == "transicao" or menu.aberto:
+	if estado == "transicao" or menu.aberto or assistente.aberto:
 		return
 	narrador.stream_paused = true
 	menu.mostrar(true, som_ligado)
@@ -253,16 +329,19 @@ func _ao_mudar_estacao(indice: int) -> void:
 	var def: Dictionary = jornada.definicao
 	hud.mostrar_estacao(indice, def["estacoes"][indice])
 	falar(def, indice)
+	pergunta_adiada = Callable()
 	if jornada.quiz_pendente and indice == def["estacoes"].size() - 1:
-		hud.mostrar_quiz(def[quiz_etapa], "", Color.WHITE, quiz_tentados)
+		pergunta_adiada = func(): hud.mostrar_quiz(def[quiz_etapa], "", Color.WHITE, quiz_tentados)
 	elif jornada.previsao_pendente():
-		hud.mostrar_previsao(def["estacoes"][indice]["previsao"])
+		var previsao: Dictionary = def["estacoes"][indice]["previsao"]
+		pergunta_adiada = func(): hud.mostrar_previsao(previsao)
 
 
 func _ao_resolver_desafio(texto: String) -> void:
 	tocar_efeito("acerto")
 	if jornada.definicao["estacoes"][jornada.indice].has("previsao") and not jornada.previsoes_feitas.has(jornada.indice):
-		hud.mostrar_previsao(jornada.definicao["estacoes"][jornada.indice]["previsao"])
+		var previsao: Dictionary = jornada.definicao["estacoes"][jornada.indice]["previsao"]
+		pergunta_adiada = func(): hud.mostrar_previsao(previsao)
 		return
 	hud.mostrar_dica(texto, Color("#9ff5c4"))
 
@@ -287,7 +366,7 @@ func _responder_quiz(opcao: int) -> void:
 			hud.mostrar_quiz(jornada.definicao["revisao"], quiz["acerto"], Color("#9ff5c4"), quiz_tentados)
 			return
 		jornada.quiz_pendente = false
-		hud.mostrar_dica(quiz["acerto"], Color("#9ff5c4"))
+		hud.mostrar_retorno(quiz["acerto"])
 	else:
 		if not quiz_tentados.has(opcao):
 			quiz_tentados.append(opcao)
@@ -301,7 +380,7 @@ func falar(def: Dictionary, indice: int) -> void:
 	narracao_pendente = not som_ligado
 	if not som_ligado:
 		return
-	narrador.stream = load("res://conteudo/audio/%s/%s.mp3" % [def["id"], def["estacoes"][indice]["id"]])
+	narrador.stream = load(Idioma.caminho_audio(def["id"], def["estacoes"][indice]["id"]))
 	narrador.play()
 
 
@@ -321,10 +400,13 @@ func _responder_previsao(opcao: int) -> void:
 	if opcao >= previsao["opcoes"].size():
 		return
 	jornada.responder_previsao(opcao)
-	hud.mostrar_dica("%s Segure → para continuar." % previsao["comentario"], Color("#9ff5c4"))
+	hud.mostrar_retorno(Idioma.t("%s Segure → para continuar.") % previsao["comentario"])
 
 
 func _ao_escolher_opcao(indice: int) -> void:
+	# Uma pergunta que ainda não apareceu não pode ser respondida às cegas.
+	if pergunta_adiada.is_valid():
+		return
 	if estado == "jornada" and jornada.previsao_pendente():
 		_responder_previsao(indice)
 	elif estado == "jornada" and jornada.quiz_pendente and jornada.indice == jornada.pontos.size() - 1:
@@ -351,7 +433,7 @@ func voltar_do_tema(terminou: bool) -> void:
 	_montar_lista()
 	estado = "superficie"
 	if terminou:
-		hud.avisar("Tema concluído: %s. Escolha outro portal ou volte à nave." % tema["titulo"], 7.0)
+		hud.avisar(Idioma.t("Tema concluído: %s. Escolha outro portal ou volte à nave.") % Idioma.t(tema["titulo"]), 7.0)
 
 
 func decolar() -> void:
@@ -366,7 +448,7 @@ func decolar() -> void:
 	hud.mostrar("cosmos")
 	estado = "cosmos"
 	if proximo >= 0:
-		hud.avisar("A ponte até %s: %s" % [cosmos.planeta_por_id(proximo)["nome"], def["saida"]["ponte"]], 9.0)
+		hud.avisar(Idioma.t("A ponte até %s: %s") % [Idioma.t(cosmos.planeta_por_id(proximo)["nome"]), Idioma.t(def["saida"]["ponte"])], 9.0)
 
 
 func transicao(cor: Color, meio: Callable) -> void:
@@ -385,6 +467,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	var tecla: Key = event.physical_keycode
 	if tecla == KEY_F5:
 		reiniciar_jogo()
+		return
+	if assistente.aberto:
 		return
 	if menu.aberto:
 		menu.tecla(tecla)
@@ -410,7 +494,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				if p["pronto"]:
 					transicao(p["cor"], pousar.bind(p))
 				else:
-					hud.avisar("%s ainda não foi construído. Escolha este assunto em uma próxima sessão." % p["nome"])
+					hud.avisar(Idioma.t("%s ainda não foi construído. Escolha este assunto em uma próxima sessão.") % Idioma.t(p["nome"]))
 		"superficie":
 			if tecla == KEY_TAB:
 				superficie.trocar_alvo(-1 if event.shift_pressed else 1)
@@ -424,6 +508,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		"jornada":
 			if tecla == KEY_ESCAPE:
 				transicao(superficie.planeta["cor"], voltar_do_tema.bind(false))
+			if (tecla == KEY_ENTER or tecla == KEY_KP_ENTER) and pergunta_adiada.is_valid():
+				_mostrar_pergunta_adiada()
+				return
+			if tecla == KEY_R and not (jornada.em_desafio() and jornada.mundo.tecla_propria(tecla)):
+				recomecar_exercicio()
+				return
 			jornada.tecla_desafio(tecla)
 			if tecla == KEY_SPACE:
 				falar(jornada.definicao, jornada.indice)
@@ -431,6 +521,12 @@ func _unhandled_input(event: InputEvent) -> void:
 				_ao_escolher_opcao(tecla - KEY_1)
 			elif tecla >= KEY_KP_1 and tecla <= KEY_KP_9:
 				_ao_escolher_opcao(tecla - KEY_KP_1)
+
+
+func _mostrar_pergunta_adiada() -> void:
+	var mostrar := pergunta_adiada
+	pergunta_adiada = Callable()
+	mostrar.call()
 
 
 func _interagir() -> void:
@@ -442,7 +538,7 @@ func _interagir() -> void:
 	elif alvo["jornada"] != null:
 		transicao(superficie.planeta["cor"], entrar_no_tema.bind(alvo))
 	else:
-		hud.avisar("%s: este tema ainda vai ser construído." % alvo["titulo"])
+		hud.avisar(Idioma.t("%s: este tema ainda vai ser construído.") % Idioma.t(alvo["titulo"]))
 
 
 func _atualizar_musica() -> void:
@@ -469,32 +565,38 @@ func _process(delta: float) -> void:
 	var dt := minf(delta, 0.05)
 	_atualizar_musica()
 	if jornada != null:
-		jornada.atualizar(dt, estado == "jornada" and not menu.aberto)
+		jornada.atualizar(dt, estado == "jornada" and not menu.aberto and not assistente.aberto)
 		hud.apagar_legenda(absf(jornada.v) > 2.0)
+		if pergunta_adiada.is_valid() and estado == "jornada":
+			var falando := som_ligado and narrador.playing
+			if not perguntas_esperam_voz or not falando:
+				_mostrar_pergunta_adiada()
+			else:
+				hud.avisar_pergunta(true)
 	elif superficie != null:
-		superficie.atualizar(dt, estado == "superficie" and not menu.aberto)
+		superficie.atualizar(dt, estado == "superficie" and not menu.aberto and not assistente.aberto)
 		_hud_superficie()
 	else:
-		cosmos.atualizar(dt, estado == "cosmos" and not menu.aberto)
+		cosmos.atualizar(dt, estado == "cosmos" and not menu.aberto and not assistente.aberto)
 		if estado != "abertura":
 			_hud_cosmos()
 
 
 func _hud_cosmos() -> void:
 	var concluidos := planetas_concluidos()
-	hud.contagem.text = "%d de %d planetas concluídos" % [concluidos.size(), planetas.size()]
+	hud.contagem.text = Idioma.t("%d de %d planetas concluídos") % [concluidos.size(), planetas.size()]
 	var alvo := cosmos.alvo()
 	var dist := roundi(cosmos.nave.position.distance_to(alvo["pos"]))
-	var situacao := "concluído" if concluidos.has(alvo["id"]) else ("pronto para pousar" if alvo["pronto"] else "ainda não construído")
-	hud.destino(alvo["nome"], "%d de distância · %s" % [dist, situacao])
+	var situacao: String = Idioma.t("concluído") if concluidos.has(alvo["id"]) else (Idioma.t("pronto para pousar") if alvo["pronto"] else Idioma.t("ainda não construído"))
+	hud.destino(alvo["nome"], Idioma.t("%d de distância · %s") % [dist, situacao])
 	hud.marcar(cosmos.camera, alvo["pos"], alvo["nome"])
 	var p = cosmos.perto
 	if p == null:
 		hud.aviso_de_lugar("")
 	elif p["pronto"]:
-		hud.aviso_de_lugar("Aperte Enter para pousar em %s" % p["nome"])
+		hud.aviso_de_lugar(Idioma.t("Aperte Enter para pousar em %s") % Idioma.t(p["nome"]))
 	else:
-		hud.aviso_de_lugar("%s: ainda não construído" % p["nome"])
+		hud.aviso_de_lugar(Idioma.t("%s: ainda não construído") % Idioma.t(p["nome"]))
 
 
 func _hud_superficie() -> void:
@@ -505,7 +607,7 @@ func _hud_superficie() -> void:
 			prontos += 1
 			if tema_feito(id_planeta_atual, t["id"]):
 				feitos += 1
-	hud.contagem.text = "%d de %d temas prontos concluídos · %d em breve" % [feitos, prontos, superficie.temas.size() - prontos]
+	hud.contagem.text = Idioma.t("%d de %d temas prontos concluídos · %d em breve") % [feitos, prontos, superficie.temas.size() - prontos]
 	var alvo := superficie.alvo()
 	hud.destino(alvo["titulo"], "para voltar ao espaço" if alvo["id"] == "nave" else alvo["subtitulo"])
 	hud.marcar(superficie.camera, alvo["pos"], alvo["titulo"])
@@ -515,9 +617,9 @@ func _hud_superficie() -> void:
 	elif p["id"] == "nave":
 		hud.aviso_de_lugar("Aperte Enter para decolar")
 	elif p["jornada"] != null:
-		hud.aviso_de_lugar("Aperte Enter para entrar em: %s" % p["titulo"])
+		hud.aviso_de_lugar(Idioma.t("Aperte Enter para entrar em: %s") % Idioma.t(p["titulo"]))
 	else:
-		hud.aviso_de_lugar("%s: em breve" % p["titulo"])
+		hud.aviso_de_lugar(Idioma.t("%s: em breve") % Idioma.t(p["titulo"]))
 
 
 ## Usado pelo teste automático.

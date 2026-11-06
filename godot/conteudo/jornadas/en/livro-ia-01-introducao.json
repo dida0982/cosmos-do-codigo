@@ -1,0 +1,138 @@
+{
+  "id": "livro-ia-01-introducao",
+  "planeta": 15,
+  "titulo": "Chapter 1: what is artificial intelligence?",
+  "estacoes": [
+    {
+      "id": "pergunta",
+      "titulo": "The question",
+      "forma": "pergunta",
+      "voce": "a question",
+      "narracao": "You are a question: what is artificial intelligence? It sounds simple, but very smart people have answered it in different ways. Let's go through those answers, and their history, and see what you turn into at the end."
+    },
+    {
+      "id": "quatro-salas",
+      "titulo": "Four rooms, four answers",
+      "forma": "pergunta",
+      "voce": "a question at a crossroads",
+      "narracao": "Definitions of AI split along two choices. The first: does it matter how the machine thinks, or what it does? The second: should it imitate people, or follow an ideal of doing the right thing, called rationality? Two choices make four rooms. Now it's your turn: take each sentence to the right room.",
+      "desafio": {
+        "instrucao": "Use the arrows to choose the room for each sentence and confirm with Enter.",
+        "sucesso": "That's it! These are the four ways to answer the question. Hold → to visit each room."
+      }
+    },
+    {
+      "id": "turing",
+      "titulo": "Room 1: acting like a human",
+      "forma": "mensagem",
+      "voce": "a written message",
+      "narracao": "In 1950, Alan Turing proposed a test. A person exchanges written messages and tries to find out whether there is another person or a computer on the other side. If they can't tell, the computer passes. For the book, this was not the main goal: airplanes only flew when they stopped imitating birds. But the world has changed. In a 2025 study, GPT-4.5, told to act like a person, was judged to be human in 73% of short conversations. This shows that it converses convincingly, not that it understands the way we do."
+    },
+    {
+      "id": "mente",
+      "titulo": "Room 2: thinking like a human",
+      "forma": "pensamento",
+      "voce": "an observed thought",
+      "narracao": "To say that a program thinks like a person, we need to know how people think. There are three ways: watching our own thoughts, running psychological experiments and watching the brain in action. Then the theory becomes a program, and we compare its steps with a human's. This is the field of cognitive science."
+    },
+    {
+      "id": "logica",
+      "titulo": "Room 3: thinking rationally",
+      "forma": "silogismo",
+      "voce": "a step-by-step argument",
+      "narracao": "Aristotle tried to write down the rules of correct reasoning. Socrates is a man. All men are mortal. Therefore, Socrates is mortal. This gave birth to logic, and by around 1965 there were already programs that could, in principle, solve any problem written in this notation. But there are two obstacles: not all knowledge fits into logic with total certainty, and solving in principle is very different from solving in practice."
+    },
+    {
+      "id": "agente",
+      "titulo": "Room 4: acting rationally",
+      "forma": "agente-rascunho",
+      "voce": "the draft of an agent",
+      "narracao": "An agent is something that acts. A rational agent seeks the best outcome or, when there is uncertainty, the best expected outcome. Sometimes this requires reasoning, and sometimes it doesn't: pulling your hand away from a hot stove is a reflex, and it works better than stopping to think. The book chooses this room, because it is more general and has a clear mathematical definition."
+    },
+    {
+      "id": "pilares-1",
+      "titulo": "Where the ideas came from: philosophy and mathematics",
+      "forma": "agente-rascunho",
+      "voce": "an agent receiving its first piece",
+      "narracao": "AI was built with pieces from other fields. From philosophy came the question of how knowledge leads to action. From mathematics came three tools: logic; computation, which shows what can be calculated; and probability, which allows reasoning under uncertainty. With them came a warning: some problems grow so fast that no computer can keep up."
+    },
+    {
+      "id": "pilares-2",
+      "titulo": "Economics, neuroscience and psychology",
+      "forma": "agente-rascunho",
+      "voce": "an agent gaining more pieces",
+      "narracao": "Economics taught how to decide by seeking the best outcome, even under uncertainty. Neuroscience studied how simple cells, the neurons, lead to thought. And cognitive psychology came to see the brain as an information processor: a stimulus becomes an internal representation, is manipulated and turns into action."
+    },
+    {
+      "id": "pilares-3",
+      "titulo": "Computers, control and language",
+      "forma": "agente-rascunho",
+      "voce": "an agent almost assembled",
+      "narracao": "The machine was missing, and computer engineering built it. Acting alone was missing, and control theory brought the idea of reducing the error between the current state and the goal. And language was missing: linguistics showed that understanding a sentence requires knowing the subject and the context, not just the grammar."
+    },
+    {
+      "id": "nascimento",
+      "titulo": "1943 to 1956: the birth",
+      "forma": "viajante",
+      "voce": "a traveler on the timeline",
+      "narracao": "Now the path is history itself, and the height of the track shows the enthusiasm for AI. In 1943, McCulloch and Pitts proposed artificial neurons that switch on and off. In 1956, a summer workshop at Dartmouth brought the pioneers together. The proposal, written in 1955, is pointed to by John McCarthy as the first use of the term artificial intelligence."
+    },
+    {
+      "id": "entusiasmo",
+      "titulo": "1952 to 1969: great expectations",
+      "forma": "viajante",
+      "voce": "a traveler climbing",
+      "narracao": "The track climbs. Programs prove theorems, and a checkers program learns to play better than its own creator. In 1958 the Lisp language is born. In 1957, Herbert Simon predicted that within ten years a computer would be chess champion. It took about forty."
+    },
+    {
+      "id": "realidade",
+      "titulo": "1966 to 1973: a dose of reality",
+      "forma": "viajante",
+      "voce": "a traveler falling",
+      "narracao": "The track plunges. Translating texts required understanding the subject, and governments cut funding. Many programs worked only on small examples, because they tried combinations, and the number of combinations explodes. Feel it yourself: hold the right arrow and add steps to the solution.",
+      "desafio": {
+        "instrucao": "Hold → to add steps and watch the number of combinations grow.",
+        "sucesso": "That's the combinatorial explosion: faster computers don't solve this growth. Hold → to continue."
+      }
+    },
+    {
+      "id": "industria",
+      "titulo": "1969 to 1988: knowledge and industry",
+      "forma": "viajante",
+      "voce": "a traveler climbing again",
+      "narracao": "The way out was to put experts' knowledge into rules. MYCIN, with about 450 rules, diagnosed blood infections as well as some experts. By 1986, the R1 system was saving a company about 40 million dollars a year. But the promises went too far, and the AI winter came."
+    },
+    {
+      "id": "ciencia",
+      "titulo": "From 1986 on: networks, science and data",
+      "forma": "viajante",
+      "voce": "a traveler on firm ground",
+      "narracao": "The track climbs again, now on firmer ground. Neural networks return with backpropagation. AI adopts rigorous experiments and probability. And people realize that, for many problems, having much more data can matter more than changing the algorithm. Remember your seven in the neural network? This is the same technique that trained it."
+    },
+    {
+      "id": "estado-da-arte",
+      "titulo": "What AI could already do",
+      "forma": "viajante",
+      "voce": "a visitor at an exhibition",
+      "narracao": "This book's examples go up to around 2009. In 2005, a driverless car crossed 212 kilometers of desert. In 1997, Deep Blue defeated the world chess champion, Garry Kasparov. Algorithms already filtered spam, and robots vacuumed houses. Remember the chatbot's chip that you went through? That kind of model would only appear after this book. The story goes on."
+    },
+    {
+      "id": "fim",
+      "titulo": "The answer",
+      "forma": "agente",
+      "voce": "an intelligent agent",
+      "narracao": "You left as a question and arrive as an agent, with pieces from eight fields. For this book, the answer is: AI is building agents that act rationally. What exactly is an agent? That awaits us in the next portal. Before you leave, answer the question on the screen."
+    }
+  ],
+  "quiz": {
+    "pergunta": "Which of these ideas does the book adopt as its main approach to AI?",
+    "opcoes": [
+      "Fooling a person in the Turing test",
+      "Building agents that act rationally",
+      "Copying the brain's workings step by step"
+    ],
+    "correta": 1,
+    "acerto": "That's it! The rational agent is the thread that runs through the whole book. Hold → to go back to the surface.",
+    "erro": "Not yet. Remember the room the book chose. Try another option."
+  }
+}

@@ -1,10 +1,11 @@
 class_name MenuOpcoes
 extends CanvasLayer
-## Menu de opções: liga, desliga e ajusta o volume da música. Abre com a tecla O ou com o botão na tela.
+## Menu de opções: idioma e música (liga, desliga e volume). Abre com a tecla O ou com o botão na tela.
 
 signal abrir_pedido
 signal fechar_pedido
 signal mudou(ligada: bool, volume: float)
+signal idioma_pedido(codigo: String)
 
 const PASSO := 0.05
 
@@ -17,6 +18,7 @@ var _slider := HSlider.new()
 var _rotulo_volume: Label
 var _botao_ligar := Button.new()
 var _aviso_som: Label
+var _botao_idioma := Button.new()
 
 
 func _texto(tamanho: int, cor := Color.WHITE, forte := false) -> Label:
@@ -82,6 +84,14 @@ func _ready() -> void:
 	var titulo := _texto(34, Color.WHITE, true)
 	titulo.text = "Opções"
 	coluna.add_child(titulo)
+	var idioma := _texto(21, Color("#ffd2da"), true)
+	idioma.text = "Idioma / Language"
+	idioma.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	coluna.add_child(idioma)
+	_estilizar(_botao_idioma, 19)
+	_botao_idioma.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	_botao_idioma.pressed.connect(func(): idioma_pedido.emit(Idioma.proximo()))
+	coluna.add_child(_botao_idioma)
 	var musica := _texto(21, Color("#ffd2da"), true)
 	musica.text = "Música do espaço"
 	coluna.add_child(musica)
@@ -106,7 +116,7 @@ func _ready() -> void:
 	coluna.add_child(_aviso_som)
 
 	var ajuda := _texto(16, Color("#c9d0e6"))
-	ajuda.text = "← → volume   Enter ligar ou desligar   O ou Esc fechar"
+	ajuda.text = "↑ ↓ idioma   ← → volume   Enter ligar ou desligar   O ou Esc fechar"
 	coluna.add_child(ajuda)
 	var fechar := Button.new()
 	_estilizar(fechar, 19)
@@ -143,13 +153,16 @@ func carregar(nova_ligada: bool, novo_volume: float) -> void:
 
 func _atualizar() -> void:
 	_slider.set_value_no_signal(volume)
-	_rotulo_volume.text = "Volume: %d%%" % roundi(volume * 100.0)
+	_rotulo_volume.text = Idioma.t("Volume: %d%%") % roundi(volume * 100.0)
+	_botao_idioma.text = "●  Português       ○  English" if Idioma.atual == "pt" else "○  Português       ●  English"
 	_rotulo_volume.modulate.a = 1.0 if ligada else 0.5
-	_botao_ligar.text = "Música ligada (clique para desligar)" if ligada else "Música desligada (clique para ligar)"
+	_botao_ligar.text = Idioma.t("Música ligada (clique para desligar)") if ligada else Idioma.t("Música desligada (clique para ligar)")
 
 
 func tecla(codigo: Key) -> void:
 	match codigo:
+		KEY_UP, KEY_DOWN:
+			idioma_pedido.emit(Idioma.proximo())
 		KEY_LEFT:
 			definir(ligada, volume - PASSO)
 		KEY_RIGHT:

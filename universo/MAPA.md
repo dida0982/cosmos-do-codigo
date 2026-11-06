@@ -17,8 +17,8 @@
 | 11 | JS | Web | Mundo elétrico: raios dão vida às estruturas, em um laço de eventos | 3, 4, 5, 9, 10 | ⬜ A fazer |
 | 12 | Código Limpo | O Ofício | Jardim bem cuidado ao lado de uma selva de código abandonada | 7, 8, 13 | ⬜ A fazer |
 | 13 | Engenharia de Software | O Ofício | Estaleiro orbital: equipes, requisitos, testes e entregas construindo naves | 8, 12 | ⬜ A fazer |
-| 14 | Inteligência Artificial | Fronteira | Planeta de neurônios luminosos que aprende e muda de forma | 2, 5, 6, 7 | 🟨 Superfície e 2 de 5 temas prontos |
-| 15 | Livro de IA (Russell e Norvig) | Fronteira | Planeta cor de papel antigo, com pilhas de livros gigantes e uma trilha que liga 27 portais, um por capítulo | 1, 6, 14 | 🟨 Superfície pronta, 8 de 27 portais |
+| 14 | Inteligência Artificial | Fronteira | Planeta de neurônios luminosos que aprende e muda de forma | 2, 5, 6, 7 | 🟨 Superfície e 3 de 6 temas prontos (chatbot, rede neural, RAG) |
+| 15 | Livro de IA (Russell e Norvig) | Fronteira | Planeta cor de papel antigo, com pilhas de livros gigantes e uma trilha que liga 27 portais, um por capítulo | 1, 6, 14 | 🟨 Superfície pronta, 10 de 27 portais |
 
 Status: ⬜ A fazer · 🟨 Em produção · ✅ Concluído
 
@@ -52,11 +52,12 @@ Conexões reais entre os conceitos, usadas nos momentos "lembra?":
 ## Estado atual
 
 - **04/11/2026:** o projeto virou um **jogo 3D** no **Godot 4**, por decisão do Guilherme. Ele aprovou jogando, e a versão em Three.js foi removida. Os testes em vídeo ficaram como histórico.
-- **Pronto:** o Cosmos com os 14 planetas para pilotar e música original; a superfície do planeta IA para andar e pular, com 5 portais; o tema do chatbot, com 11 estações; e o tema da rede neural, com 10 estações, desafio e quiz.
+- **Pronto:** o Cosmos com os 14 planetas para pilotar e música original; a superfície do planeta IA para andar e pular, com 6 portais; o tema do chatbot, com 11 estações; o tema da rede neural, com 10 estações, desafio e quiz; e o tema RAG, com 15 estações, 4 desafios, previsão, quiz e revisão.
 - **Temas do planeta IA:** os outros 3 (visão, treino de modelos de linguagem, agentes) são propostas do Claude, marcadas como "em breve". O Guilherme pode trocá-las em `godot/conteudo/planetas/ia.json`.
 - **Motor:** Godot 4 com GDScript (veja [docs/DECISAO_MOTOR.md](../docs/DECISAO_MOTOR.md)).
 - **Voz:** Kokoro `pm_alex`, escolhida pelo Guilherme em 04/11/2026.
 - **Planeta do livro:** pedido do Guilherme, com um portal por capítulo, ao longo de meses. Plano em [docs/PLANETA_LIVRO_IA.md](../docs/PLANETA_LIVRO_IA.md).
 - **05/11/2026:** o Guilherme aprovou de antemão todos os portais do livro até o fim, sempre com a opção recomendada. O Claude segue um portal por vez, sem esperar aprovação.
-- **Próximo passo:** portal 9, Inferência em lógica de primeira ordem. Os portais 5 a 8 estão prontos para jogar.
+- **06/11/2026:** portais 9 e 10 do livro prontos. O Guilherme pediu e ganhou o tema RAG no planeta IA (6º portal). Correções pedidas por ele: a tesoura do portal 5, o Enter no Sudoku do portal 6 e os controles da nave (Shift acelera; as setas fazem o mesmo que W, A, S e D). Ele também dispensou os pedidos de aprovação: é só fazer.
+- **Próximo passo:** portal 11, Planejamento e ação no mundo real (capítulo já lido; anotações em `notas_cap11.md`, na pasta temporária da sessão). Os portais 5 a 10 estão prontos para jogar.
 - **Pendente:** levar o desafio e o quiz ao tema do chatbot.

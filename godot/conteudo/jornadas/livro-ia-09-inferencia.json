@@ -1,0 +1,166 @@
+{
+  "id": "livro-ia-09-inferencia",
+  "planeta": 15,
+  "titulo": "Capítulo 9: e como o computador prova sozinho?",
+  "estacoes": [
+    {
+      "id": "pergunta",
+      "titulo": "Uma pergunta para provar",
+      "forma": "pergunta",
+      "voce": "uma pergunta",
+      "narracao": "Lembra da pergunta do fim do circuito? Como o computador prova algo novo, sozinho, a partir de regras gerais? Neste portal, você é uma pergunta: existe alguém que é criminoso? Você vai descer pelas regras até chegar aos fatos, e voltar com a resposta: quem é."
+    },
+    {
+      "id": "caso",
+      "titulo": "O caso do Coronel West",
+      "forma": "pergunta",
+      "voce": "uma pergunta sobre um caso",
+      "narracao": "Este é o caso que o livro usa, uma história inventada. A lei diz que é crime um americano vender armas a uma nação hostil. O país Nono, inimigo da América, tem alguns mísseis, e todos foram vendidos pelo Coronel West, que é americano. Para um humano, a conclusão é óbvia. Para o computador, cada passo precisa ser uma regra aplicada a fatos."
+    },
+    {
+      "id": "instanciar",
+      "titulo": "Trocar a variável por um nome",
+      "forma": "pergunta",
+      "voce": "uma regra instanciada",
+      "narracao": "O jeito mais simples é trocar cada variável por cada nome conhecido e voltar à lógica do portal 7. Isso funciona, mas tem um problema. Com uma função como pai, surgem nomes sem fim: o pai de João, o pai do pai de João, e assim por diante. Em 1930, Herbrand mostrou que, se a resposta for sim, uma quantidade finita desses nomes basta para a prova.",
+      "previsao": {
+        "pergunta": "E se a resposta for não? O computador sempre consegue terminar e dizer que não dá para provar?",
+        "opcoes": ["Sim, sempre", "Não: às vezes ele procura para sempre"],
+        "comentario": "Não. Em 1936, Turing e Church mostraram que não existe um método que sempre responda não. Se a conclusão segue, a prova aparece. Se não segue, a busca pode nunca terminar."
+      }
+    },
+    {
+      "id": "unificar",
+      "titulo": "Encaixar sentenças",
+      "forma": "pergunta",
+      "voce": "uma sentença que procura encaixe",
+      "narracao": "Há um jeito mais esperto: só trocar as variáveis pelo que a prova precisa. Para isso, o computador procura uma substituição que torne duas sentenças iguais. Isso se chama unificação. Agora é com você: para cada par, escolha a substituição que encaixa as duas sentenças, ou diga que elas não se encaixam.",
+      "desafio": {
+        "instrucao": "Use ← e → para escolher uma resposta e Enter para confirmar.",
+        "sucesso": "Quatro pares resolvidos. Você fez o que o algoritmo de unificação faz. Segure → para continuar."
+      }
+    },
+    {
+      "id": "modus-ponens",
+      "titulo": "A regra que se eleva",
+      "forma": "regra",
+      "voce": "uma regra com encaixe",
+      "narracao": "Com a unificação, a velha regra do se, então ganha força. Se a base diz que todo rei ambicioso é perverso, e sabemos que João é rei e é ambicioso, basta encaixar x com João para concluir que João é perverso. É o Modus Ponens generalizado. E há um cuidado: x não pode se encaixar com algo que contém o próprio x, como o sucessor de x. Verificar isso tem um custo, e o Prolog, por exemplo, pula essa verificação."
+    },
+    {
+      "id": "frente",
+      "titulo": "Da base para a conclusão",
+      "forma": "regra",
+      "voce": "um fato novo",
+      "narracao": "No encadeamento para a frente, partimos dos fatos e disparamos toda regra que se encaixa. Na primeira rodada, surgem três fatos novos: o míssil é uma arma, West vendeu o míssil a Nono, e Nono é hostil. Na segunda rodada, a lei se encaixa: West é criminoso. Depois disso, nada novo aparece. Isso se chama ponto fixo."
+    },
+    {
+      "id": "producao",
+      "titulo": "Milhares de regras",
+      "forma": "regra",
+      "voce": "uma regra que dispara",
+      "narracao": "Os sistemas de produção usam esse método com milhares de regras. O XCON, da Digital, configurava computadores para os clientes, e foi um dos primeiros sucessos comerciais da IA. O truque, chamado rete, guarda os encaixes pela metade para não refazer contas. E lembra do mapa da Austrália, do portal 6? O livro mostra que pintá-lo cabe em uma única regra. Encaixar regras pode ser tão difícil quanto um problema de restrições."
+    },
+    {
+      "id": "tras",
+      "titulo": "Da pergunta para os fatos",
+      "forma": "pergunta",
+      "voce": "uma pergunta que desce",
+      "narracao": "No encadeamento para trás, partimos da pergunta. Para provar que alguém é criminoso, procuramos uma regra que conclua isso, e cada condição dela vira uma nova pergunta. Lembra da árvore E-OU do portal 4? É ela de novo: escolher a regra é um nó OU, e provar todas as condições é um nó E. Agora é com você: para cada pergunta, escolha o fato ou a regra que a prova.",
+      "desafio": {
+        "instrucao": "Use ← e → para escolher o fato ou a regra que prova a pergunta destacada e Enter para confirmar.",
+        "sucesso": "Provado: West é criminoso. A resposta é x igual a West. Segure → para continuar."
+      }
+    },
+    {
+      "id": "prolog",
+      "titulo": "Prolog",
+      "forma": "regra",
+      "voce": "uma cláusula em Prolog",
+      "narracao": "A linguagem Prolog, criada na França em 1972, funciona exatamente assim: um programa é uma lista de regras, e rodar o programa é provar uma pergunta de trás para a frente. Uma mesma regra serve para várias perguntas. A regra que junta duas listas também descobre quais listas, juntas, formam uma lista dada. Mas o Prolog tem atalhos práticos: ele trata o que não está escrito como falso, e faz contas de verdade, sem provar."
+    },
+    {
+      "id": "laco",
+      "titulo": "A ordem importa",
+      "forma": "regra",
+      "voce": "uma prova sem fim",
+      "narracao": "O Prolog tenta as regras na ordem em que foram escritas, sempre descendo pela primeira opção. Isso o deixa rápido, mas tem um preço. Duas regras definem caminho em um mapa: existe caminho se houver uma ligação direta, ou se houver caminho até um ponto e uma ligação dali.",
+      "previsao": {
+        "pergunta": "Se trocarmos a ordem dessas duas regras, a resposta muda?",
+        "opcoes": ["Não muda nada", "Pode virar uma busca sem fim"],
+        "comentario": "Pode virar uma busca sem fim. Com a regra recursiva primeiro, o Prolog tenta provar caminho para provar caminho, para sempre. A lógica é a mesma, mas a busca não é. Guardar as respostas já encontradas resolve boa parte disso."
+      }
+    },
+    {
+      "id": "restricoes",
+      "titulo": "Regras com intervalos",
+      "forma": "regra",
+      "voce": "uma resposta com intervalo",
+      "narracao": "Às vezes a resposta não é um valor, mas uma faixa. Pergunte ao Prolog comum se 3, 4 e um número z formam um triângulo, e ele trava, porque não sabe comparar z sem conhecê-lo. A programação em lógica com restrições responde: z está entre 1 e 7. Ela junta a lógica com as técnicas de restrições do portal 6."
+    },
+    {
+      "id": "resolucao",
+      "titulo": "Resolução com encaixe",
+      "forma": "clausula",
+      "voce": "uma cláusula com variáveis",
+      "narracao": "A terceira família é a resolução, a das cartas que se anulam do portal 7, agora com variáveis. Antes de cortar um par, as cartas precisam se encaixar pela unificação. E as frases do tipo existe alguém viram nomes inventados. Se cada pessoa pode ter alguém diferente que a ama, esse alguém vira uma função: o amador de x. Esse truque se chama skolemização."
+    },
+    {
+      "id": "gato",
+      "titulo": "Quem matou o gato?",
+      "forma": "clausula",
+      "voce": "uma suposição que leva ao absurdo",
+      "narracao": "Um exemplo divertido do livro. Todo mundo que ama todos os animais é amado por alguém. Quem mata um animal não é amado por ninguém. João ama todos os animais. João ou a Curiosidade matou o gato, que se chama Atum. Pergunta: a Curiosidade matou o gato? Suponha que não. Então João matou. Atum é um animal, então ninguém ama João. Mas João ama todos os animais, então alguém o ama. Contradição! Logo, foi a Curiosidade."
+    },
+    {
+      "id": "godel",
+      "titulo": "O que nunca se prova",
+      "forma": "clausula",
+      "voce": "uma sentença verdadeira sem prova",
+      "narracao": "A resolução é completa: se uma conclusão segue das regras, ela acha a prova. Mas há um limite famoso. Em 1931, Gödel mostrou que, nos números naturais com a indução, existem sentenças verdadeiras que nenhum conjunto de axiomas consegue provar. A ideia é uma frase que diz: eu não posso ser provada. Se ela pudesse, seria falsa. Então ela é verdadeira, e não tem prova."
+    },
+    {
+      "id": "usos",
+      "titulo": "Provadores no trabalho",
+      "forma": "clausula",
+      "voce": "uma prova útil",
+      "narracao": "Os provadores de teoremas saíram dos livros. Eles verificaram processadores inteiros e programas que controlam naves. E resolveram problemas que pessoas não conseguiam. Em 1933, Herbert Robbins propôs um conjunto de axiomas e perguntou se ele descrevia a álgebra de Boole. Ninguém conseguiu provar. Em 1996, depois de oito dias de cálculo, um provador chamado EQP encontrou a prova."
+    },
+    {
+      "id": "hoje",
+      "titulo": "O que mudou desde o livro",
+      "forma": "regra",
+      "voce": "uma prova conferida",
+      "narracao": "O livro cita o Vampire como o provador mais bem-sucedido das competições até 2008. Ele continua no topo: em 2025, venceu as oito categorias da competição mundial de provadores, algo inédito. E surgiu uma novidade: juntar provadores com aprendizado de máquina. Em 2024, o AlphaProof, do Google DeepMind, ajudou a resolver quatro dos seis problemas da Olimpíada Internacional de Matemática, e as provas dele foram conferidas por um programa. Os enunciados, porém, foram traduzidos para o programa por pessoas."
+    },
+    {
+      "id": "fim",
+      "titulo": "A resposta",
+      "forma": "pergunta",
+      "voce": "uma resposta: x é West",
+      "narracao": "Você começou como uma pergunta, desceu pelas regras até os fatos e voltou como uma resposta: x é West. Viu três formas de provar: para a frente, para trás e por resolução. Até aqui, o agente provou o que é verdade. E se ele precisar decidir o que fazer, montando uma sequência de ações para chegar a um objetivo? Isso nos espera no próximo portal. Antes de sair, responda às perguntas na tela."
+    }
+  ],
+  "quiz": {
+    "pergunta": "Por que a unificação deixa a prova mais rápida do que trocar cada variável por todos os nomes?",
+    "opcoes": [
+      "Porque ela só troca as variáveis pelo que a prova precisa",
+      "Porque ela dispensa as regras",
+      "Porque ela sempre termina, mesmo quando a resposta é não"
+    ],
+    "correta": 0,
+    "acerto": "Isso! Em vez de testar todos os nomes, ela encaixa as sentenças com a menor troca possível.",
+    "erro": "Ainda não. Lembre-se dos pares do desafio: o que você escolhia em cada um? Tente outra opção."
+  },
+  "revisao": {
+    "pergunta": "Lembra das cartas que se anulam do portal 7? O que muda na resolução com variáveis?",
+    "opcoes": [
+      "Antes de cortar o par, as cartas precisam se encaixar pela unificação",
+      "As cartas deixam de ter pares que se anulam",
+      "A carta vazia deixa de ser uma contradição"
+    ],
+    "correta": 0,
+    "acerto": "Isso! É a mesma resolução, com um passo a mais: unificar. Segure → para voltar à superfície.",
+    "erro": "Ainda não. Pense no que você fazia no desafio de encaixar sentenças. Tente outra opção."
+  }
+}
