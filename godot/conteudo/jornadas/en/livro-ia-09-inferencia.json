@@ -1,0 +1,166 @@
+{
+  "id": "livro-ia-09-inferencia",
+  "planeta": 15,
+  "titulo": "Chapter 9: how does the computer prove things by itself?",
+  "estacoes": [
+    {
+      "id": "pergunta",
+      "titulo": "A question to prove",
+      "forma": "pergunta",
+      "voce": "a question",
+      "narracao": "Remember the question left at the end of the circuit? How does the computer prove something new, by itself, from general rules? In this portal, you are a question: is there anyone who is a criminal? You'll go down through the rules until you reach the facts, and come back with the answer: who it is."
+    },
+    {
+      "id": "caso",
+      "titulo": "The case of Colonel West",
+      "forma": "pergunta",
+      "voce": "a question about a case",
+      "narracao": "This is the case the book uses, a made-up story. The law says it is a crime for an American to sell weapons to a hostile nation. The country Nono, an enemy of America, has some missiles, and all of them were sold to it by Colonel West, who is American. For a human, the conclusion is obvious. For the computer, each step has to be a rule applied to facts."
+    },
+    {
+      "id": "instanciar",
+      "titulo": "Replacing the variable with a name",
+      "forma": "pergunta",
+      "voce": "an instantiated rule",
+      "narracao": "The simplest way is to replace each variable with each known name and go back to the logic of portal 7. This works, but it has a problem. With a function like father, names appear without end: John's father, the father of John's father, and so on. In 1930, Herbrand showed that, if the answer is yes, a finite number of these names is enough for the proof.",
+      "previsao": {
+        "pergunta": "What if the answer is no? Can the computer always finish and say that it can't be proven?",
+        "opcoes": ["Yes, always", "No: sometimes it searches forever"],
+        "comentario": "No. In 1936, Turing and Church showed that there is no method that always answers no. If the conclusion follows, the proof shows up. If it doesn't follow, the search may never end."
+      }
+    },
+    {
+      "id": "unificar",
+      "titulo": "Fitting sentences together",
+      "forma": "pergunta",
+      "voce": "a sentence looking for a match",
+      "narracao": "There's a smarter way: replace the variables only with what the proof needs. To do that, the computer looks for a substitution that makes two sentences identical. This is called unification. Now it's your turn: for each pair, choose the substitution that makes the two sentences match, or say that they don't match.",
+      "desafio": {
+        "instrucao": "Use ← and → to choose an answer and Enter to confirm.",
+        "sucesso": "Four pairs solved. You did what the unification algorithm does. Hold → to continue."
+      }
+    },
+    {
+      "id": "modus-ponens",
+      "titulo": "The rule that gets lifted",
+      "forma": "regra",
+      "voce": "a rule with a match",
+      "narracao": "With unification, the old if-then rule gets stronger. If the base says that every greedy king is evil, and we know that John is a king and is greedy, we just match x with John to conclude that John is evil. This is Generalized Modus Ponens. And there's a catch: x can't be matched with something that contains x itself, like the successor of x. Checking this has a cost, and Prolog, for example, skips that check."
+    },
+    {
+      "id": "frente",
+      "titulo": "From the base to the conclusion",
+      "forma": "regra",
+      "voce": "a new fact",
+      "narracao": "In forward chaining, we start from the facts and fire every rule that matches. In the first round, three new facts appear: the missile is a weapon, West sold the missile to Nono, and Nono is hostile. In the second round, the law matches: West is a criminal. After that, nothing new appears. This is called a fixed point."
+    },
+    {
+      "id": "producao",
+      "titulo": "Thousands of rules",
+      "forma": "regra",
+      "voce": "a rule that fires",
+      "narracao": "Production systems use this method with thousands of rules. XCON, from Digital, configured computers for customers, and it was one of AI's first commercial successes. The trick, called rete, keeps half-finished matches so it doesn't redo work. And remember the map of Australia, from portal 6? The book shows that coloring it fits in a single rule. Matching rules can be as hard as a constraint problem."
+    },
+    {
+      "id": "tras",
+      "titulo": "From the question to the facts",
+      "forma": "pergunta",
+      "voce": "a question going down",
+      "narracao": "In backward chaining, we start from the question. To prove that someone is a criminal, we look for a rule that concludes that, and each of its conditions becomes a new question. Remember the AND-OR tree from portal 4? It's back: choosing the rule is an OR node, and proving all the conditions is an AND node. Now it's your turn: for each question, choose the fact or rule that proves it.",
+      "desafio": {
+        "instrucao": "Use ← and → to choose the fact or rule that proves the highlighted question and Enter to confirm.",
+        "sucesso": "Proven: West is a criminal. The answer is x equals West. Hold → to continue."
+      }
+    },
+    {
+      "id": "prolog",
+      "titulo": "Prolog",
+      "forma": "regra",
+      "voce": "a Prolog clause",
+      "narracao": "The Prolog language, created in France in 1972, works exactly like this: a program is a list of rules, and running the program is proving a question backwards. The same rule works for several questions. The rule that joins two lists also figures out which lists, joined together, form a given list. But Prolog has practical shortcuts: it treats whatever isn't written as false, and it does real arithmetic, without proving."
+    },
+    {
+      "id": "laco",
+      "titulo": "Order matters",
+      "forma": "regra",
+      "voce": "an endless proof",
+      "narracao": "Prolog tries the rules in the order they were written, always going down the first option. That makes it fast, but it has a price. Two rules define a path on a map: there is a path if there is a direct link, or if there is a path to some point and a link from there.",
+      "previsao": {
+        "pergunta": "If we swap the order of these two rules, does the answer change?",
+        "opcoes": ["Nothing changes", "It can turn into an endless search"],
+        "comentario": "It can turn into an endless search. With the recursive rule first, Prolog tries to prove path in order to prove path, forever. The logic is the same, but the search isn't. Storing the answers already found solves much of this."
+      }
+    },
+    {
+      "id": "restricoes",
+      "titulo": "Rules with ranges",
+      "forma": "regra",
+      "voce": "an answer with a range",
+      "narracao": "Sometimes the answer isn't a value, but a range. Ask ordinary Prolog whether 3, 4 and a number z form a triangle, and it gets stuck, because it can't compare z without knowing it. Constraint logic programming answers: z is between 1 and 7. It combines logic with the constraint techniques from portal 6."
+    },
+    {
+      "id": "resolucao",
+      "titulo": "Resolution with matching",
+      "forma": "clausula",
+      "voce": "a clause with variables",
+      "narracao": "The third family is resolution, the one with the cards that cancel out from portal 7, now with variables. Before a pair can be cut, the cards have to match through unification. And sentences of the kind there is someone become made-up names. If each person may have a different someone who loves them, that someone becomes a function: the lover of x. This trick is called Skolemization."
+    },
+    {
+      "id": "gato",
+      "titulo": "Who killed the cat?",
+      "forma": "clausula",
+      "voce": "an assumption that leads to absurdity",
+      "narracao": "A fun example from the book. Everyone who loves all animals is loved by someone. Anyone who kills an animal is loved by no one. Jack loves all animals. Either Jack or Curiosity killed the cat, who is named Tuna. Question: did Curiosity kill the cat? Assume it didn't. Then Jack did. Tuna is an animal, so no one loves Jack. But Jack loves all animals, so someone loves him. Contradiction! Therefore, it was Curiosity."
+    },
+    {
+      "id": "godel",
+      "titulo": "What can never be proven",
+      "forma": "clausula",
+      "voce": "a true sentence with no proof",
+      "narracao": "Resolution is complete: if a conclusion follows from the rules, it finds the proof. But there is a famous limit. In 1931, Gödel showed that, for the natural numbers with induction, there are true sentences that no set of axioms can prove. The idea is a sentence that says: I cannot be proven. If it could be proven, it would be false. So it is true, and has no proof."
+    },
+    {
+      "id": "usos",
+      "titulo": "Provers at work",
+      "forma": "clausula",
+      "voce": "a useful proof",
+      "narracao": "Theorem provers have left the books. They have verified entire processors and programs that control spacecraft. And they have solved problems people couldn't. In 1933, Herbert Robbins proposed a set of axioms and asked whether it described Boolean algebra. Nobody could prove it. In 1996, after eight days of computing, a prover called EQP found the proof."
+    },
+    {
+      "id": "hoje",
+      "titulo": "What has changed since the book",
+      "forma": "regra",
+      "voce": "a checked proof",
+      "narracao": "The book cites Vampire as the most successful prover in the competitions up to 2008. It's still on top: in 2025, it won all eight categories of the world prover competition, something never done before. And something new appeared: combining provers with machine learning. In 2024, Google DeepMind's AlphaProof helped solve four of the six problems of the International Mathematical Olympiad, and its proofs were checked by a program. The problem statements, however, were translated for the program by people."
+    },
+    {
+      "id": "fim",
+      "titulo": "The answer",
+      "forma": "pergunta",
+      "voce": "an answer: x is West",
+      "narracao": "You started as a question, went down through the rules to the facts and came back as an answer: x is West. You saw three ways of proving: forward, backward and by resolution. So far, the agent has proven what is true. What if it needs to decide what to do, putting together a sequence of actions to reach a goal? That awaits us in the next portal. Before you leave, answer the questions on the screen."
+    }
+  ],
+  "quiz": {
+    "pergunta": "Why does unification make proofs faster than replacing each variable with every name?",
+    "opcoes": [
+      "Because it only replaces variables with what the proof needs",
+      "Because it doesn't need the rules",
+      "Because it always finishes, even when the answer is no"
+    ],
+    "correta": 0,
+    "acerto": "That's it! Instead of testing every name, it matches the sentences with the smallest possible substitution.",
+    "erro": "Not yet. Remember the pairs in the challenge: what did you choose for each one? Try another option."
+  },
+  "revisao": {
+    "pergunta": "Remember the cards that cancel out from portal 7? What changes in resolution with variables?",
+    "opcoes": [
+      "Before cutting the pair, the cards have to match through unification",
+      "The cards no longer have pairs that cancel out",
+      "The empty card is no longer a contradiction"
+    ],
+    "correta": 0,
+    "acerto": "That's it! It's the same resolution, with one more step: unify. Hold → to go back to the surface.",
+    "erro": "Not yet. Think about what you did in the sentence-matching challenge. Try another option."
+  }
+}

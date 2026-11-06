@@ -1,0 +1,173 @@
+{
+  "id": "livro-ia-08-primeira-ordem",
+  "planeta": 15,
+  "titulo": "Chapter 8: what if there are many objects?",
+  "estacoes": [
+    {
+      "id": "objetos",
+      "titulo": "For every room",
+      "forma": "objeto",
+      "voce": "an object with no name",
+      "narracao": "Remember the question left at the end of the cave? What if you could say it, all at once, for every room? In the logic of portal 7, each statement was a closed block, like: there's a pit in this room. There was no way to talk about rooms in general. First-order logic opens the block: the world becomes made of objects, and of relations between them. You are now an object, still with no name."
+    },
+    {
+      "id": "linguagens",
+      "titulo": "Why not plain English?",
+      "forma": "objeto",
+      "voce": "an object looking for a language",
+      "narracao": "Why not write knowledge in plain English? Because language depends on context. When someone points and says: look!, the sentence alone doesn't say at what. And language is ambiguous: a bat can be an animal or something you swing in baseball. Logic takes the best of both worlds. From logic, precise meaning, built up from the parts. From natural language, objects and relations."
+    },
+    {
+      "id": "pensamento",
+      "titulo": "Does language change thought?",
+      "forma": "objeto",
+      "voce": "a memory",
+      "narracao": "There are clues that language influences thought. Speakers of Guugu Yimithirr, a language from Australia, don't use left and right, only north, south, east and west. And they find their way very well in open country. In a classic 1974 experiment, people watched the same film of a car crash. Afterwards, the question changed a single word.",
+      "previsao": {
+        "pergunta": "Does changing \"contacted\" to \"smashed\" in the question change the speed people remember?",
+        "opcoes": ["It doesn't change", "The remembered speed goes up", "The remembered speed goes down"],
+        "comentario": "It goes up. With \"contacted\", the average was 31.8 miles per hour. With \"smashed\", 40.8. The film was the same."
+      }
+    },
+    {
+      "id": "compromissos",
+      "titulo": "What exists in the world",
+      "forma": "objeto",
+      "voce": "an object with relations",
+      "narracao": "Each logic makes a bet about what exists in the world. Propositional logic sees only facts, true or false. First-order logic sees objects, relations between them and functions, which take one object to another. One plus two equals three: the objects are the numbers, the relation is equality and the function is addition. And each logic also makes a bet about what the agent knows: true, false or unknown. Probability, later on, will allow degrees of belief."
+    },
+    {
+      "id": "modelo",
+      "titulo": "A world with five objects",
+      "forma": "objeto",
+      "voce": "an object in a model",
+      "narracao": "This is the book's example: a world with five objects. Richard the Lionheart, his brother King John, each one's left leg and a crown. Richard and John are brothers. The crown is on the head of John, who is the king. And left leg is a function: it takes each person to their leg. Notice one detail: the book says John reigned until 1215, but he reigned until he died, in 1216."
+    },
+    {
+      "id": "simbolos",
+      "titulo": "Names, relations and functions",
+      "forma": "relacao",
+      "voce": "a name that points",
+      "narracao": "In logic, there are three kinds of symbols. Constants name objects, like Richard and John. Predicates name relations, like Brother. And functions, like LeftLeg. The interpretation says which object each name points to. This opens up many possibilities: with just two names and one relation, the book counts more than 100 billion worlds with up to 6 objects. Using the book's own definition, we checked that there are more than 2 trillion. That's why, here, we can't check every model, as in portal 7."
+    },
+    {
+      "id": "para-todo",
+      "titulo": "For all",
+      "forma": "regra",
+      "voce": "a rule for everyone",
+      "narracao": "Now the great power: for all. To say that all kings are persons, we write: for all x, if x is a king, then x is a person. The rule is true if it holds for every object in the world, one by one. Now it's your turn: the rule will visit the five objects. On each one, say whether it holds there. Then comes a version with a very common mistake.",
+      "desafio": {
+        "instrucao": "For each object, press ↑ if the rule holds there and ↓ if it doesn't.",
+        "sucesso": "That's it! With implies, the rule holds for all of them. With and, it fails even on the crown. Hold → to continue."
+      }
+    },
+    {
+      "id": "existe",
+      "titulo": "There exists",
+      "forma": "regra",
+      "voce": "a rule for some",
+      "narracao": "The other quantifier is there exists. To say that John has a crown on his head, we write: there exists an x such that x is a crown and x is on John's head. One object is enough. Notice the pairing: for all goes with implies, and there exists goes with and. Swapping the pairs is the most common mistake. And the order of the quantifiers changes everything.",
+      "previsao": {
+        "pergunta": "Do \"everybody loves somebody\" and \"there is someone whom everybody loves\" say the same thing?",
+        "opcoes": ["Yes, it's the same thing", "No"],
+        "comentario": "No. In the first, each person can love a different person. In the second, there is a single person loved by everyone."
+      }
+    },
+    {
+      "id": "igualdade",
+      "titulo": "How many brothers?",
+      "forma": "relacao",
+      "voce": "two names for one object",
+      "narracao": "The same object can have two names. That's why, to say that Richard has at least two brothers, it isn't enough to say that there exist an x and a y who are his brothers. Both might be the same John! You need to add: x is different from y. Databases use another, simpler convention: each name is a different object, and whatever isn't written is false. With it, two names and one relation give only 16 possible worlds."
+    },
+    {
+      "id": "perguntar",
+      "titulo": "Asking who",
+      "forma": "relacao",
+      "voce": "a question with a variable",
+      "narracao": "The knowledge base still works with tell and ask. We tell it that John is a king, that Richard is a person and that every king is a person. If we ask whether there is any person, the answer is yes. But that's like answering yes to: do you know what time it is? It's more useful to ask who. The answer comes as a substitution: x is John, or x is Richard."
+    },
+    {
+      "id": "familia",
+      "titulo": "Chained definitions",
+      "forma": "relacao",
+      "voce": "a family relation",
+      "narracao": "With a few basic relations, you can define many others. Someone's grandparent is a parent of one of their parents. Siblings are different people with the same parent. These rules are axioms. And some truths follow from them without having to be written, like: if Ann is Beth's sister, Beth is Ann's sister. That's a theorem."
+    },
+    {
+      "id": "numeros",
+      "titulo": "Numbers from zero",
+      "forma": "relacao",
+      "voce": "the successor of a number",
+      "narracao": "The natural numbers show how a whole theory is born from almost nothing. Zero is a number. The successor of a number is a number. Zero is nobody's successor. And different numbers have different successors. From this, you define addition, then multiplication, prime numbers and even cryptography. One detail the book points out: induction, which completes these axioms, no longer fits in first-order logic."
+    },
+    {
+      "id": "caverna",
+      "titulo": "Remember the cave?",
+      "forma": "regra",
+      "voce": "a rule for every room",
+      "narracao": "Remember the cave from portal 7? There, we needed a breeze rule for each room. Look: the rules for all the rooms merge into one. A room is breezy if and only if there exists a neighboring room with a pit. For every room. And the same happens with time: one rule holds for every instant. A cave of any size fits in about ten sentences."
+    },
+    {
+      "id": "engenharia",
+      "titulo": "Knowledge engineering",
+      "forma": "regra",
+      "voce": "an ontology",
+      "narracao": "Building a knowledge base is a job with steps. Define the task. Gather the knowledge, often with experts. Choose the vocabulary of objects, relations and functions, called an ontology. Write the general rules. Describe the specific case. Ask questions. And debug. Let's do this with a circuit that adds two bits."
+    },
+    {
+      "id": "circuito",
+      "titulo": "A circuit that adds",
+      "forma": "sinal",
+      "voce": "an electrical signal",
+      "narracao": "This circuit adds three bits and gives two results: the sum and the carry. The gates follow general rules. An AND gate gives 1 only if both inputs are 1. An OR gate gives 1 if any input is 1. And an exclusive OR gate gives 1 if the inputs are different. Now you are the signal. The question is: which inputs give a sum of 0 and a carry of 1? Now it's your turn: find all the answers.",
+      "desafio": {
+        "instrucao": "Use ← and → to choose an input and Enter to switch it between 0 and 1. Find all the inputs with sum 0 and carry 1.",
+        "sucesso": "Three answers: 0 1 1, 1 0 1 and 1 1 0. Hold → to continue."
+      }
+    },
+    {
+      "id": "depurar",
+      "titulo": "Debugging the base",
+      "forma": "sinal",
+      "voce": "a forgotten axiom",
+      "narracao": "Answers rarely come out right the first time. The book tells of one case: if the base forgets that 1 is different from 0, it can't prove the circuit's output for almost any input. Another: the rule every object with four legs is a mammal seems fine, until someone remembers tables. One advantage of logic is that each rule can be checked on its own, without reading the rest of the program."
+    },
+    {
+      "id": "hoje",
+      "titulo": "What has changed since the book",
+      "forma": "regra",
+      "voce": "a checked rule",
+      "narracao": "Reasoning with general rules has become an engineering tool. One example: Amazon uses logic solvers to check the rules about who can access what in its cloud. In 2022, the company reported about a billion of these queries a day. And some math questions are still open, like Goldbach's conjecture, cited in the book's exercises: every even number greater than two would be the sum of two primes."
+    },
+    {
+      "id": "fim",
+      "titulo": "An object with relations",
+      "forma": "objeto",
+      "voce": "a described object",
+      "narracao": "You started as an object with no name and end described by names, relations and rules for everyone. Now knowledge can be written briefly. But how does the computer use these general rules to prove something new, by itself, without testing every world? That awaits us in the next portal. Before you leave, answer the questions on the screen."
+    }
+  ],
+  "quiz": {
+    "pergunta": "Why doesn't \"for all x, x is a king and x is a person\" work to say that all kings are persons?",
+    "opcoes": [
+      "Because it forces every object to be a king and a person, even the crown",
+      "Because for all only works with numbers",
+      "Because it doesn't say who the king is"
+    ],
+    "correta": 0,
+    "acerto": "That's it! With for all, use implies: the rule only says something about whoever is a king.",
+    "erro": "Not yet. Remember the challenge: on which object did the version with and fail? Try another option."
+  },
+  "revisao": {
+    "pergunta": "Remember the cave from portal 7? What changed in the breeze rules from propositional to first-order logic?",
+    "opcoes": [
+      "Before there was one rule per room, and now a single rule holds for all of them",
+      "Before there were no breeze rules",
+      "Now you need one rule per pit"
+    ],
+    "correta": 0,
+    "acerto": "That's it! For all merges the rules for every room into one. Hold → to go back to the surface.",
+    "erro": "Not yet. Think about how many breeze rules the cave needed in portal 7. Try another option."
+  }
+}

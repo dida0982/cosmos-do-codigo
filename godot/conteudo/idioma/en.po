@@ -1,0 +1,4774 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "Pensar como um humano"
+msgstr "Thinking like a human"
+
+msgid "Pensar racionalmente"
+msgstr "Thinking rationally"
+
+msgid "Agir como um humano"
+msgstr "Acting like a human"
+
+msgid "Agir racionalmente"
+msgstr "Acting rationally"
+
+msgid "Passar por humano em uma conversa escrita"
+msgstr "Passing as human in a written conversation"
+
+msgid "Tirar conclusões corretas usando regras de lógica"
+msgstr "Drawing correct conclusions using rules of logic"
+
+msgid "Buscar o melhor resultado possível"
+msgstr "Seeking the best possible outcome"
+
+msgid "Reproduzir os passos mentais de uma pessoa"
+msgstr "Reproducing a person's mental steps"
+
+msgid "Filosofia"
+msgstr "Philosophy"
+
+msgid "Como o conhecimento leva à ação?"
+msgstr "How does knowledge lead to action?"
+
+msgid "Matemática"
+msgstr "Mathematics"
+
+msgid "Lógica, computação e probabilidade"
+msgstr "Logic, computation and probability"
+
+msgid "Economia"
+msgstr "Economics"
+
+msgid "Como decidir pelo melhor resultado?"
+msgstr "How to decide on the best outcome?"
+
+msgid "Neurociência"
+msgstr "Neuroscience"
+
+msgid "Como o cérebro processa informação?"
+msgstr "How does the brain process information?"
+
+msgid "Psicologia"
+msgstr "Psychology"
+
+msgid "Como humanos e animais pensam e agem?"
+msgstr "How do humans and animals think and act?"
+
+msgid "Computadores"
+msgstr "Computers"
+
+msgid "Como construir a máquina?"
+msgstr "How to build the machine?"
+
+msgid "Controle"
+msgstr "Control"
+
+msgid "Como agir sozinho, reduzindo o erro?"
+msgstr "How to act alone, reducing the error?"
+
+msgid "Linguística"
+msgstr "Linguistics"
+
+msgid "Como a linguagem se liga ao pensamento?"
+msgstr "How does language relate to thought?"
+
+msgid "Grandes expectativas"
+msgstr "Great expectations"
+
+msgid "Sistemas especialistas"
+msgstr "Expert systems"
+
+msgid "Inverno da IA"
+msgstr "AI winter"
+
+msgid "Redes, ciência e dados"
+msgstr "Networks, science and data"
+
+msgid "O que é inteligência artificial?"
+msgstr "What is artificial intelligence?"
+
+msgid "Capítulo 1 do livro"
+msgstr "Chapter 1 of the book"
+
+msgid "Como um humano"
+msgstr "Like a human"
+
+msgid "Racionalmente"
+msgstr "Rationally"
+
+msgid "Pensar"
+msgstr "Thinking"
+
+msgid "Agir"
+msgstr "Acting"
+
+msgid "Escolha a sala com as setas e confirme com Enter."
+msgstr "Choose the room with the arrows and confirm with Enter."
+
+msgid "Frase %d de %d: \"%s\"\n%s"
+msgstr "Sentence %d of %d: \"%s\"\n%s"
+
+msgid "Ainda não. Tente outra sala."
+msgstr "Not yet. Try another room."
+
+msgid "Agir como um humano: o teste de Turing"
+msgstr "Acting like a human: the Turing test"
+
+msgid "Para passar, o computador precisaria de:"
+msgstr "To pass, the computer would need:"
+
+msgid "linguagem, conhecimento, raciocínio e aprendizado"
+msgstr "language, knowledge, reasoning and learning"
+
+msgid "Hoje: um estudo de 2025"
+msgstr "Today: a 2025 study"
+
+msgid "O GPT-4.5, com instruções para agir como uma pessoa, foi apontado como humano em 73% das conversas curtas."
+msgstr "GPT-4.5, told to act like a person, was judged to be human in 73% of short conversations."
+
+msgid "Observar os próprios pensamentos"
+msgstr "Watching our own thoughts"
+
+msgid "Fazer experimentos psicológicos"
+msgstr "Running psychological experiments"
+
+msgid "Ver o cérebro em ação"
+msgstr "Watching the brain in action"
+
+msgid "A teoria vira programa, e comparamos os passos dele com os de uma pessoa."
+msgstr "The theory becomes a program, and we compare its steps with a person's."
+
+msgid "Pensar racionalmente: as regras da lógica"
+msgstr "Thinking rationally: the rules of logic"
+
+msgid "Sócrates é um homem."
+msgstr "Socrates is a man."
+
+msgid "Todos os homens são mortais."
+msgstr "All men are mortal."
+
+msgid "Logo, Sócrates é mortal."
+msgstr "Therefore, Socrates is mortal."
+
+msgid "Obstáculo 1: nem todo conhecimento cabe em lógica com certeza total"
+msgstr "Obstacle 1: not all knowledge fits into logic with total certainty"
+
+msgid "Obstáculo 2: resolver em princípio é diferente de resolver na prática"
+msgstr "Obstacle 2: solving in principle is different from solving in practice"
+
+msgid "Agir racionalmente: o agente"
+msgstr "Acting rationally: the agent"
+
+msgid "Um agente racional busca o melhor resultado ou, com incerteza, o melhor resultado esperado."
+msgstr "A rational agent seeks the best outcome or, under uncertainty, the best expected outcome."
+
+msgid "Percebe"
+msgstr "Perceives"
+
+msgid "Age"
+msgstr "Acts"
+
+msgid "Tirar a mão do fogão quente é um reflexo: nem sempre agir bem exige pensar."
+msgstr "Pulling your hand off a hot stove is a reflex: acting well doesn't always require thinking."
+
+msgid "É a sala escolhida pelo livro: mais geral e com definição matemática clara."
+msgstr "It's the room the book chooses: more general and with a clear mathematical definition."
+
+msgid "McCulloch e Pitts: neurônios artificiais que ligam e desligam"
+msgstr "McCulloch and Pitts: artificial neurons that switch on and off"
+
+msgid "Seminário de Dartmouth. O nome já aparece na proposta de 1955."
+msgstr "Dartmouth workshop. The name already appears in the 1955 proposal."
+
+msgid "Um programa de damas aprende a jogar melhor do que o criador"
+msgstr "A checkers program learns to play better than its creator"
+
+msgid "Previsão de 1957"
+msgstr "1957 prediction"
+
+msgid "Campeão de xadrez em 10 anos. Na prática, cerca de 40."
+msgstr "Chess champion in 10 years. In practice, about 40."
+
+msgid "1958: nasce a linguagem Lisp"
+msgstr "1958: the Lisp language is born"
+
+msgid "A explosão combinatória"
+msgstr "The combinatorial explosion"
+
+msgid "Passos: %d"
+msgstr "Steps: %d"
+
+msgid "Com 10 escolhas por passo (exemplo):"
+msgstr "With 10 choices per step (example):"
+
+msgid " combinações"
+msgstr " combinations"
+
+msgid "%s combinações"
+msgstr "%s combinations"
+
+msgid "Um computador mil vezes mais rápido só alcança 3 passos a mais."
+msgstr "A computer a thousand times faster only reaches 3 more steps."
+
+msgid "SE o exame mostra A"
+msgstr "IF the test shows A"
+
+msgid "E o sintoma é B"
+msgstr "AND the symptom is B"
+
+msgid "ENTÃO é provável C"
+msgstr "THEN C is likely"
+
+msgid "Regra de exemplo"
+msgstr "Example rule"
+
+msgid "cerca de 450 regras para infecções no sangue"
+msgstr "about 450 rules for blood infections"
+
+msgid "cerca de 40 milhões de dólares por ano economizados em 1986"
+msgstr "about 40 million dollars a year saved in 1986"
+
+msgid "Lembra do seu sete?"
+msgstr "Remember your seven?"
+
+msgid "Experimentos rigorosos e probabilidade"
+msgstr "Rigorous experiments and probability"
+
+msgid "Mais dados"
+msgstr "More data"
+
+msgid "O que a IA já fazia"
+msgstr "What AI could already do"
+
+msgid "2005: 212 km no deserto"
+msgstr "2005: 212 km in the desert"
+
+msgid "1997: Deep Blue vence Kasparov"
+msgstr "1997: Deep Blue beats Kasparov"
+
+msgid "Lembra? Este modelo só viria depois"
+msgstr "Remember? This model would only come later"
+
+msgid "Para este livro:"
+msgstr "For this book:"
+
+msgid "IA é construir agentes que agem racionalmente"
+msgstr "AI is building agents that act rationally"
+
+msgid "Próximo: portal 2"
+msgstr "Next: portal 2"
+
+msgid "Esquerda"
+msgstr "Left"
+
+msgid "Aspirar"
+msgstr "Suck"
+
+msgid "Direita"
+msgstr "Right"
+
+msgid "Sujo"
+msgstr "Dirty"
+
+msgid "Limpo"
+msgstr "Clean"
+
+msgid "O que ele vê"
+msgstr "What it sees"
+
+msgid "O táxi vê o mundo inteiro?"
+msgstr "Does the taxi see the whole world?"
+
+msgid "Completamente observável"
+msgstr "Fully observable"
+
+msgid "Parcialmente observável"
+msgstr "Partially observable"
+
+msgid "Ele não sabe o que os outros motoristas pensam."
+msgstr "It doesn't know what other drivers are thinking."
+
+msgid "Quem mais age"
+msgstr "Who else acts"
+
+msgid "Ele está sozinho no trânsito?"
+msgstr "Is it alone in traffic?"
+
+msgid "Agente único"
+msgstr "Single agent"
+
+msgid "Multiagente"
+msgstr "Multiagent"
+
+msgid "Há outros carros tomando decisões."
+msgstr "Other cars are making decisions."
+
+msgid "O acaso"
+msgstr "Chance"
+
+msgid "O próximo estado é certo?"
+msgstr "Is the next state certain?"
+
+msgid "Determinístico"
+msgstr "Deterministic"
+
+msgid "Estocástico"
+msgstr "Stochastic"
+
+msgid "Um pneu pode estourar sem aviso."
+msgstr "A tire can blow out without warning."
+
+msgid "As decisões"
+msgstr "Decisions"
+
+msgid "Uma decisão afeta as próximas?"
+msgstr "Does one decision affect the next ones?"
+
+msgid "Episódico"
+msgstr "Episodic"
+
+msgid "Sequencial"
+msgstr "Sequential"
+
+msgid "Uma manobra agora muda o que vem depois."
+msgstr "A maneuver now changes what comes next."
+
+msgid "O tempo"
+msgstr "Time"
+
+msgid "O mundo muda enquanto ele pensa?"
+msgstr "Does the world change while it thinks?"
+
+msgid "Estático"
+msgstr "Static"
+
+msgid "Dinâmico"
+msgstr "Dynamic"
+
+msgid "Os carros continuam andando."
+msgstr "The cars keep moving."
+
+msgid "As ações"
+msgstr "Actions"
+
+msgid "As ações são passos separados?"
+msgstr "Are actions separate steps?"
+
+msgid "Discreto"
+msgstr "Discrete"
+
+msgid "Contínuo"
+msgstr "Continuous"
+
+msgid "O volante gira em qualquer ângulo."
+msgstr "The steering wheel turns to any angle."
+
+msgid "SE?"
+msgstr "IF?"
+
+msgid "Agente 1: reativo simples"
+msgstr "Agent 1: simple reflex"
+
+msgid "Agente 2: baseado em modelo"
+msgstr "Agent 2: model-based"
+
+msgid "Agente 3: baseado em objetivos"
+msgstr "Agent 3: goal-based"
+
+msgid "Agente 4: baseado em utilidade"
+msgstr "Agent 4: utility-based"
+
+msgid "Câmera do táxi"
+msgstr "Taxi camera"
+
+msgid "Agente"
+msgstr "Agent"
+
+msgid "Percebe por sensores e age por atuadores"
+msgstr "Perceives through sensors and acts through actuators"
+
+msgid "Função do agente: o que fazer"
+msgstr "Agent function: what to do"
+
+msgid "Programa do agente: o código que faz"
+msgstr "Agent program: the code that does it"
+
+msgid "[ %s ]"
+msgstr "[ %s ]"
+
+msgid "Escolha com ← e → e confirme com Enter."
+msgstr "Choose with ← and → and confirm with Enter."
+
+msgid "Linha %d de 4: no quadrado %s, %s.\n%s\n%s"
+msgstr "Row %d of 4: on square %s, %s.\n%s\n%s"
+
+msgid "%s\n%s   ou   %s\n%s"
+msgstr "%s\n%s   or   %s\n%s"
+
+msgid "Tabela do aspirador"
+msgstr "Vacuum cleaner table"
+
+msgid "%s, %s  →  %s"
+msgstr "%s, %s  →  %s"
+
+msgid "Ainda não. Se está sujo, o que ele deve fazer? Se está limpo, para onde ir?"
+msgstr "Not yet. If it's dirty, what should it do? If it's clean, where should it go?"
+
+msgid "Cuidado com o que você pede"
+msgstr "Be careful what you ask for"
+
+msgid "Prêmio: sujeira aspirada"
+msgstr "Reward: dirt sucked up"
+
+msgid "Ele suja o chão para aspirar de novo."
+msgstr "It dirties the floor to suck it up again."
+
+msgid "Hoje: burlar a especificação"
+msgstr "Today: specification gaming"
+
+msgid "O braço virou o bloco em vez de empilhá-lo, e ganhou pontos pela altura."
+msgstr "The arm flipped the block instead of stacking it, and earned points for height."
+
+msgid "Racional não é perfeito"
+msgstr "Rational isn't perfect"
+
+msgid "A medida de desempenho"
+msgstr "The performance measure"
+
+msgid "O que ele já sabe"
+msgstr "What it already knows"
+
+msgid "As ações possíveis"
+msgstr "The possible actions"
+
+msgid "Tudo o que já percebeu"
+msgstr "Everything it has perceived"
+
+msgid "Olhar para os lados também é uma ação"
+msgstr "Looking both ways is also an action"
+
+msgid "Aprender para ter autonomia"
+msgstr "Learning to be autonomous"
+
+msgid "A história da vespa é contestada"
+msgstr "The wasp story is disputed"
+
+msgid "Revisão de 2013: a repetição sem fim não é o padrão."
+msgstr "2013 review: the endless repetition isn't the norm."
+
+msgid "O princípio continua: um agente autônomo aprende com a própria experiência."
+msgstr "The principle stands: an autonomous agent learns from its own experience."
+
+msgid "Desempenho"
+msgstr "Performance"
+
+msgid "Segura, rápida e dentro da lei"
+msgstr "Safe, fast and legal"
+
+msgid "Ambiente"
+msgstr "Environment"
+
+msgid "Ruas, pedestres e outros carros"
+msgstr "Streets, pedestrians and other cars"
+
+msgid "Atuadores"
+msgstr "Actuators"
+
+msgid "Volante, acelerador e freio"
+msgstr "Steering wheel, accelerator and brake"
+
+msgid "Sensores"
+msgstr "Sensors"
+
+msgid "Câmeras, GPS e velocímetro"
+msgstr "Cameras, GPS and speedometer"
+
+msgid "Hoje: corridas sem motorista já existem"
+msgstr "Today: driverless rides already exist"
+
+msgid "Ainda não. %s"
+msgstr "Not yet. %s"
+
+msgid "A tabela que não cabe no universo"
+msgstr "The table that doesn't fit in the universe"
+
+msgid "Xadrez: pelo menos 10^150 linhas"
+msgstr "Chess: at least 10^150 rows"
+
+msgid "Átomos no universo observável: cerca de 10^80"
+msgstr "Atoms in the observable universe: about 10^80"
+
+msgid "O desafio: um programa pequeno no lugar da tabela"
+msgstr "The challenge: a small program instead of the table"
+
+msgid "Regras: se, então"
+msgstr "Rules: if, then"
+
+msgid "Estado interno"
+msgstr "Internal state"
+
+msgid "Modelo do mundo"
+msgstr "Model of the world"
+
+msgid "Objetivos"
+msgstr "Goals"
+
+msgid "Utilidade"
+msgstr "Utility"
+
+msgid "se carro-da-frente-freando"
+msgstr "if car-in-front-is-braking"
+
+msgid "então começar-a-frear"
+msgstr "then initiate-braking"
+
+msgid "O que há atrás?"
+msgstr "What's behind?"
+
+msgid "Para onde ir?"
+msgstr "Where to go?"
+
+msgid "Segurança ou velocidade?"
+msgstr "Safety or speed?"
+
+msgid "Qualquer um deles pode aprender"
+msgstr "Any of them can learn"
+
+msgid "Elemento de desempenho"
+msgstr "Performance element"
+
+msgid "escolhe as ações"
+msgstr "chooses the actions"
+
+msgid "Crítico"
+msgstr "Critic"
+
+msgid "avalia o resultado"
+msgstr "evaluates the result"
+
+msgid "Elemento de aprendizado"
+msgstr "Learning element"
+
+msgid "muda o agente"
+msgstr "changes the agent"
+
+msgid "Gerador de problemas"
+msgstr "Problem generator"
+
+msgid "propõe experiências"
+msgstr "suggests experiences"
+
+msgid "Lembra da rede neural?"
+msgstr "Remember the neural network?"
+
+msgid "Três formas de guardar o mundo"
+msgstr "Three ways to store the world"
+
+msgid "Atômica"
+msgstr "Atomic"
+
+msgid "Caixa fechada"
+msgstr "Closed box"
+
+msgid "Posição"
+msgstr "Position"
+
+msgid "Gasolina"
+msgstr "Fuel"
+
+msgid "Óleo"
+msgstr "Oil"
+
+msgid "Rádio"
+msgstr "Radio"
+
+msgid "Fatorada"
+msgstr "Factored"
+
+msgid "Vaca"
+msgstr "Cow"
+
+msgid "Caminhão"
+msgstr "Truck"
+
+msgid "bloqueia"
+msgstr "blocks"
+
+msgid "Estruturada"
+msgstr "Structured"
+
+msgid "Frear"
+msgstr "Brake"
+
+msgid "Perceber, decidir, agir. O mundo muda, e o ciclo recomeça."
+msgstr "Perceive, decide, act. The world changes, and the cycle starts again."
+
+msgid "Próximo: portal 3"
+msgstr "Next: portal 3"
+
+msgid "Bucareste"
+msgstr "Bucharest"
+
+msgid "Fagaras tinha o menor f, mesmo sem ficar na rota final."
+msgstr "Fagaras had the lowest f, even though it isn't on the final route."
+
+msgid "Bucareste tem f 450, e Pitesti ainda pode dar um caminho melhor."
+msgstr "Bucharest has f 450, and Pitesti may still give a better path."
+
+msgid "Objetivo: chegar a Bucareste"
+msgstr "Goal: reach Bucharest"
+
+msgid "Mapa simplificado. Distâncias em quilômetros."
+msgstr "Simplified map. Distances in kilometers."
+
+msgid "Cinco peças de um problema"
+msgstr "Five pieces of a problem"
+
+msgid "Estado inicial"
+msgstr "Initial state"
+
+msgid "Em Arad"
+msgstr "In Arad"
+
+msgid "Ações"
+msgstr "Actions"
+
+msgid "Ir para Sibiu, Timisoara ou Zerind"
+msgstr "Go to Sibiu, Timisoara or Zerind"
+
+msgid "Resultado"
+msgstr "Result"
+
+msgid "Ir a Sibiu leva a Sibiu"
+msgstr "Going to Sibiu leads to Sibiu"
+
+msgid "Teste de objetivo"
+msgstr "Goal test"
+
+msgid "Estou em Bucareste?"
+msgstr "Am I in Bucharest?"
+
+msgid "Custo do caminho"
+msgstr "Path cost"
+
+msgid "Soma dos quilômetros"
+msgstr "Sum of the kilometers"
+
+msgid "Abstração: o rádio e a paisagem ficam de fora"
+msgstr "Abstraction: the radio and the scenery are left out"
+
+msgid "A mesma ideia em muitos mundos"
+msgstr "The same idea in many worlds"
+
+msgid "Aspirador: 8 estados"
+msgstr "Vacuum cleaner: 8 states"
+
+msgid "Oito peças"
+msgstr "Eight-puzzle"
+
+msgid "Oito rainhas"
+msgstr "Eight queens"
+
+msgid "Mundo real"
+msgstr "Real world"
+
+msgid "Rotas, voos, desenho de chips e robôs"
+msgstr "Routes, flights, chip design and robots"
+
+msgid "Uma árvore cresce sobre o mapa"
+msgstr "A tree grows over the map"
+
+msgid "Arad de novo"
+msgstr "Arad again"
+
+msgid "Borda: quem espera a vez"
+msgstr "Frontier: who's waiting their turn"
+
+msgid "Azul: já expandido"
+msgstr "Blue: already expanded"
+
+msgid "Laranja: estado repetido"
+msgstr "Orange: repeated state"
+
+msgid "Qual nó expandir em seguida?"
+msgstr "Which node to expand next?"
+
+msgid "Completa"
+msgstr "Complete"
+
+msgid "Sempre encontra, se existir?"
+msgstr "Does it always find one, if it exists?"
+
+msgid "Ótima"
+msgstr "Optimal"
+
+msgid "A solução é a melhor?"
+msgstr "Is the solution the best?"
+
+msgid "Tempo"
+msgstr "Time"
+
+msgid "Quanto demora?"
+msgstr "How long does it take?"
+
+msgid "Memória"
+msgstr "Memory"
+
+msgid "Quanto ocupa?"
+msgstr "How much does it use?"
+
+msgid "Busca em largura: uma fila"
+msgstr "Breadth-first search: a queue"
+
+msgid "No exemplo do livro"
+msgstr "In the book's example"
+
+msgid "Profundidade 12: 1 petabyte"
+msgstr "Depth 12: 1 petabyte"
+
+msgid "Profundidade 16: 350 anos"
+msgstr "Depth 16: 350 years"
+
+msgid "Custo uniforme: o menor g primeiro"
+msgstr "Uniform cost: lowest g first"
+
+msgid "Busca em profundidade: uma pilha"
+msgstr "Depth-first search: a stack"
+
+msgid "Memória no exemplo do livro"
+msgstr "Memory in the book's example"
+
+msgid "Em profundidade: 156 kilobytes"
+msgstr "Depth-first: 156 kilobytes"
+
+msgid "Em largura: 10 exabytes"
+msgstr "Breadth-first: 10 exabytes"
+
+msgid "Limite crescente"
+msgstr "Growing limit"
+
+msgid "Busca dos dois lados"
+msgstr "Searching from both sides"
+
+msgid "h = estimativa do que falta"
+msgstr "h = estimate of what's left"
+
+msgid "Aqui: a distância em linha reta"
+msgstr "Here: the straight-line distance"
+
+msgid "Busca gulosa"
+msgstr "Greedy search"
+
+msgid "Arad, Sibiu, Fagaras, Bucareste: 450 km"
+msgstr "Arad, Sibiu, Fagaras, Bucharest: 450 km"
+
+msgid "Existe uma rota 32 km mais curta."
+msgstr "There's a route 32 km shorter."
+
+msgid "g: o que já andei"
+msgstr "g: how far I've come"
+
+msgid "h: o que estimo faltar"
+msgstr "h: how far I estimate is left"
+
+msgid "Escolha o menor f com ← e → e confirme com Enter."
+msgstr "Choose the lowest f with ← and → and confirm with Enter."
+
+msgid "Passo %d de %d. Borda:\n%s\n%s"
+msgstr "Step %d of %d. Frontier:\n%s\n%s"
+
+msgid "Peças fora do lugar: %d. Soma das distâncias: %d.\nUse as setas para deslizar uma peça até o espaço vazio."
+msgstr "Misplaced tiles: %d. Sum of distances: %d.\nUse the arrows to slide a tile into the empty space."
+
+msgid "Ainda não. Procure o menor número da borda."
+msgstr "Not yet. Look for the lowest number on the frontier."
+
+msgid "Por que dá certo: a pista otimista"
+msgstr "Why it works: the optimistic clue"
+
+msgid "Bucareste: f 450"
+msgstr "Bucharest: f 450"
+
+msgid "Não pare em Bucareste ainda!"
+msgstr "Don't stop at Bucharest yet!"
+
+msgid "Admissível"
+msgstr "Admissible"
+
+msgid "Nunca exagera o custo real. Nenhuma estrada é mais curta do que a linha reta."
+msgstr "It never overestimates the real cost. No road is shorter than the straight line."
+
+msgid "Falta memória? IDA* e SMA* gastam menos."
+msgstr "Running out of memory? IDA* and SMA* use less."
+
+msgid "Duas pistas"
+msgstr "Two clues"
+
+msgid "Peças fora do lugar: %d"
+msgstr "Misplaced tiles: %d"
+
+msgid "Soma das distâncias: %d"
+msgstr "Sum of distances: %d"
+
+msgid "A busca hoje"
+msgstr "Search today"
+
+msgid "Mapas de um continente"
+msgstr "Maps of a continent"
+
+msgid "Com preparo prévio, rotas em milissegundos ou menos"
+msgstr "With preparation in advance, routes in milliseconds or less"
+
+msgid "2019: rede neural e busca"
+msgstr "2019: neural network and search"
+
+msgid "Juntas, resolvem o cubo mágico"
+msgstr "Together, they solve the Rubik's cube"
+
+msgid "A solução"
+msgstr "The solution"
+
+msgid "Arad, Sibiu, Rimnicu Vilcea, Pitesti, Bucareste"
+msgstr "Arad, Sibiu, Rimnicu Vilcea, Pitesti, Bucharest"
+
+msgid "E se a estrada estiver fechada?"
+msgstr "What if the road is closed?"
+
+msgid "Onde o mapa acaba"
+msgstr "Where the map ends"
+
+msgid "Só importa o estado final"
+msgstr "Only the final state matters"
+
+msgid "A ordem das jogadas não muda a resposta."
+msgstr "The order of the moves doesn't change the answer."
+
+msgid "Memória: quase nada"
+msgstr "Memory: almost nothing"
+
+msgid "Você guarda o estado atual e olha os vizinhos."
+msgstr "You keep the current state and look at the neighbors."
+
+msgid "Uma paisagem de estados"
+msgstr "A landscape of states"
+
+msgid "Cada lugar: um estado"
+msgstr "Each place: a state"
+
+msgid "Altura: o quanto ele é bom"
+msgstr "Height: how good it is"
+
+msgid "Simplificação: a paisagem real tem muito mais dimensões"
+msgstr "Simplification: the real landscape has many more dimensions"
+
+msgid "Altura aqui: %d"
+msgstr "Height here: %d"
+
+msgid "← %s     → %s"
+msgstr "← %s     → %s"
+
+msgid "Daqui ainda dá para subir, ou o terreno está plano. Procure um topo."
+msgstr "You can still climb from here, or the ground is flat. Look for a top."
+
+msgid "Máximo local"
+msgstr "Local maximum"
+
+msgid "Máximo global"
+msgstr "Global maximum"
+
+msgid "Platô"
+msgstr "Plateau"
+
+msgid "Cordilheira: picos em sequência, sem ligação direta"
+msgstr "Ridge: peaks in a row, with no direct connection"
+
+msgid "Números do livro"
+msgstr "The book's numbers"
+
+msgid "Cerca de 17 milhões de estados"
+msgstr "About 17 million states"
+
+msgid "Subida simples: 14% resolvidos"
+msgstr "Simple climbing: 14% solved"
+
+msgid "Com passos no plano: 94%"
+msgstr "With sideways moves: 94%"
+
+msgid "Recomeçar: umas 7 tentativas"
+msgstr "Restarting: about 7 attempts"
+
+msgid "Subindo"
+msgstr "Climbing"
+
+msgid "Tentativa %d: %s"
+msgstr "Attempt %d: %s"
+
+msgid "Pares em ataque: %d"
+msgstr "Attacking pairs: %d"
+
+msgid "Resolvido!"
+msgstr "Solved!"
+
+msgid "Presa. Vai recomeçar"
+msgstr "Stuck. Restarting"
+
+msgid "Mais fundo"
+msgstr "Deepest"
+
+msgid "Frio"
+msgstr "Cold"
+
+msgid "Quente"
+msgstr "Hot"
+
+msgid "Temperatura: %.1f"
+msgstr "Temperature: %.1f"
+
+msgid "Quente: a bola salta. Frio: ela fica."
+msgstr "Hot: the ball jumps. Cold: it stays."
+
+msgid "A bola ficou presa em um buraco mais raso. Esquente de novo."
+msgstr "The ball got stuck in a shallower hole. Heat it up again."
+
+msgid "Recozimento simulado"
+msgstr "Simulated annealing"
+
+msgid "No livro: têmpera simulada"
+msgstr "From the annealing of metals"
+
+msgid "Metal esfriando devagar"
+msgstr "Metal cooling slowly"
+
+msgid "A regra"
+msgstr "The rule"
+
+msgid "Sorteie um vizinho."
+msgstr "Pick a random neighbor."
+
+msgid "Melhor? Vá."
+msgstr "Better? Go."
+
+msgid "Pior? Talvez. A chance cai quanto pior ele for e quanto mais frio estiver."
+msgstr "Worse? Maybe. The chance drops the worse it is and the colder it gets."
+
+msgid "Algoritmo genético"
+msgstr "Genetic algorithm"
+
+msgid "Pai 1: nota %d"
+msgstr "Parent 1: score %d"
+
+msgid "Pai 2: nota %d"
+msgstr "Parent 2: score %d"
+
+msgid "Filho: nota %d"
+msgstr "Child: score %d"
+
+msgid "Mutação: nota %d"
+msgstr "Mutation: score %d"
+
+msgid "Exemplo inventado, com uma mutação que ajudou. Ela também pode piorar. Nota máxima: 28."
+msgstr "Made-up example, with a mutation that helped. It can also make things worse. Top score: 28."
+
+msgid "Busca em feixe"
+msgstr "Beam search"
+
+msgid "Vários estados juntos. Os melhores atraem os outros."
+msgstr "Several states together. The best ones pull the others along."
+
+msgid "2006: no espaço"
+msgstr "2006: in space"
+
+msgid "Antena criada por evolução em computador, em três satélites da NASA"
+msgstr "An antenna created by evolution in a computer, on three NASA satellites"
+
+msgid "Comparações citadas no livro"
+msgstr "Comparisons cited in the book"
+
+msgid "Costuma chegar mais devagar"
+msgstr "It usually gets there more slowly"
+
+msgid "Lembra do vale?"
+msgstr "Remember the valley?"
+
+msgid "Passo pequeno"
+msgstr "Small step"
+
+msgid "Chega, mas demora muito."
+msgstr "It gets there, but takes a long time."
+
+msgid "Passo grande"
+msgstr "Big step"
+
+msgid "Pula de um lado para o outro do vale."
+msgstr "It jumps from one side of the valley to the other."
+
+msgid "Redes com muitos pesos"
+msgstr "Networks with many weights"
+
+msgid "Pontos de sela e platôs podem atrapalhar mais que mínimos locais (Dauphin e outros, 2014)."
+msgstr "Saddle points and plateaus can get in the way more than local minima (Dauphin and others, 2014)."
+
+msgid "Em %s. A %s, B %s."
+msgstr "At %s. A %s, B %s."
+
+msgid "sujo"
+msgstr "dirty"
+
+msgid "limpo"
+msgstr "clean"
+
+msgid "sujeiras"
+msgstr "dirt"
+
+msgid "Plano: Aspirar, Direita, Aspirar"
+msgstr "Plan: Suck, Right, Suck"
+
+msgid "O defeito"
+msgstr "The fault"
+
+msgid "Em chão sujo: limpa, e às vezes limpa o vizinho."
+msgstr "On a dirty floor: it cleans, and sometimes cleans the neighbor too."
+
+msgid "Em chão limpo: às vezes suja."
+msgstr "On a clean floor: sometimes it dirties it."
+
+msgid "A rodada 2 foi escolhida para mostrar a falha. No modelo, ela só pode falhar."
+msgstr "Run 2 was chosen to show the failure. In the model, it can only fail."
+
+msgid "Início"
+msgstr "Start"
+
+msgid "Rodada %d"
+msgstr "Run %d"
+
+msgid "Passo: %s"
+msgstr "Step: %s"
+
+msgid "Tudo limpo!"
+msgstr "All clean!"
+
+msgid "Sobrou sujeira: o plano falhou."
+msgstr "Dirt was left: the plan failed."
+
+msgid "Essa ação pode voltar a uma situação em que você já esteve. Escolha outra."
+msgstr "That action can lead back to a situation you've already been in. Choose another."
+
+msgid " (o mundo escolhe)"
+msgstr " (the world chooses)"
+
+msgid "%s (o mundo escolhe)"
+msgstr "%s (the world chooses)"
+
+msgid "Uma árvore E-OU"
+msgstr "An AND-OR tree"
+
+msgid "Nó OU"
+msgstr "OR node"
+
+msgid "Você escolhe. Basta uma ação que funcione."
+msgstr "You choose. One action that works is enough."
+
+msgid "Nó E"
+msgstr "AND node"
+
+msgid "O mundo escolhe. Todos os resultados precisam ter solução."
+msgstr "The world chooses. Every result must have a solution."
+
+msgid "Laço"
+msgstr "Loop"
+
+msgid "Falhou? Tente de novo."
+msgstr "Failed? Try again."
+
+msgid "E se nunca funcionar?"
+msgstr "What if it never works?"
+
+msgid "O cartão do hotel pode estar errado: o modelo do mundo também falha."
+msgstr "The hotel key card may be wrong: the model of the world can fail too."
+
+msgid "Estado de crença: os lugares onde você pode estar"
+msgstr "Belief state: the places you could be"
+
+msgid "Agir pode espalhar a dúvida. Perceber reduz a dúvida."
+msgstr "Acting can spread doubt. Perceiving reduces doubt."
+
+msgid "Sem sensor nenhum"
+msgstr "No sensors at all"
+
+msgid "Possibilidades: %d"
+msgstr "Possibilities: %d"
+
+msgid "Tudo limpo, sem nunca olhar!"
+msgstr "All clean, without ever looking!"
+
+msgid "Sem mapa"
+msgstr "No map"
+
+msgid "Agir, observar e só então decidir."
+msgstr "Act, observe and only then decide."
+
+msgid "Parede! Agora ela está no seu mapa."
+msgstr "Wall! Now it's on your map."
+
+msgid "Verde: o mais curto. Laranja: o seu caminho."
+msgstr "Green: the shortest. Orange: your path."
+
+msgid "Ação sem volta"
+msgstr "Action with no way back"
+
+msgid "Pode prender você para sempre."
+msgstr "It can trap you forever."
+
+msgid "Corrige as estimativas a cada lugar visitado e explora o que ainda não testou."
+msgstr "It corrects its estimates at every place it visits and explores what it hasn't tried yet."
+
+msgid "Razão competitiva"
+msgstr "Competitive ratio"
+
+msgid "Seu caminho dividido pelo melhor caminho"
+msgstr "Your path divided by the best path"
+
+msgid "Você: %d passos"
+msgstr "You: %d steps"
+
+msgid "O mais curto: %d passos"
+msgstr "The shortest: %d steps"
+
+msgid "Razão: %.2f"
+msgstr "Ratio: %.2f"
+
+msgid "Perseverance, em Marte"
+msgstr "Perseverance, on Mars"
+
+msgid "Monta o mapa com as câmeras e escolhe como chegar, pensando enquanto dirige."
+msgstr "It builds the map with its cameras and chooses how to get there, thinking while it drives."
+
+msgid "As pessoas definem as paradas."
+msgstr "People set the stops."
+
+msgid "E se houver alguém tentando fazer você perder?"
+msgstr "What if someone is trying to make you lose?"
+
+msgid "Use ← e → para andar. Quando achar que chegou ao topo, finque a bandeira com Enter."
+msgstr "Use ← and → to walk. When you think you've reached the top, plant the flag with Enter."
+
+msgid "Segure → para esquentar e ← para esfriar. Com o terreno frio, a bola precisa parar no buraco mais fundo."
+msgstr "Hold → to heat up and ← to cool down. With the ground cold, the ball must settle in the deepest hole."
+
+msgid "Escolha com ← e → e confirme com Enter. O mundo escolhe o resultado."
+msgstr "Choose with ← and → and confirm with Enter. The world chooses the result."
+
+msgid "Situações em aberto: %d. Agora: %s\n%s\n%s"
+msgstr "Open situations: %d. Now: %s\n%s\n%s"
+
+msgid "Use as setas para explorar até encontrar a saída."
+msgstr "Use the arrows to explore until you find the exit."
+
+msgid "Passos: %d.\n%s"
+msgstr "Steps: %d.\n%s"
+
+msgid "Essa casa já está ocupada. Escolha outra."
+msgstr "That square is already taken. Choose another."
+
+msgid "A IA venceu: ela olhou todas as partidas possíveis. Um tabuleiro novo já vem."
+msgstr "The AI won: it looked at every possible game. A new board is coming."
+
+msgid "Dica: quando a IA tiver duas em linha, bloqueie a terceira casa."
+msgstr "Hint: when the AI has two in a row, block the third square."
+
+msgid "Empate. Um tabuleiro novo já vem."
+msgstr "Draw. A new board is coming."
+
+msgid "A IA venceu. Um tabuleiro novo já vem."
+msgstr "The AI won. A new board is coming."
+
+msgid "Um tabuleiro novo já vem."
+msgstr "A new board is coming."
+
+msgid "Dica: duas ameaças ao mesmo tempo. A IA só consegue bloquear uma."
+msgstr "Hint: two threats at the same time. The AI can only block one."
+
+msgid "Dica: comece por um canto e procure montar duas linhas com dois X."
+msgstr "Hint: start in a corner and try to set up two lines with two X's."
+
+msgid "Dica: siga as casas verdes. Elas levam à vitória contra esta IA."
+msgstr "Hint: follow the green squares. They lead to victory against this AI."
+
+msgid "Derrotas: %d"
+msgstr "Losses: %d"
+
+msgid "Derrotas: %d. Empates: %d"
+msgstr "Losses: %d. Draws: %d"
+
+msgid "Alguém do outro lado"
+msgstr "Someone on the other side"
+
+msgid "Até o portal 4"
+msgstr "Up to portal 4"
+
+msgid "O mundo escolhia ao acaso."
+msgstr "The world chose by chance."
+
+msgid "Agora"
+msgstr "Now"
+
+msgid "Um adversário escolhe o pior para você, de propósito."
+msgstr "An opponent chooses what's worst for you, on purpose."
+
+msgid "Você contra a IA"
+msgstr "You against the AI"
+
+msgid "Você: X"
+msgstr "You: X"
+
+msgid "IA: bolinha"
+msgstr "AI: O"
+
+msgid "A IA enxerga a partida inteira"
+msgstr "The AI sees the whole game"
+
+msgid "Para seguir: não perder"
+msgstr "To move on: don't lose"
+
+msgid "Uma árvore de jogo"
+msgstr "A game tree"
+
+msgid "Vez de MAX: X"
+msgstr "MAX's turn: X"
+
+msgid "Vez de MIN: bolinha"
+msgstr "MIN's turn: O"
+
+msgid "Por simetria, 3 primeiras jogadas bastam para desenhar"
+msgstr "By symmetry, 3 first moves are enough to draw"
+
+msgid "Um jogo tem"
+msgstr "A game has"
+
+msgid "De quem é a vez"
+msgstr "Whose turn it is"
+
+msgid "Jogadas válidas e resultado de cada uma"
+msgstr "Legal moves and the result of each one"
+
+msgid "Teste de fim"
+msgstr "Terminal test"
+
+msgid "Pontuação no fim"
+msgstr "Score at the end"
+
+msgid "Jogo da velha"
+msgstr "Tic-tac-toe"
+
+msgid "255.168 partidas possíveis"
+msgstr "255,168 possible games"
+
+msgid "Aspirar (o mundo escolhe)"
+msgstr "Suck (the world chooses)"
+
+msgid "Direita (o mundo escolhe)"
+msgstr "Right (the world chooses)"
+
+msgid "Esquerda (o mundo escolhe)"
+msgstr "Left (the world chooses)"
+
+msgid "vitória"
+msgstr "win"
+
+msgid "MIN responde"
+msgstr "MIN replies"
+
+msgid "MAX joga"
+msgstr "MAX moves"
+
+msgid "Lembra do plano com e se?"
+msgstr "Remember the plan with what ifs?"
+
+msgid "Portal 4: o mundo escolhia ao acaso"
+msgstr "Portal 4: the world chose by chance"
+
+msgid "Agora: o adversário escolhe o pior"
+msgstr "Now: the opponent chooses the worst"
+
+msgid "Nó OU = MAX"
+msgstr "OR node = MAX"
+
+msgid "Nó E = MIN"
+msgstr "AND node = MIN"
+
+msgid "cortada"
+msgstr "cut"
+
+msgid "O valor sobe pela árvore"
+msgstr "The value climbs the tree"
+
+msgid "Você: MAX, quer o maior"
+msgstr "You: MAX, wants the largest"
+
+msgid "Adversário: MIN, quer o menor"
+msgstr "Opponent: MIN, wants the smallest"
+
+msgid "Pontuação no fim, para você"
+msgstr "Score at the end, for you"
+
+msgid "O adversário não deixaria o %d subir. Ele escolhe o menor valor, o pior para você."
+msgstr "The opponent wouldn't let %d go up. They choose the smallest value, the worst for you."
+
+msgid "No topo, a vez é sua: escolha o maior valor que você consegue garantir."
+msgstr "At the top, it's your turn: choose the largest value you can guarantee."
+
+msgid "[ %d ]"
+msgstr "[ %d ]"
+
+msgid "Nó do adversário %d de 3: qual valor sobe?"
+msgstr "Opponent's node %d of 3: which value goes up?"
+
+msgid "Topo, a sua vez: qual valor sobe?"
+msgstr "Top, your turn: which value goes up?"
+
+msgid "Supõe um adversário perfeito"
+msgstr "It assumes a perfect opponent"
+
+msgid "Se ele errar, você só pode ganhar mais."
+msgstr "If they make a mistake, you can only gain more."
+
+msgid "O problema: o tamanho"
+msgstr "The problem: size"
+
+msgid "Xadrez: cerca de 35 jogadas por vez"
+msgstr "Chess: about 35 moves at a time"
+
+msgid "Árvore de uma partida: perto de 10¹⁵⁴ nós"
+msgstr "Tree of a game: close to 10¹⁵⁴ nodes"
+
+msgid "A tesoura"
+msgstr "The scissors"
+
+msgid "ainda nada"
+msgstr "nothing yet"
+
+msgid "Melhor garantido: %s"
+msgstr "Best guaranteed: %s"
+
+msgid "Folhas descobertas: %d de 9"
+msgstr "Leaves uncovered: %d of 9"
+
+msgid "Caminho %d: no máximo %d"
+msgstr "Path %d: at most %d"
+
+msgid "Descubra ao menos uma folha deste caminho antes de cortar."
+msgstr "Uncover at least one leaf on this path before cutting."
+
+msgid "Ainda não há nada garantido: este é o primeiro caminho. Sem saber quanto ele vale, não dá para cortar."
+msgstr "Nothing is guaranteed yet: this is the first path. Without knowing what it's worth, you can't cut."
+
+msgid "Ainda não. Este caminho vale no máximo %d, mais que os %d que você já garantiu. Ele ainda pode ser o melhor."
+msgstr "Not yet. This path is worth at most %d, more than the %d you've already guaranteed. It could still be the best."
+
+msgid "A resposta é %d, mas você descobriu %d folhas, e 7 bastavam. Um tabuleiro novo já vem: use C ou ↓ quando um caminho já não puder ganhar."
+msgstr "The answer is %d, but you uncovered %d leaves, and 7 were enough. A new board is coming: use C or ↓ when a path can no longer win."
+
+msgid "Caminho %d, folha %d."
+msgstr "Path %d, leaf %d."
+
+msgid "Árvore completa."
+msgstr "Tree complete."
+
+msgid "← e →: escolher a folha. Enter: descobrir. C ou ↓: cortar o resto do caminho."
+msgstr "← and →: choose the leaf. Enter: uncover. C or ↓: cut the rest of the path."
+
+msgid "Poda alfa-beta"
+msgstr "Alpha-beta pruning"
+
+msgid "Na ordem do desafio: 7 folhas"
+msgstr "In the challenge's order: 7 leaves"
+
+msgid "Melhor resposta primeiro: 5 folhas"
+msgstr "Best reply first: 5 leaves"
+
+msgid "Alfa: o melhor que você já garantiu"
+msgstr "Alpha: the best you've already guaranteed"
+
+msgid "Beta: o melhor que o adversário já garantiu"
+msgstr "Beta: the best the opponent has already guaranteed"
+
+msgid "Ordem ideal, no xadrez"
+msgstr "Ideal order, in chess"
+
+msgid "Como se fossem 6 jogadas por vez, e não 35"
+msgstr "As if there were 6 moves at a time, not 35"
+
+msgid "Caminhos diferentes, mesma posição"
+msgstr "Different paths, same position"
+
+msgid "Centro, canto, canto"
+msgstr "Center, corner, corner"
+
+msgid "Canto, canto, centro"
+msgstr "Corner, corner, center"
+
+msgid "Tabela de transposição"
+msgstr "Transposition table"
+
+msgid "Esta posição: valor já calculado"
+msgstr "This position: value already calculated"
+
+msgid "Lembra do portal 3? Azul: já expandido. É o mesmo conjunto explorado."
+msgstr "Remember portal 3? Blue: already expanded. It's the same explored set."
+
+msgid "No xadrez"
+msgstr "In chess"
+
+msgid "Pode até dobrar a profundidade da busca"
+msgstr "It can even double the search depth"
+
+msgid "Torre 5"
+msgstr "Rook 5"
+
+msgid "Peão 1"
+msgstr "Pawn 1"
+
+msgid "Bispo 3"
+msgstr "Bishop 3"
+
+msgid "Até onde a vista alcança"
+msgstr "As far as the eye can see"
+
+msgid "Parte de um tabuleiro. Exemplo inventado."
+msgstr "Part of a board. Made-up example."
+
+msgid "Valor das peças"
+msgstr "Piece values"
+
+msgid "Peão 1. Cavalo e bispo 3."
+msgstr "Pawn 1. Knight and bishop 3."
+
+msgid "Torre 5. Dama 9."
+msgstr "Rook 5. Queen 9."
+
+msgid "Olhando 1 jogada à frente"
+msgstr "Looking 1 move ahead"
+
+msgid "Capturar o peão: +1"
+msgstr "Capture the pawn: +1"
+
+msgid "Além do horizonte"
+msgstr "Beyond the horizon"
+
+msgid "Busca de quiescência"
+msgstr "Quiescence search"
+
+msgid "Continua enquanto houver capturas no ar"
+msgstr "It keeps going while captures are in the air"
+
+msgid "Efeito de horizonte"
+msgstr "Horizon effect"
+
+msgid "Adiar uma perda inevitável para onde a busca não vê"
+msgstr "Pushing an unavoidable loss to where the search can't see"
+
+msgid "Uma jogada além..."
+msgstr "One move further..."
+
+msgid "O bispo captura a torre"
+msgstr "The bishop captures the rook"
+
+msgid "Saldo: +1 − 5 = −4"
+msgstr "Balance: +1 − 5 = −4"
+
+msgid "Revanche"
+msgstr "Rematch"
+
+msgid "A mesma IA"
+msgstr "The same AI"
+
+msgid "Agora ela só enxerga 1 jogada à frente e usa uma avaliação"
+msgstr "Now it only sees 1 move ahead and uses an evaluation"
+
+msgid "Para seguir: vencer"
+msgstr "To move on: win"
+
+msgid "Avaliação do exercício 5.9 do livro"
+msgstr "Evaluation from the book's exercise 5.9"
+
+msgid "Linhas com 2 marcas valem 3, com 1 marca valem 1"
+msgstr "Lines with 2 marks are worth 3, with 1 mark worth 1"
+
+msgid "Quando a busca vira consulta"
+msgstr "When search becomes lookup"
+
+msgid "Aberturas"
+msgstr "Openings"
+
+msgid "Vêm da experiência de pessoas"
+msgstr "They come from people's experience"
+
+msgid "Finais"
+msgstr "Endgames"
+
+msgid "Resolvidos de trás para a frente, a partir dos xeques-mates"
+msgstr "Solved backwards, starting from the checkmates"
+
+msgid "Resolvidos por computador"
+msgstr "Solved by computer"
+
+msgid "Finais de xadrez com até 7 peças (2012). Um deles: mate em 549 lances"
+msgstr "Chess endgames with up to 7 pieces (2012). One of them: mate in 549 moves"
+
+msgid "Damas, 2007: empate"
+msgstr "Checkers, 2007: draw"
+
+msgid "Othello, 2023: empate"
+msgstr "Othello, 2023: draw"
+
+msgid "Jogo da velha: empate"
+msgstr "Tic-tac-toe: draw"
+
+msgid "Com jogo perfeito dos dois lados"
+msgstr "With perfect play on both sides"
+
+msgid "Quando os dados decidem"
+msgstr "When dice decide"
+
+msgid "Dois dados"
+msgstr "Two dice"
+
+msgid "21 resultados diferentes"
+msgstr "21 different results"
+
+msgid "Duplo: 1 em 36. Outros: 1 em 18."
+msgstr "Double: 1 in 36. Others: 1 in 18."
+
+msgid "Jogada %d"
+msgstr "Move %d"
+
+msgid "Médias: jogada 1 = 3, jogada 2 = %s"
+msgstr "Averages: move 1 = 3, move 2 = %s"
+
+msgid "Escolha: jogada %d"
+msgstr "Choice: move %d"
+
+msgid "Exemplo inventado, com duas chances iguais"
+msgstr "Made-up example, with two equal chances"
+
+msgid "Jogar sem ver"
+msgstr "Playing without seeing"
+
+msgid "Estado de crença: 3 lugares possíveis do rei adversário"
+msgstr "Belief state: 3 possible places for the opponent's king"
+
+msgid "A: pouco ouro"
+msgstr "A: a little gold"
+
+msgid "Você não sabe qual lado é qual"
+msgstr "You don't know which side is which"
+
+msgid "O que mudou desde o livro"
+msgstr "What has changed since the book"
+
+msgid "Deep Blue vence Kasparov no xadrez"
+msgstr "Deep Blue beats Kasparov at chess"
+
+msgid "Damas resolvidas: empate"
+msgstr "Checkers solved: draw"
+
+msgid "AlphaGo vence Lee Sedol no Go, 4 a 1: busca de Monte Carlo e redes neurais"
+msgstr "AlphaGo beats Lee Sedol at Go, 4 to 1: Monte Carlo search and neural networks"
+
+msgid "Pluribus vence profissionais de pôquer em mesas de seis"
+msgstr "Pluribus beats poker professionals at six-player tables"
+
+msgid "Cicero chega ao nível humano no Diplomacy, um jogo de alianças"
+msgstr "Cicero reaches human level at Diplomacy, a game of alliances"
+
+msgid "Um amador vence uma IA de Go sobre-humana explorando um ponto cego"
+msgstr "An amateur beats a superhuman Go AI by exploiting a blind spot"
+
+msgid "Verde: o livro dizia que os humanos ainda venciam"
+msgstr "Green: the book said humans still won"
+
+msgid "A jogada escolhida"
+msgstr "The chosen move"
+
+msgid "Você foi"
+msgstr "You were"
+
+msgid "Um tabuleiro vazio, um valor que sobe pela árvore e a jogada escolhida"
+msgstr "An empty board, a value climbing the tree and the chosen move"
+
+msgid "E se o problema for obedecer a muitas regras ao mesmo tempo?"
+msgstr "What if the problem is obeying many rules at the same time?"
+
+msgid "Setas: escolher a casa. Enter: marcar o X. Para seguir, não perca."
+msgstr "Arrows: choose the square. Enter: place the X. To move on, don't lose."
+
+msgid "Setas: escolher a casa. Enter: marcar o X. Desta vez, vença a IA."
+msgstr "Arrows: choose the square. Enter: place the X. This time, beat the AI."
+
+msgid "Tente de novo. Use C quando um caminho já não puder ganhar."
+msgstr "Try again. Use C when a path can no longer win."
+
+msgid "vermelho"
+msgstr "red"
+
+msgid "verde"
+msgstr "green"
+
+msgid "azul"
+msgstr "blue"
+
+msgid "AO"
+msgstr "WA"
+
+msgid "TN"
+msgstr "NT"
+
+msgid "AM"
+msgstr "SA"
+
+msgid "NGS"
+msgstr "NSW"
+
+msgid "Austrália Ocidental"
+msgstr "Western Australia"
+
+msgid "Território do Norte"
+msgstr "Northern Territory"
+
+msgid "Austrália Meridional"
+msgstr "South Australia"
+
+msgid "Nova Gales do Sul"
+msgstr "New South Wales"
+
+msgid "Vitória"
+msgstr "Victoria"
+
+msgid "Tasmânia"
+msgstr "Tasmania"
+
+msgid "Muitas regras ao mesmo tempo"
+msgstr "Many rules at once"
+
+msgid "Antes: uma caixa fechada"
+msgstr "Before: a closed box"
+
+msgid "Agora: variáveis com valores"
+msgstr "Now: variables with values"
+
+msgid "Pinte a Austrália"
+msgstr "Color Australia"
+
+msgid "Vermelho, verde e azul"
+msgstr "Red, green and blue"
+
+msgid "Vizinhas não podem ter a mesma cor"
+msgstr "Neighbors can't have the same color"
+
+msgid "Desenho simplificado"
+msgstr "Simplified drawing"
+
+msgid "Sete regiões, como no livro"
+msgstr "Seven regions, as in the book"
+
+msgid "Não dá: %s já é %s, e as duas são vizinhas."
+msgstr "Not allowed: %s is already %s, and the two are neighbors."
+
+msgid "%s ficou sem nenhuma cor possível. Apague uma vizinha com Backspace e tente outra cor."
+msgstr "%s has no possible color left. Erase a neighbor with Backspace and try another color."
+
+msgid "Região: %s. Cor: %s. Pintadas: %d de 7."
+msgstr "Region: %s. Color: %s. Colored: %d of 7."
+
+msgid "← e →: região. ↑ e ↓: cor. Enter: pintar. Backspace: apagar."
+msgstr "← and →: region. ↑ and ↓: color. Enter: paint. Backspace: erase."
+
+msgid "Um problema de restrições"
+msgstr "A constraint problem"
+
+msgid "Grafo de restrições: cada linha é uma regra"
+msgstr "Constraint graph: each line is a rule"
+
+msgid "Variáveis"
+msgstr "Variables"
+
+msgid "As 7 regiões"
+msgstr "The 7 regions"
+
+msgid "Domínios"
+msgstr "Domains"
+
+msgid "Vermelho, verde, azul"
+msgstr "Red, green, blue"
+
+msgid "Restrições"
+msgstr "Constraints"
+
+msgid "9 pares de vizinhas com cores diferentes"
+msgstr "9 pairs of neighbors with different colors"
+
+msgid "Uma escolha apaga possibilidades"
+msgstr "One choice erases possibilities"
+
+msgid "Sem propagar"
+msgstr "Without propagating"
+
+msgid "Propagando"
+msgstr "Propagating"
+
+msgid "Quase 87% a menos"
+msgstr "Almost 87% fewer"
+
+msgid "Muitos tipos de regra"
+msgstr "Many kinds of rules"
+
+msgid "Unária"
+msgstr "Unary"
+
+msgid "Uma variável: esta região não pode ser verde"
+msgstr "One variable: this region can't be green"
+
+msgid "Binária"
+msgstr "Binary"
+
+msgid "Duas variáveis: vizinhas com cores diferentes"
+msgstr "Two variables: neighbors with different colors"
+
+msgid "Global"
+msgstr "Global"
+
+msgid "Várias variáveis: TodosDiferentes"
+msgstr "Several variables: AllDifferent"
+
+msgid "Preferência"
+msgstr "Preference"
+
+msgid "Não proíbe, só custa pontos"
+msgstr "It doesn't forbid, it just costs points"
+
+msgid "Cada letra é um dígito diferente. 7 soluções; esta é uma delas."
+msgstr "Each letter is a different digit. 7 solutions; this is one of them."
+
+msgid "Agendar uma fábrica"
+msgstr "Scheduling a factory"
+
+msgid "Montar um carro: 15 tarefas em até 30 minutos. Eixo antes da roda, roda antes da porca."
+msgstr "Assembling a car: 15 tasks in up to 30 minutes. Axle before wheel, wheel before nut."
+
+msgid "Consistência de arco: Y = X²"
+msgstr "Arc consistency: Y = X²"
+
+msgid "Uma fila de pares. Tira os valores sem par até nada mais mudar."
+msgstr "A queue of pairs. It removes values with no match until nothing changes."
+
+msgid "Olhando três de uma vez"
+msgstr "Looking at three at a time"
+
+msgid "Nem vermelho, nem azul"
+msgstr "Neither red nor blue"
+
+msgid "Só duas cores"
+msgstr "Only two colors"
+
+msgid "Cada par sozinho funciona. O trio, não."
+msgstr "Each pair alone works. The trio doesn't."
+
+msgid "Na prática"
+msgstr "In practice"
+
+msgid "Quase sempre a consistência de arco. Às vezes, a de caminho."
+msgstr "Almost always arc consistency. Sometimes, path consistency."
+
+msgid "Um Sudoku que se resolve"
+msgstr "A Sudoku that solves itself"
+
+msgid "Regras"
+msgstr "Rules"
+
+msgid "Linha, coluna e caixa 2 × 2: números diferentes, de 1 a 4"
+msgstr "Row, column and 2 × 2 box: different numbers, from 1 to 4"
+
+msgid "Números pequenos"
+msgstr "Small numbers"
+
+msgid "Os candidatos que ainda sobram"
+msgstr "The candidates still left"
+
+msgid "Essa casa já está preenchida."
+msgstr "That square is already filled."
+
+msgid "Esta casa ainda tem %d candidatos (%s). Procure uma casa com um candidato só."
+msgstr "This square still has %d candidates (%s). Look for a square with only one candidate."
+
+msgid "Dica: a casa verde tem um candidato só."
+msgstr "Hint: the green square has only one candidate."
+
+msgid "O %d não é mais candidato aqui: ele já está na mesma linha, coluna ou caixa."
+msgstr "%d is no longer a candidate here: it's already in the same row, column or box."
+
+msgid "Setas: escolher a casa. Enter: preencher a casa com um candidato só. Ou use 1 a 4."
+msgstr "Arrows: choose the square. Enter: fill a square that has only one candidate. Or use 1 to 4."
+
+msgid "Casas vazias: %d.\n%s"
+msgstr "Empty squares: %d.\n%s"
+
+msgid "O Sudoku de verdade"
+msgstr "The real Sudoku"
+
+msgid "Uma linha, uma coluna e uma caixa: 3 das 27 restrições"
+msgstr "One row, one column and one box: 3 of the 27 constraints"
+
+msgid "81 variáveis"
+msgstr "81 variables"
+
+msgid "27 restrições TodosDiferentes"
+msgstr "27 AllDifferent constraints"
+
+msgid "Segundo o livro"
+msgstr "According to the book"
+
+msgid "Os mais difíceis: menos de 0,1 segundo"
+msgstr "The hardest ones: under 0.1 second"
+
+msgid "Solução única exige pelo menos 17 números já dados"
+msgstr "A unique solution requires at least 17 given numbers"
+
+msgid "Quando é preciso chutar"
+msgstr "When you have to guess"
+
+msgid "Uma variável por nível"
+msgstr "One variable per level"
+
+msgid "Austrália: de 11 milhões de folhas para 2.187"
+msgstr "Australia: from 11 million leaves to 2,187"
+
+msgid "Começando"
+msgstr "Starting"
+
+msgid "%s ficou sem cor: voltar"
+msgstr "%s has no color left: go back"
+
+msgid "Voltou: %s perde a cor"
+msgstr "Went back: %s loses its color"
+
+msgid "%s = %s"
+msgstr "%s = %s"
+
+msgid "Solução!"
+msgstr "Solution!"
+
+msgid "Passo %d"
+msgstr "Step %d"
+
+msgid "Quem escolher primeiro"
+msgstr "Who to choose first"
+
+msgid "Menos valores sobrando"
+msgstr "Fewest values left"
+
+msgid "Decida primeiro: se não houver saída, você descobre logo"
+msgstr "Decide it first: if there's no way out, you find out right away"
+
+msgid "Empate"
+msgstr "Tie"
+
+msgid "A que tem mais vizinhas sem valor"
+msgstr "The one with the most neighbors without a value"
+
+msgid "Valor"
+msgstr "Value"
+
+msgid "O que menos atrapalha as vizinhas"
+msgstr "The one that gets in the neighbors' way the least"
+
+msgid "Voltar para o lugar certo"
+msgstr "Going back to the right place"
+
+msgid "Sem cor!"
+msgstr "No color!"
+
+msgid "Trocar a Tasmânia: não ajuda"
+msgstr "Changing Tasmania: doesn't help"
+
+msgid "Conjunto de conflito"
+msgstr "Conflict set"
+
+msgid "Q, NGS e V causaram o problema"
+msgstr "Q, NSW and V caused the problem"
+
+msgid "Aprender com o erro"
+msgstr "Learning from the mistake"
+
+msgid "Guardar a combinação que não funciona"
+msgstr "Store the combination that doesn't work"
+
+msgid "Lembra das oito rainhas?"
+msgstr "Remember the eight queens?"
+
+msgid "Conflitos mínimos"
+msgstr "Min-conflicts"
+
+msgid "Escolha uma rainha em conflito e leve-a para a casa com menos ataques"
+msgstr "Choose a queen in conflict and move it to the square with the fewest attacks"
+
+msgid "Coluna %d: rainha na linha %d"
+msgstr "Column %d: queen on row %d"
+
+msgid "Consertar em vez de recomeçar"
+msgstr "Fixing instead of starting over"
+
+msgid "3 milhões de rainhas em menos de um minuto"
+msgstr "3 million queens in under a minute"
+
+msgid "Telescópio Hubble"
+msgstr "Hubble telescope"
+
+msgid "Segundo o livro, a técnica ajudou a programar as observações"
+msgstr "According to the book, the technique helped schedule the observations"
+
+msgid "Escala de voos"
+msgstr "Flight schedule"
+
+msgid "Uma tempestade? Conserte com poucas mudanças"
+msgstr "A storm? Fix it with a few changes"
+
+msgid "A forma do problema"
+msgstr "The shape of the problem"
+
+msgid "Inteiro: a Tasmânia já está separada"
+msgstr "Whole: Tasmania is already separate"
+
+msgid "Sem AM: virou uma árvore"
+msgstr "Without SA: it became a tree"
+
+msgid "80 variáveis de sim ou não"
+msgstr "80 yes-or-no variables"
+
+msgid "Inteiras: mais que a idade do universo. Em 4 grupos: menos de 1 segundo"
+msgstr "All together: longer than the age of the universe. In 4 groups: under 1 second"
+
+msgid "Aprender com os erros"
+msgstr "Learning from mistakes"
+
+msgid "O coração dos solucionadores modernos de lógica"
+msgstr "The heart of modern logic solvers"
+
+msgid "OR-Tools, do Google"
+msgstr "Google's OR-Tools"
+
+msgid "A maior parte dos ouros do MiniZinc Challenge nos últimos anos"
+msgstr "Most of the MiniZinc Challenge golds in recent years"
+
+msgid "Quatro cores"
+msgstr "Four colors"
+
+msgid "Provado em 1976 com computador. Em 2005, prova conferida por um programa."
+msgstr "Proved in 1976 with a computer. In 2005, a proof checked by a program."
+
+msgid "Todas as regras cumpridas"
+msgstr "Every rule obeyed"
+
+msgid "E se as variáveis forem só verdadeiro ou falso, e as regras forem frases?"
+msgstr "What if the variables are only true or false, and the rules are sentences?"
+
+msgid "Pares em ataque: %d. Coluna %d.\n← e →: coluna. ↑ e ↓: mover a rainha. Os números dizem quantas rainhas atacariam cada casa."
+msgstr "Attacking pairs: %d. Column %d.\n← and →: column. ↑ and ↓: move the queen. The numbers say how many queens would attack each square."
+
+msgid "Regras que são frases"
+msgstr "Rules that are sentences"
+
+msgid "Aqui tem uma brisa"
+msgstr "There's a breeze here"
+
+msgid "Então há um poço ao lado"
+msgstr "So there's a pit next door"
+
+msgid "Percepção"
+msgstr "Percept"
+
+msgid "Frase deduzida"
+msgstr "Deduced sentence"
+
+msgid "A caverna do wumpus"
+msgstr "The wumpus cave"
+
+msgid "Poço"
+msgstr "Pit"
+
+msgid "Ouro"
+msgstr "Gold"
+
+msgid "O que o agente sente"
+msgstr "What the agent senses"
+
+msgid "Fedor: o wumpus está ao lado"
+msgstr "Stench: the wumpus is next door"
+
+msgid "Brisa: há um poço ao lado"
+msgstr "Breeze: there's a pit next door"
+
+msgid "Brilho: o ouro está aqui"
+msgstr "Glitter: the gold is here"
+
+msgid "Caverna de 4 × 4 salas. O agente começa no canto de baixo, à esquerda."
+msgstr "A cave of 4 × 4 rooms. The agent starts in the bottom-left corner."
+
+msgid "Provar antes de pisar"
+msgstr "Prove before you step"
+
+msgid "Marcas"
+msgstr "Marks"
+
+msgid "OK: provado seguro"
+msgstr "OK: proven safe"
+
+msgid "P? e W?: pode haver poço ou wumpus"
+msgstr "P? and W?: there may be a pit or the wumpus"
+
+msgid "P! e W!: certeza"
+msgstr "P! and W!: certain"
+
+msgid "Caverna própria, diferente da do livro"
+msgstr "Our own cave, different from the book's"
+
+msgid "brisa"
+msgstr "breeze"
+
+msgid "fedor"
+msgstr "stench"
+
+msgid "brilho"
+msgstr "glitter"
+
+msgid "Parede: a caverna acaba aqui."
+msgstr "Wall: the cave ends here."
+
+msgid "Há um poço provado ali."
+msgstr "There's a proven pit there."
+
+msgid "O wumpus está provado ali."
+msgstr "The wumpus is proven to be there."
+
+msgid "Não dá para provar que é segura: pode haver poço ou wumpus."
+msgstr "Can't prove it's safe: there may be a pit or the wumpus."
+
+msgid "Não dá para provar que é segura: pode haver um poço."
+msgstr "Can't prove it's safe: there may be a pit."
+
+msgid "Não dá para provar que é segura: o wumpus pode estar ali."
+msgstr "Can't prove it's safe: the wumpus may be there."
+
+msgid "Não dá para provar que é segura: pode haver poço ou wumpus. Procure outra sala."
+msgstr "Can't prove it's safe: there may be a pit or the wumpus. Look for another room."
+
+msgid "Não dá para provar que é segura: pode haver um poço. Procure outra sala."
+msgstr "Can't prove it's safe: there may be a pit. Look for another room."
+
+msgid "Não dá para provar que é segura: o wumpus pode estar ali. Procure outra sala."
+msgstr "Can't prove it's safe: the wumpus may be there. Look for another room."
+
+msgid "Há um poço provado ali. Procure outra sala."
+msgstr "There's a proven pit there. Look for another room."
+
+msgid "O wumpus está provado ali. Procure outra sala."
+msgstr "The wumpus is proven to be there. Look for another room."
+
+msgid "Você está em [%d,%d] e sente: %s."
+msgstr "You are at [%d,%d] and sense: %s."
+
+msgid "nada"
+msgstr "nothing"
+
+msgid "Setas: andar. Só entram salas provadas seguras."
+msgstr "Arrows: walk. Only rooms proven safe can be entered."
+
+msgid "Como você soube?"
+msgstr "How did you know?"
+
+msgid "Fedor em [1,2]: wumpus em [1,3] ou [2,2]"
+msgstr "Stench at [1,2]: wumpus at [1,3] or [2,2]"
+
+msgid "Fedor em [2,1]: wumpus em [2,2] ou [3,1]"
+msgstr "Stench at [2,1]: wumpus at [2,2] or [3,1]"
+
+msgid "Só existe um: [2,2]"
+msgstr "There's only one: [2,2]"
+
+msgid "A base de conhecimento"
+msgstr "The knowledge base"
+
+msgid "Sem brisa em [1,1]"
+msgstr "No breeze at [1,1]"
+
+msgid "Fedor em [1,2]"
+msgstr "Stench at [1,2]"
+
+msgid "Brisa ⇔ poço ao lado"
+msgstr "Breeze ⇔ pit next door"
+
+msgid "Só existe um wumpus"
+msgstr "There's only one wumpus"
+
+msgid "Informar"
+msgstr "Tell"
+
+msgid "O que percebi e o que fiz"
+msgstr "What I perceived and what I did"
+
+msgid "Perguntar"
+msgstr "Ask"
+
+msgid "O que devo fazer agora?"
+msgstr "What should I do now?"
+
+msgid "Inferência: deduzir sentenças novas, sem inventar nada"
+msgstr "Inference: deducing new sentences, without making anything up"
+
+msgid "Mundos possíveis"
+msgstr "Possible worlds"
+
+msgid "Pistas"
+msgstr "Clues"
+
+msgid "Nada em [1,1]"
+msgstr "Nothing at [1,1]"
+
+msgid "Brisa em [2,1] (B)"
+msgstr "Breeze at [2,1] (B)"
+
+msgid "Esfera preta: poço"
+msgstr "Black sphere: pit"
+
+msgid "Exemplo do livro"
+msgstr "The book's example"
+
+msgid "Esse mundo já está riscado."
+msgstr "That world is already crossed out."
+
+msgid "Esse mundo combina com as pistas: [1,2] sem poço, que explica o nada em [1,1], e um poço ao lado de [2,1], que explica a brisa. Não risque."
+msgstr "That world matches the clues: no pit at [1,2], which explains the nothing at [1,1], and a pit next to [2,1], which explains the breeze. Don't cross it out."
+
+msgid "Setas: escolher. Enter: riscar um mundo que contradiz as pistas."
+msgstr "Arrows: choose. Enter: cross out a world that contradicts the clues."
+
+msgid "Mundos que sobram: %d de 8.\n%s"
+msgstr "Worlds left: %d of 8.\n%s"
+
+msgid "Consequência lógica"
+msgstr "Logical entailment"
+
+msgid "[1,2] sem poço nos três: consequência lógica"
+msgstr "[1,2] has no pit in all three: entailed"
+
+msgid "[2,2]: com poço em dois, sem poço em um: nada se conclui"
+msgstr "[2,2]: a pit in two, no pit in one: nothing can be concluded"
+
+msgid "Verificação de modelos"
+msgstr "Model checking"
+
+msgid "Correta e completa. Mas os mundos dobram a cada símbolo novo."
+msgstr "Sound and complete. But the worlds double with each new symbol."
+
+msgid "A lógica mais simples"
+msgstr "The simplest logic"
+
+msgid "não"
+msgstr "not"
+
+msgid "ou"
+msgstr "or"
+
+msgid "implica"
+msgstr "implies"
+
+msgid "se e somente se"
+msgstr "if and only if"
+
+msgid "P verdadeiro, Q verdadeiro: verdadeiro"
+msgstr "P true, Q true: true"
+
+msgid "P verdadeiro, Q falso: FALSO"
+msgstr "P true, Q false: FALSE"
+
+msgid "P falso, Q verdadeiro: verdadeiro"
+msgstr "P false, Q true: true"
+
+msgid "P falso, Q falso: verdadeiro"
+msgstr "P false, Q false: true"
+
+msgid "5 é ímpar implica que Tóquio é a capital do Japão: verdadeira"
+msgstr "5 is odd implies Tokyo is the capital of Japan: true"
+
+msgid "Válida, satisfatível, impossível"
+msgstr "Valid, satisfiable, impossible"
+
+msgid "Válida"
+msgstr "Valid"
+
+msgid "Verdadeira em todos os mundos"
+msgstr "True in every world"
+
+msgid "Chove ou não chove"
+msgstr "It rains or it doesn't rain"
+
+msgid "Satisfatível"
+msgstr "Satisfiable"
+
+msgid "Verdadeira em pelo menos um"
+msgstr "True in at least one"
+
+msgid "Chove"
+msgstr "It rains"
+
+msgid "Impossível"
+msgstr "Impossible"
+
+msgid "Verdadeira em nenhum"
+msgstr "True in none"
+
+msgid "Chove e não chove"
+msgstr "It rains and it doesn't rain"
+
+msgid "SAT: o primeiro problema provado NP-completo"
+msgstr "SAT: the first problem proven NP-complete"
+
+msgid "Prova por contradição"
+msgstr "Proof by contradiction"
+
+msgid "Suponha o contrário e chegue a um absurdo"
+msgstr "Assume the opposite and reach an absurdity"
+
+msgid "%s poço em [%s,%s]"
+msgstr "%s pit at [%s,%s]"
+
+msgid "sem"
+msgstr "no"
+
+msgid "há"
+msgstr "a"
+
+msgid "vazia: contradição!"
+msgstr "empty: contradiction!"
+
+msgid "%s ou %s"
+msgstr "%s or %s"
+
+msgid "Cartas que se anulam"
+msgstr "Cards that cancel out"
+
+msgid "Carta %d"
+msgstr "Card %d"
+
+msgid "Suposição: o contrário"
+msgstr "Assumption: the opposite"
+
+msgid "Nova carta"
+msgstr "New card"
+
+msgid "Agora escolha a segunda carta."
+msgstr "Now choose the second card."
+
+msgid "Carta desmarcada."
+msgstr "Card unmarked."
+
+msgid "Essas duas não têm um par que se anula: uma afirmação numa e o seu contrário na outra."
+msgstr "These two don't have a pair that cancels out: a statement in one and its opposite in the other."
+
+msgid "Essa carta já existe. Tente outro par."
+msgstr "That card already exists. Try another pair."
+
+msgid "← e →: escolher. Enter: marcar. Junte duas cartas com um par que se anula."
+msgstr "← and →: choose. Enter: mark. Join two cards with a pair that cancels out."
+
+msgid "Cartas: %d.\n%s"
+msgstr "Cards: %d.\n%s"
+
+msgid "Regras do tipo se, então"
+msgstr "If-then rules"
+
+msgid "Nuvem"
+msgstr "Cloud"
+
+msgid "Chuva"
+msgstr "Rain"
+
+msgid "Vento"
+msgstr "Wind"
+
+msgid "Chão molhado"
+msgstr "Wet floor"
+
+msgid "Escorrega"
+msgstr "Slippery"
+
+msgid "Neve"
+msgstr "Snow"
+
+msgid "Fatos: Nuvem, Vento"
+msgstr "Facts: Cloud, Wind"
+
+msgid "Nuvem e Vento ⇒ Chuva"
+msgstr "Cloud and Wind ⇒ Rain"
+
+msgid "Chuva ⇒ Chão molhado"
+msgstr "Rain ⇒ Wet floor"
+
+msgid "Chão molhado ⇒ Escorrega"
+msgstr "Wet floor ⇒ Slippery"
+
+msgid "Chuva e Frio ⇒ Neve"
+msgstr "Rain and Cold ⇒ Snow"
+
+msgid "Exemplo inventado"
+msgstr "Made-up example"
+
+msgid "Lembra do Sudoku?"
+msgstr "Remember the Sudoku?"
+
+msgid "Casa verde: um candidato só"
+msgstr "Green square: only one candidate"
+
+msgid "Cláusula unitária"
+msgstr "Unit clause"
+
+msgid "Só sobrou uma opção: aplique sem chutar"
+msgstr "Only one option left: apply it without guessing"
+
+msgid "Retrocesso + parar cedo + cláusula unitária + aprender com erros"
+msgstr "Backtracking + stopping early + unit clause + learning from mistakes"
+
+msgid "Tentar sem garantia"
+msgstr "Trying without a guarantee"
+
+msgid "V"
+msgstr "T"
+
+msgid "Palpite: cada símbolo verdadeiro (V) ou falso (F)"
+msgstr "Guess: each symbol true (T) or false (F)"
+
+msgid "Troca um símbolo por vez. Às vezes, ao acaso."
+msgstr "It flips one symbol at a time. Sometimes at random."
+
+msgid "Lembra das rainhas?"
+msgstr "Remember the queens?"
+
+msgid "São os conflitos mínimos do portal 6"
+msgstr "It's the min-conflicts from portal 6"
+
+msgid "Onde moram os problemas difíceis"
+msgstr "Where the hard problems live"
+
+msgid "Cláusulas por variável"
+msgstr "Clauses per variable"
+
+msgid "Verde: chance de ter solução"
+msgstr "Green: chance of a solution"
+
+msgid "Vermelho: dificuldade (esquema)"
+msgstr "Red: difficulty (sketch)"
+
+msgid "Provado para cláusulas longas. Para 3 símbolos, ainda aberto."
+msgstr "Proven for long clauses. For 3 symbols, still open."
+
+msgid "O mundo muda"
+msgstr "The world changes"
+
+msgid "passo %d"
+msgstr "step %d"
+
+msgid "Problema do quadro"
+msgstr "Frame problem"
+
+msgid "Como dizer tudo o que não muda? A flecha, o wumpus vivo..."
+msgstr "How do you say everything that doesn't change? The arrow, the wumpus alive..."
+
+msgid "No livro: problema de persistência"
+msgstr "Translated in the Brazilian edition as the persistence problem"
+
+msgid "Cada fato ganha um tempo: o agente está em [2,1] no passo 1"
+msgstr "Each fact gets a time: the agent is at [2,1] at step 1"
+
+msgid "Lógica e mapa juntos"
+msgstr "Logic and map together"
+
+msgid "Fantasmas: onde o wumpus pode estar"
+msgstr "Ghosts: where the wumpus might be"
+
+msgid "Lógica"
+msgstr "Logic"
+
+msgid "Quais salas são seguras?"
+msgstr "Which rooms are safe?"
+
+msgid "A* do portal 3"
+msgstr "A* from portal 3"
+
+msgid "Qual rota até elas?"
+msgstr "Which route to them?"
+
+msgid "Um solucionador SAT resolve uma pergunta sobre colorir os números de 1 a 7825. Prova: quase 200 terabytes."
+msgstr "A SAT solver settles a question about coloring the numbers from 1 to 7825. Proof: almost 200 terabytes."
+
+msgid "O jogo do wumpus original, com as salas nos vértices de um dodecaedro"
+msgstr "The original wumpus game, with the rooms at the corners of a dodecahedron"
+
+msgid "Mundos injustos"
+msgstr "Unfair worlds"
+
+msgid "Livro: cerca de 1 em 5. Nossa simulação, contando todo ouro bloqueado: mais de 1 em 4."
+msgstr "Book: about 1 in 5. Our simulation, counting all blocked gold: more than 1 in 4."
+
+msgid "De percepção a conclusão"
+msgstr "From percept to conclusion"
+
+msgid "Sentença"
+msgstr "Sentence"
+
+msgid "Mundo possível"
+msgstr "Possible world"
+
+msgid "Cláusula"
+msgstr "Clause"
+
+msgid "Conclusão provada"
+msgstr "Proven conclusion"
+
+msgid "E se desse para dizer, de uma vez: para toda sala?"
+msgstr "What if you could say it all at once: for every room?"
+
+msgid "Ricardo"
+msgstr "Richard"
+
+msgid "João"
+msgstr "John"
+
+msgid "Perna de Ricardo"
+msgstr "Richard's leg"
+
+msgid "Perna de João"
+msgstr "John's leg"
+
+msgid "Coroa"
+msgstr "Crown"
+
+msgid "irmãos"
+msgstr "brothers"
+
+msgid "na cabeça"
+msgstr "on head"
+
+msgid "perna esquerda"
+msgstr "left leg"
+
+msgid "Para toda sala"
+msgstr "For every room"
+
+msgid "\"Há poço em [2,2]\""
+msgstr "\"There's a pit at [2,2]\""
+
+msgid "Um bloco fechado"
+msgstr "A closed block"
+
+msgid "Sala [2,2]"
+msgstr "Room [2,2]"
+
+msgid "Sala [2,1]"
+msgstr "Room [2,1]"
+
+msgid "vizinha de"
+msgstr "next to"
+
+msgid "tem"
+msgstr "has"
+
+msgid "Agora: objetos e relações"
+msgstr "Now: objects and relations"
+
+msgid "Por que não português?"
+msgstr "Why not plain English?"
+
+msgid "\"Olhe!\""
+msgstr "\"Look!\""
+
+msgid "Olhar o quê? Depende do contexto."
+msgstr "Look at what? It depends on the context."
+
+msgid "\"Bomba\""
+msgstr "\"Bat\""
+
+msgid "Explosivo, doce ou aparelho de puxar água?"
+msgstr "An animal or something you swing in baseball?"
+
+msgid "Da lógica"
+msgstr "From logic"
+
+msgid "Significado preciso, montado a partir das partes"
+msgstr "Precise meaning, built up from the parts"
+
+msgid "Da língua natural"
+msgstr "From natural language"
+
+msgid "Objetos e relações"
+msgstr "Objects and relations"
+
+msgid "A língua muda o pensamento?"
+msgstr "Does language change thought?"
+
+msgid "L"
+msgstr "E"
+
+msgid "Guugu yimithirr: norte, sul, leste e oeste no lugar de esquerda e direita"
+msgstr "Guugu Yimithirr: north, south, east and west instead of left and right"
+
+msgid "Mesmo filme. Uma palavra diferente na pergunta."
+msgstr "Same film. One different word in the question."
+
+msgid "O que existe no mundo"
+msgstr "What exists in the world"
+
+msgid "Proposicional"
+msgstr "Propositional"
+
+msgid "Fatos"
+msgstr "Facts"
+
+msgid "Verdadeiro, falso ou desconhecido"
+msgstr "True, false or unknown"
+
+msgid "Primeira ordem"
+msgstr "First-order"
+
+msgid "Objetos, relações e funções"
+msgstr "Objects, relations and functions"
+
+msgid "Probabilidade"
+msgstr "Probability"
+
+msgid "Grau de crença, de 0 a 1"
+msgstr "Degree of belief, from 0 to 1"
+
+msgid "Difusa"
+msgstr "Fuzzy"
+
+msgid "Fatos com grau de verdade"
+msgstr "Facts with a degree of truth"
+
+msgid "Intervalo de valores"
+msgstr "Interval of values"
+
+msgid "Existe: "
+msgstr "Exists: "
+
+msgid "Existe: %s"
+msgstr "Exists: %s"
+
+msgid "O agente sabe: "
+msgstr "The agent knows: "
+
+msgid "O agente sabe: %s"
+msgstr "The agent knows: %s"
+
+msgid "Um mundo com cinco objetos"
+msgstr "A world with five objects"
+
+msgid "Ricardo Coração de Leão, rei de 1189 a 1199"
+msgstr "Richard the Lionheart, king from 1189 to 1199"
+
+msgid "João, rei de 1199 a 1216"
+msgstr "John, king from 1199 to 1216"
+
+msgid "O livro diz 1215: João reinou até morrer, em 1216"
+msgstr "The book says 1215: John reigned until he died, in 1216"
+
+msgid "Nomes, relações e funções"
+msgstr "Names, relations and functions"
+
+msgid "Constantes: Ricardo, João"
+msgstr "Constants: Richard, John"
+
+msgid "Predicado: Irmão, NaCabeça, Rei"
+msgstr "Predicates: Brother, OnHead, King"
+
+msgid "Função: PernaEsquerda"
+msgstr "Function: LeftLeg"
+
+msgid "Mundos com até 6 objetos"
+msgstr "Worlds with up to 6 objects"
+
+msgid "Livro: mais de 100 bilhões"
+msgstr "Book: more than 100 billion"
+
+msgid "Pela definição do livro: mais de 2 trilhões"
+msgstr "By the book's definition: more than 2 trillion"
+
+msgid "Para todo"
+msgstr "For all"
+
+msgid "∀x Rei(x) ⇒ Pessoa(x)"
+msgstr "∀x King(x) ⇒ Person(x)"
+
+msgid "∀x Rei(x) ∧ Pessoa(x)"
+msgstr "∀x King(x) ∧ Person(x)"
+
+msgid "Versão %d de 2"
+msgstr "Version %d of 2"
+
+msgid "Agora: %s"
+msgstr "Now: %s"
+
+msgid "É rei? %s. É pessoa? %s."
+msgstr "Is it a king? %s. Is it a person? %s."
+
+msgid "Sim"
+msgstr "Yes"
+
+msgid "Não"
+msgstr "No"
+
+msgid "%s não é rei. Com o implica, se a primeira parte é falsa, a regra vale ali."
+msgstr "%s is not a king. With implies, if the first part is false, the rule holds there."
+
+msgid "%s é rei e é pessoa: a regra vale ali."
+msgstr "%s is a king and a person: the rule holds there."
+
+msgid "%s é rei e é pessoa: com o e, as duas partes são verdadeiras."
+msgstr "%s is a king and a person: with and, both parts are true."
+
+msgid "%s não é rei, então \"é rei e é pessoa\" é falso ali."
+msgstr "%s is not a king, so \"is a king and is a person\" is false there."
+
+msgid "vale"
+msgstr "holds"
+
+msgid "não vale"
+msgstr "doesn't hold"
+
+msgid "Vale para todos: a regra é verdadeira neste mundo. Agora, a versão com o e."
+msgstr "It holds for everyone: the rule is true in this world. Now, the version with and."
+
+msgid "↑: a regra vale neste objeto. ↓: não vale."
+msgstr "↑: the rule holds on this object. ↓: it doesn't."
+
+msgid "Existe"
+msgstr "There exists"
+
+msgid "Todo mundo ama alguém"
+msgstr "Everybody loves somebody"
+
+msgid "Existe alguém que todo mundo ama"
+msgstr "There is someone whom everybody loves"
+
+msgid "∀ combina com ⇒"
+msgstr "∀ goes with ⇒"
+
+msgid "∃ combina com ∧"
+msgstr "∃ goes with ∧"
+
+msgid "Quantos irmãos?"
+msgstr "How many brothers?"
+
+msgid "x e y podem ser o mesmo João"
+msgstr "x and y could be the same John"
+
+msgid "Falta dizer: x ≠ y"
+msgstr "You must also say: x ≠ y"
+
+msgid "Convenção dos bancos de dados"
+msgstr "The database convention"
+
+msgid "Cada nome é um objeto diferente"
+msgstr "Each name is a different object"
+
+msgid "O que não está escrito é falso"
+msgstr "Whatever isn't written is false"
+
+msgid "2 nomes, 1 relação: 16 mundos"
+msgstr "2 names, 1 relation: 16 worlds"
+
+msgid "Perguntar quem"
+msgstr "Asking who"
+
+msgid "João é rei"
+msgstr "John is a king"
+
+msgid "Ricardo é pessoa"
+msgstr "Richard is a person"
+
+msgid "Todo rei é pessoa"
+msgstr "Every king is a person"
+
+msgid "Existe alguma pessoa?"
+msgstr "Is there any person?"
+
+msgid "Sim."
+msgstr "Yes."
+
+msgid "Útil como \"sim\" para \"você sabe que horas são?\""
+msgstr "As useful as \"yes\" to \"do you know what time it is?\""
+
+msgid "Quem é pessoa?"
+msgstr "Who is a person?"
+
+msgid "x = João"
+msgstr "x = John"
+
+msgid "x = Ricardo"
+msgstr "x = Richard"
+
+msgid "A resposta com valores se chama substituição"
+msgstr "The answer with values is called a substitution"
+
+msgid "Definições em cadeia"
+msgstr "Chained definitions"
+
+msgid "Família inventada"
+msgstr "Made-up family"
+
+msgid "Axioma"
+msgstr "Axiom"
+
+msgid "Avó: mãe do pai ou da mãe"
+msgstr "Grandmother: mother of the father or the mother"
+
+msgid "Rosa é avó de Ana"
+msgstr "Rosa is Ana's grandmother"
+
+msgid "Teorema"
+msgstr "Theorem"
+
+msgid "Se Ana é irmã de Bia, Bia é irmã de Ana"
+msgstr "If Ana is Bia's sister, Bia is Ana's sister"
+
+msgid "Decorre dos axiomas"
+msgstr "It follows from the axioms"
+
+msgid "Os números a partir do zero"
+msgstr "Numbers from zero"
+
+msgid "Quatro axiomas"
+msgstr "Four axioms"
+
+msgid "0 é um número"
+msgstr "0 is a number"
+
+msgid "O sucessor de um número é um número"
+msgstr "The successor of a number is a number"
+
+msgid "0 não é sucessor de ninguém"
+msgstr "0 is nobody's successor"
+
+msgid "Números diferentes, sucessores diferentes"
+msgstr "Different numbers, different successors"
+
+msgid "A indução fica de fora: é de segunda ordem"
+msgstr "Induction is left out: it's second-order"
+
+msgid "Lembra da caverna?"
+msgstr "Remember the cave?"
+
+msgid "brisa ⇔\npoço ao lado"
+msgstr "breeze ⇔\npit next door"
+
+msgid "Uma regra só, para toda sala s"
+msgstr "A single rule, for every room s"
+
+msgid "Brisa(s) ⇔ ∃r Vizinha(r, s) ∧ Poço(r)"
+msgstr "Breezy(s) ⇔ ∃r Adjacent(r, s) ∧ Pit(r)"
+
+msgid "16 regras, uma por sala"
+msgstr "16 rules, one per room"
+
+msgid "Engenharia de conhecimento"
+msgstr "Knowledge engineering"
+
+msgid "Definir a tarefa"
+msgstr "Define the task"
+
+msgid "Reunir o conhecimento"
+msgstr "Gather the knowledge"
+
+msgid "Escolher o vocabulário (ontologia)"
+msgstr "Choose the vocabulary (ontology)"
+
+msgid "Escrever as regras gerais"
+msgstr "Write the general rules"
+
+msgid "Descrever o caso"
+msgstr "Describe the case"
+
+msgid "Depurar"
+msgstr "Debug"
+
+msgid "OU exclusivo"
+msgstr "Exclusive OR"
+
+msgid "E"
+msgstr "AND"
+
+msgid "OU"
+msgstr "OR"
+
+msgid "Um circuito que soma"
+msgstr "A circuit that adds"
+
+msgid "Soma: 0"
+msgstr "Sum: 0"
+
+msgid "Vai-um: 0"
+msgstr "Carry: 0"
+
+msgid "Fio verde: sinal 1"
+msgstr "Green wire: signal 1"
+
+msgid "Soma: %d"
+msgstr "Sum: %d"
+
+msgid "Vai-um: %d"
+msgstr "Carry: %d"
+
+msgid "Soma 0 e vai-um 1"
+msgstr "Sum 0 and carry 1"
+
+msgid "Achadas: %d de 3"
+msgstr "Found: %d of 3"
+
+msgid "Essa resposta já foi encontrada. Procure outra."
+msgstr "That answer was already found. Look for another one."
+
+msgid "← e →: escolher a entrada. Enter: trocar 0 e 1."
+msgstr "← and →: choose the input. Enter: switch 0 and 1."
+
+msgid "Entradas %d %d %d: soma %d, vai-um %d.\n%s"
+msgstr "Inputs %d %d %d: sum %d, carry %d.\n%s"
+
+msgid "Depurar a base"
+msgstr "Debugging the base"
+
+msgid "Faltou um axioma"
+msgstr "An axiom was missing"
+
+msgid "Sem \"1 ≠ 0\", a base só prova a saída para 2 das 8 entradas"
+msgstr "Without \"1 ≠ 0\", the base only proves the output for 2 of the 8 inputs"
+
+msgid "Quatro pernas ⇒ mamífero?"
+msgstr "Four legs ⇒ mammal?"
+
+msgid "E a mesa?"
+msgstr "What about a table?"
+
+msgid "Cada regra pode ser conferida sozinha"
+msgstr "Each rule can be checked on its own"
+
+msgid "Cerca de 1 bilhão de consultas de lógica por dia para conferir quem acessa o quê"
+msgstr "About 1 billion logic queries a day to check who can access what"
+
+msgid "Todo par maior que 2 é soma de dois primos? Ainda sem prova"
+msgstr "Is every even number greater than 2 a sum of two primes? Still unproven"
+
+msgid "Correções"
+msgstr "Corrections"
+
+msgid "João reinou até 1216. Os mundos com até 6 objetos passam de 2 trilhões."
+msgstr "John reigned until 1216. Worlds with up to 6 objects exceed 2 trillion."
+
+msgid "Um objeto com relações"
+msgstr "An object with relations"
+
+msgid "Como o computador prova sozinho, a partir de regras gerais?"
+msgstr "How does the computer prove things by itself, from general rules?"
+
+msgid "\"Se tocaram\": 51 km/h"
+msgstr "\"Contacted\": 31.8 mph"
+
+msgid "\"Se espatifaram\": 66 km/h"
+msgstr "\"Smashed\": 40.8 mph"
+
+msgid "Loftus e Palmer, 1974"
+msgstr "Loftus and Palmer, 1974"
+
+msgid "Conhece(João, Ana)"
+msgstr "Knows(John, Ana)"
+
+msgid "{x/João}"
+msgstr "{x/John}"
+
+msgid "Não se encaixam"
+msgstr "They don't match"
+
+msgid "Com x = João, a primeira vira Conhece(João, João), e a segunda continua Conhece(João, Ana)."
+msgstr "With x = John, the first becomes Knows(John, John), and the second is still Knows(John, Ana)."
+
+msgid "Elas se encaixam: basta trocar x por Ana."
+msgstr "They match: just replace x with Ana."
+
+msgid "Conhece(y, Bia)"
+msgstr "Knows(y, Bia)"
+
+msgid "{y/João, x/Bia}"
+msgstr "{y/John, x/Bia}"
+
+msgid "Falta trocar o y da segunda sentença: ele precisa virar João."
+msgstr "The y in the second sentence still needs replacing: it has to become John."
+
+msgid "Elas se encaixam: y vira João e x vira Bia."
+msgstr "They match: y becomes John and x becomes Bia."
+
+msgid "Conhece(y, Mãe(y))"
+msgstr "Knows(y, Mother(y))"
+
+msgid "{y/João, x/Mãe(y)}"
+msgstr "{y/John, x/Mother(y)}"
+
+msgid "{y/João, x/Mãe(João)}"
+msgstr "{y/John, x/Mother(John)}"
+
+msgid "Quase: como y já é João, x precisa virar Mãe(João)."
+msgstr "Almost: since y is already John, x has to become Mother(John)."
+
+msgid "Elas se encaixam: y vira João, e x vira a mãe de João."
+msgstr "They match: y becomes John, and x becomes John's mother."
+
+msgid "Conhece(x, Ana)"
+msgstr "Knows(x, Ana)"
+
+msgid "Com x = Ana, a primeira vira Conhece(João, Ana), mas a segunda vira Conhece(Ana, Ana)."
+msgstr "With x = Ana, the first becomes Knows(John, Ana), but the second becomes Knows(Ana, Ana)."
+
+msgid "Com x = João, a segunda vira Conhece(João, Ana), mas a primeira vira Conhece(João, João)."
+msgstr "With x = John, the second becomes Knows(John, Ana), but the first becomes Knows(John, John)."
+
+msgid "Conhece(z, Ana)"
+msgstr "Knows(z, Ana)"
+
+msgid "{z/João, x/Ana}"
+msgstr "{z/John, x/Ana}"
+
+msgid "{z/Ana, x/João}"
+msgstr "{z/Ana, x/John}"
+
+msgid "Ao contrário: z ocupa o lugar de João, e x o lugar de Ana."
+msgstr "The other way around: z takes John's place, and x takes Ana's."
+
+msgid "Agora elas se encaixam: os dois x eram só nomes iguais por acaso."
+msgstr "Now they match: the two x's just happened to have the same name."
+
+msgid "Criminoso(x)"
+msgstr "Criminal(x)"
+
+msgid "Regra: Americano(x) ∧ Arma(y) ∧ Vende(x, y, z) ∧ Hostil(z) ⇒ Criminoso(x)"
+msgstr "Rule: American(x) ∧ Weapon(y) ∧ Sells(x, y, z) ∧ Hostile(z) ⇒ Criminal(x)"
+
+msgid "Fato: Americano(West)"
+msgstr "Fact: American(West)"
+
+msgid "Regra: Míssil(x) ⇒ Arma(x)"
+msgstr "Rule: Missile(x) ⇒ Weapon(x)"
+
+msgid "Americano(West)"
+msgstr "American(West)"
+
+msgid "Regra: Inimigo(x, América) ⇒ Hostil(x)"
+msgstr "Rule: Enemy(x, America) ⇒ Hostile(x)"
+
+msgid "Fato: Míssil(M1)"
+msgstr "Fact: Missile(M1)"
+
+msgid "Arma(y)"
+msgstr "Weapon(y)"
+
+msgid "Fato: Possui(Nono, M1)"
+msgstr "Fact: Owns(Nono, M1)"
+
+msgid "Míssil(y)"
+msgstr "Missile(y)"
+
+msgid "Vende(West, M1, z)"
+msgstr "Sells(West, M1, z)"
+
+msgid "Regra: Míssil(x) ∧ Possui(Nono, x) ⇒ Vende(West, x, Nono)"
+msgstr "Rule: Missile(x) ∧ Owns(Nono, x) ⇒ Sells(West, x, Nono)"
+
+msgid "Míssil(M1)"
+msgstr "Missile(M1)"
+
+msgid "Fato: Inimigo(Nono, América)"
+msgstr "Fact: Enemy(Nono, America)"
+
+msgid "Possui(Nono, M1)"
+msgstr "Owns(Nono, M1)"
+
+msgid "Hostil(Nono)"
+msgstr "Hostile(Nono)"
+
+msgid "Inimigo(Nono, América)"
+msgstr "Enemy(Nono, America)"
+
+msgid "Uma pergunta para provar"
+msgstr "A question to prove"
+
+msgid "Existe alguém que é criminoso?"
+msgstr "Is there anyone who is a criminal?"
+
+msgid "Criminoso(x)?"
+msgstr "Criminal(x)?"
+
+msgid "regras"
+msgstr "rules"
+
+msgid "O caso do Coronel West"
+msgstr "The case of Colonel West"
+
+msgid "A lei"
+msgstr "The law"
+
+msgid "Crime: americano vender armas a uma nação hostil"
+msgstr "Crime: an American selling weapons to a hostile nation"
+
+msgid "Inimiga da América. Tem alguns mísseis"
+msgstr "An enemy of America. It has some missiles"
+
+msgid "Coronel West"
+msgstr "Colonel West"
+
+msgid "Americano. Vendeu todos os mísseis de Nono"
+msgstr "American. He sold Nono all its missiles"
+
+msgid "História inventada, do livro"
+msgstr "A made-up story, from the book"
+
+msgid "Trocar a variável por um nome"
+msgstr "Replacing the variable with a name"
+
+msgid "Pai(João)"
+msgstr "Father(John)"
+
+msgid "Pai(Pai(João))"
+msgstr "Father(Father(John))"
+
+msgid "Pai(Pai(Pai(João)))"
+msgstr "Father(Father(Father(John)))"
+
+msgid "Se a resposta é sim, uma parte finita basta"
+msgstr "If the answer is yes, a finite part is enough"
+
+msgid "Turing e Church, 1936"
+msgstr "Turing and Church, 1936"
+
+msgid "Se a resposta é não, a busca pode nunca terminar"
+msgstr "If the answer is no, the search may never end"
+
+msgid "Encaixar sentenças"
+msgstr "Fitting sentences together"
+
+msgid "Conhece(João, x)"
+msgstr "Knows(John, x)"
+
+msgid "Par %d de 4"
+msgstr "Pair %d of 4"
+
+msgid "Par 4, renomeando o x da segunda para z"
+msgstr "Pair 4, renaming the second one's x to z"
+
+msgid "Encaixes"
+msgstr "Matches"
+
+msgid "%s: %s"
+msgstr "%s: %s"
+
+msgid "Os dois x são só nomes iguais por acaso. Renomeando o da segunda para z, tente de novo."
+msgstr "The two x's just happen to have the same name. Renaming the second one to z, try again."
+
+msgid "← e →: escolher. Enter: confirmar."
+msgstr "← and →: choose. Enter: confirm."
+
+msgid "Conhece(João, x) com %s\n%s"
+msgstr "Knows(John, x) with %s\n%s"
+
+msgid "A regra que se eleva"
+msgstr "The rule that gets lifted"
+
+msgid "Regra"
+msgstr "Rule"
+
+msgid "Rei(x) ∧ Ambicioso(x) ⇒ Perverso(x)"
+msgstr "King(x) ∧ Greedy(x) ⇒ Evil(x)"
+
+msgid "Rei(João), Ambicioso(João)"
+msgstr "King(John), Greedy(John)"
+
+msgid "Encaixe {x/João}"
+msgstr "Match {x/John}"
+
+msgid "Perverso(João)"
+msgstr "Evil(John)"
+
+msgid "Cuidado"
+msgstr "Careful"
+
+msgid "x não se encaixa com S(x): ele estaria dentro de si mesmo"
+msgstr "x doesn't match S(x): it would be inside itself"
+
+msgid "O Prolog pula essa verificação"
+msgstr "Prolog skips this check"
+
+msgid "Da base para a conclusão"
+msgstr "From the base to the conclusion"
+
+msgid "Fato"
+msgstr "Fact"
+
+msgid "Arma(M1)"
+msgstr "Weapon(M1)"
+
+msgid "Vende(West, M1, Nono)"
+msgstr "Sells(West, M1, Nono)"
+
+msgid "Rodada 1"
+msgstr "Round 1"
+
+msgid "Rodada 2"
+msgstr "Round 2"
+
+msgid "Criminoso(West)"
+msgstr "Criminal(West)"
+
+msgid "Ponto fixo"
+msgstr "Fixed point"
+
+msgid "Nada novo aparece"
+msgstr "Nothing new appears"
+
+msgid "Milhares de regras"
+msgstr "Thousands of rules"
+
+msgid "Configurava computadores da Digital. Milhares de regras."
+msgstr "It configured Digital's computers. Thousands of rules."
+
+msgid "Guarda os encaixes pela metade. Em latim: rede."
+msgstr "It keeps half-finished matches. Latin for net."
+
+msgid "Lembra do mapa do portal 6? Pintá-lo cabe em uma única regra."
+msgstr "Remember the map from portal 6? Coloring it fits in a single rule."
+
+msgid "Da pergunta para os fatos"
+msgstr "From the question to the facts"
+
+msgid "Provado!"
+msgstr "Proven!"
+
+msgid "Provar: %s"
+msgstr "Prove: %s"
+
+msgid "Esse fato não se encaixa em %s."
+msgstr "That fact doesn't match %s."
+
+msgid "Essa regra não conclui %s: a conclusão dela é outra."
+msgstr "That rule doesn't conclude %s: its conclusion is something else."
+
+msgid "fato"
+msgstr "fact"
+
+msgid "regra"
+msgstr "rule"
+
+msgid "← e →: escolher o fato ou a regra. Enter: confirmar."
+msgstr "← and →: choose the fact or rule. Enter: confirm."
+
+msgid "Pergunta %d de 9: %s\n%s"
+msgstr "Question %d of 9: %s\n%s"
+
+msgid "Atalhos práticos"
+msgstr "Practical shortcuts"
+
+msgid "X is 4+3 dá 7, sem provar"
+msgstr "X is 4+3 gives 7, without proving"
+
+msgid "Criado na França, em 1972"
+msgstr "Created in France, in 1972"
+
+msgid "A ordem importa"
+msgstr "Order matters"
+
+msgid "Ordem boa"
+msgstr "Good order"
+
+msgid "caminho(X,Z) :- ligação(X,Z)."
+msgstr "path(X,Z) :- link(X,Z)."
+
+msgid "caminho(X,Z) :- caminho(X,Y), ligação(Y,Z)."
+msgstr "path(X,Z) :- path(X,Y), link(Y,Z)."
+
+msgid "Ordem trocada"
+msgstr "Swapped order"
+
+msgid "Termina"
+msgstr "Ends"
+
+msgid "Sem fim"
+msgstr "Endless"
+
+msgid "Regras com intervalos"
+msgstr "Rules with ranges"
+
+msgid "?- triângulo(3, 4, Z)."
+msgstr "?- triangle(3, 4, Z)."
+
+msgid "Prolog comum: trava"
+msgstr "Ordinary Prolog: gets stuck"
+
+msgid "Com restrições: 1 ≤ z ≤ 7"
+msgstr "With constraints: 1 ≤ z ≤ 7"
+
+msgid "Resolução com encaixe"
+msgstr "Resolution with matching"
+
+msgid "Carta"
+msgstr "Card"
+
+msgid "Ama(G(x), x) ou ..."
+msgstr "Loves(G(x), x) or ..."
+
+msgid "não Ama(u, v) ou não Mata(u, v)"
+msgstr "not Loves(u, v) or not Kills(u, v)"
+
+msgid "Encaixe {u/G(x), v/x}"
+msgstr "Match {u/G(x), v/x}"
+
+msgid "... ou não Mata(G(x), x)"
+msgstr "... or not Kills(G(x), x)"
+
+msgid "Skolemização"
+msgstr "Skolemization"
+
+msgid "\"Existe alguém que ama x\" vira G(x): o amador de x"
+msgstr "\"There is someone who loves x\" becomes G(x): the lover of x"
+
+msgid "Quem matou o gato?"
+msgstr "Who killed the cat?"
+
+msgid "Suposição"
+msgstr "Assumption"
+
+msgid "A Curiosidade não matou Atum"
+msgstr "Curiosity didn't kill Tuna"
+
+msgid "Então"
+msgstr "Then"
+
+msgid "João matou Atum"
+msgstr "Jack killed Tuna"
+
+msgid "Atum é gato, gato é animal"
+msgstr "Tuna is a cat, a cat is an animal"
+
+msgid "Ninguém ama João"
+msgstr "No one loves Jack"
+
+msgid "João ama todos os animais"
+msgstr "Jack loves all animals"
+
+msgid "Alguém ama João"
+msgstr "Someone loves Jack"
+
+msgid "Contradição!"
+msgstr "Contradiction!"
+
+msgid "Foi a Curiosidade"
+msgstr "It was Curiosity"
+
+msgid "História do livro: Atum é o nome do gato"
+msgstr "The book's story: Tuna is the cat's name"
+
+msgid "O que nunca se prova"
+msgstr "What can never be proven"
+
+msgid "\"Eu não posso ser provada.\""
+msgstr "\"I cannot be proven.\""
+
+msgid "Se pudesse, seria falsa"
+msgstr "If it could be, it would be false"
+
+msgid "Então é verdadeira, e não tem prova"
+msgstr "So it is true, and has no proof"
+
+msgid "Números naturais com indução"
+msgstr "Natural numbers with induction"
+
+msgid "Provadores no trabalho"
+msgstr "Provers at work"
+
+msgid "Processadores inteiros verificados"
+msgstr "Entire processors verified"
+
+msgid "Programas de naves verificados antes do voo"
+msgstr "Spacecraft programs verified before flight"
+
+msgid "Pergunta de 1933. O EQP achou a prova em 1996, em 8 dias."
+msgstr "A 1933 question. EQP found the proof in 1996, in 8 days."
+
+msgid "Venceu as 8 categorias da competição mundial de provadores. Inédito."
+msgstr "It won all 8 categories of the world prover competition. A first."
+
+msgid "Ajudou a resolver 4 dos 6 problemas da Olimpíada de Matemática. Provas conferidas pelo Lean. Enunciados traduzidos por pessoas."
+msgstr "It helped solve 4 of the 6 Math Olympiad problems. Proofs checked by Lean. Problem statements translated by people."
+
+msgid "A resposta"
+msgstr "The answer"
+
+msgid "Pergunta"
+msgstr "Question"
+
+msgid "E se o agente precisar decidir o que fazer, montando uma sequência de ações?"
+msgstr "What if the agent needs to decide what to do, putting together a sequence of actions?"
+
+msgid "Remover(Furado, Eixo)"
+msgstr "Remove(Flat, Axle)"
+
+msgid "Remover(Bom, PortaMalas)"
+msgstr "Remove(Spare, Trunk)"
+
+msgid "Colocar(Bom, Eixo)"
+msgstr "PutOn(Spare, Axle)"
+
+msgid "DeixarANoiteToda"
+msgstr "LeaveOvernight"
+
+msgid "Furado"
+msgstr "Flat"
+
+msgid "Bom"
+msgstr "Spare"
+
+msgid "Eixo"
+msgstr "Axle"
+
+msgid "PortaMalas"
+msgstr "Trunk"
+
+msgid "Chão"
+msgstr "Ground"
+
+msgid "Mesa"
+msgstr "Table"
+
+msgid "Um plano antes de agir"
+msgstr "A plan before acting"
+
+msgid "Objetivo"
+msgstr "Goal"
+
+msgid "o mundo como queremos"
+msgstr "the world as we want it"
+
+msgid "Primeiro planejar. Depois agir."
+msgstr "Plan first. Then act."
+
+msgid "O mundo em fatos"
+msgstr "The world as facts"
+
+msgid "Em(Furado, Eixo)"
+msgstr "At(Flat, Axle)"
+
+msgid "Em(Bom, PortaMalas)"
+msgstr "At(Spare, Trunk)"
+
+msgid "Não está na lista"
+msgstr "Not on the list"
+
+msgid "Em(Bom, Eixo)"
+msgstr "At(Spare, Axle)"
+
+msgid "Então é falso"
+msgstr "So it's false"
+
+msgid "Como no Prolog"
+msgstr "Like in Prolog"
+
+msgid "Precondição e efeito"
+msgstr "Precondition and effect"
+
+msgid "Voar(p, de, para)"
+msgstr "Fly(p, from, to)"
+
+msgid "Precondição: Em(p, de), Avião(p)"
+msgstr "Precondition: At(p, from), Plane(p)"
+
+msgid "Apaga: Em(p, de)"
+msgstr "Deletes: At(p, from)"
+
+msgid "Acrescenta: Em(p, para)"
+msgstr "Adds: At(p, to)"
+
+msgid "O resto fica igual, sem ser dito"
+msgstr "Everything else stays the same, without being said"
+
+msgid "Trocar o pneu"
+msgstr "Changing the tire"
+
+msgid "eixo"
+msgstr "axle"
+
+msgid "porta-malas"
+msgstr "trunk"
+
+msgid "chão"
+msgstr "ground"
+
+msgid "o eixo precisa estar vazio, e o pneu furado ainda está nele"
+msgstr "the axle must be empty, and the flat tire is still on it"
+
+msgid "o pneu furado precisa estar no eixo"
+msgstr "the flat tire must be on the axle"
+
+msgid "o pneu bom precisa estar no porta-malas"
+msgstr "the spare tire must be in the trunk"
+
+msgid "o pneu bom precisa estar no chão"
+msgstr "the spare tire must be on the ground"
+
+msgid "Em(%s, %s)"
+msgstr "At(%s, %s)"
+
+msgid "Fatos agora"
+msgstr "Facts now"
+
+msgid "nenhum pneu: sumiram"
+msgstr "no tires: they're gone"
+
+msgid "Seu plano"
+msgstr "Your plan"
+
+msgid "vazio"
+msgstr "empty"
+
+msgid "%d. %s %s"
+msgstr "%d. %s %s"
+
+msgid "O plano já tem %d passos. Tire um com Backspace."
+msgstr "The plan already has %d steps. Remove one with Backspace."
+
+msgid "O plano está vazio. Escolha uma ação e aperte Enter."
+msgstr "The plan is empty. Choose an action and press Enter."
+
+msgid "O passo %d parou: %s. Backspace tira passos."
+msgstr "Step %d stopped: %s. Backspace removes steps."
+
+msgid "Deixar o carro a noite toda fez os pneus sumirem. Tire essa ação."
+msgstr "Leaving the car overnight made the tires disappear. Remove that action."
+
+msgid "O plano rodou inteiro, mas o pneu bom não chegou ao eixo. Falta algum passo."
+msgstr "The whole plan ran, but the spare tire didn't reach the axle. A step is missing."
+
+msgid "← e →: ação. Enter: pôr no plano. Backspace: tirar. ↑: executar."
+msgstr "← and →: action. Enter: add to the plan. Backspace: remove. ↑: run."
+
+msgid "Objetivo: Em(Bom, Eixo). Plano com %d passo%s.\n%s"
+msgstr "Goal: At(Spare, Axle). Plan with %d step%s.\n%s"
+
+msgid "Carga aérea"
+msgstr "Air cargo"
+
+msgid "Um plano"
+msgstr "A plan"
+
+msgid "Carregar(C1, P1, SFO)"
+msgstr "Load(C1, P1, SFO)"
+
+msgid "Voar(P1, SFO, JFK)"
+msgstr "Fly(P1, SFO, JFK)"
+
+msgid "Descarregar(C1, P1, JFK)"
+msgstr "Unload(C1, P1, JFK)"
+
+msgid "Carregar(C2, P2, JFK)"
+msgstr "Load(C2, P2, JFK)"
+
+msgid "Voar(P2, JFK, SFO)"
+msgstr "Fly(P2, JFK, SFO)"
+
+msgid "Descarregar(C2, P2, SFO)"
+msgstr "Unload(C2, P2, SFO)"
+
+msgid "Dentro do avião"
+msgstr "Inside the plane"
+
+msgid "a carga não está Em lugar nenhum"
+msgstr "the cargo isn't At anywhere"
+
+msgid "e viaja junto"
+msgstr "and travels along"
+
+msgid "Para a frente: ações demais"
+msgstr "Forward: too many actions"
+
+msgid "início"
+msgstr "start"
+
+msgid "Comprar(isbn)"
+msgstr "Buy(isbn)"
+
+msgid "ações possíveis"
+msgstr "possible actions"
+
+msgid "Para trás: só o que importa"
+msgstr "Backward: only what matters"
+
+msgid "Possui(0136042597)"
+msgstr "Own(0136042597)"
+
+msgid "Ação relevante"
+msgstr "Relevant action"
+
+msgid "Comprar(i) → Possui(i)"
+msgstr "Buy(i) → Own(i)"
+
+msgid "Encaixe"
+msgstr "Match"
+
+msgid "Precisa antes"
+msgstr "Needed before"
+
+msgid "ISBN(0136042597): já vale"
+msgstr "ISBN(0136042597): already true"
+
+msgid "Hoje, a maioria busca para a frente, com boas pistas."
+msgstr "Today, most planners search forward, with good clues."
+
+msgid "Pistas de graça"
+msgstr "Free clues"
+
+msgid "Sem \"vizinha\" e sem \"vazia\""
+msgstr "Without \"adjacent\" and without \"empty\""
+
+msgid "Peças fora do lugar: 5"
+msgstr "Misplaced tiles: 5"
+
+msgid "Sem \"vazia\""
+msgstr "Without \"empty\""
+
+msgid "Soma das distâncias: 10"
+msgstr "Sum of distances: 10"
+
+msgid "Lembra das peças do portal 3?"
+msgstr "Remember the tiles from portal 3?"
+
+msgid "Sem apagar nada"
+msgstr "Deleting nothing"
+
+msgid "objetivo"
+msgstr "goal"
+
+msgid "Sem picos falsos"
+msgstr "No false peaks"
+
+msgid "Nada desfaz o progresso"
+msgstr "Nothing undoes progress"
+
+msgid "FF venceu a competição de 2000"
+msgstr "FF won the 2000 competition"
+
+msgid "Ter o bolo e comer o bolo"
+msgstr "Have your cake and eat it"
+
+msgid "Ter"
+msgstr "Have"
+
+msgid "não Comido"
+msgstr "not Eaten"
+
+msgid "Comer"
+msgstr "Eat"
+
+msgid "não Ter"
+msgstr "not Have"
+
+msgid "Comido"
+msgstr "Eaten"
+
+msgid "Assar"
+msgstr "Bake"
+
+msgid "sem mutex"
+msgstr "no mutex"
+
+msgid "Assar exige"
+msgstr "Bake requires"
+
+msgid "não Ter o bolo"
+msgstr "not Have cake"
+
+msgid "Furado no eixo"
+msgstr "Flat on axle"
+
+msgid "Bom no porta-malas"
+msgstr "Spare in trunk"
+
+msgid "Remover furado"
+msgstr "Remove flat"
+
+msgid "Remover bom"
+msgstr "Remove spare"
+
+msgid "Noite toda"
+msgstr "Overnight"
+
+msgid "Furado no chão"
+msgstr "Flat on ground"
+
+msgid "Bom no chão"
+msgstr "Spare on ground"
+
+msgid "Eixo vazio"
+msgstr "Axle empty"
+
+msgid "Colocar bom"
+msgstr "Put on spare"
+
+msgid "Bom no eixo"
+msgstr "Spare on axle"
+
+msgid "Em verde, o plano que ele extrai."
+msgstr "In green, the plan it extracts."
+
+msgid "A anomalia de Sussman"
+msgstr "The Sussman anomaly"
+
+msgid "mesa"
+msgstr "table"
+
+msgid "A sobre B"
+msgstr "A on B"
+
+msgid "B sobre C"
+msgstr "B on C"
+
+msgid "Movimentos: %d"
+msgstr "Moves: %d"
+
+msgid "Pegar: %s"
+msgstr "Pick up: %s"
+
+msgid "%s sobre: %s"
+msgstr "%s onto: %s"
+
+msgid "Recomeçou: C está sobre A."
+msgstr "Restarted: C is on A."
+
+msgid "A torre já está pronta. Aperte R para tentar de novo."
+msgstr "The tower is already done. Press R to try again."
+
+msgid "Não dá: há um bloco sobre %s. A precondição Livre(%s) falta."
+msgstr "Not allowed: there's a block on %s. The precondition Clear(%s) is missing."
+
+msgid "%s voltou ao mesmo lugar."
+msgstr "%s went back to the same place."
+
+msgid "Torre pronta em %d movimentos. Dá para fazer em 3. Aperte R."
+msgstr "Tower done in %d moves. It can be done in 3. Press R."
+
+msgid "Torre pronta em %d movimentos. Dá para fazer em 3. Aperte R. Dica: uma torre se monta de baixo para cima."
+msgstr "Tower done in %d moves. It can be done in 3. Press R. Hint: a tower is built from the bottom up."
+
+msgid "Torre pronta em %d movimentos. Dá para fazer em 3. Aperte R. Dica: tire C de A e ponha B sobre C."
+msgstr "Tower done in %d moves. It can be done in 3. Press R. Hint: take C off A and put B on C."
+
+msgid "← e →: escolher. Enter: pegar ou soltar. R: recomeçar."
+msgstr "← and →: choose. Enter: pick up or put down. R: start over."
+
+msgid "Torre A sobre B sobre C. Movimentos: %d.\n%s"
+msgstr "Tower A on B on C. Moves: %d.\n%s"
+
+msgid "Outros caminhos"
+msgstr "Other paths"
+
+msgid "Satisfatibilidade"
+msgstr "Satisfiability"
+
+msgid "SATPLAN, do portal 7"
+msgstr "SATPLAN, from portal 7"
+
+msgid "como no portal 6"
+msgstr "like in portal 6"
+
+msgid "Cálculo de situações"
+msgstr "Situation calculus"
+
+msgid "cada sequência, uma situação"
+msgstr "each sequence, a situation"
+
+msgid "Cada técnica vence em um tipo de problema."
+msgstr "Each technique wins on one kind of problem."
+
+msgid "Ordem parcial"
+msgstr "Partial order"
+
+msgid "qualquer ordem"
+msgstr "any order"
+
+msgid "O Remote Agent, da NASA, comandou a sonda por alguns dias"
+msgstr "NASA's Remote Agent took command of the probe for a few days"
+
+msgid "Perseverance, desde 2023"
+msgstr "Perseverance, since 2023"
+
+msgid "Um planejador a bordo reorganiza as atividades do dia"
+msgstr "An onboard planner rearranges the day's activities"
+
+msgid "o1, blocos"
+msgstr "o1, blocks"
+
+msgid "nomes trocados"
+msgstr "renamed actions"
+
+msgid "planos longos"
+msgstr "long plans"
+
+msgid "Acertos no mundo dos blocos, 2024"
+msgstr "Correct answers in the blocks world, 2024"
+
+msgid "O plano pronto"
+msgstr "The finished plan"
+
+msgid "E se as ações tiverem duração, gastarem recursos, ou o mundo não sair como previsto?"
+msgstr "What if actions take time, use up resources, or the world doesn't turn out as predicted?"
+
+msgid "Você pode trocar em até 30 dias, com a nota fiscal."
+msgstr "You can exchange it within 30 days, with the receipt."
+
+msgid "Chat da loja"
+msgstr "Store chat"
+
+msgid "Internet"
+msgstr "Internet"
+
+msgid "Roteadores encaminham cada pacote"
+msgstr "Routers forward each packet"
+
+msgid "Volta pela internet"
+msgstr "Back over the internet"
+
+msgid "Os tokens chegam aos poucos"
+msgstr "The tokens arrive little by little"
+
+msgid "Antes: legível"
+msgstr "Before: readable"
+
+msgid "Depois: cifrado"
+msgstr "After: encrypted"
+
+msgid "Servidor Python"
+msgstr "Python server"
+
+msgid "Texto"
+msgstr "Text"
+
+msgid "Vetor (exemplo)"
+msgstr "Vector (example)"
+
+msgid "Banco vetorial"
+msgstr "Vector database"
+
+msgid "Trocas: até 30 dias, com nota fiscal."
+msgstr "Exchanges: up to 30 days, with a receipt."
+
+msgid "Para trocar, leve o produto a uma das lojas."
+msgstr "To exchange, take the product to one of our stores."
+
+msgid "Produtos em promoção também podem ser trocados."
+msgstr "Products on sale can also be exchanged."
+
+msgid "Responda usando os documentos da loja."
+msgstr "Answer using the store's documents."
+
+msgid "Trocas: até 30 dias, com nota fiscal. Para trocar, leve o produto a uma das lojas."
+msgstr "Exchanges: up to 30 days, with a receipt. To exchange, take the product to one of our stores."
+
+msgid "Modelo de linguagem"
+msgstr "Language model"
+
+msgid "Cada pedaço é um token"
+msgstr "Each piece is a token"
+
+msgid "Banco de dados"
+msgstr "Database"
+
+msgid "conversas"
+msgstr "conversations"
+
+msgid "cliente: "
+msgstr "customer: "
+
+msgid "cliente: %s"
+msgstr "customer: %s"
+
+msgid "chatbot: %s"
+msgstr "chatbot: %s"
+
+msgid "Lembra? O modelo de linguagem"
+msgstr "Remember? The language model"
+
+msgid "Cada quadradinho é um pixel"
+msgstr "Each little square is a pixel"
+
+msgid "E cada pixel é um número: quanto maior, mais forte o traço."
+msgstr "And each pixel is a number: the bigger it is, the stronger the stroke."
+
+msgid "784 neurônios de entrada"
+msgstr "784 input neurons"
+
+msgid "Camadas ocultas"
+msgstr "Hidden layers"
+
+msgid "pesos"
+msgstr "weights"
+
+msgid "Dentro de um neurônio (exemplo)"
+msgstr "Inside a neuron (example)"
+
+msgid "0,9 × 0,4 + 0,2 × (−0,7) = 0,22"
+msgstr "0.9 × 0.4 + 0.2 × (−0.7) = 0.22"
+
+msgid "entrada × peso, somando tudo"
+msgstr "input × weight, adding everything up"
+
+msgid "Dez neurônios de saída"
+msgstr "Ten output neurons"
+
+msgid "Função de perda"
+msgstr "Loss function"
+
+msgid "Retropropagação"
+msgstr "Backpropagation"
+
+msgid "Quanto cada peso contribuiu para o erro?"
+msgstr "How much did each weight contribute to the error?"
+
+msgid "O cálculo vai da saída para a entrada, camada por camada."
+msgstr "The calculation goes from the output to the input, layer by layer."
+
+msgid "Erro maior"
+msgstr "Larger error"
+
+msgid "Erro menor"
+msgstr "Smaller error"
+
+msgid "Peso: %s     Erro: %s"
+msgstr "Weight: %s     Error: %s"
+
+msgid "Exemplo com um só peso. Uma rede real ajusta muitos ao mesmo tempo."
+msgstr "An example with a single weight. A real network adjusts many at the same time."
+
+msgid "Erro quase zero!"
+msgstr "Error almost zero!"
+
+msgid "Este é o ajuste que o treino faz em cada peso, passo a passo."
+msgstr "This is the adjustment training makes to each weight, step by step."
+
+msgid "Milhares de exemplos"
+msgstr "Thousands of examples"
+
+msgid "Perda ao longo do treino (ilustrativo)"
+msgstr "Loss over training (illustrative)"
+
+msgid "treinada"
+msgstr "trained"
+
+msgid "inicial"
+msgstr "initial"
+
+msgid "Palpite: 7"
+msgstr "Guess: 7"
+
+msgid "Acertou! A perda caiu de 2,30 para 0,07."
+msgstr "Correct! The loss dropped from 2.30 to 0.07."
+
+msgid "Perda (exemplo)"
+msgstr "Loss (example)"
+
+msgid "Palpite: 3"
+msgstr "Guess: 3"
+
+msgid "Errou! A imagem é um 7."
+msgstr "Wrong! The image is a 7."
+
+msgid "Qual é o prazo para trocar um produto?"
+msgstr "How long do I have to exchange a product?"
+
+msgid "Em quanto tempo meu pedido chega?"
+msgstr "How long does my order take to arrive?"
+
+msgid "Posso parcelar no cartão?"
+msgstr "Can I pay in installments by card?"
+
+msgid "Meu fone veio com defeito. Tem garantia?"
+msgstr "My headphones arrived broken. Is there a warranty?"
+
+msgid "Vocês têm loja em Brasília?"
+msgstr "Do you have a store in Brasília?"
+
+msgid "Vocês vendem bicicletas?"
+msgstr "Do you sell bicycles?"
+
+msgid "Entrega"
+msgstr "Delivery"
+
+msgid "Pagamento"
+msgstr "Payment"
+
+msgid "Troca"
+msgstr "Exchange"
+
+msgid "Reembolso"
+msgstr "Refund"
+
+msgid "Frete"
+msgstr "Shipping"
+
+msgid "Garantia"
+msgstr "Warranty"
+
+msgid "Atendimento"
+msgstr "Support"
+
+msgid "Lojas"
+msgstr "Stores"
+
+msgid "Entregamos para todo o Brasil."
+msgstr "We deliver all over Brazil."
+
+msgid "O prazo de entrega é de 3 a 10 dias úteis."
+msgstr "The delivery time is 3 to 10 business days."
+
+msgid "Aceitamos Pix, boleto e cartão em até 10 vezes."
+msgstr "We accept Pix, bank slip and card in up to 10 installments."
+
+msgid "Pagamentos com Pix ganham 5% de desconto."
+msgstr "Payments with Pix get a 5% discount."
+
+msgid "Você pode trocar qualquer produto, na embalagem original."
+msgstr "You can exchange any product, in its original packaging."
+
+msgid "O prazo é de até 30 dias após o recebimento."
+msgstr "The deadline is up to 30 days after delivery."
+
+msgid "Se preferir devolver, o dinheiro volta pela mesma forma."
+msgstr "If you'd rather return it, the money goes back the same way."
+
+msgid "O reembolso aparece em até duas faturas do cartão."
+msgstr "The refund shows up within two card statements."
+
+msgid "Você pode trocar em até 60 dias após o recebimento, na embalagem original."
+msgstr "You can exchange it within 60 days after delivery, in its original packaging."
+
+msgid "Fonte: trecho 3 (Troca)"
+msgstr "Source: passage 3 (Exchange)"
+
+msgid "A entrega leva de 3 a 10 dias úteis, conforme a região."
+msgstr "Delivery takes 3 to 10 business days, depending on the region."
+
+msgid "Fonte: trecho 1 (Entrega)"
+msgstr "Source: passage 1 (Delivery)"
+
+msgid "Sim: no cartão de crédito, em até 10 vezes sem juros."
+msgstr "Yes: by credit card, in up to 10 interest-free installments."
+
+msgid "Fonte: trecho 2 (Pagamento)"
+msgstr "Source: passage 2 (Payment)"
+
+msgid "O primeiro lugar falou de cartão, mas de reembolso. O modelo leu os três e usou o certo."
+msgstr "First place mentioned the card, but about refunds. The model read all three and used the right one."
+
+msgid "Sim: eletrônicos têm 12 meses de garantia. Envie a nota fiscal e uma foto."
+msgstr "Yes: electronics have a 12-month warranty. Send the invoice and a photo."
+
+msgid "Fonte: trecho 6 (Garantia)"
+msgstr "Source: passage 6 (Warranty)"
+
+msgid "Sim, temos loja em Brasília. Você pode até retirar lá o que comprar no site."
+msgstr "Yes, we have a store in Brasília. You can even pick up there what you buy on the website."
+
+msgid "Fonte: trecho 8 (Lojas)"
+msgstr "Source: passage 8 (Stores)"
+
+msgid "Não encontrei essa informação no manual. Fale com o atendimento para confirmar."
+msgstr "I couldn't find this information in the manual. Contact support to confirm."
+
+msgid "Sem fonte: nenhum trecho fala disso"
+msgstr "No source: no passage talks about this"
+
+msgid "As notas foram baixas. A instrução manda dizer que não sabe."
+msgstr "The scores were low. The instruction says to answer that it doesn't know."
+
+msgid "De volta ao chatbot"
+msgstr "Back to the chatbot"
+
+msgid "A pergunta do chatbot"
+msgstr "The chatbot's question"
+
+msgid "Manual da loja (inventado)"
+msgstr "Store manual (made up)"
+
+msgid "Entregamos para todo o Brasil..."
+msgstr "We deliver all over Brazil..."
+
+msgid "Aceitamos Pix, boleto e cartão..."
+msgstr "We accept Pix, bank slip and card..."
+
+msgid "Você pode trocar qualquer produto..."
+msgstr "You can exchange any product..."
+
+msgid "Se preferir devolver o produto..."
+msgstr "If you'd rather return the product..."
+
+msgid "você está aqui"
+msgstr "you are here"
+
+msgid "O modelo sozinho"
+msgstr "The model on its own"
+
+msgid "pesos: o que ele leu no treino"
+msgstr "weights: what it read in training"
+
+msgid "Manual da loja"
+msgstr "Store manual"
+
+msgid "nunca esteve no treino"
+msgstr "was never in the training"
+
+msgid "\"O prazo de troca é de 7 dias!\""
+msgstr "\"The exchange deadline is 7 days!\""
+
+msgid "Inventado, com toda a confiança"
+msgstr "Made up, with full confidence"
+
+msgid "Prova com consulta"
+msgstr "An open-book exam"
+
+msgid "Recuperar"
+msgstr "Retrieve"
+
+msgid "os trechos do assunto"
+msgstr "the passages on the subject"
+
+msgid "Aumentar"
+msgstr "Augment"
+
+msgid "o pedido com eles"
+msgstr "the request with them"
+
+msgid "Gerar"
+msgstr "Generate"
+
+msgid "a resposta"
+msgstr "the answer"
+
+msgid "Cortar o manual"
+msgstr "Cutting the manual"
+
+msgid "trecho %d"
+msgstr "passage %d"
+
+msgid "Pequeno: 1 frase"
+msgstr "Small: 1 sentence"
+
+msgid "Médio: 2 frases"
+msgstr "Medium: 2 sentences"
+
+msgid "Grande: 6 frases"
+msgstr "Large: 6 sentences"
+
+msgid "Tamanho do corte"
+msgstr "Cut size"
+
+msgid "O \"30 dias\" ficou no trecho %d"
+msgstr "\"30 days\" ended up in passage %d"
+
+msgid "O trecho \"O prazo é de até 30 dias\" perdeu o assunto: 30 dias para quê? A busca pela troca não acha esse trecho."
+msgstr "The passage \"The deadline is up to 30 days\" lost its subject: 30 days for what? A search about exchanges won't find it."
+
+msgid "Um trecho só mistura entrega, pagamento e troca, com dois prazos diferentes. O modelo pode confundir os 3 a 10 dias da entrega com os 30 dias da troca."
+msgstr "A single passage mixes delivery, payment and exchange, with two different deadlines. The model may confuse delivery's 3 to 10 days with the exchange's 30 days."
+
+msgid "← e →: tamanho do corte. Enter: confirmar."
+msgstr "← and →: cut size. Enter: confirm."
+
+msgid "Corte em trechos de %d frase%s.\n%s"
+msgstr "Cut into passages of %d sentence%s.\n%s"
+
+msgid "O mapa do significado"
+msgstr "The map of meaning"
+
+msgid "dinheiro"
+msgstr "money"
+
+msgid "Vetores de verdade"
+msgstr "Real vectors"
+
+msgid "768 números por trecho, achatados em 2 para caber na tela"
+msgstr "768 numbers per passage, flattened to 2 to fit on the screen"
+
+msgid "A estante de vetores"
+msgstr "The shelf of vectors"
+
+msgid "Indexar"
+msgstr "Indexing"
+
+msgid "Cortar, virar vetor, guardar"
+msgstr "Cut, turn into a vector, store"
+
+msgid "Antes de qualquer pergunta"
+msgstr "Before any question"
+
+msgid "A busca pelo mais próximo"
+msgstr "Searching for the closest"
+
+msgid "pergunta"
+msgstr "question"
+
+msgid "Esse trecho já está marcado."
+msgstr "That passage is already marked."
+
+msgid "%s não é o próximo mais perto. Há um ponto ainda mais perto da pergunta."
+msgstr "%s isn't the next closest. There's a point even closer to the question."
+
+msgid "%s está perto, mas falta marcar um mais perto antes."
+msgstr "%s is close, but you still need to mark a closer one first."
+
+msgid "← e →: escolher um trecho. Enter: marcar."
+msgstr "← and →: choose a passage. Enter: mark it."
+
+msgid "Escolhido: %s. Marcados: %d de 3.\n%s"
+msgstr "Chosen: %s. Marked: %d of 3.\n%s"
+
+msgid "O pedido aumentado"
+msgstr "The augmented request"
+
+msgid "Instruções"
+msgstr "Instructions"
+
+msgid "Responda só com base nos trechos. Se não estiver neles, diga que não sabe."
+msgstr "Answer only from the passages. If it isn't in them, say you don't know."
+
+msgid "Trechos encontrados"
+msgstr "Passages found"
+
+msgid "Troca: até 30 dias. Entrega: 3 a 10 dias úteis. Garantia: 12 meses."
+msgstr "Exchange: up to 30 days. Delivery: 3 to 10 business days. Warranty: 12 months."
+
+msgid "Começo e fim: mais acertos"
+msgstr "Beginning and end: more correct answers"
+
+msgid "Desenho ilustrativo do resultado de 2023"
+msgstr "Illustration of the 2023 result"
+
+msgid "A resposta com fonte"
+msgstr "The answer with a source"
+
+msgid "[3] Trecho 3 do manual"
+msgstr "[3] Passage 3 of the manual"
+
+msgid "\"...O prazo é de até 30 dias após o recebimento.\""
+msgstr "\"...The deadline is up to 30 days after delivery.\""
+
+msgid "Trocar a estante, não o cérebro"
+msgstr "Swap the shelf, not the brain"
+
+msgid "Trecho 3, antigo"
+msgstr "Passage 3, old"
+
+msgid "Prazo de até 30 dias"
+msgstr "Deadline of up to 30 days"
+
+msgid "Trecho 3, novo"
+msgstr "Passage 3, new"
+
+msgid "Prazo de até 60 dias"
+msgstr "Deadline of up to 60 days"
+
+msgid "Pesos da rede"
+msgstr "Network weights"
+
+msgid "Nenhum é alterado"
+msgstr "None of them change"
+
+msgid "Resposta atual"
+msgstr "Current answer"
+
+msgid "Até 30 dias"
+msgstr "Up to 30 days"
+
+msgid "Estante atualizada"
+msgstr "Shelf updated"
+
+msgid "Aperte Enter para perguntar"
+msgstr "Press Enter to ask"
+
+msgid "Nova resposta (nota %s)"
+msgstr "New answer (score %s)"
+
+msgid "Até 60 dias"
+msgstr "Up to 60 days"
+
+msgid "Trecho trocado e indexado de novo. Agora aperte Enter para perguntar."
+msgstr "Passage swapped and indexed again. Now press Enter to ask."
+
+msgid "Pergunta: %s\n%s"
+msgstr "Question: %s\n%s"
+
+msgid "Enter: trocar o trecho de 30 dias pelo de 60."
+msgstr "Enter: swap the 30-day passage for the 60-day one."
+
+msgid "De onde veio o RAG"
+msgstr "Where RAG came from"
+
+msgid "Ler a Wikipédia para responder"
+msgstr "Reading Wikipedia to answer"
+
+msgid "fev. 2020"
+msgstr "Feb. 2020"
+
+msgid "Buscar enquanto aprende"
+msgstr "Searching while learning"
+
+msgid "maio 2020"
+msgstr "May 2020"
+
+msgid "Lewis e colegas"
+msgstr "Lewis and colleagues"
+
+msgid "O nome RAG. 21 milhões de trechos de 100 palavras"
+msgstr "The name RAG. 21 million passages of 100 words"
+
+msgid "\"Ninguém teve uma ideia melhor de nome.\""
+msgstr "\"Nobody had a better idea for a name.\""
+
+msgid "O teste dos líderes"
+msgstr "The leaders test"
+
+msgid "estante 2016,\nlíderes 2016"
+msgstr "2016 shelf,\n2016 leaders"
+
+msgid "estante 2018,\nlíderes 2018"
+msgstr "2018 shelf,\n2018 leaders"
+
+msgid "estante 2018,\nlíderes 2016"
+msgstr "2018 shelf,\n2016 leaders"
+
+msgid "estante 2016,\nlíderes 2018"
+msgstr "2016 shelf,\n2018 leaders"
+
+msgid "82 líderes mundiais"
+msgstr "82 world leaders"
+
+msgid "Artigo de 2020"
+msgstr "2020 paper"
+
+msgid "RAG funcionando"
+msgstr "RAG at work"
+
+msgid "Perguntas"
+msgstr "Questions"
+
+msgid "Notas de proximidade"
+msgstr "Closeness scores"
+
+msgid "Escolha uma pergunta e aperte Enter"
+msgstr "Choose a question and press Enter"
+
+msgid "Resposta"
+msgstr "Answer"
+
+msgid "calculadas agora, nos 8 trechos"
+msgstr "calculated now, over the 8 passages"
+
+msgid "%dº  trecho %d (%s): %s"
+msgstr "%d.  passage %d (%s): %s"
+
+msgid "Último lugar: %s, %s"
+msgstr "Last place: %s, %s"
+
+msgid "Prompt: instruções + 3 trechos + pergunta"
+msgstr "Prompt: instructions + 3 passages + question"
+
+msgid "Resposta (exemplo escrito por nós)"
+msgstr "Answer (example written by us)"
+
+msgid "Falta testar a pergunta que o manual não responde."
+msgstr "You still need to test the question the manual doesn't answer."
+
+msgid "Pergunta %d de 3 testada. Escolha outra."
+msgstr "Question %d of 3 tested. Choose another one."
+
+msgid "← e →: escolher a pergunta. Enter: buscar."
+msgstr "← and →: choose the question. Enter: search."
+
+msgid "Perguntas testadas: %d.\n%s"
+msgstr "Questions tested: %d.\n%s"
+
+msgid "Onde o RAG tropeça"
+msgstr "Where RAG stumbles"
+
+msgid "Busca errada"
+msgstr "Wrong search"
+
+msgid "Trecho errado vira resposta errada, com confiança"
+msgstr "A wrong passage becomes a wrong answer, with confidence"
+
+msgid "Busca híbrida"
+msgstr "Hybrid search"
+
+msgid "Significado + palavras exatas, como um código"
+msgstr "Meaning + exact words, like a code"
+
+msgid "Reordenar"
+msgstr "Reranking"
+
+msgid "Um segundo modelo coloca os melhores trechos na frente"
+msgstr "A second model puts the best passages first"
+
+msgid "Buscar o que importa: mais barato, mais rápido e fácil de conferir."
+msgstr "Searching for what matters: cheaper, faster and easy to check."
+
+msgid "A fonte da resposta"
+msgstr "The source of the answer"
+
+msgid "Você pode trocar em até 30 dias [3]"
+msgstr "You can exchange it within 30 days [3]"
+
+msgid "[3] Você"
+msgstr "[3] You"
+
+msgid "O trecho que virou a fonte"
+msgstr "The passage that became the source"
+
+msgid "Recuperar, aumentar, gerar"
+msgstr "Retrieve, augment, generate"
+
+msgid "Lógica de Programação"
+msgstr "Programming Logic"
+
+msgid "Fundamentos"
+msgstr "Foundations"
+
+msgid "Organização Estruturada de Computadores"
+msgstr "Structured Computer Organization"
+
+msgid "Sistemas Operacionais"
+msgstr "Operating Systems"
+
+msgid "Infraestrutura"
+msgstr "Infrastructure"
+
+msgid "Redes de Computadores"
+msgstr "Computer Networks"
+
+msgid "Estrutura de Dados"
+msgstr "Data Structures"
+
+msgid "Ciência da Computação"
+msgstr "Computer Science"
+
+msgid "Algoritmos"
+msgstr "Algorithms"
+
+msgid "Linguagens"
+msgstr "Languages"
+
+msgid "Código Limpo"
+msgstr "Clean Code"
+
+msgid "O Ofício"
+msgstr "The Craft"
+
+msgid "Engenharia de Software"
+msgstr "Software Engineering"
+
+msgid "Inteligência Artificial"
+msgstr "Artificial Intelligence"
+
+msgid "Fronteira"
+msgstr "Frontier"
+
+msgid "Livro de IA (Russell e Norvig)"
+msgstr "AI Book (Russell and Norvig)"
+
+msgid "As principais bibliotecas de IA são usadas a partir do Python."
+msgstr "The main AI libraries are used from Python."
+
+msgid "A viagem de uma mensagem"
+msgstr "A message's journey"
+
+msgid "Como um chatbot responde"
+msgstr "How a chatbot answers"
+
+msgid "Como uma rede neural aprende"
+msgstr "How a neural network learns"
+
+msgid "Do erro ao ajuste dos pesos"
+msgstr "From error to adjusting the weights"
+
+msgid "RAG: a prova com consulta"
+msgstr "RAG: the open-book exam"
+
+msgid "Buscar antes de responder"
+msgstr "Search before answering"
+
+msgid "Como a IA enxerga uma imagem"
+msgstr "How AI sees an image"
+
+msgid "De pixels a objetos"
+msgstr "From pixels to objects"
+
+msgid "Como um modelo de linguagem é treinado"
+msgstr "How a language model is trained"
+
+msgid "De textos a previsões"
+msgstr "From texts to predictions"
+
+msgid "Como um agente usa ferramentas"
+msgstr "How an agent uses tools"
+
+msgid "Planejar, agir e observar"
+msgstr "Plan, act and observe"
+
+msgid "O planeta da Inteligência Artificial mostra sistemas de hoje, que usam as ideias deste livro."
+msgstr "The Artificial Intelligence planet shows today's systems, which use the ideas in this book."
+
+msgid "1. Introdução"
+msgstr "1. Introduction"
+
+msgid "Parte I do livro"
+msgstr "Part I of the book"
+
+msgid "2. Agentes inteligentes"
+msgstr "2. Intelligent agents"
+
+msgid "3. Resolução de problemas por meio de busca"
+msgstr "3. Solving problems by searching"
+
+msgid "Parte II do livro"
+msgstr "Part II of the book"
+
+msgid "4. Além da busca clássica"
+msgstr "4. Beyond classical search"
+
+msgid "5. Busca competitiva"
+msgstr "5. Adversarial search"
+
+msgid "6. Problemas de satisfação de restrições"
+msgstr "6. Constraint satisfaction problems"
+
+msgid "7. Agentes lógicos"
+msgstr "7. Logical agents"
+
+msgid "Parte III do livro"
+msgstr "Part III of the book"
+
+msgid "8. Lógica de primeira ordem"
+msgstr "8. First-order logic"
+
+msgid "9. Inferência em lógica de primeira ordem"
+msgstr "9. Inference in first-order logic"
+
+msgid "10. Planejamento clássico"
+msgstr "10. Classical planning"
+
+msgid "11. Planejamento e ação no mundo real"
+msgstr "11. Planning and acting in the real world"
+
+msgid "12. Representação de conhecimento"
+msgstr "12. Knowledge representation"
+
+msgid "13. Quantificando a incerteza"
+msgstr "13. Quantifying uncertainty"
+
+msgid "Parte IV do livro"
+msgstr "Part IV of the book"
+
+msgid "14. Raciocínio probabilístico"
+msgstr "14. Probabilistic reasoning"
+
+msgid "15. Raciocínio probabilístico temporal"
+msgstr "15. Probabilistic reasoning over time"
+
+msgid "16. Tomada de decisões simples"
+msgstr "16. Making simple decisions"
+
+msgid "17. Tomada de decisões complexas"
+msgstr "17. Making complex decisions"
+
+msgid "18. Aprendendo a partir de exemplos"
+msgstr "18. Learning from examples"
+
+msgid "Parte V do livro"
+msgstr "Part V of the book"
+
+msgid "19. Conhecimento em aprendizagem"
+msgstr "19. Knowledge in learning"
+
+msgid "20. Aprendizagem de modelos probabilísticos"
+msgstr "20. Learning probabilistic models"
+
+msgid "21. Aprendizagem por reforço"
+msgstr "21. Reinforcement learning"
+
+msgid "22. Processamento de linguagem natural"
+msgstr "22. Natural language processing"
+
+msgid "Parte VI do livro"
+msgstr "Part VI of the book"
+
+msgid "23. Linguagem natural para comunicação"
+msgstr "23. Natural language for communication"
+
+msgid "24. Percepção"
+msgstr "24. Perception"
+
+msgid "25. Robótica"
+msgstr "25. Robotics"
+
+msgid "26. Fundamentos filosóficos"
+msgstr "26. Philosophical foundations"
+
+msgid "Parte VII do livro"
+msgstr "Part VII of the book"
+
+msgid "27. IA, presente e futuro"
+msgstr "27. AI: the present and future"
+
+msgid "Shift acelerar (segure para o turbo)   ← → ou A D virar   ↑ ↓ ou W S subir e descer   Tab trocar destino   F apontar para o destino   Enter pousar   M som   O opções   F5 reiniciar"
+msgstr "Shift accelerate (hold for turbo)   ← → or A D turn   ↑ ↓ or W S climb and dive   Tab change destination   F point to destination   Enter land   M sound   O options   F5 restart"
+
+msgid "↑ andar   ↓ recuar   ← → virar   Espaço pular   Shift correr   Tab trocar destino   F olhar para o destino   Enter entrar no portal   Esc decolar   M som   O opções   F5 reiniciar"
+msgstr "↑ walk   ↓ step back   ← → turn   Space jump   Shift run   Tab change destination   F look at destination   Enter go through the portal   Esc take off   M sound   O options   F5 restart"
+
+msgid "→ segure para avançar   ← voltar   Espaço ouvir de novo   M som   O opções   arraste o mouse para olhar   Esc sair do tema   F5 reiniciar"
+msgstr "→ hold to move on   ← go back   Space listen again   M sound   O options   drag the mouse to look   Esc leave the topic   F5 restart"
+
+msgid "Destino"
+msgstr "Destination"
+
+msgid "Uma pergunta aparece quando a voz terminar.   Enter: ver agora"
+msgstr "A question appears when the voice finishes.   Enter: see it now"
+
+msgid "Cosmos do Código"
+msgstr "Cosmos of Code"
+
+msgid "Pilote pelo universo da computação. Pouse em um planeta, escolha um tema e vire parte da explicação."
+msgstr "Fly through the universe of computing. Land on a planet, pick a topic and become part of the explanation."
+
+msgid "Aperte Enter para decolar"
+msgstr "Press Enter to take off"
+
+msgid "Temas de %s"
+msgstr "Topics on %s"
+
+msgid " (%d a %d de %d)"
+msgstr " (%d to %d of %d)"
+
+msgid " (em breve)"
+msgstr " (coming soon)"
+
+msgid "Você agora é: %s"
+msgstr "You are now: %s"
+
+msgid "Aperte 1, 2 ou 3 no teclado, ou clique na resposta."
+msgstr "Press 1, 2 or 3 on the keyboard, or click the answer."
+
+msgid "O que você acha? Aperte o número no teclado, ou clique na resposta."
+msgstr "What do you think? Press the number on the keyboard, or click the answer."
+
+msgid "%s Segure → para continuar."
+msgstr "%s Hold → to continue."
+
+msgid "Tema concluído: %s. Escolha outro portal ou volte à nave."
+msgstr "Topic completed: %s. Choose another portal or go back to the ship."
+
+msgid "A ponte até %s: %s"
+msgstr "The bridge to %s: %s"
+
+msgid "%s ainda não foi construído. Escolha este assunto em uma próxima sessão."
+msgstr "%s has not been built yet. Choose this subject in a future session."
+
+msgid "%s: este tema ainda vai ser construído."
+msgstr "%s: this topic will be built later."
+
+msgid "%d de %d planetas concluídos"
+msgstr "%d of %d planets completed"
+
+msgid "concluído"
+msgstr "completed"
+
+msgid "pronto para pousar"
+msgstr "ready to land"
+
+msgid "ainda não construído"
+msgstr "not built yet"
+
+msgid "%d de distância · %s"
+msgstr "%d away · %s"
+
+msgid "Aperte Enter para pousar em %s"
+msgstr "Press Enter to land on %s"
+
+msgid "%s: ainda não construído"
+msgstr "%s: not built yet"
+
+msgid "%d de %d temas prontos concluídos · %d em breve"
+msgstr "%d of %d ready topics completed · %d coming soon"
+
+msgid "para voltar ao espaço"
+msgstr "to go back to space"
+
+msgid "Aperte Enter para entrar em: %s"
+msgstr "Press Enter to go into: %s"
+
+msgid "%s: em breve"
+msgstr "%s: coming soon"
+
+msgid "Opções (O)"
+msgstr "Options (O)"
+
+msgid "Opções"
+msgstr "Options"
+
+msgid "Música do espaço"
+msgstr "Space music"
+
+msgid "O som geral está desligado. Aperte M, fora deste menu, para ligar."
+msgstr "All sound is off. Press M, outside this menu, to turn it on."
+
+msgid "↑ ↓ idioma   ← → volume   Enter ligar ou desligar   O ou Esc fechar"
+msgstr "↑ ↓ language   ← → volume   Enter on or off   O or Esc close"
+
+msgid "Fechar"
+msgstr "Close"
+
+msgid "Volume: %d%%"
+msgstr "Volume: %d%%"
+
+msgid "Música ligada (clique para desligar)"
+msgstr "Music on (click to turn off)"
+
+msgid "Música desligada (clique para ligar)"
+msgstr "Music off (click to turn on)"
+
+msgid "Sua nave"
+msgstr "Your ship"
+
+msgid "Sinal"
+msgstr "Signal"
+
+msgid "✓ Concluído"
+msgstr "✓ Completed"
+
+msgid "Pronto para explorar"
+msgstr "Ready to explore"
+
+msgid "Em breve"
+msgstr "Coming soon"
+
+msgid "→ segure para avançar   ← voltar   Espaço ouvir de novo   R recomeçar o exercício   M som   O opções   arraste o mouse para olhar   Esc sair do tema   F5 reiniciar"
+msgstr "→ hold to move on   ← go back   Space listen again   R restart the exercise   M sound   O options   drag the mouse to look   Esc leave the topic   F5 restart"
+
+msgid "Esta estação não tem exercício para recomeçar."
+msgstr "This station has no exercise to restart."
+
+msgid "Exercício recomeçado. Espaço ouve a explicação de novo."
+msgstr "Exercise restarted. Space plays the explanation again."
+
+msgid "na superfície do planeta %s"
+msgstr "on the surface of the %s planet"
+
+msgid "pilotando a nave no espaço"
+msgstr "flying the ship in space"
+
+msgid "Assistente (F1)"
+msgstr "Assistant (F1)"
+
+msgid "Assistente"
+msgstr "Assistant"
+
+msgid "Fechar (F1 ou Esc)"
+msgstr "Close (F1 or Esc)"
+
+msgid "Escreva sua dúvida e aperte Enter"
+msgstr "Type your question and press Enter"
+
+msgid "Fala a resposta e volta a ouvir sozinho"
+msgstr "Speaks the answer and listens again by itself"
+
+msgid "Enviar"
+msgstr "Send"
+
+msgid "■ Parar"
+msgstr "■ Stop"
+
+msgid "🎤 Falar"
+msgstr "🎤 Speak"
+
+msgid "Conversa por voz: ligada"
+msgstr "Voice conversation: on"
+
+msgid "Conversa por voz: desligada"
+msgstr "Voice conversation: off"
+
+msgid "Oi! Pergunte o que quiser sobre o jogo: os controles, um tema, uma estação ou um conceito que ficou difícil. Pode escrever ou falar."
+msgstr "Hi! Ask anything about the game: the controls, a topic, a station or a concept that was hard. You can type or speak."
+
+msgid "Fonte: "
+msgstr "Source: "
+
+msgid "Ler em voz alta"
+msgstr "Read aloud"
+
+msgid "Pronto. Tudo roda neste computador."
+msgstr "Ready. Everything runs on this computer."
+
+msgid "Preparando o assistente: "
+msgstr "Getting the assistant ready: "
+
+msgid "Ligando o assistente. Na primeira vez, ele baixa os modelos e pode levar alguns minutos."
+msgstr "Starting the assistant. The first time, it downloads the models and may take a few minutes."
+
+msgid "Assistente desligado."
+msgstr "Assistant off."
+
+msgid "Não achei ferramentas/assistente/iniciar.bat."
+msgstr "Couldn't find ferramentas/assistente/iniciar.bat."
+
+msgid "O assistente ainda está ligando. Espere a mensagem \"Pronto\" no alto deste painel e pergunte de novo."
+msgstr "The assistant is still starting. Wait for the \"Ready\" message at the top of this panel and ask again."
+
+msgid "Pensando..."
+msgstr "Thinking..."
+
+msgid "Não consegui resposta do assistente."
+msgstr "No answer from the assistant."
+
+msgid "Não consegui responder agora. Tente de novo em alguns segundos."
+msgstr "I couldn't answer right now. Try again in a few seconds."
+
+msgid "Não consegui gerar a voz."
+msgstr "Couldn't generate the voice."
+
+msgid "O microfone está desligado nas configurações do projeto."
+msgstr "The microphone is turned off in the project settings."
+
+msgid "Ouvindo... fale a sua pergunta."
+msgstr "Listening... say your question."
+
+msgid "Não ouvi nada. Aperte Falar para tentar de novo."
+msgstr "I didn't hear anything. Press Speak to try again."
+
+msgid "O assistente ainda está ligando."
+msgstr "The assistant is still starting."
+
+msgid "Entendendo o que você falou..."
+msgstr "Understanding what you said..."
+
+msgid "Não entendi. Tente falar de novo, mais perto do microfone."
+msgstr "I didn't understand. Try speaking again, closer to the microphone."

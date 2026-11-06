@@ -1,0 +1,84 @@
+{
+  "id": "ia-chatbot",
+  "planeta": 14,
+  "titulo": "A message's journey through a chatbot",
+  "estacoes": [
+    {
+      "id": "celular",
+      "titulo": "The customer's phone",
+      "forma": "mensagem",
+      "voce": "the customer's message",
+      "narracao": "Someone opens a store's chat and types: how long do I have to exchange a product? You are that message. Let's follow every step until the answer comes back to this very screen. Hold the right arrow and leave the phone."
+    },
+    {
+      "id": "tls",
+      "titulo": "Encryption with TLS",
+      "forma": "cifrada",
+      "voce": "encrypted bytes",
+      "narracao": "Before you leave the device, the app encrypts you with TLS, the protocol behind HTTPS. Anyone who intercepts you along the way can't read the content."
+    },
+    {
+      "id": "internet",
+      "titulo": "The internet",
+      "forma": "pacotes",
+      "voce": "data packets",
+      "narracao": "Now you become packets. They go through routers and cables, and they can take different paths. At the destination, TCP puts everything back in the right order."
+    },
+    {
+      "id": "servidor",
+      "titulo": "The Python server",
+      "forma": "json",
+      "voce": "an HTTP request with JSON",
+      "narracao": "We've reached the server. You are decrypted and become an HTTP request with JSON inside. A Python program, built with FastAPI in this example, receives you and decides the next step."
+    },
+    {
+      "id": "embedding",
+      "titulo": "Embedding model",
+      "forma": "vetor",
+      "voce": "a vector of numbers",
+      "narracao": "To search by meaning, and not only by the exact words, an embedding model turns you into a list of numbers, called a vector. Texts with similar meanings become vectors that are close together."
+    },
+    {
+      "id": "vetorial",
+      "titulo": "Vector database",
+      "forma": "vetor",
+      "voce": "a vector of numbers",
+      "narracao": "This is the vector database. Earlier, the store's documents were cut into passages, and each passage became a point in here. The database looks for the points closest to you. The ones that light up are the passages about exchanges."
+    },
+    {
+      "id": "rag",
+      "titulo": "RAG: retrieve and generate",
+      "forma": "prompt",
+      "voce": "the prompt",
+      "narracao": "This is RAG: first retrieve, then generate. The server puts together the passages it found, your question and the instructions in a single text, called the prompt. That way, the model receives the store's documents along with the question."
+    },
+    {
+      "id": "llm",
+      "titulo": "The language model",
+      "forma": "tokens",
+      "voce": "the answer, token by token",
+      "narracao": "Here is the language model. It splits the prompt into pieces, called tokens, and calculates what the next token should be. It writes that token, looks at everything again and calculates the next one, until it's done. From now on, you are the answer."
+    },
+    {
+      "id": "sql",
+      "titulo": "Database",
+      "forma": "tokens",
+      "voce": "the answer",
+      "narracao": "Back on the Python server, the conversation is saved in a database. The model doesn't keep the conversation by itself. On the next message, the server fetches this history and sends it along, and that's how the chatbot seems to remember."
+    },
+    {
+      "id": "volta",
+      "titulo": "The way back",
+      "forma": "pacotes",
+      "voce": "data packets",
+      "narracao": "Now, the reverse path. You are encrypted again, become packets and cross the internet. Many chatbots send the tokens as they are generated. That's why the text often appears little by little on the screen."
+    },
+    {
+      "id": "fim",
+      "titulo": "The answer on the screen",
+      "forma": "mensagem",
+      "voce": "the chatbot's answer",
+      "narracao": "We've arrived. The app decrypts the data and shows you on the screen: the answer for the customer. You went through a chatbot from end to end. Hold the right arrow to go back to the planet's surface."
+    }
+  ]
+}

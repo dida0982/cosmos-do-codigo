@@ -27,3 +27,5 @@ desktop.ini
 
 # Cache do Godot
 godot/.godot/
+ferramentas/assistente/cache/
+ferramentas/idioma/pendentes/

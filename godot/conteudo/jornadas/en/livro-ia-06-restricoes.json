@@ -1,0 +1,175 @@
+{
+  "id": "livro-ia-06-restricoes",
+  "planeta": 15,
+  "titulo": "Chapter 6: what if everything has to obey rules?",
+  "estacoes": [
+    {
+      "id": "regras",
+      "titulo": "Many rules at once",
+      "forma": "variavel",
+      "voce": "a variable with no value",
+      "narracao": "Remember the question left at the end of tic-tac-toe? What if the problem is obeying many rules at the same time? Until now, each state was a closed box: search could only say whether it was the goal or not. Now, let's open the box. A state becomes made of pieces, the variables, and each one gets a value. You are now a variable, still without a value.",
+      "previsao": {
+        "pergunta": "You're going to color the map of Australia, and neighboring regions can't have the same color. How many colors are enough?",
+        "opcoes": ["2 colors", "3 colors", "4 colors"],
+        "comentario": "Hold on to your answer. Let's paint."
+      }
+    },
+    {
+      "id": "australia",
+      "titulo": "Color Australia",
+      "forma": "variavel",
+      "voce": "a region of the map",
+      "narracao": "This is the map of Australia, divided into seven regions, as in the book. Each region is a variable, and its value is a color: red, green or blue. There's only one rule: neighboring regions can't have the same color. Now it's your turn: color the whole map without breaking the rule.",
+      "desafio": {
+        "instrucao": "Use ← and → to choose the region, ↑ and ↓ to change the color and Enter to paint. Neighbors can't have the same color.",
+        "sucesso": "Map colored, with no rule broken! Hold → to continue."
+      }
+    },
+    {
+      "id": "psr",
+      "titulo": "A constraint problem",
+      "forma": "variavel",
+      "voce": "a variable with a domain",
+      "narracao": "What you solved has a name: a constraint satisfaction problem. It has three parts. The variables, here the seven regions. The domain of each one, the possible values, here the three colors. And the constraints, the rules, here nine pairs of neighbors. A solution gives a value to every variable without breaking any constraint. And the drawing of the regions connected by the rules is called the constraint graph."
+    },
+    {
+      "id": "propagacao",
+      "titulo": "One choice erases possibilities",
+      "forma": "variavel",
+      "voce": "a shrinking domain",
+      "narracao": "Why does this help? Because every choice says something about the others. If South Australia is blue, none of its five neighbors can be blue. Look: blue disappears from all of them. Without this idea, we'd have to test 243 combinations for the neighbors. With it, 32 are left, almost 87 percent fewer. This is called constraint propagation."
+    },
+    {
+      "id": "tipos",
+      "titulo": "Many kinds of rules",
+      "forma": "variavel",
+      "voce": "a variable with rules",
+      "narracao": "Rules can take many forms. A unary constraint is about a single variable, like: this region can't be green. A binary one links two variables. And a global constraint links several, like AllDifferent, which requires distinct values. In the puzzle TWO plus TWO equals FOUR, each letter is a different digit, and the sum has to work out. Factories use the same idea to schedule tasks, like assembling a car in thirty minutes. And there are preference rules, which don't forbid anything, they just cost points."
+    },
+    {
+      "id": "arco",
+      "titulo": "Arc consistency",
+      "forma": "variavel",
+      "voce": "a value with no match",
+      "narracao": "The most widely used propagation is called arc consistency. Take two variables linked by a rule. Each value of one must have at least one match in the other. If it doesn't, it's removed from the domain. Example: Y equals X squared, and both are digits from 0 to 9. 5 is removed from X, because 25 isn't a digit. In the end, X is left with 0, 1, 2 and 3, and Y with 0, 1, 4 and 9. The AC-3 algorithm repeats this with a queue of pairs, until nothing changes anymore.",
+      "previsao": {
+        "pergunta": "Now with only two colors for Australia. Does arc consistency notice that it's impossible?",
+        "opcoes": ["Yes, it notices", "No, it doesn't"],
+        "comentario": "It doesn't notice. For each color of one region, the neighbor always has the other one. The problem only shows up when looking at three regions together."
+      }
+    },
+    {
+      "id": "caminho",
+      "titulo": "Looking at three at a time",
+      "forma": "variavel",
+      "voce": "a trio of variables",
+      "narracao": "Western Australia, Northern Territory and South Australia are all neighbors of one another. With two colors, any pair alone works, but the trio doesn't. Looking at three variables together is called path consistency, and it catches this error. You can go further and look at four, five, even all of them, but the cost grows quickly. In practice, arc consistency is almost always used, and sometimes path consistency."
+    },
+    {
+      "id": "sudoku",
+      "titulo": "A Sudoku that solves itself",
+      "forma": "variavel",
+      "voce": "a square with candidates",
+      "narracao": "Sudoku is a constraint problem: each square is a variable, and each row, column and box must have different numbers. This is a small Sudoku, 4 by 4. The small numbers in each square are the candidates, the domain that's still left. Now it's your turn: when you place a number, watch the candidates in the linked squares disappear. Look for the squares with only one candidate.",
+      "desafio": {
+        "instrucao": "Use the arrows to choose the square and Enter to fill the square that has only one candidate. You can also type the number, from 1 to 4.",
+        "sucesso": "Solved with propagation alone, no guessing! Hold → to continue."
+      }
+    },
+    {
+      "id": "sudoku-real",
+      "titulo": "The real Sudoku",
+      "forma": "variavel",
+      "voce": "one of the 81 squares",
+      "narracao": "The newspaper Sudoku has 81 variables and 27 AllDifferent constraints: 9 rows, 9 columns and 9 boxes. According to the book, a solver handles even the hardest ones in less than a tenth of a second. Arc consistency alone only solves the easiest ones. For the others, you have to infer more or guess. And a curiosity checked today: in 2012, an exhaustive computer search showed that a Sudoku with a unique solution needs at least 17 numbers already filled in."
+    },
+    {
+      "id": "retrocesso",
+      "titulo": "When you have to guess",
+      "forma": "variavel",
+      "voce": "an attempt that can go back",
+      "narracao": "Not every problem can be solved just by propagating. Sometimes you have to pick a value and see what happens. Backtracking search does this: it gives a value to one variable at a time and, if it hits a dead end, goes back and changes the last choice. One detail saves a lot: the order of the choices doesn't change the result. So it's enough to decide one variable per level of the tree. In Australia, this shrinks the tree from 11 million leaves to 2,187."
+    },
+    {
+      "id": "ordem",
+      "titulo": "Who to choose first",
+      "forma": "variavel",
+      "voce": "the tightest variable",
+      "narracao": "Which variable should you decide first? The strongest rule is to choose the one with the fewest values left. If it has no way out, you find out right away. To break ties, choose the one with the most neighbors still without a value. And, for the value, choose the one that gets in the neighbors' way the least. At each choice, forward checking erases the forbidden values in the neighbors. Look at Western Australia red and Northern Territory green.",
+      "previsao": {
+        "pergunta": "With Western Australia red and Northern Territory green, which region do you decide now?",
+        "opcoes": ["South Australia, which has only one color left", "Queensland", "Tasmania"],
+        "comentario": "South Australia only has blue. Deciding it first avoids dead ends. After it, Queensland, New South Wales and Victoria each have only one color left."
+      }
+    },
+    {
+      "id": "voltar-certo",
+      "titulo": "Going back to the right place",
+      "forma": "variavel",
+      "voce": "a conflict with a cause",
+      "narracao": "And when it goes wrong, where do you go back to? Always going back to the last choice can be foolish. If South Australia ran out of colors, changing Tasmania's color doesn't fix anything: it isn't even a neighbor. Backjumping goes straight back to one of the choices that caused the conflict. And you can learn from the mistake: store the combination that doesn't work, so you never try the same one again."
+    },
+    {
+      "id": "rainhas",
+      "titulo": "Remember the eight queens?",
+      "forma": "rainha",
+      "voce": "a queen in conflict",
+      "narracao": "Remember the eight queens from portal 4? They're back, now as variables: each column is a variable, and the value is the queen's row. Another way to solve the problem is to start with every variable filled in and fix it. The rule is called min-conflicts: choose a queen in conflict and move it to the square with the fewest attacks. Now it's your turn: the numbers show how many queens would attack each square.",
+      "desafio": {
+        "instrucao": "Use ← and → to choose the column and ↑ and ↓ to move the queen. Leave no queen under attack.",
+        "sucesso": "No queen under attack! Hold → to continue."
+      }
+    },
+    {
+      "id": "consertar",
+      "titulo": "Fixing instead of starting over",
+      "forma": "rainha",
+      "voce": "a repaired schedule",
+      "narracao": "Min-conflicts is surprising. For the queens, the time barely grows with the size of the board: in 1994, this technique solved 3 million queens in under a minute. According to the book, it also helped schedule observations for the Hubble telescope. And it's good for repairs: if a storm messes up a week's flight schedule, it can be fixed with a few changes, instead of redoing everything."
+    },
+    {
+      "id": "estrutura",
+      "titulo": "The shape of the problem",
+      "forma": "variavel",
+      "voce": "an independent piece",
+      "narracao": "The shape of the graph helps too. Tasmania doesn't touch anyone, so it's a separate problem. Splitting 80 yes-or-no variables into four independent groups trades a time longer than the age of the universe for less than a second. If the graph has no cycles, like a tree, it can be solved in linear time. And Australia becomes a tree if you fix South Australia first."
+    },
+    {
+      "id": "hoje",
+      "titulo": "What has changed since the book",
+      "forma": "variavel",
+      "voce": "a learned constraint",
+      "narracao": "These ideas have grown. Learning from mistakes became the heart of modern logic solvers. Google's OR-Tools, which combines constraints and logic, has won most of the gold medals in the MiniZinc Challenge, a solver competition, in recent years. And the four color theorem, proved in 1976 with the help of a computer, got a proof in 2005 checked step by step by a program. Any map on a plane can be colored with four colors."
+    },
+    {
+      "id": "fim",
+      "titulo": "Every rule obeyed",
+      "forma": "variavel",
+      "voce": "a variable with a value",
+      "narracao": "You started as a variable with no value and end with a value that respects every rule. Along the way, you colored a map, watched choices erase possibilities and fixed queens. The variables had colors and numbers. What if they are only true or false, and the rules are sentences about the world? That awaits us in the next portal. Before you leave, answer the questions on the screen."
+    }
+  ],
+  "quiz": {
+    "pergunta": "Why is it worth deciding first the variable with the fewest values left?",
+    "opcoes": [
+      "Because, if it has no way out, the error shows up right away, before work is spent on the others",
+      "Because it always has the color blue",
+      "Because the other variables stop having constraints"
+    ],
+    "correta": 0,
+    "acerto": "That's it! It's the closest to failing, and failing early saves the search from following a dead-end path.",
+    "erro": "Not yet. Remember South Australia, with only one color left. Try another option."
+  },
+  "revisao": {
+    "pergunta": "Remember hill climbing from portal 4? What does it have in common with min-conflicts?",
+    "opcoes": [
+      "Both change a complete state, one step at a time, to a better neighbor",
+      "Both always find the best possible solution",
+      "Both store the whole search tree"
+    ],
+    "correta": 0,
+    "acerto": "That's it! Min-conflicts is a local search: fewer conflicts is like climbing the mountain. Hold → to go back to the surface.",
+    "erro": "Not yet. Think about how the queens moved: one move at a time, looking at the neighbors. Try another option."
+  }
+}

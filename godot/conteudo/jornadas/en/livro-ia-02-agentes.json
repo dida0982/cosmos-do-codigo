@@ -1,0 +1,131 @@
+{
+  "id": "livro-ia-02-agentes",
+  "planeta": 15,
+  "titulo": "Chapter 2: how does an agent decide what to do?",
+  "estacoes": [
+    {
+      "id": "percepcao",
+      "titulo": "You are a percept",
+      "forma": "percepcao",
+      "voce": "a percept",
+      "narracao": "In the previous portal, you ended up as an agent. Now let's go inside one. The car ahead turned on its brake light, and that light has just reached the camera of a driverless taxi. You are that percept. An agent is anything that perceives its environment through sensors and acts on it through actuators. Let's find out what happens in between."
+    },
+    {
+      "id": "aspirador",
+      "titulo": "The smallest agent in the world",
+      "forma": "percepcao",
+      "voce": "a percept in a table",
+      "narracao": "Before the taxi, a minimal world: a vacuum cleaner and two squares, A and B, that can be clean or dirty. The agent function says which action to take for everything the agent has perceived so far. The agent program is the code that actually does it. Now it's your turn: fill in the vacuum cleaner's table.",
+      "desafio": {
+        "instrucao": "Use ← and → to choose the action for each row and confirm with Enter.",
+        "sucesso": "That's it! With just 4 rules, you described a whole agent. Hold → to continue."
+      }
+    },
+    {
+      "id": "desempenho",
+      "titulo": "Be careful what you ask for",
+      "forma": "percepcao",
+      "voce": "a percept being evaluated",
+      "narracao": "What makes an agent good? The consequences of its actions, measured by a performance measure. But be careful: if you reward the dirt it sucks up, a rational vacuum cleaner may dump the dirt on the floor and suck it up again. This isn't just theory. Today it's called specification gaming: in one experiment, a robotic arm was given points for the height of a block and simply flipped it upside down, instead of stacking it. Measure the result you want, not the behavior you imagine."
+    },
+    {
+      "id": "racional",
+      "titulo": "Rational isn't perfect",
+      "forma": "percepcao",
+      "voce": "one percept among many",
+      "narracao": "Being rational depends on four things: the performance measure, what the agent already knows, the actions it can take and everything it has perceived so far. Rational doesn't mean perfect. If you look both ways, cross the street and something falls from the sky, your decision is still rational. But crossing without looking isn't: looking is also an action, taken to gather information."
+    },
+    {
+      "id": "autonomia",
+      "titulo": "Learning to be autonomous",
+      "forma": "percepcao",
+      "voce": "a percept that teaches",
+      "narracao": "An agent that only follows what its designer foresaw breaks when the world changes. The book tells the story of a wasp that repeats the same ritual, never realizing it has been tricked. The idea is good, but the story is disputed today: a 2013 review showed that this endless repetition is not the wasp's typical behavior. The principle still stands: an autonomous agent learns what it can from its own experience."
+    },
+    {
+      "id": "peas",
+      "titulo": "The taxi: performance, environment, actuators and sensors",
+      "forma": "percepcao",
+      "voce": "a percept inside the taxi",
+      "narracao": "Before designing an agent, describe the task in four parts. The acronym is PEAS. Performance: a safe, fast and legal trip. Environment: streets, pedestrians and other cars. Actuators: steering wheel, accelerator and brake. Sensors: cameras, GPS and speedometer. The book said such a taxi was somewhat beyond current technology. That has changed: today, Waymo already offers driverless rides in several cities in the United States."
+    },
+    {
+      "id": "ambientes",
+      "titulo": "What world is this?",
+      "forma": "percepcao",
+      "voce": "a percept in a hard world",
+      "narracao": "The kind of environment changes everything. Does the agent see the whole world, or only part of it? Is it alone, or are there other agents? Is the next state certain, or is there chance? Does each decision affect the next ones? Does the world change while it thinks? Are actions separate steps, or continuous? Now it's your turn: classify the taxi's environment.",
+      "desafio": {
+        "instrucao": "Use ← and → to choose the answer to each question and confirm with Enter.",
+        "sucesso": "That's it! The taxi is close to the worst case on every question. Hold → to continue."
+      }
+    },
+    {
+      "id": "tabela",
+      "titulo": "The table that doesn't fit in the universe",
+      "forma": "percepcao",
+      "voce": "a percept looking for a row",
+      "narracao": "Why not write a table with the action for every possible situation? In chess, it would have at least 10 to the power of 150 rows, and the observable universe is estimated to have around 10 to the power of 80 atoms. For the taxi, it would be much worse still. This is the great challenge of AI: getting rational behavior from a small program, not from a giant table. Let's see four ways to do it."
+    },
+    {
+      "id": "reativo",
+      "titulo": "Agent 1: simple reflex",
+      "forma": "regra",
+      "voce": "a condition in a rule",
+      "narracao": "First design. You arrive and find a rule: if the car in front is braking, then brake. Fast and simple, like a reflex. But this agent only looks at the current instant. If one image isn't enough to tell whether the car is braking, it gets it wrong. And, without seeing everything, it can get stuck repeating the same action forever."
+    },
+    {
+      "id": "modelo",
+      "titulo": "Agent 2: model-based",
+      "forma": "regra",
+      "voce": "an update to the internal state",
+      "narracao": "Second design. Now you update a memory, called the internal state. It keeps what can't be seen right now, like a car that has left the camera's view. For this, the agent needs a model: how the world changes on its own, and what its own actions cause. Even so, it's always a guess. Nobody can see through a parked truck."
+    },
+    {
+      "id": "objetivo",
+      "titulo": "Agent 3: goal-based",
+      "forma": "regra",
+      "voce": "a piece of data for thinking ahead",
+      "narracao": "Third design. At an intersection, knowing where the taxi is isn't enough: the decision depends on where it wants to go. This agent has goals and thinks about the future: what happens if I do this? It's less direct, but much more flexible. You just change the destination, without rewriting any rule. Finding these sequences of actions is the subject of the next portals, about search."
+    },
+    {
+      "id": "utilidade",
+      "titulo": "Agent 4: utility-based",
+      "forma": "regra",
+      "voce": "a piece of data on a scale",
+      "narracao": "Fourth design. Many routes reach the destination, but some are faster, others safer, others cheaper. A goal only says arrived or didn't arrive. Utility gives each situation a score, and the agent chooses the action with the best expected utility: the average of the scores, weighted by the chance of each outcome."
+    },
+    {
+      "id": "aprendizagem",
+      "titulo": "Any of them can learn",
+      "forma": "regra",
+      "voce": "an experience that becomes learning",
+      "narracao": "Any of these agents can improve. There are four pieces: the performance element chooses the actions; the critic evaluates the result; the learning element changes the agent; and the problem generator suggests new experiences. Remember the neural network? The loss function played the critic, and gradient descent, the learning."
+    },
+    {
+      "id": "representacao",
+      "titulo": "Three ways to represent the world",
+      "forma": "regra",
+      "voce": "a state of the world",
+      "narracao": "Inside, the agent stores the world in three ways. Atomic: a closed box, like just the name of the city. Factored: a list of attributes, like position and fuel. Structured: objects and relations, like a cow blocking a truck. The richer it is, the more it can express, and the harder it is to reason with. The whole book will move along this axis."
+    },
+    {
+      "id": "acao",
+      "titulo": "You become an action",
+      "forma": "acao",
+      "voce": "an action",
+      "narracao": "After this whole journey, you leave the program as a command: brake. The brake acts, the car slows down, the world changes, and a new percept enters the camera. The cycle starts again. This idea is still alive in today's agents: language models that use tools and observe the result, in a loop. Before you leave, answer the question on the screen."
+    }
+  ],
+  "quiz": {
+    "pergunta": "At an intersection, the taxi needs to know where it wants to go. What kind of agent uses this information?",
+    "opcoes": [
+      "Simple reflex",
+      "Goal-based",
+      "A table with every situation"
+    ],
+    "correta": 1,
+    "acerto": "That's it! With a goal, you just change the destination, without rewriting the rules. Hold → to go back to the surface.",
+    "erro": "Not yet. Remember the agent that thinks about the future. Try another option."
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "id": "ia-rag",
+  "planeta": 14,
+  "titulo": "RAG: a prova com consulta",
+  "estacoes": [
+    {
+      "id": "lembra",
+      "titulo": "De volta ao chatbot",
+      "forma": "trecho",
+      "voce": "um trecho do manual da loja",
+      "narracao": "Lembra da mensagem que atravessou o chatbot? Ela perguntava qual é o prazo para trocar um produto. No meio do caminho, passou rápido por uma estação chamada RAG. Agora vamos abrir essa estação por dentro. Desta vez, você não é a pergunta. Você é a resposta escondida: um trecho do manual da loja, a frase que diz o prazo de troca. A loja e o manual são inventados para este exemplo."
+    },
+    {
+      "id": "sem-rag",
+      "titulo": "O modelo sozinho",
+      "forma": "trecho",
+      "voce": "um trecho que o modelo nunca leu",
+      "narracao": "Um modelo de linguagem aprendeu com uma montanha de textos, até uma certa data. Tudo isso ficou guardado nos pesos da rede, como você viu no tema da rede neural. Mas o manual desta loja nunca esteve nessa montanha. O modelo não sabe que você existe.",
+      "previsao": {
+        "pergunta": "Se alguém perguntar ao modelo, sem o manual, qual é o prazo de troca desta loja, o que pode acontecer?",
+        "opcoes": ["Ele sempre diz que não sabe", "Ele pode inventar um prazo, com toda a confiança"],
+        "comentario": "Ele pode inventar. O modelo foi treinado para escrever o texto mais provável, e um prazo de sete ou trinta dias soa muito provável. Isso se chama alucinação. Alguns modelos admitem que não sabem, mas não há garantia."
+      }
+    },
+    {
+      "id": "ideia",
+      "titulo": "Prova com consulta",
+      "forma": "trecho",
+      "voce": "uma página da consulta",
+      "narracao": "A ideia do RAG é simples: transformar a prova sem consulta em uma prova com consulta. Antes de responder, o sistema procura nos documentos os trechos que falam do assunto e entrega esses trechos ao modelo, junto com a pergunta. O nome vem do inglês: recuperar, aumentar e gerar. Recuperar os trechos, aumentar o pedido com eles e, só então, gerar a resposta."
+    },
+    {
+      "id": "cortar",
+      "titulo": "Cortar o manual",
+      "forma": "trecho",
+      "voce": "um trecho recém-cortado",
+      "narracao": "Primeiro, o manual inteiro é cortado em trechos. O tamanho importa. Trechos muito pequenos separam o prazo do assunto, e o trecho que diz trinta dias já não diz trinta dias para quê. Trechos muito grandes misturam trocas, entregas e pagamentos, e a busca fica confusa. Agora é com você: escolha um tamanho de corte que deixe a regra de troca inteira, sozinha em um trecho.",
+      "desafio": {
+        "instrucao": "Use ← e → para mudar o tamanho do corte e Enter para confirmar.",
+        "sucesso": "A regra de troca ficou inteira em um trecho só. Esse trecho é você. Segure → para continuar."
+      }
+    },
+    {
+      "id": "vetor",
+      "titulo": "O mapa do significado",
+      "forma": "vetor",
+      "voce": "um vetor de números",
+      "narracao": "Cada trecho passa por um modelo de embeddings, uma rede neural que transforma texto em uma lista de números. Você vira um vetor. O truque é que textos com significados parecidos viram vetores próximos, mesmo com palavras diferentes. Neste mapa, os trechos que falam de dinheiro, como pagamento, frete e reembolso, ficam juntos em um canto. Os vetores deste mapa foram calculados de verdade, por um modelo gratuito, e achatados para caber na tela."
+    },
+    {
+      "id": "estante",
+      "titulo": "A estante de vetores",
+      "forma": "vetor",
+      "voce": "um ponto no banco vetorial",
+      "narracao": "Todos os vetores vão para um banco vetorial, a estante da consulta. Lembra dele, no chatbot? Repare em uma coisa: tudo isso acontece antes de qualquer pergunta. Cortar, transformar em vetores e guardar se chama indexar. É feito uma vez, e refeito só quando os documentos mudam."
+    },
+    {
+      "id": "busca",
+      "titulo": "A busca pelo mais próximo",
+      "forma": "vetor",
+      "voce": "um vetor esperando ser achado",
+      "narracao": "Agora chega a pergunta: qual é o prazo para trocar um produto? Ela passa pelo mesmo modelo de embeddings e vira um ponto no mesmo mapa. A busca é medir distâncias e pegar os trechos mais próximos. Agora é com você: seja o banco vetorial. Marque os três trechos mais próximos da pergunta, do mais perto para o mais longe. Repare no trecho de entrega: ele também tem a palavra prazo.",
+      "desafio": {
+        "instrucao": "Use ← e → para escolher um trecho e Enter para marcá-lo. Marque os três mais próximos, do mais perto para o mais longe.",
+        "sucesso": "Isso: troca, entrega e garantia. A palavra prazo puxou a entrega para perto, mas o significado deixou você, o trecho da troca, bem na frente. Segure → para continuar."
+      }
+    },
+    {
+      "id": "prompt",
+      "titulo": "O pedido aumentado",
+      "forma": "prompt",
+      "voce": "parte do prompt",
+      "narracao": "Os trechos encontrados são colados em um único texto, o prompt, com três partes: as instruções, os trechos e a pergunta. Uma instrução faz muita diferença: responda só com base nos trechos e, se a resposta não estiver neles, diga que não sabe. A ordem também importa. Um estudo de 2023 mostrou que os modelos aproveitam melhor o que está no começo e no fim de um texto longo do que o que está no meio."
+    },
+    {
+      "id": "gerar",
+      "titulo": "A resposta com fonte",
+      "forma": "prompt",
+      "voce": "a fonte da resposta",
+      "narracao": "Agora o modelo gera a resposta, token por token, como no chatbot. A diferença é que ele tem você na frente dele. A resposta diz: você pode trocar o produto em até trinta dias. E aponta a fonte: o trecho três do manual. Como uma nota de rodapé, a fonte deixa qualquer pessoa conferir. Você virou a prova da resposta."
+    },
+    {
+      "id": "troca",
+      "titulo": "Trocar a estante, não o cérebro",
+      "forma": "trecho",
+      "voce": "um trecho atualizado",
+      "narracao": "A loja mudou a regra: agora o prazo é de sessenta dias. Para o modelo sozinho aprender isso, seria preciso treinar a rede de novo. Com o RAG, basta trocar o trecho na estante e indexar de novo. Agora é com você: atualize o manual e faça a mesma pergunta.",
+      "desafio": {
+        "instrucao": "Aperte Enter para trocar o trecho antigo pelo novo. Depois, aperte Enter de novo para perguntar.",
+        "sucesso": "A resposta mudou para sessenta dias, sem tocar em um único peso da rede. Segure → para continuar."
+      }
+    },
+    {
+      "id": "origem",
+      "titulo": "De onde veio o RAG",
+      "forma": "trecho",
+      "voce": "uma página da história",
+      "narracao": "A ideia de buscar antes de responder é antiga. Em 2017, um sistema do Facebook já respondia perguntas lendo a Wikipédia. Em fevereiro de 2020, o Google mostrou o REALM. O nome RAG nasceu em maio de 2020, em um artigo de Patrick Lewis e colegas do Facebook, da University College London e da Universidade de Nova York. Eles cortaram a Wikipédia em vinte e um milhões de trechos de cem palavras. Depois, Lewis pediu desculpas pela sigla pouco bonita: ninguém tinha pensado em um nome melhor."
+    },
+    {
+      "id": "experimento",
+      "titulo": "O teste dos líderes",
+      "forma": "trecho",
+      "voce": "um trecho de 2016 ou de 2018",
+      "narracao": "O artigo fez o mesmo teste que você acabou de fazer, em escala maior. Eles listaram oitenta e dois líderes mundiais que mudaram entre 2016 e 2018. Com a Wikipédia de 2016 na estante, o sistema acertou setenta por cento dos líderes de 2016. Com a de 2018, acertou sessenta e oito por cento dos de 2018. Com a estante errada, os acertos caíram para doze e quatro por cento. Trocar os documentos trocou o conhecimento."
+    },
+    {
+      "id": "pratica",
+      "titulo": "RAG funcionando",
+      "forma": "prompt",
+      "voce": "um trecho na disputa",
+      "narracao": "Agora, o RAG na prática. Escolha uma pergunta. O jogo calcula de verdade a proximidade entre os vetores da pergunta e de cada trecho do manual, mostra os três vencedores com as notas e monta o prompt. A resposta final foi escrita por nós, como exemplo do que um modelo diria. Experimente também a pergunta que o manual não responde.",
+      "desafio": {
+        "instrucao": "Use ← e → para escolher uma pergunta e Enter para buscar. Teste ao menos três perguntas, incluindo a que o manual não responde.",
+        "sucesso": "Você viu o RAG achar a fonte certa e também admitir quando o manual não tem a resposta. Segure → para continuar."
+      }
+    },
+    {
+      "id": "cuidados",
+      "titulo": "Onde o RAG tropeça",
+      "forma": "trecho",
+      "voce": "um trecho que precisa ser bem achado",
+      "narracao": "O RAG não é mágico. Se a busca trouxer o trecho errado, o modelo responde com confiança a partir dele. Por isso, os sistemas de hoje misturam a busca por significado com a busca por palavras exatas, como um código de produto, e usam um segundo modelo para reordenar os trechos. Mesmo com modelos que leem textos enormes de uma vez, buscar o que importa continua mais barato, mais rápido e mais fácil de conferir."
+    },
+    {
+      "id": "fim",
+      "titulo": "A fonte da resposta",
+      "forma": "trecho",
+      "voce": "a fonte citada",
+      "narracao": "Você começou esquecido em um manual que o modelo nunca leu. Foi cortado, virou um vetor, foi achado pela pergunta e terminou como a fonte da resposta. Isso é o RAG: recuperar, aumentar e gerar. Antes de sair, responda às perguntas na tela."
+    }
+  ],
+  "quiz": {
+    "pergunta": "A loja mudou o prazo de troca. O que um sistema com RAG precisa fazer para responder certo?",
+    "opcoes": [
+      "Trocar o trecho do manual e indexar de novo",
+      "Treinar o modelo de linguagem do zero",
+      "Nada: o modelo descobre sozinho"
+    ],
+    "correta": 0,
+    "acerto": "Isso! O conhecimento novo mora na estante, não nos pesos da rede.",
+    "erro": "Ainda não. Lembre-se do desafio dos sessenta dias: o que você trocou? Tente outra opção."
+  },
+  "revisao": {
+    "pergunta": "Lembra do tema da rede neural? Onde fica guardado o que o modelo aprendeu no treino?",
+    "opcoes": [
+      "Nos pesos da rede, ajustados descendo o vale do erro",
+      "No banco vetorial",
+      "No histórico da conversa"
+    ],
+    "correta": 0,
+    "acerto": "Isso! Os pesos guardam o que foi aprendido no treino. O RAG soma a isso uma estante que pode ser trocada a qualquer hora. Segure → para voltar à superfície.",
+    "erro": "Ainda não. Pense no vale do erro e no peso que descia até o fundo. Tente outra opção."
+  }
+}

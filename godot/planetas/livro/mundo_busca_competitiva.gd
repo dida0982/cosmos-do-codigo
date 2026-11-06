@@ -149,6 +149,8 @@ var _seletor: MeshInstance3D
 # Tesoura.
 var te_caminho := 0
 var te_folha := 0
+var te_sel := 0
+var _te_cursor: Node3D
 var te_vistos := 0
 var te_alfa := -1000
 var te_min := 1000
@@ -854,12 +856,21 @@ func _criar_tesoura() -> void:
 	_titulo("A tesoura", 14.0, Vector3(-4, 31.5, -10))
 	_arvore_te = _arvore(Vector3(-4, 5, -8), 1.0, FOLHAS, todos(0), ["", "", ""], "")
 	_placa_tesoura = _placa([""], 20.0, Vector3(-33, 17, -6), {"altura": 420, "centro": true, "borda": AMARELO})
+	# A moldura amarela mostra a folha escolhida com ← e →.
+	_te_cursor = Node3D.new()
+	_te_cursor.add_child(Kit.caixa(4.6, 4.2, 0.3, Kit.luz(AMARELO, 1.6), Vector3(0, 0, -0.5)))
+	var seta := Kit.rotulo("▼", 1.0, AMARELO)
+	seta.pixel_size = 2.4 / 96.0
+	seta.position = Vector3(0, 3.4, 0.6)
+	_te_cursor.add_child(seta)
+	_objeto(_te_cursor)
 	_tesoura_reiniciar()
 
 
 func _tesoura_reiniciar() -> void:
 	te_caminho = 0
 	te_folha = 0
+	te_sel = 0
 	te_vistos = 0
 	te_alfa = -1000
 	te_min = 1000
@@ -887,26 +898,45 @@ func _escrever_tesoura() -> void:
 	if te_caminho < 3 and te_folha > 0:
 		linhas.append({"t": "Caminho %d: no máximo %d" % [te_caminho + 1, te_min], "tam": 48, "cor": VIOLETA})
 	_placa_tesoura.escrever(linhas)
+	_te_cursor.visible = te_caminho < 3
+	if te_caminho < 3:
+		_te_cursor.position = _arvore_te["pos_folhas"][te_caminho][te_sel]
+
+
+## A primeira folha ainda escondida do caminho atual, a partir de "inicio", no sentido "passo".
+func _te_proxima(inicio: int, passo: int) -> int:
+	for n in 3:
+		var k := posmod(inicio + passo * n, 3)
+		if te_estado[te_caminho][k] == 0:
+			return k
+	return te_sel
 
 
 func _tecla_tesoura(tecla: Key) -> bool:
 	if te_espera > 0.0 or te_caminho >= 3:
 		return false
+	if tecla == KEY_LEFT or tecla == KEY_A or tecla == KEY_RIGHT or tecla == KEY_D:
+		var passo := -1 if tecla == KEY_LEFT or tecla == KEY_A else 1
+		te_sel = _te_proxima(te_sel + passo, passo)
+		_escrever_tesoura()
+		return false
 	if tecla == KEY_ENTER or tecla == KEY_KP_ENTER:
 		te_aviso = ""
-		var valor: int = FOLHAS[te_caminho][te_folha]
-		te_estado[te_caminho][te_folha] = 1
-		_folha_estado(_arvore_te, te_caminho, te_folha, valor, 1)
+		var valor: int = FOLHAS[te_caminho][te_sel]
+		te_estado[te_caminho][te_sel] = 1
+		_folha_estado(_arvore_te, te_caminho, te_sel, valor, 1)
 		te_vistos += 1
 		te_min = mini(te_min, valor)
 		te_folha += 1
+		if te_folha < 3:
+			te_sel = _te_proxima(te_sel, 1)
 		(_arvore_te["rot_min"][te_caminho] as Label3D).text = ("≤ %d" % te_min) if te_folha < 3 else str(te_min)
 		var pronto := false
 		if te_folha == 3:
 			pronto = _fechar_caminho()
 		_escrever_tesoura()
 		return pronto
-	if tecla == KEY_C:
+	if tecla == KEY_C or tecla == KEY_DOWN or tecla == KEY_S:
 		if te_folha == 0:
 			te_aviso = "Descubra ao menos uma folha deste caminho antes de cortar."
 		elif te_alfa <= -1000:
@@ -915,9 +945,10 @@ func _tecla_tesoura(tecla: Key) -> bool:
 			te_aviso = "Ainda não. Este caminho vale no máximo %d, mais que os %d que você já garantiu. Ele ainda pode ser o melhor." % [te_min, te_alfa]
 		else:
 			te_aviso = ""
-			for k in range(te_folha, 3):
-				te_estado[te_caminho][k] = 2
-				_folha_estado(_arvore_te, te_caminho, k, FOLHAS[te_caminho][k], 2)
+			for k in 3:
+				if te_estado[te_caminho][k] == 0:
+					te_estado[te_caminho][k] = 2
+					_folha_estado(_arvore_te, te_caminho, k, FOLHAS[te_caminho][k], 2)
 			(_arvore_te["rot_min"][te_caminho] as Label3D).text = "≤ %d" % te_min
 			te_cortou = true
 			efeito.emit("acerto")
@@ -932,13 +963,14 @@ func _fechar_caminho() -> bool:
 	te_alfa = maxi(te_alfa, te_min)
 	te_caminho += 1
 	te_folha = 0
+	te_sel = 0
 	te_min = 1000
 	if te_caminho < 3:
 		return false
 	(_arvore_te["rot_raiz"] as Label3D).text = str(te_alfa)
 	if te_vistos <= 7:
 		return true
-	te_aviso = "A resposta é %d, mas você descobriu as %d folhas. Duas não precisavam ser vistas. Um tabuleiro novo já vem: use C quando um caminho já não puder ganhar." % [te_alfa, te_vistos]
+	te_aviso = "A resposta é %d, mas você descobriu %d folhas, e 7 bastavam. Um tabuleiro novo já vem: use C ou ↓ quando um caminho já não puder ganhar." % [te_alfa, te_vistos]
 	te_espera = 3.5
 	efeito.emit("erro")
 	return false
@@ -946,7 +978,7 @@ func _fechar_caminho() -> bool:
 
 func _texto_tesoura() -> String:
 	var onde := "Caminho %d, folha %d." % [te_caminho + 1, te_folha + 1] if te_caminho < 3 else "Árvore completa."
-	var fim := te_aviso if te_aviso != "" else "Enter: descobrir a próxima folha. C: cortar o resto do caminho."
+	var fim := te_aviso if te_aviso != "" else "← e →: escolher a folha. Enter: descobrir. C ou ↓: cortar o resto do caminho."
 	return "%s\n%s" % [onde, fim]
 
 

@@ -1,0 +1,159 @@
+{
+  "id": "livro-ia-10-planejamento",
+  "planeta": 15,
+  "titulo": "Capítulo 10: e como o agente monta um plano?",
+  "estacoes": [
+    {
+      "id": "pergunta",
+      "titulo": "Um plano antes de agir",
+      "forma": "plano",
+      "voce": "um plano vazio",
+      "narracao": "No fim do portal anterior, ficou uma pergunta: e se o agente precisar decidir o que fazer, montando uma sequência de ações? Neste portal, você é um plano. Começa vazio, ganha ações uma a uma e só termina quando, executado do começo ao fim, leva o mundo até o objetivo."
+    },
+    {
+      "id": "estado",
+      "titulo": "O mundo em fatos",
+      "forma": "plano",
+      "voce": "um plano olhando o mundo",
+      "narracao": "Para planejar, o mundo vira uma lista de fatos simples: o pneu furado está no eixo, o sobressalente está no porta-malas. Lembra do Prolog, no portal 9? Aqui vale a mesma regra: o que não está na lista é falso. Assim, um estado é só um conjunto de fatos, fácil de comparar e de mudar."
+    },
+    {
+      "id": "esquema",
+      "titulo": "Precondição e efeito",
+      "forma": "acao",
+      "voce": "uma ação com variáveis",
+      "narracao": "Cada ação é descrita uma vez só, com variáveis. Ela tem uma precondição, o que precisa ser verdade antes, e um efeito, o que ela acrescenta e o que ela apaga. Voar com o avião p, de um aeroporto até outro, exige que p esteja no aeroporto de saída. O efeito apaga esse fato e acrescenta o avião no destino. Todo o resto continua igual, sem precisar ser dito. A linguagem que descreve isso se chama PDDL."
+    },
+    {
+      "id": "pneu",
+      "titulo": "Trocar o pneu",
+      "forma": "plano",
+      "voce": "um plano em construção",
+      "narracao": "Agora é com você. O carro tem um pneu furado no eixo e um bom no porta-malas. O objetivo é o pneu bom no eixo. Monte o plano com as ações disponíveis e depois execute. Se alguma precondição faltar, o plano para naquele passo e mostra o que faltou. Cuidado: o carro está em um bairro perigoso, e deixá-lo a noite toda tem um efeito ruim.",
+      "desafio": {
+        "instrucao": "Use ← e → para escolher uma ação, Enter para pôr no plano, Backspace para tirar a última e ↑ para executar.",
+        "sucesso": "O pneu bom está no eixo. Você planejou antes de agir, como um planejador clássico. Segure → para continuar."
+      }
+    },
+    {
+      "id": "carga",
+      "titulo": "Carga aérea",
+      "forma": "acao",
+      "voce": "uma ação de carregar",
+      "narracao": "Outro exemplo do livro: duas cargas e dois aviões, um em São Francisco e outro em Nova York, e cada carga precisa ir para o outro lado. As ações são carregar, voar e descarregar. Há um detalhe curioso. Quando a carga entra no avião, ela deixa de estar no aeroporto. Ela só volta a estar em algum lugar quando é descarregada. Assim, ao voar, o avião leva tudo o que está dentro, sem precisar listar cada carga."
+    },
+    {
+      "id": "frente",
+      "titulo": "Para a frente: ações demais",
+      "forma": "plano",
+      "voce": "um plano que cresce do início",
+      "narracao": "O jeito direto de planejar é a busca do portal 3: partir do estado inicial e testar ações. O problema é a quantidade. Imagine comprar um livro pelo código ISBN, que tem dez dígitos. São dez bilhões de ações comprar possíveis. Uma busca para a frente, sem pista, testaria uma por uma.",
+      "previsao": {
+        "pergunta": "Para comprar um livro com um ISBN conhecido, qual busca acha a ação certa mais rápido?",
+        "opcoes": ["Para a frente, testando cada compra", "Para trás, partindo do objetivo"],
+        "comentario": "Para trás. O objetivo é ter aquele livro, e só existe uma ação cujo efeito se encaixa nele: comprar aquele ISBN. É a unificação do portal 9 trabalhando."
+      }
+    },
+    {
+      "id": "tras",
+      "titulo": "Para trás: só o que importa",
+      "forma": "plano",
+      "voce": "um plano que cresce do fim",
+      "narracao": "Na busca para trás, partimos do objetivo e procuramos ações relevantes: as que poderiam ser o último passo. O efeito da ação precisa se encaixar em parte do objetivo, sem desfazer outra parte. Depois, trocamos o que a ação conquista pelas precondições dela, e repetimos até chegar ao estado inicial. Mesmo assim, a maioria dos planejadores de hoje busca para a frente, porque lá é mais fácil ter boas pistas."
+    },
+    {
+      "id": "heuristica",
+      "titulo": "Pistas de graça",
+      "forma": "acao",
+      "voce": "uma ação sem precondições",
+      "narracao": "Lembra do quebra-cabeça de oito peças do portal 3? Uma peça só desliza para a casa vizinha, e só se a casa estiver vazia. Apague as duas exigências, e cada peça pula direto para o lugar: o custo vira o número de peças fora do lugar. Apague só a de estar vazia, e o custo vira a soma das distâncias. Como as ações estão escritas com precondições, o computador faz isso sozinho, para qualquer problema."
+    },
+    {
+      "id": "exclusoes",
+      "titulo": "Sem apagar nada",
+      "forma": "acao",
+      "voce": "uma ação que só acrescenta",
+      "narracao": "Outra pista: fingir que as ações nunca apagam fatos. Nada desfaz o progresso, e o problema fica bem mais fácil. Com essa pista, muitos problemas viram uma subida sem armadilhas, como a subida de encosta do portal 4, mas sem picos falsos no caminho. O planejador FF, que venceu a competição de 2000, usa essa ideia."
+    },
+    {
+      "id": "bolo",
+      "titulo": "Ter o bolo e comer o bolo",
+      "forma": "acao",
+      "voce": "uma ação no grafo",
+      "narracao": "O grafo de planejamento cresce em níveis. O nível zero tem os fatos de agora: você tem um bolo. O nível seguinte tem as ações possíveis, como comer o bolo, e os fatos que elas podem criar. Ele também marca pares que não podem acontecer juntos, chamados mutex. Comer o bolo e ainda ter o bolo, por exemplo. Existe uma ação de assar, que exige não ter bolo.",
+      "previsao": {
+        "pergunta": "O objetivo é ter o bolo e também ter comido o bolo. Isso é possível?",
+        "opcoes": ["Não, nunca", "Sim, em dois passos"],
+        "comentario": "Sim, em dois passos: comer o bolo e depois assar outro. No nível um do grafo, os dois fatos ainda se excluem. No nível dois, já não se excluem, e o grafo avisa que pode haver um plano."
+      }
+    },
+    {
+      "id": "graphplan",
+      "titulo": "Graphplan",
+      "forma": "acao",
+      "voce": "uma ação escolhida no grafo",
+      "narracao": "O grafo cresce rápido e nunca exagera: o nível em que um objetivo aparece é uma pista que não superestima. Se um objetivo nunca aparece, não há plano. O algoritmo Graphplan vai além: quando todos os objetivos aparecem sem mutex entre eles, ele procura, de trás para a frente, um conjunto de ações que funcione. No pneu, ele acha: remover os dois pneus no primeiro nível e colocar o bom no segundo."
+    },
+    {
+      "id": "sussman",
+      "titulo": "A anomalia de Sussman",
+      "forma": "bloco",
+      "voce": "um bloco na torre",
+      "narracao": "O mundo dos blocos é um clássico. Um braço move um bloco por vez, e só se não houver nada em cima dele. O bloco C está sobre o A. O objetivo é a torre A sobre B, e B sobre C. Nos anos setenta, planejadores que resolviam um objetivo de cada vez, sem misturar, falhavam aqui. Tente você: monte a torre com o menor número de movimentos.",
+      "desafio": {
+        "instrucao": "Use ← e → para escolher, Enter para pegar ou soltar. R recomeça.",
+        "sucesso": "Torre pronta em três movimentos, o mínimo. Para isso, os dois objetivos precisaram se misturar. Segure → para continuar."
+      }
+    },
+    {
+      "id": "outros",
+      "titulo": "Outros caminhos",
+      "forma": "plano",
+      "voce": "um plano traduzido",
+      "narracao": "Há outras formas de planejar. O planejamento pode virar um problema de satisfatibilidade, como no SATPLAN do portal 7, ou um problema de restrições, como os do portal 6. Também pode virar prova lógica, no cálculo de situações, em que cada sequência de ações é uma situação diferente. Cada técnica vence em um tipo de problema, e uma ensina a outra."
+    },
+    {
+      "id": "ordem-parcial",
+      "titulo": "Ordem parcial",
+      "forma": "plano",
+      "voce": "um plano sem ordem fixa",
+      "narracao": "Nem toda ação precisa de uma ordem fixa. No pneu, tanto faz qual pneu sai primeiro, desde que os dois saiam antes de colocar o bom. Um plano de ordem parcial guarda só as setas que importam. Ele é fácil de uma pessoa conferir, e por isso é usado para naves e robôs. Em maio de 1999, o Remote Agent, da NASA, comandou a sonda Deep Space 1 por alguns dias: foi a primeira vez que uma IA controlou uma nave."
+    },
+    {
+      "id": "hoje",
+      "titulo": "O que mudou desde o livro",
+      "forma": "plano",
+      "voce": "um plano conferido",
+      "narracao": "Desde o livro, o planejador Fast Downward virou referência. Em Marte, o Perseverance usa, desde outubro de 2023, um planejador a bordo que reorganiza as atividades do dia sozinho. E os grandes modelos de linguagem? Em 2024, um estudo testou o modelo o1 no mundo dos blocos: ele acertou quase 98% dos casos. Mas, com os nomes das ações trocados por palavras sem sentido, caiu para cerca de 53%, e piorou em planos longos. Um planejador clássico resolve todos e garante que o plano funciona."
+    },
+    {
+      "id": "fim",
+      "titulo": "O plano pronto",
+      "forma": "plano",
+      "voce": "um plano completo",
+      "narracao": "Você começou como um plano vazio e terminou completo: ações com precondições e efeitos, buscadas para a frente ou para trás, guiadas por pistas que o próprio computador inventa. Mas este mundo era bem-comportado. E se as ações tiverem duração, gastarem recursos, ou o mundo não sair como o plano previu? Isso nos espera no próximo portal. Antes de sair, responda às perguntas na tela."
+    }
+  ],
+  "quiz": {
+    "pergunta": "Por que apagar precondições ajuda o planejador?",
+    "opcoes": [
+      "Cria um problema mais fácil, cujo custo vira uma pista para o problema real",
+      "Porque o plano final não precisa respeitar as precondições",
+      "Porque assim a busca sempre acha o plano mais curto sem pista nenhuma"
+    ],
+    "correta": 0,
+    "acerto": "Isso! O problema relaxado é fácil de resolver, e o custo dele nunca passa do custo real, como as pistas do quebra-cabeça de oito peças.",
+    "erro": "Ainda não. Lembre-se das peças que pulavam direto para o lugar: para que servia contar esses pulos? Tente outra opção."
+  },
+  "revisao": {
+    "pergunta": "Lembra da unificação do portal 9? Como a busca para trás usa ela?",
+    "opcoes": [
+      "Encaixa o objetivo no efeito de uma ação, sem listar todas as versões dela",
+      "Troca as precondições por fatos do estado inicial",
+      "Garante que o plano encontrado é o mais curto"
+    ],
+    "correta": 0,
+    "acerto": "Isso! Como no ISBN: Possui do livro se encaixa no efeito de comprar, e a variável vira aquele código. Segure → para voltar à superfície.",
+    "erro": "Ainda não. Pense no livro com dez bilhões de códigos possíveis. Tente outra opção."
+  }
+}

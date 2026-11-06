@@ -11,6 +11,7 @@ const VIOLETA := Color("#b388ff")
 const PERGUNTA := "Qual é o prazo para trocar um produto?"
 const RESPOSTA := "Você pode trocar em até 30 dias, com a nota fiscal."
 const TOKENS: Array[String] = ["Você", "pode", "trocar", "em", "até", "30", "dias", ",", "com", "a", "nota", "fiscal", "."]
+const TOKENS_EN: Array[String] = ["You", "can", "exchange", "it", "within", "30", "days", ",", "with", "the", "receipt", "."]
 const RAIO_ANEL := 245.0
 
 ## O jogador: uma forma diferente para cada coisa em que a mensagem se transforma.
@@ -522,11 +523,16 @@ func atualizar(dt: float, t: float, jornada: Node) -> void:
 
 	chip.animar(t)
 	var tempo_tokens: float = jornada.tempo_na_estacao if jornada.indice == 7 else (99.0 if jornada.indice > 7 else 0.0)
-	var n := mini(TOKENS.size(), int(maxf(tempo_tokens - 0.8, 0.0) / 0.42))
+	var n := mini(_tokens().size(), int(maxf(tempo_tokens - 0.8, 0.0) / 0.42))
 	if n != tokens_mostrados:
 		tokens_mostrados = n
-		var texto := " | ".join(TOKENS.slice(0, n))
+		var texto := " | ".join(_tokens().slice(0, n))
 		saida_tokens.escrever([
 			{"t": "Cada pedaço é um token", "cor": Color("#ffb3c1"), "tam": 40},
 			{"t": texto if texto != "" else " ", "tam": 44},
 		])
+
+
+## As palavras da resposta no idioma do jogo.
+func _tokens() -> Array[String]:
+	return TOKENS_EN if Idioma.atual == "en" else TOKENS

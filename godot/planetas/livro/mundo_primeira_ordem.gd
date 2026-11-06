@@ -422,8 +422,8 @@ func _criar_igualdade() -> void:
 	var joao := _pessoa(VIOLETA, true)
 	joao.position = Vector3(-18, 13, -8)
 	_objeto(joao)
-	_placa([{"t": "x", "tam": 70, "forte": true, "cor": AMARELO}], 4.0, Vector3(-23, 19, -6), {"altura": 140, "centro": true, "borda": AMARELO})
-	_placa([{"t": "y", "tam": 70, "forte": true, "cor": AMARELO}], 4.0, Vector3(-13, 19, -6), {"altura": 140, "centro": true, "borda": AMARELO})
+	_placa([{"t": "x", "tam": 560, "forte": true, "cor": AMARELO}], 5.0, Vector3(-24, 21, -6), {"altura": 900, "centro": true, "borda": AMARELO})
+	_placa([{"t": "y", "tam": 560, "forte": true, "cor": AMARELO}], 5.0, Vector3(-12, 21, -6), {"altura": 900, "centro": true, "borda": AMARELO})
 	_titulo("x e y podem ser o mesmo João", 20.0, Vector3(-18, 5, -7), LARANJA)
 	_placa([{"t": "Falta dizer: x ≠ y", "tam": 56, "forte": true, "cor": VERDE}], 22.0, Vector3(20, 22, -6), {"altura": 150, "centro": true, "borda": VERDE})
 	_placa([{"t": "Convenção dos bancos de dados", "tam": 44, "forte": true, "cor": AZUL}, {"t": "Cada nome é um objeto diferente", "tam": 40}, {"t": "O que não está escrito é falso", "tam": 40}, {"t": "2 nomes, 1 relação: 16 mundos", "tam": 44, "forte": true}], 22.0, Vector3(20, 10, -6), {"altura": 360, "centro": true, "borda": AZUL})
@@ -572,7 +572,7 @@ func _criar_circuito() -> void:
 	_ci_saidas.append(_texto("Vai-um: 0", 1.6, Color.WHITE, Vector3(23, 9.6, -7)))
 	_ci_seletor = Kit.anel(2.4, 0.16, Kit.luz(AMARELO, 2.0))
 	_objeto(_ci_seletor)
-	_placa_achadas = _placa([""], 16.0, Vector3(32, 21, -6), {"altura": 380, "centro": true, "borda": VERDE})
+	_placa_achadas = _placa([""], 16.0, Vector3(32, 19, -6), {"altura": 600, "centro": true, "borda": VERDE})
 	_titulo("Fio verde: sinal 1", 12.0, Vector3(-4, 1.5, -7), VERDE)
 	_atualizar_circuito()
 
@@ -588,8 +588,8 @@ func _atualizar_circuito() -> void:
 			mat.emission_energy_multiplier = 1.4 if ligado else 0.4
 	for i in 3:
 		_ci_entradas[i].text = str(entradas[i])
-	_ci_saidas[0].text = "Soma: %d" % s["X2"]
-	_ci_saidas[1].text = "Vai-um: %d" % s["OU"]
+	_ci_saidas[0].text = Idioma.t("Soma: %d") % s["X2"]
+	_ci_saidas[1].text = Idioma.t("Vai-um: %d") % s["OU"]
 	_ci_saidas[0].modulate = VERDE if s["X2"] == 1 else Color.WHITE
 	_ci_saidas[1].modulate = VERDE if s["OU"] == 1 else Color.WHITE
 	_ci_seletor.position = POS_ENTRADAS[ci_sel] + Vector3(0, 0, 0.9)

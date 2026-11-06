@@ -1,0 +1,159 @@
+{
+  "id": "livro-ia-10-planejamento",
+  "planeta": 15,
+  "titulo": "Chapter 10: how does the agent build a plan?",
+  "estacoes": [
+    {
+      "id": "pergunta",
+      "titulo": "A plan before acting",
+      "forma": "plano",
+      "voce": "an empty plan",
+      "narracao": "At the end of the previous portal, a question was left: what if the agent needs to decide what to do, putting together a sequence of actions? In this portal, you are a plan. You start empty, gain actions one by one and only finish when, carried out from beginning to end, you take the world to the goal."
+    },
+    {
+      "id": "estado",
+      "titulo": "The world as facts",
+      "forma": "plano",
+      "voce": "a plan looking at the world",
+      "narracao": "To plan, the world becomes a list of simple facts: the flat tire is on the axle, the spare is in the trunk. Remember Prolog, in portal 9? The same rule applies here: whatever isn't on the list is false. So a state is just a set of facts, easy to compare and to change."
+    },
+    {
+      "id": "esquema",
+      "titulo": "Precondition and effect",
+      "forma": "acao",
+      "voce": "an action with variables",
+      "narracao": "Each action is described only once, with variables. It has a precondition, what must be true beforehand, and an effect, what it adds and what it deletes. Flying plane p from one airport to another requires p to be at the departure airport. The effect deletes that fact and adds the plane at the destination. Everything else stays the same, without having to be said. The language that describes this is called PDDL."
+    },
+    {
+      "id": "pneu",
+      "titulo": "Changing the tire",
+      "forma": "plano",
+      "voce": "a plan under construction",
+      "narracao": "Now it's your turn. The car has a flat tire on the axle and a good one in the trunk. The goal is the good tire on the axle. Build the plan with the available actions and then run it. If a precondition is missing, the plan stops at that step and shows what was missing. Careful: the car is in a bad neighborhood, and leaving it overnight has a bad effect.",
+      "desafio": {
+        "instrucao": "Use ← and → to choose an action, Enter to add it to the plan, Backspace to remove the last one and ↑ to run.",
+        "sucesso": "The good tire is on the axle. You planned before acting, like a classical planner. Hold → to continue."
+      }
+    },
+    {
+      "id": "carga",
+      "titulo": "Air cargo",
+      "forma": "acao",
+      "voce": "a load action",
+      "narracao": "Another example from the book: two pieces of cargo and two planes, one in San Francisco and the other in New York, and each piece of cargo has to go to the other side. The actions are load, fly and unload. There's a curious detail. When the cargo goes into the plane, it stops being at the airport. It is only somewhere again when it's unloaded. That way, when the plane flies, it takes everything inside with it, without listing each piece of cargo."
+    },
+    {
+      "id": "frente",
+      "titulo": "Forward: too many actions",
+      "forma": "plano",
+      "voce": "a plan growing from the start",
+      "narracao": "The direct way to plan is the search from portal 3: start from the initial state and try actions. The problem is the quantity. Imagine buying a book by its ISBN code, which has ten digits. That's ten billion possible buy actions. A forward search, with no clue, would try them one by one.",
+      "previsao": {
+        "pergunta": "To buy a book with a known ISBN, which search finds the right action faster?",
+        "opcoes": ["Forward, trying each purchase", "Backward, starting from the goal"],
+        "comentario": "Backward. The goal is to own that book, and there is only one action whose effect matches it: buying that ISBN. It's portal 9's unification at work."
+      }
+    },
+    {
+      "id": "tras",
+      "titulo": "Backward: only what matters",
+      "forma": "plano",
+      "voce": "a plan growing from the end",
+      "narracao": "In backward search, we start from the goal and look for relevant actions: the ones that could be the last step. The action's effect has to match part of the goal, without undoing another part. Then we replace what the action achieves with its preconditions, and repeat until we reach the initial state. Even so, most planners today search forward, because it's easier to have good clues there."
+    },
+    {
+      "id": "heuristica",
+      "titulo": "Free clues",
+      "forma": "acao",
+      "voce": "an action with no preconditions",
+      "narracao": "Remember the eight-puzzle from portal 3? A tile can only slide into the neighboring square, and only if that square is empty. Delete both requirements, and each tile jumps straight to its place: the cost becomes the number of misplaced tiles. Delete only the empty requirement, and the cost becomes the sum of the distances. Because the actions are written with preconditions, the computer does this by itself, for any problem."
+    },
+    {
+      "id": "exclusoes",
+      "titulo": "Deleting nothing",
+      "forma": "acao",
+      "voce": "an action that only adds",
+      "narracao": "Another clue: pretend the actions never delete facts. Nothing undoes progress, and the problem becomes much easier. With this clue, many problems become a climb with no traps, like portal 4's hill climbing, but with no false peaks along the way. The FF planner, which won the 2000 competition, uses this idea."
+    },
+    {
+      "id": "bolo",
+      "titulo": "Have your cake and eat it",
+      "forma": "acao",
+      "voce": "an action in the graph",
+      "narracao": "The planning graph grows in levels. Level zero has the facts of now: you have a cake. The next level has the possible actions, like eating the cake, and the facts they can create. It also marks pairs that can't happen together, called mutex. Eating the cake and still having the cake, for example. There's a bake action, which requires not having a cake.",
+      "previsao": {
+        "pergunta": "The goal is to have the cake and also to have eaten the cake. Is that possible?",
+        "opcoes": ["No, never", "Yes, in two steps"],
+        "comentario": "Yes, in two steps: eat the cake and then bake another one. At level one of the graph, the two facts still exclude each other. At level two, they no longer do, and the graph signals that there may be a plan."
+      }
+    },
+    {
+      "id": "graphplan",
+      "titulo": "Graphplan",
+      "forma": "acao",
+      "voce": "an action chosen in the graph",
+      "narracao": "The graph grows fast and never overestimates: the level at which a goal appears is a clue that doesn't overshoot. If a goal never appears, there is no plan. The Graphplan algorithm goes further: when all the goals appear with no mutex among them, it searches, backwards, for a set of actions that works. For the tire, it finds: remove both tires at the first level and put on the good one at the second."
+    },
+    {
+      "id": "sussman",
+      "titulo": "The Sussman anomaly",
+      "forma": "bloco",
+      "voce": "a block in the tower",
+      "narracao": "The blocks world is a classic. An arm moves one block at a time, and only if there's nothing on top of it. Block C is on A. The goal is the tower A on B, and B on C. In the seventies, planners that solved one goal at a time, without mixing them, failed here. Try it yourself: build the tower in the fewest moves.",
+      "desafio": {
+        "instrucao": "Use ← and → to choose, Enter to pick up or put down. R starts over.",
+        "sucesso": "Tower done in three moves, the minimum. For that, the two goals had to be mixed. Hold → to continue."
+      }
+    },
+    {
+      "id": "outros",
+      "titulo": "Other paths",
+      "forma": "plano",
+      "voce": "a translated plan",
+      "narracao": "There are other ways to plan. Planning can become a satisfiability problem, as in portal 7's SATPLAN, or a constraint problem, like the ones in portal 6. It can also become a logical proof, in the situation calculus, where each sequence of actions is a different situation. Each technique wins on one kind of problem, and they learn from each other."
+    },
+    {
+      "id": "ordem-parcial",
+      "titulo": "Partial order",
+      "forma": "plano",
+      "voce": "a plan with no fixed order",
+      "narracao": "Not every action needs a fixed order. For the tire, it doesn't matter which tire comes off first, as long as both come off before the good one goes on. A partial-order plan keeps only the arrows that matter. It's easy for a person to check, and that's why it's used for spacecraft and robots. In May 1999, NASA's Remote Agent took command of the Deep Space 1 probe for a few days: it was the first time an AI controlled a spacecraft."
+    },
+    {
+      "id": "hoje",
+      "titulo": "What has changed since the book",
+      "forma": "plano",
+      "voce": "a checked plan",
+      "narracao": "Since the book, the Fast Downward planner has become a reference. On Mars, Perseverance has used, since October 2023, an onboard planner that rearranges the day's activities by itself. And what about large language models? In 2024, a study tested the o1 model in the blocks world: it got almost 98% of the cases right. But with the action names replaced by meaningless words, it dropped to about 53%, and it did worse on long plans. A classical planner solves all of them and guarantees that the plan works."
+    },
+    {
+      "id": "fim",
+      "titulo": "The finished plan",
+      "forma": "plano",
+      "voce": "a complete plan",
+      "narracao": "You started as an empty plan and ended up complete: actions with preconditions and effects, searched forward or backward, guided by clues the computer invents by itself. But this world was well behaved. What if actions take time, use up resources, or the world doesn't turn out as the plan predicted? That awaits us in the next portal. Before you leave, answer the questions on the screen."
+    }
+  ],
+  "quiz": {
+    "pergunta": "Why does deleting preconditions help the planner?",
+    "opcoes": [
+      "It creates an easier problem whose cost becomes a clue for the real problem",
+      "Because the final plan doesn't need to respect the preconditions",
+      "Because then the search always finds the shortest plan with no clue at all"
+    ],
+    "correta": 0,
+    "acerto": "That's it! The relaxed problem is easy to solve, and its cost never exceeds the real cost, like the eight-puzzle clues.",
+    "erro": "Not yet. Remember the tiles that jumped straight to their places: what was counting those jumps for? Try another option."
+  },
+  "revisao": {
+    "pergunta": "Remember unification from portal 9? How does backward search use it?",
+    "opcoes": [
+      "It matches the goal with an action's effect, without listing every version of the action",
+      "It replaces the preconditions with facts from the initial state",
+      "It guarantees that the plan found is the shortest"
+    ],
+    "correta": 0,
+    "acerto": "That's it! Like the ISBN: owning the book matches the effect of buying, and the variable becomes that code. Hold → to go back to the surface.",
+    "erro": "Not yet. Think of the book with ten billion possible codes. Try another option."
+  }
+}

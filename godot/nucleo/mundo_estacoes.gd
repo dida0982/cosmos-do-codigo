@@ -81,6 +81,11 @@ func mostrar_cenas(jornada: Node) -> void:
 		grupos[k].visible = k == i or (andando and absi(k - i) == 1)
 
 
+## Um mundo que usa uma tecla do jogo (como o R) no seu desafio devolve true aqui, e a tecla fica com ele.
+func tecla_propria(_tecla: Key) -> bool:
+	return false
+
+
 ## Mundos sem desafio contínuo não precisam reescrever isto.
 func avancar_desafio(_dt: float, _direcao: float) -> bool:
 	return false

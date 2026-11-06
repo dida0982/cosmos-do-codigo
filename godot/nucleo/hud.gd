@@ -2,9 +2,9 @@ class_name Hud
 extends CanvasLayer
 ## Tudo que aparece por cima do 3D: destino, avisos, lista de temas, legenda e ajuda.
 
-const AJUDA_COSMOS := "↑ acelerar   ↓ frear   ← → virar   W S subir e descer   Shift turbo   Tab trocar destino   F apontar para o destino   Enter pousar   M som   O opções   F5 reiniciar"
+const AJUDA_COSMOS := "Shift acelerar (segure para o turbo)   ← → ou A D virar   ↑ ↓ ou W S subir e descer   Tab trocar destino   F apontar para o destino   Enter pousar   M som   O opções   F5 reiniciar"
 const AJUDA_SUPERFICIE := "↑ andar   ↓ recuar   ← → virar   Espaço pular   Shift correr   Tab trocar destino   F olhar para o destino   Enter entrar no portal   Esc decolar   M som   O opções   F5 reiniciar"
-const AJUDA_JORNADA := "→ segure para avançar   ← voltar   Espaço ouvir de novo   M som   O opções   arraste o mouse para olhar   Esc sair do tema   F5 reiniciar"
+const AJUDA_JORNADA := "→ segure para avançar   ← voltar   Espaço ouvir de novo   R recomeçar o exercício   M som   O opções   arraste o mouse para olhar   Esc sair do tema   F5 reiniciar"
 const COR_DESTAQUE := Color("#ffd2da")
 
 signal opcao_escolhida(indice: int)
@@ -32,6 +32,9 @@ var legenda_texto: Label
 var painel_dica: PanelContainer
 var dica_coluna: VBoxContainer
 var cortina := ColorRect.new()
+var painel_pergunta: PanelContainer
+var pergunta_coluna: VBoxContainer
+var aviso_pergunta: Label
 
 
 func _texto(tamanho: int, cor := Color.WHITE, forte := false) -> Label:
@@ -173,6 +176,29 @@ func _ready() -> void:
 	painel_dica.visible = false
 	raiz.add_child(painel_dica)
 
+	# Perguntas (previsão, quiz e revisão) ficam embaixo, no lugar da legenda, sobre o chão vazio.
+	# Assim, nunca cobrem a animação, que fica do horizonte para cima.
+	painel_pergunta = _painel(Color(0.02, 0.03, 0.086, 0.94), Color("#ffd2da", 0.55))
+	painel_pergunta.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	painel_pergunta.offset_bottom = -44
+	painel_pergunta.offset_top = -44
+	painel_pergunta.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	painel_pergunta.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	pergunta_coluna = VBoxContainer.new()
+	pergunta_coluna.add_theme_constant_override("separation", 10)
+	pergunta_coluna.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	painel_pergunta.add_child(pergunta_coluna)
+	painel_pergunta.visible = false
+	raiz.add_child(painel_pergunta)
+
+	# Aviso discreto de que há uma pergunta esperando a voz terminar.
+	aviso_pergunta = _texto(17, COR_DESTAQUE, true)
+	aviso_pergunta.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+	aviso_pergunta.add_theme_constant_override("outline_size", 6)
+	aviso_pergunta.text = "Uma pergunta aparece quando a voz terminar.   Enter: ver agora"
+	aviso_pergunta.visible = false
+	raiz.add_child(aviso_pergunta)
+
 	_criar_abertura()
 
 	cortina.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -223,6 +249,8 @@ func mostrar(qual: String) -> void:
 	legenda.visible = jornada
 	ajuda.visible = espaco or jornada
 	painel_dica.visible = false
+	painel_pergunta.visible = false
+	aviso_pergunta.visible = false
 	match qual:
 		"cosmos":
 			ajuda.text = AJUDA_COSMOS
@@ -281,7 +309,7 @@ func montar_lista(nome_planeta: String, temas: Array, selecionado: int, feito: C
 		lista_coluna.remove_child(f)
 		f.queue_free()
 	var titulo := _texto(16, COR_DESTAQUE, true)
-	titulo.text = "Temas de " + nome_planeta
+	titulo.text = Idioma.t("Temas de %s") % Idioma.t(nome_planeta)
 	lista_coluna.add_child(titulo)
 	# Em planetas com muitos temas, a lista mostra só os vizinhos do destino.
 	var inicio := 0
@@ -289,13 +317,13 @@ func montar_lista(nome_planeta: String, temas: Array, selecionado: int, feito: C
 	if temas.size() > 9:
 		inicio = clampi(selecionado - 4, 0, temas.size() - 9)
 		fim = inicio + 9
-		titulo.text += " (%d a %d de %d)" % [inicio + 1, fim, temas.size()]
+		titulo.text += Idioma.t(" (%d a %d de %d)") % [inicio + 1, fim, temas.size()]
 	for i in range(inicio, fim):
 		var t: Dictionary = temas[i]
 		var pronto: bool = t["jornada"] != null
 		var linha := _texto(15, Color.WHITE if pronto else Color("#9aa3bb"))
 		var marca := "✓" if feito.call(t["id"]) else ("●" if pronto else "○")
-		linha.text = "%s  %s%s" % [marca, t["titulo"], "" if pronto else " (em breve)"]
+		linha.text = "%s  %s%s" % [marca, Idioma.t(t["titulo"]), "" if pronto else Idioma.t(" (em breve)")]
 		linha.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		linha.custom_minimum_size.x = 320
 		if i == selecionado:
@@ -329,15 +357,17 @@ func mostrar_estacao(indice: int, e: Dictionary) -> void:
 		else:
 			estilo.bg_color = Color(1, 1, 1, 0.25)
 		trilha.get_child(i).add_theme_stylebox_override("panel", estilo)
-	voce.text = "Você agora é: " + e["voce"]
+	voce.text = Idioma.t("Você agora é: %s") % e["voce"]
 	legenda_titulo.text = e["titulo"]
 	legenda_texto.text = e["narracao"]
 	legenda.offset_top = legenda.offset_bottom
+	fechar_pergunta()
 
 
 func _linha_dica(texto: String, tamanho: int, cor: Color, forte := false) -> void:
 	var l := _texto(tamanho, cor, forte)
-	l.text = texto
+	l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	l.text = Idioma.traduzir(texto)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.custom_minimum_size.x = 720
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -359,28 +389,86 @@ func mostrar_dica(texto: String, cor := Color.WHITE) -> void:
 		_linha_dica(texto, 22, cor, true)
 
 
+func _linha_pergunta(texto: String, tamanho: int, cor: Color, forte := false) -> void:
+	var l := _texto(tamanho, cor, forte)
+	l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	l.text = Idioma.traduzir(texto)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size.x = 1040
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	pergunta_coluna.add_child(l)
+
+
+func _limpar_pergunta_coluna() -> void:
+	for f in pergunta_coluna.get_children():
+		pergunta_coluna.remove_child(f)
+		f.queue_free()
+	painel_pergunta.offset_top = painel_pergunta.offset_bottom
+
+
+## Abre o painel de baixo no lugar da legenda. A dica do alto some, para não cobrir a cena.
+func _abrir_pergunta() -> void:
+	_limpar_pergunta_coluna()
+	painel_dica.visible = false
+	painel_pergunta.visible = true
+	legenda.visible = false
+	aviso_pergunta.visible = false
+
+
+func _opcoes(opcoes: Array, tentados: Array) -> void:
+	var linha := HBoxContainer.new()
+	linha.alignment = BoxContainer.ALIGNMENT_CENTER
+	linha.add_theme_constant_override("separation", 12)
+	var largura := (1040 - 12 * (opcoes.size() - 1)) / opcoes.size()
+	for i in opcoes.size():
+		var b := _botao_de_opcao(i, opcoes[i], tentados.has(i))
+		b.custom_minimum_size = Vector2(largura, 54)
+		linha.add_child(b)
+	pergunta_coluna.add_child(linha)
+
+
 func mostrar_quiz(quiz: Dictionary, retorno := "", cor_retorno := Color.WHITE, tentados := []) -> void:
-	_limpar_dica()
-	painel_dica.visible = true
-	_linha_dica(quiz["pergunta"], 25, COR_DESTAQUE, true)
-	for i in quiz["opcoes"].size():
-		dica_coluna.add_child(_botao_de_opcao(i, quiz["opcoes"][i], tentados.has(i)))
-	_linha_dica(retorno if retorno != "" else "Aperte 1, 2 ou 3 no teclado, ou clique na resposta.", 18, cor_retorno)
+	_abrir_pergunta()
+	if retorno != "":
+		_linha_pergunta(retorno, 18, cor_retorno, true)
+	_linha_pergunta(quiz["pergunta"], 23, COR_DESTAQUE, true)
+	_opcoes(quiz["opcoes"], tentados)
+	_linha_pergunta("Aperte 1, 2 ou 3 no teclado, ou clique na resposta.", 16, Color("#aeb6cf"))
 
 
 ## Pergunta antes de uma revelação: nenhuma resposta está errada.
 func mostrar_previsao(previsao: Dictionary) -> void:
-	_limpar_dica()
-	painel_dica.visible = true
-	_linha_dica(previsao["pergunta"], 25, COR_DESTAQUE, true)
-	for i in previsao["opcoes"].size():
-		dica_coluna.add_child(_botao_de_opcao(i, previsao["opcoes"][i], false))
-	_linha_dica("O que você acha? Aperte o número no teclado, ou clique na resposta.", 18, Color.WHITE)
+	_abrir_pergunta()
+	_linha_pergunta(previsao["pergunta"], 23, COR_DESTAQUE, true)
+	_opcoes(previsao["opcoes"], [])
+	_linha_pergunta("O que você acha? Aperte o número no teclado, ou clique na resposta.", 16, Color("#aeb6cf"))
+
+
+## O comentário depois de uma resposta, no mesmo lugar da pergunta.
+func mostrar_retorno(texto: String, cor := Color("#9ff5c4")) -> void:
+	_abrir_pergunta()
+	_linha_pergunta(texto, 20, cor, true)
+
+
+## Ao trocar de estação, a legenda volta e o painel de perguntas some.
+func fechar_pergunta() -> void:
+	_limpar_pergunta_coluna()
+	painel_pergunta.visible = false
+	legenda.visible = true
+	aviso_pergunta.visible = false
+
+
+## O aviso de pergunta esperando fica logo acima da legenda.
+func avisar_pergunta(visivel: bool) -> void:
+	aviso_pergunta.visible = visivel
+	if visivel:
+		aviso_pergunta.position = Vector2(legenda.position.x + legenda.size.x - aviso_pergunta.size.x, legenda.position.y - aviso_pergunta.size.y - 6)
 
 
 func _botao_de_opcao(i: int, texto: String, tentada: bool) -> Button:
 	var b := Button.new()
 	b.text = "%d   %s" % [i + 1, texto]
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	b.focus_mode = Control.FOCUS_NONE
 	b.custom_minimum_size = Vector2(720, 44)
 	b.add_theme_font_override("font", Kit.fonte())
@@ -401,22 +489,26 @@ func _botao_de_opcao(i: int, texto: String, tentada: bool) -> Button:
 
 ## Usado pelo teste automático.
 func texto_da_dica() -> String:
-	if not painel_dica.visible:
-		return ""
 	var partes: PackedStringArray = []
-	for f in dica_coluna.get_children():
-		partes.append(f.text)
+	if painel_dica.visible:
+		for f in dica_coluna.get_children():
+			partes.append(f.text)
+	if painel_pergunta.visible:
+		for f in pergunta_coluna.get_children():
+			if f is Label:
+				partes.append(f.text)
+			else:
+				for b in f.get_children():
+					partes.append(b.text)
 	return " | ".join(partes)
 
 
 ## Usado pelo teste automático: aperta a opção como um clique faria.
 func clicar_opcao(i: int) -> void:
-	for f in dica_coluna.get_children():
-		if f is Button:
-			if i == 0:
-				f.pressed.emit()
-				return
-			i -= 1
+	for f in pergunta_coluna.get_children():
+		if f is HBoxContainer:
+			f.get_child(i).pressed.emit()
+			return
 
 
 func apagar_legenda(apagada: bool) -> void:

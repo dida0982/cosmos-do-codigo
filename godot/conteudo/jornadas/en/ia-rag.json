@@ -1,0 +1,155 @@
+{
+  "id": "ia-rag",
+  "planeta": 14,
+  "titulo": "RAG: the open-book exam",
+  "estacoes": [
+    {
+      "id": "lembra",
+      "titulo": "Back to the chatbot",
+      "forma": "trecho",
+      "voce": "a passage from the store manual",
+      "narracao": "Remember the message that went through the chatbot? It asked how long you have to exchange a product. Halfway through, it passed quickly through a station called RAG. Now let's open that station up. This time, you are not the question. You are the hidden answer: a passage from the store manual, the sentence that gives the exchange deadline. The store and the manual are made up for this example."
+    },
+    {
+      "id": "sem-rag",
+      "titulo": "The model on its own",
+      "forma": "trecho",
+      "voce": "a passage the model never read",
+      "narracao": "A language model learned from a mountain of texts, up to a certain date. All of that was stored in the network's weights, as you saw in the neural network topic. But this store's manual was never in that mountain. The model doesn't know you exist.",
+      "previsao": {
+        "pergunta": "If someone asks the model, without the manual, what this store's exchange deadline is, what can happen?",
+        "opcoes": ["It always says it doesn't know", "It may make up a deadline, with full confidence"],
+        "comentario": "It may make one up. The model was trained to write the most likely text, and a deadline of seven or thirty days sounds very likely. This is called hallucination. Some models admit they don't know, but there's no guarantee."
+      }
+    },
+    {
+      "id": "ideia",
+      "titulo": "An open-book exam",
+      "forma": "trecho",
+      "voce": "a page of the open book",
+      "narracao": "The idea of RAG is simple: turn a closed-book exam into an open-book exam. Before answering, the system searches the documents for the passages about the subject and hands those passages to the model, along with the question. The name stands for Retrieval-Augmented Generation. Retrieve the passages, augment the request with them and, only then, generate the answer."
+    },
+    {
+      "id": "cortar",
+      "titulo": "Cutting the manual",
+      "forma": "trecho",
+      "voce": "a freshly cut passage",
+      "narracao": "First, the whole manual is cut into passages. Size matters. Passages that are too small separate the deadline from the subject, and the passage that says thirty days no longer says thirty days for what. Passages that are too big mix exchanges, deliveries and payments, and the search gets confused. Now it's your turn: choose a cut size that keeps the exchange rule whole, alone in one passage.",
+      "desafio": {
+        "instrucao": "Use ← and → to change the cut size and Enter to confirm.",
+        "sucesso": "The exchange rule stayed whole in a single passage. That passage is you. Hold → to continue."
+      }
+    },
+    {
+      "id": "vetor",
+      "titulo": "The map of meaning",
+      "forma": "vetor",
+      "voce": "a vector of numbers",
+      "narracao": "Each passage goes through an embedding model, a neural network that turns text into a list of numbers. You become a vector. The trick is that texts with similar meanings become nearby vectors, even with different words. On this map, the passages about money, like payment, shipping and refund, sit together in one corner. The vectors on this map were really calculated, by a free model, and flattened to fit on the screen."
+    },
+    {
+      "id": "estante",
+      "titulo": "The shelf of vectors",
+      "forma": "vetor",
+      "voce": "a point in the vector database",
+      "narracao": "All the vectors go into a vector database, the shelf of the open book. Remember it, from the chatbot? Notice one thing: all of this happens before any question. Cutting, turning into vectors and storing is called indexing. It's done once, and redone only when the documents change."
+    },
+    {
+      "id": "busca",
+      "titulo": "Searching for the closest",
+      "forma": "vetor",
+      "voce": "a vector waiting to be found",
+      "narracao": "Now the question arrives: how long do I have to exchange a product? It goes through the same embedding model and becomes a point on the same map. Searching means measuring distances and taking the closest passages. Now it's your turn: be the vector database. Mark the three passages closest to the question, from nearest to farthest. Look at the delivery passage: it also mentions a deadline.",
+      "desafio": {
+        "instrucao": "Use ← and → to choose a passage and Enter to mark it. Mark the three closest, from nearest to farthest.",
+        "sucesso": "Right: exchange, delivery and warranty. The word deadline pulled delivery closer, but the meaning kept you, the exchange passage, well ahead. Hold → to continue."
+      }
+    },
+    {
+      "id": "prompt",
+      "titulo": "The augmented request",
+      "forma": "prompt",
+      "voce": "part of the prompt",
+      "narracao": "The passages found are pasted into a single text, the prompt, with three parts: the instructions, the passages and the question. One instruction makes a big difference: answer only from the passages and, if the answer isn't in them, say you don't know. Order matters too. A 2023 study showed that models make better use of what is at the beginning and at the end of a long text than of what is in the middle."
+    },
+    {
+      "id": "gerar",
+      "titulo": "The answer with a source",
+      "forma": "prompt",
+      "voce": "the source of the answer",
+      "narracao": "Now the model generates the answer, token by token, like in the chatbot. The difference is that it has you right in front of it. The answer says: you can exchange the product within thirty days. And it points to the source: passage three of the manual. Like a footnote, the source lets anyone check. You became the proof of the answer."
+    },
+    {
+      "id": "troca",
+      "titulo": "Swap the shelf, not the brain",
+      "forma": "trecho",
+      "voce": "an updated passage",
+      "narracao": "The store changed the rule: now the deadline is sixty days. For the model alone to learn this, the network would have to be trained again. With RAG, you just swap the passage on the shelf and index it again. Now it's your turn: update the manual and ask the same question.",
+      "desafio": {
+        "instrucao": "Press Enter to swap the old passage for the new one. Then press Enter again to ask.",
+        "sucesso": "The answer changed to sixty days, without touching a single weight of the network. Hold → to continue."
+      }
+    },
+    {
+      "id": "origem",
+      "titulo": "Where RAG came from",
+      "forma": "trecho",
+      "voce": "a page of history",
+      "narracao": "The idea of searching before answering is old. In 2017, a Facebook system was already answering questions by reading Wikipedia. In February 2020, Google showed REALM. The name RAG was born in May 2020, in a paper by Patrick Lewis and colleagues from Facebook, University College London and New York University. They cut Wikipedia into twenty-one million passages of a hundred words. Later, Lewis apologized for the unflattering acronym: nobody had thought of a better name."
+    },
+    {
+      "id": "experimento",
+      "titulo": "The leaders test",
+      "forma": "trecho",
+      "voce": "a passage from 2016 or from 2018",
+      "narracao": "The paper ran the same test you just did, on a bigger scale. They listed eighty-two world leaders who changed between 2016 and 2018. With the 2016 Wikipedia on the shelf, the system got seventy percent of the 2016 leaders right. With the 2018 one, it got sixty-eight percent of the 2018 leaders right. With the wrong shelf, correct answers dropped to twelve and four percent. Swapping the documents swapped the knowledge."
+    },
+    {
+      "id": "pratica",
+      "titulo": "RAG at work",
+      "forma": "prompt",
+      "voce": "a passage in the race",
+      "narracao": "Now, RAG in practice. Choose a question. The game really calculates how close the vectors of the question and of each passage of the manual are, shows the three winners with their scores and builds the prompt. The manual and the vectors are in Portuguese, the language of the original example. The final answer was written by us, as an example of what a model would say. Also try the question the manual doesn't answer.",
+      "desafio": {
+        "instrucao": "Use ← and → to choose a question and Enter to search. Test at least three questions, including the one the manual doesn't answer.",
+        "sucesso": "You saw RAG find the right source and also admit when the manual doesn't have the answer. Hold → to continue."
+      }
+    },
+    {
+      "id": "cuidados",
+      "titulo": "Where RAG stumbles",
+      "forma": "trecho",
+      "voce": "a passage that needs to be found well",
+      "narracao": "RAG isn't magic. If the search brings back the wrong passage, the model answers confidently from it. That's why today's systems mix search by meaning with search by exact words, like a product code, and use a second model to reorder the passages. Even with models that read huge texts at once, searching for what matters is still cheaper, faster and easier to check."
+    },
+    {
+      "id": "fim",
+      "titulo": "The source of the answer",
+      "forma": "trecho",
+      "voce": "the cited source",
+      "narracao": "You started forgotten in a manual the model never read. You were cut, became a vector, were found by the question and ended up as the source of the answer. That's RAG: retrieve, augment and generate. Before you leave, answer the questions on the screen."
+    }
+  ],
+  "quiz": {
+    "pergunta": "The store changed its exchange deadline. What does a RAG system need to do to answer correctly?",
+    "opcoes": [
+      "Swap the manual passage and index it again",
+      "Train the language model from scratch",
+      "Nothing: the model figures it out on its own"
+    ],
+    "correta": 0,
+    "acerto": "That's it! New knowledge lives on the shelf, not in the network's weights.",
+    "erro": "Not yet. Remember the sixty-day challenge: what did you swap? Try another option."
+  },
+  "revisao": {
+    "pergunta": "Remember the neural network topic? Where is what the model learned in training stored?",
+    "opcoes": [
+      "In the network's weights, adjusted by walking down the error valley",
+      "In the vector database",
+      "In the conversation history"
+    ],
+    "correta": 0,
+    "acerto": "That's it! The weights store what was learned in training. RAG adds a shelf that can be swapped at any time. Hold → to go back to the surface.",
+    "erro": "Not yet. Think of the error valley and the weight that went down to the bottom. Try another option."
+  }
+}

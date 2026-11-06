@@ -19,32 +19,40 @@
       "titulo": "Como uma rede neural aprende",
       "subtitulo": "Do erro ao ajuste dos pesos",
       "jornada": "ia-rede-neural",
-      "azimute": 72,
+      "azimute": 60,
       "distancia": 0.78
+    },
+    {
+      "id": "rag",
+      "titulo": "RAG: a prova com consulta",
+      "subtitulo": "Buscar antes de responder",
+      "jornada": "ia-rag",
+      "azimute": 120,
+      "distancia": 0.62
     },
     {
       "id": "visao",
       "titulo": "Como a IA enxerga uma imagem",
       "subtitulo": "De pixels a objetos",
       "jornada": null,
-      "azimute": 144,
-      "distancia": 0.62
+      "azimute": 180,
+      "distancia": 0.78
     },
     {
       "id": "treino-llm",
       "titulo": "Como um modelo de linguagem é treinado",
       "subtitulo": "De textos a previsões",
       "jornada": null,
-      "azimute": 216,
-      "distancia": 0.78
+      "azimute": 240,
+      "distancia": 0.62
     },
     {
       "id": "agentes",
       "titulo": "Como um agente usa ferramentas",
       "subtitulo": "Planejar, agir e observar",
       "jornada": null,
-      "azimute": 288,
-      "distancia": 0.62
+      "azimute": 300,
+      "distancia": 0.78
     }
   ]
 }

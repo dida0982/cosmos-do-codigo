@@ -213,6 +213,157 @@ func _jogar_rede_neural() -> void:
 	await espera(1.0)
 
 
+func _jogar_rag() -> void:
+	tecla(KEY_F, true)
+	await espera(0.8)
+	tecla(KEY_F, false)
+	tecla(KEY_UP, true)
+	tecla(KEY_SHIFT, true)
+	var chegou := await ate_que(func(e): return e["perto_superficie"] == "rag", 40.0)
+	tecla(KEY_SHIFT, false)
+	tecla(KEY_UP, false)
+	conferir(chegou, "o personagem chega ao portal do RAG")
+	await espera(0.4)
+	await toque(KEY_ENTER)
+	conferir(await ate_que(func(e): return e["tema"] == "rag" and e["estado"] == "jornada", 10.0), "o portal abre o tema do RAG")
+	await espera(1.5)
+	conferir(jogo.estado_do_jogo()["narrador_tocando"], "a narração do RAG toca")
+	var mundo: Node = jogo.jornada.mundo
+	conferir(Array(mundo.ordem_busca()) == [2, 0, 5], "com os vetores reais, os mais próximos da pergunta são troca, entrega e garantia")
+	var r: Array = mundo.ranking(1)
+	conferir(r[0][0] == 0, "a pergunta da entrega acha o trecho de entrega em primeiro")
+	conferir(mundo.problema_do_corte(1) != "" and mundo.problema_do_corte(6) != "" and mundo.problema_do_corte(2) == "", "só o corte de 2 frases deixa a regra de troca inteira e sozinha")
+	await foto("g00")
+	# Na previsão da estação 1, a espera pela voz fica ligada: o teste confere esse comportamento.
+	jogo.perguntas_esperam_voz = true
+
+	for i in range(1, 15):
+		tecla(KEY_RIGHT, true)
+		var chegou_parada := await ate_que(func(e): return e["indice"] == i, 40.0)
+		tecla(KEY_RIGHT, false)
+		if not chegou_parada:
+			conferir(false, "o jogador chega à parada %d do RAG" % i)
+		await espera(1.0)
+		match i:
+			1:
+				await _testar_espera_da_pergunta()
+				conferir("sem o manual" in jogo.estado_do_jogo()["dica"], "a previsão do modelo sozinho aparece")
+				conferir(not mundo._alucinacao.visible, "a resposta inventada só aparece depois da previsão")
+				await toque(KEY_2)
+				await espera(0.5)
+				conferir(mundo._alucinacao.visible, "depois da previsão, aparece a resposta inventada")
+			3:
+				await _jogar_corte(mundo)
+			6:
+				await _jogar_busca_rag(mundo)
+			9:
+				await _jogar_troca_rag(mundo)
+			12:
+				await _jogar_pratica_rag(mundo)
+			2, 7, 8, 10:
+				await espera(9.0)
+			4:
+				await espera(6.5)
+			5, 11, 13, 14:
+				await espera(2.0)
+		await espera(0.8)
+		await foto("g%02d" % i)
+	conferir("mudou o prazo de troca" in jogo.estado_do_jogo()["dica"] and jogo.estado_do_jogo()["quiz_pendente"], "o quiz do RAG aparece na tela")
+	await toque(KEY_2)
+	conferir(jogo.estado_do_jogo()["quiz_pendente"], "a resposta errada mantém o quiz do RAG")
+	await toque(KEY_1)
+	conferir("tema da rede neural" in jogo.estado_do_jogo()["dica"] and jogo.estado_do_jogo()["quiz_pendente"], "depois do quiz, vem a revisão da rede neural")
+	await foto("g14_revisao")
+	await toque(KEY_2)
+	conferir(jogo.estado_do_jogo()["quiz_pendente"], "a resposta errada mantém a revisão")
+	await toque(KEY_1)
+	conferir(not jogo.estado_do_jogo()["quiz_pendente"], "a resposta certa libera a saída do RAG")
+	await espera(0.3)
+	tecla(KEY_RIGHT, true)
+	var voltou := await ate_que(func(e): return e["estado"] == "superficie", 15.0)
+	tecla(KEY_RIGHT, false)
+	conferir(voltou and jogo.estado_do_jogo()["temas_feitos"].has("14:rag"), "ao terminar, o tema do RAG fica concluído")
+	await espera(1.0)
+
+
+func _testar_espera_da_pergunta() -> void:
+	# A espera foi ligada antes de chegar aqui: a previsão aguarda a voz.
+	conferir(jogo.estado_do_jogo()["narrador_tocando"] and not ("sem o manual" in jogo.estado_do_jogo()["dica"]) and jogo.hud.aviso_pergunta.visible, "enquanto a voz fala, a previsão espera e um aviso aparece")
+	await toque(KEY_2)
+	conferir(not mundo_previu(), "apertar um número antes da pergunta aparecer não responde")
+	await foto("g01_espera")
+	await toque(KEY_ENTER)
+	conferir("sem o manual" in jogo.estado_do_jogo()["dica"] and jogo.hud.painel_pergunta.visible and not jogo.hud.legenda.visible, "Enter mostra a pergunta embaixo, no lugar da legenda")
+	jogo.perguntas_esperam_voz = false
+
+
+func mundo_previu() -> bool:
+	return jogo.jornada.previsoes_feitas.has(1)
+
+func _jogar_corte(mundo: Node) -> void:
+	conferir(jogo.estado_do_jogo()["em_desafio"] and mundo.co_sel == 0, "o corte começa no tamanho pequeno")
+	await foto("g03_pequeno")
+	await toque(KEY_ENTER)
+	conferir("para quê" in jogo.estado_do_jogo()["dica"], "o corte pequeno é recusado: o prazo perde o assunto")
+	await toque(KEY_LEFT)
+	await toque(KEY_ENTER)
+	conferir("dois prazos" in jogo.estado_do_jogo()["dica"], "o corte grande é recusado: mistura dois prazos")
+	await foto("g03_grande")
+	await toque(KEY_RIGHT)
+	await toque(KEY_RIGHT)
+	await toque(KEY_ENTER)
+	conferir(not jogo.estado_do_jogo()["em_desafio"], "o corte de 2 frases resolve o desafio")
+
+
+func _marcar_trecho(mundo: Node, i: int) -> void:
+	for _n in 8:
+		if mundo.bu_sel == i:
+			break
+		await toque(KEY_RIGHT)
+	await toque(KEY_ENTER)
+
+
+func _jogar_busca_rag(mundo: Node) -> void:
+	conferir(jogo.estado_do_jogo()["em_desafio"], "a busca começa como desafio")
+	await foto("g06_inicio")
+	await _marcar_trecho(mundo, 0)
+	conferir(mundo.bu_marcados.is_empty() and "Entrega" in jogo.estado_do_jogo()["dica"], "marcar a entrega primeiro é recusado")
+	for i in mundo.ordem_busca():
+		await _marcar_trecho(mundo, i)
+		if mundo.bu_marcados.size() == 2:
+			await foto("g06_meio")
+	conferir(not jogo.estado_do_jogo()["em_desafio"] and mundo.bu_marcados.size() == 3, "marcando troca, entrega e garantia, a busca termina")
+
+
+func _jogar_troca_rag(mundo: Node) -> void:
+	conferir(jogo.estado_do_jogo()["em_desafio"] and mundo.tr_passo == 0, "a troca começa com o trecho de 30 dias")
+	await toque(KEY_ENTER)
+	conferir(jogo.estado_do_jogo()["em_desafio"] and mundo.tr_passo == 1, "o primeiro Enter troca o trecho e espera a pergunta")
+	await foto("g09_trocado")
+	await toque(KEY_ENTER)
+	conferir(not jogo.estado_do_jogo()["em_desafio"], "perguntar de novo dá 60 dias e resolve o desafio")
+
+
+func _jogar_pratica_rag(mundo: Node) -> void:
+	conferir(jogo.estado_do_jogo()["em_desafio"], "a prática começa como desafio")
+	await toque(KEY_ENTER)
+	await foto("g12_troca")
+	await toque(KEY_RIGHT)
+	await toque(KEY_RIGHT)
+	await toque(KEY_ENTER)
+	await foto("g12_cartao")
+	await toque(KEY_RIGHT)
+	await toque(KEY_ENTER)
+	conferir(jogo.estado_do_jogo()["em_desafio"] and "não responde" in jogo.estado_do_jogo()["dica"], "três perguntas sem a do manual mudo não bastam")
+	for _n in 6:
+		if mundo.pr_sel == 5:
+			break
+		await toque(KEY_RIGHT)
+	await toque(KEY_ENTER)
+	await foto("g12_bicicleta")
+	conferir(not jogo.estado_do_jogo()["em_desafio"], "testar a pergunta sem resposta completa a prática")
+
+
 func _testar_menu() -> void:
 	conferir(jogo.estado_do_jogo()["musica_volume"] == 1.0, "o volume começa em 100%")
 	var pico_cheio := await _medir_musica(2.0)
@@ -223,9 +374,9 @@ func _testar_menu() -> void:
 
 	# Com o menu aberto, a nave não anda e as teclas só mexem no menu.
 	var parada: float = jogo.estado_do_jogo()["distancia"]
-	tecla(KEY_UP, true)
+	tecla(KEY_SHIFT, true)
 	await espera(0.5)
-	tecla(KEY_UP, false)
+	tecla(KEY_SHIFT, false)
 	conferir(is_equal_approx(jogo.estado_do_jogo()["distancia"], parada), "com o menu aberto, a nave não anda")
 
 	for _i in 15:
@@ -995,6 +1146,9 @@ func _jogar_sudoku(mundo: Node) -> void:
 	await toque(KEY_3)
 	conferir("casa verde" in jogo.estado_do_jogo()["dica"], "depois de duas recusas, aparece a dica da casa verde")
 	await foto("r07_dica")
+	# Enter numa casa com dois candidatos explica o motivo e não preenche.
+	await toque(KEY_ENTER)
+	conferir("candidatos (" in jogo.estado_do_jogo()["dica"] and mundo.sudoku[mundo.su_cursor.y][mundo.su_cursor.x] == 0, "Enter numa casa com vários candidatos explica e não preenche")
 	for _n in 12:
 		if not jogo.estado_do_jogo()["em_desafio"]:
 			break
@@ -1010,8 +1164,12 @@ func _jogar_sudoku(mundo: Node) -> void:
 				await toque(KEY_DOWN)
 			else:
 				await toque(KEY_UP)
-		var numero: int = mundo.su_candidatos(alvo)[0]
-		await toque((KEY_1 + numero - 1) as Key)
+		# Metade das casas com Enter, metade com o número.
+		if _n % 2 == 0:
+			await toque(KEY_ENTER)
+		else:
+			var numero: int = mundo.su_candidatos(alvo)[0]
+			await toque((KEY_1 + numero - 1) as Key)
 		if _n == 4:
 			await foto("r07_meio")
 	var certo := true
@@ -1260,6 +1418,236 @@ func _jogar_portal_8() -> void:
 	await espera(1.0)
 
 
+func _jogar_portal_9() -> void:
+	conferir(jogo.estado_do_jogo()["alvo_superficie"] == "cap09", "depois do portal 8, o destino é o portal 9")
+	tecla(KEY_F, true)
+	await espera(0.8)
+	tecla(KEY_F, false)
+	tecla(KEY_UP, true)
+	tecla(KEY_SHIFT, true)
+	var chegou := await ate_que(func(e): return e["perto_superficie"] == "cap09", 30.0)
+	tecla(KEY_SHIFT, false)
+	tecla(KEY_UP, false)
+	conferir(chegou, "seguindo a trilha, o personagem chega ao portal 9")
+	await espera(0.3)
+	await toque(KEY_ENTER)
+	conferir(await ate_que(func(e): return e["tema"] == "cap09" and e["estado"] == "jornada", 10.0), "o portal 9 abre o capítulo do livro")
+	await espera(1.5)
+	conferir(jogo.estado_do_jogo()["narrador_tocando"], "a narração do portal 9 toca")
+	var mundo: Node = jogo.jornada.mundo
+	conferir(mundo.PASSOS_UNIFICAR.size() == 5 and mundo.PASSOS_UNIFICAR[3]["certa"] == 2, "a unificação tem 4 pares, e o quarto só encaixa depois de renomear")
+	conferir(mundo.METAS.size() == 9, "a prova de trás para a frente tem 9 perguntas")
+	await foto("u00")
+
+	for i in range(1, 17):
+		tecla(KEY_RIGHT, true)
+		var chegou_parada := await ate_que(func(e): return e["indice"] == i, 40.0)
+		tecla(KEY_RIGHT, false)
+		if not chegou_parada:
+			conferir(false, "o jogador chega à parada %d do portal 9" % i)
+		await espera(1.0)
+		match i:
+			2:
+				conferir("procura para sempre" in jogo.estado_do_jogo()["dica"] or "dizer que não dá" in jogo.estado_do_jogo()["dica"], "a previsão sobre a resposta não aparece")
+				await toque(KEY_2)
+				await espera(0.5)
+			3:
+				await _jogar_unificar(mundo)
+			7:
+				await _jogar_tras(mundo)
+			9:
+				conferir("ordem dessas duas regras" in jogo.estado_do_jogo()["dica"], "a previsão sobre a ordem das regras aparece")
+				await toque(KEY_2)
+			4, 5, 11, 12:
+				await espera(5.0)
+			1, 6, 8, 10, 13, 14, 15, 16:
+				await espera(2.0)
+		await espera(0.8)
+		await foto("u%02d" % i)
+	conferir("unificação deixa a prova" in jogo.estado_do_jogo()["dica"] and jogo.estado_do_jogo()["quiz_pendente"], "o quiz do portal 9 aparece na tela")
+	await toque(KEY_2)
+	conferir(jogo.estado_do_jogo()["quiz_pendente"], "a resposta errada mantém o quiz do portal 9")
+	await toque(KEY_1)
+	conferir("cartas que se anulam" in jogo.estado_do_jogo()["dica"] and jogo.estado_do_jogo()["quiz_pendente"], "depois do quiz, vem a revisão do portal 7")
+	await foto("u16_revisao")
+	await toque(KEY_3)
+	conferir(jogo.estado_do_jogo()["quiz_pendente"], "a resposta errada mantém a revisão")
+	await toque(KEY_1)
+	conferir(not jogo.estado_do_jogo()["quiz_pendente"], "a resposta certa libera a saída do portal 9")
+	await espera(0.3)
+	tecla(KEY_RIGHT, true)
+	var voltou := await ate_que(func(e): return e["estado"] == "superficie", 15.0)
+	tecla(KEY_RIGHT, false)
+	conferir(voltou and jogo.estado_do_jogo()["temas_feitos"].has("15:cap09"), "ao terminar, o portal 9 fica concluído")
+	await espera(1.0)
+
+
+func _jogar_portal_10() -> void:
+	conferir(jogo.estado_do_jogo()["alvo_superficie"] == "cap10", "depois do portal 9, o destino é o portal 10")
+	tecla(KEY_F, true)
+	await espera(0.8)
+	tecla(KEY_F, false)
+	tecla(KEY_UP, true)
+	tecla(KEY_SHIFT, true)
+	var chegou := await ate_que(func(e): return e["perto_superficie"] == "cap10", 30.0)
+	tecla(KEY_SHIFT, false)
+	tecla(KEY_UP, false)
+	conferir(chegou, "seguindo a trilha, o personagem chega ao portal 10")
+	await espera(0.3)
+	await toque(KEY_ENTER)
+	conferir(await ate_que(func(e): return e["tema"] == "cap10" and e["estado"] == "jornada", 10.0), "o portal 10 abre o capítulo do livro")
+	await espera(1.5)
+	conferir(jogo.estado_do_jogo()["narrador_tocando"], "a narração do portal 10 toca")
+	var mundo: Node = jogo.jornada.mundo
+	conferir(mundo.executar_pneu([0, 1, 2])["falhou"] == -1 and mundo.executar_pneu([1, 0, 2])["falhou"] == -1, "os dois planos de 3 passos trocam o pneu")
+	conferir(mundo.executar_pneu([2])["falhou"] == 0 and mundo.executar_pneu([3, 0])["falhou"] == 1, "colocar antes de remover e remover depois da noite falham")
+	await foto("v00")
+
+	for i in range(1, 16):
+		tecla(KEY_RIGHT, true)
+		var chegou_parada := await ate_que(func(e): return e["indice"] == i, 40.0)
+		tecla(KEY_RIGHT, false)
+		if not chegou_parada:
+			conferir(false, "o jogador chega à parada %d do portal 10" % i)
+		await espera(1.0)
+		match i:
+			3:
+				await _jogar_pneu(mundo)
+			5:
+				conferir("ISBN conhecido" in jogo.estado_do_jogo()["dica"], "a previsão do ISBN aparece")
+				await toque(KEY_2)
+			9:
+				conferir("ter comido o bolo" in jogo.estado_do_jogo()["dica"], "a previsão do bolo aparece")
+				conferir(not mundo._bolo_s2[0].visible, "o nível 2 do grafo fica escondido até a previsão")
+				await toque(KEY_2)
+				await espera(0.5)
+				conferir(mundo._bolo_s2[0].visible, "depois da previsão, o nível 2 aparece")
+			11:
+				await _jogar_sussman(mundo)
+			1, 6, 10:
+				await espera(5.0)
+			2, 4, 7, 8, 12, 13, 14, 15:
+				await espera(2.0)
+		await espera(0.8)
+		await foto("v%02d" % i)
+	conferir("apagar precondições" in jogo.estado_do_jogo()["dica"] and jogo.estado_do_jogo()["quiz_pendente"], "o quiz do portal 10 aparece na tela")
+	await toque(KEY_2)
+	conferir(jogo.estado_do_jogo()["quiz_pendente"], "a resposta errada mantém o quiz do portal 10")
+	await toque(KEY_1)
+	conferir("unificação do portal 9" in jogo.estado_do_jogo()["dica"] and jogo.estado_do_jogo()["quiz_pendente"], "depois do quiz, vem a revisão do portal 9")
+	await foto("v15_revisao")
+	await toque(KEY_3)
+	conferir(jogo.estado_do_jogo()["quiz_pendente"], "a resposta errada mantém a revisão")
+	await toque(KEY_1)
+	conferir(not jogo.estado_do_jogo()["quiz_pendente"], "a resposta certa libera a saída do portal 10")
+	await espera(0.3)
+	tecla(KEY_RIGHT, true)
+	var voltou := await ate_que(func(e): return e["estado"] == "superficie", 15.0)
+	tecla(KEY_RIGHT, false)
+	conferir(voltou and jogo.estado_do_jogo()["temas_feitos"].has("15:cap10"), "ao terminar, o portal 10 fica concluído")
+	await espera(1.0)
+
+
+func _escolher_pneu(mundo: Node, acao: int) -> void:
+	while mundo.pn_sel != acao:
+		await toque(KEY_RIGHT)
+	await toque(KEY_ENTER)
+
+
+func _jogar_pneu(mundo: Node) -> void:
+	conferir(jogo.estado_do_jogo()["em_desafio"] and mundo.pn_plano.is_empty(), "o plano do pneu começa vazio")
+	await foto("v03_inicio")
+	await _escolher_pneu(mundo, 2)
+	await toque(KEY_UP)
+	conferir("passo 1 parou" in jogo.estado_do_jogo()["dica"] and "chão" in jogo.estado_do_jogo()["dica"], "colocar o pneu antes de tirá-lo para no passo 1, com a precondição que falta")
+	await foto("v03_falha")
+	await toque(KEY_BACKSPACE)
+	await _escolher_pneu(mundo, 3)
+	await toque(KEY_UP)
+	conferir("sumirem" in jogo.estado_do_jogo()["dica"], "deixar a noite toda faz os pneus sumirem")
+	await espera(0.8)
+	await foto("v03_noite")
+	await toque(KEY_BACKSPACE)
+	for a in [0, 1]:
+		await _escolher_pneu(mundo, a)
+	await _escolher_pneu(mundo, 2)
+	await foto("v03_plano")
+	await toque(KEY_UP)
+	conferir(not jogo.estado_do_jogo()["em_desafio"] and mundo.pn_estado.has("Bom:Eixo"), "o plano certo leva o pneu bom ao eixo")
+	await espera(0.8)
+	await foto("v03_fim")
+
+
+func _mover_bloco(mundo: Node, bloco: String, destino: String) -> void:
+	for alvo in [bloco, destino]:
+		for _n in 5:
+			if mundo.opcoes_sussman()[mundo.ss_sel] == alvo:
+				break
+			await toque(KEY_RIGHT)
+		await toque(KEY_ENTER)
+
+
+func _jogar_sussman(mundo: Node) -> void:
+	conferir(jogo.estado_do_jogo()["em_desafio"] and mundo.ss_sobre["C"] == "A", "o desafio começa com C sobre A")
+	await foto("v11_inicio")
+	await toque(KEY_ENTER)
+	conferir("Livre(A)" in jogo.estado_do_jogo()["dica"] and mundo.ss_segurando == "", "pegar A, com C em cima, é recusado")
+	# Um objetivo de cada vez: primeiro A sobre B, depois B sobre C.
+	await _mover_bloco(mundo, "C", "Mesa")
+	await _mover_bloco(mundo, "A", "B")
+	await foto("v11_meio")
+	await _mover_bloco(mundo, "A", "Mesa")
+	await _mover_bloco(mundo, "B", "C")
+	await _mover_bloco(mundo, "A", "B")
+	conferir(mundo.objetivo_sussman() and jogo.estado_do_jogo()["em_desafio"] and "em 3" in jogo.estado_do_jogo()["dica"], "a torre em 5 movimentos pede outra tentativa")
+	await foto("v11_longa")
+	await toque(KEY_R)
+	await _mover_bloco(mundo, "C", "Mesa")
+	await _mover_bloco(mundo, "B", "C")
+	await _mover_bloco(mundo, "A", "B")
+	conferir(not jogo.estado_do_jogo()["em_desafio"] and mundo.ss_movimentos == 3, "a torre em 3 movimentos resolve a anomalia de Sussman")
+	await espera(0.8)
+	await foto("v11_fim")
+
+
+func _jogar_unificar(mundo: Node) -> void:
+	conferir(jogo.estado_do_jogo()["em_desafio"] and mundo.un_passo == 0, "a unificação começa pelo primeiro par")
+	await foto("u03_inicio")
+	await toque(KEY_RIGHT)
+	await toque(KEY_ENTER)
+	conferir("Conhece(João, João)" in jogo.estado_do_jogo()["dica"] and mundo.un_passo == 0, "a substituição errada é recusada, com o motivo")
+	await foto("u03_erro")
+	for _n in 20:
+		if not jogo.estado_do_jogo()["em_desafio"]:
+			break
+		var certa: int = mundo.PASSOS_UNIFICAR[mundo.un_passo]["certa"]
+		while mundo.un_sel != certa:
+			await toque(KEY_RIGHT)
+		await toque(KEY_ENTER)
+		if mundo.un_passo == 4:
+			conferir("enomeando" in jogo.estado_do_jogo()["dica"], "depois de não encaixar, o jogo renomeia a variável")
+			await foto("u03_renomear")
+	conferir(not jogo.estado_do_jogo()["em_desafio"] and mundo.un_feitos.size() == 5, "o jogador encaixa os quatro pares")
+
+
+func _jogar_tras(mundo: Node) -> void:
+	conferir(jogo.estado_do_jogo()["em_desafio"] and mundo.tr_meta == 0, "a prova começa pela pergunta Criminoso(x)")
+	await foto("u07_inicio")
+	await toque(KEY_RIGHT)
+	await toque(KEY_ENTER)
+	conferir("não se encaixa" in jogo.estado_do_jogo()["dica"] and mundo.tr_meta == 0, "o fato errado é recusado, com o motivo")
+	for _n in 40:
+		if not jogo.estado_do_jogo()["em_desafio"]:
+			break
+		var certa: int = mundo.METAS[mundo.tr_meta]["certa"]
+		while mundo.tr_sel != certa:
+			await toque(KEY_RIGHT)
+		await toque(KEY_ENTER)
+		if mundo.tr_meta == 5:
+			await foto("u07_meio")
+	conferir(not jogo.estado_do_jogo()["em_desafio"] and mundo.tr_meta == 9, "o jogador prova as 9 perguntas, até os fatos")
+
+
 func _jogar_para_todo(mundo: Node) -> void:
 	conferir(jogo.estado_do_jogo()["em_desafio"] and mundo.pt_obj == 0, "a regra começa pelo primeiro objeto")
 	await foto("t06_inicio")
@@ -1295,11 +1683,9 @@ func _visitar_livro() -> void:
 		await toque(KEY_TAB)
 	conferir("Livro" in jogo.estado_do_jogo()["alvo"], "Tab encontra o planeta do livro")
 	tecla(KEY_F, true)
-	tecla(KEY_UP, true)
 	tecla(KEY_SHIFT, true)
 	var chegou := await ate_que(func(e): return "Livro" in e["perto"], 40.0)
 	tecla(KEY_SHIFT, false)
-	tecla(KEY_UP, false)
 	tecla(KEY_F, false)
 	conferir(chegou, "pilotando, a nave chega ao planeta do livro")
 	await espera(0.6)
@@ -1328,6 +1714,8 @@ func _visitar_livro() -> void:
 	await _jogar_portal_6()
 	await _jogar_portal_7()
 	await _jogar_portal_8()
+	await _jogar_portal_9()
+	await _jogar_portal_10()
 	await toque(KEY_ESCAPE)
 	conferir(await ate_que(func(e): return e["estado"] == "cosmos", 10.0), "Esc decola do planeta do livro")
 	await espera(0.5)
@@ -1343,6 +1731,8 @@ func _medir_musica(segundos: float) -> float:
 
 
 func _jogar() -> void:
+	# As perguntas esperariam cada narração terminar. No teste, elas aparecem na hora (o RAG testa a espera).
+	jogo.perguntas_esperam_voz = false
 	conferir(FileAccess.get_file_as_string("res://conteudo/planetas.json").strip_edges() != "", "os dados dos planetas foram carregados")
 	conferir(jogo.estado_do_jogo()["estado"] == "abertura", "o jogo começa na abertura")
 	await espera(1.0)
@@ -1368,9 +1758,9 @@ func _jogar() -> void:
 	tecla(KEY_F, true)
 	await espera(1.0)
 	tecla(KEY_F, false)
-	tecla(KEY_UP, true)
+	tecla(KEY_SHIFT, true)
 	var chegou := await ate_que(func(e): return e["perto"] == "Inteligência Artificial", 30.0)
-	tecla(KEY_UP, false)
+	tecla(KEY_SHIFT, false)
 	conferir(chegou, "pilotando, a nave chega ao planeta IA (distância inicial %.0f)" % antes)
 	await espera(0.3)
 	await foto("03_perto_do_planeta")
@@ -1453,12 +1843,14 @@ func _jogar() -> void:
 
 	conferir(e2["alvo_superficie"] == "rede-neural", "o próximo destino a pé é o tema seguinte")
 	await _jogar_rede_neural()
+	conferir(jogo.estado_do_jogo()["alvo_superficie"] == "rag", "depois da rede neural, o destino é o RAG")
+	await _jogar_rag()
 
 	e2 = jogo.estado_do_jogo()
 	conferir(e2["alvo_superficie"] == "nave", "sem outros temas prontos, o destino passa a ser a nave")
 	await toque(KEY_TAB)
 	conferir(jogo.estado_do_jogo()["alvo_superficie"] == "chatbot", "Tab troca o destino")
-	for _i in 2:
+	for _i in 3:
 		await toque(KEY_TAB)
 	conferir(jogo.estado_do_jogo()["alvo_superficie"] == "visao", "Tab chega a um tema em breve")
 	tecla(KEY_F, true)
@@ -1494,12 +1886,83 @@ func _jogar() -> void:
 	await ate_que(func(e): return e["estado"] == "cosmos", 15.0)
 	await espera(1.5)
 	var fim: Dictionary = jogo.estado_do_jogo()
-	conferir(fim["concluidos"].has(14), "com os dois temas prontos feitos, o planeta conta como concluído")
+	conferir(fim["concluidos"].has(14), "com os três temas prontos feitos, o planeta conta como concluído")
 	conferir(fim["alvo"] == "Python", "o próximo destino é Python (agora: %s)" % fim["alvo"])
 	conferir(fim["musica"], "a música volta ao decolar")
 	await foto("12_de_volta_ao_cosmos")
 
 	await _visitar_livro()
+	await _testar_ingles()
 
 	var salvo = JSON.parse_string(FileAccess.get_file_as_string("user://progresso_teste.json"))
 	conferir(salvo is Dictionary and salvo["temas"].has("14:chatbot") and salvo["versao"] == 1, "o progresso fica salvo em arquivo")
+
+
+## O idioma inglês: troca pelo menu, abre o tema RAG traduzido e volta ao português.
+func _testar_ingles() -> void:
+	conferir(TranslationServer.translate("Opções (O)") == "Opções (O)" and TranslationServer.translate("Você agora é: %s") == "Você agora é: %s", "em português, nenhum texto cai no inglês")
+	await toque(KEY_O)
+	conferir(jogo.menu.aberto, "O abre o menu de opções")
+	await toque(KEY_UP)
+	conferir(Idioma.atual == "en", "↑ no menu troca o idioma para inglês")
+	await espera(0.3)
+	await foto("en_menu")
+	await toque(KEY_O)
+	conferir(TranslationServer.translate("Opções (O)") == "Options (O)", "a tradução para o inglês está carregada")
+	conferir(jogo.jornadas["ia-rag"]["titulo"] == "RAG: the open-book exam", "as jornadas passam a vir em inglês")
+	conferir(Idioma.traduzir("Movimentos: 3") == "Moves: 3", "textos montados com números também são traduzidos")
+	await espera(0.5)
+	await foto("en_cosmos")
+	jogo.pousar(jogo.cosmos.planeta_por_id(14))
+	await espera(1.2)
+	await foto("en_superficie")
+	var tema: Dictionary = {}
+	for t in jogo.construidos[14]["temas"]:
+		if t["id"] == "rag":
+			tema = t
+	jogo.entrar_no_tema(tema, 0)
+	await espera(1.5)
+	conferir(jogo.narrador.stream != null and "/en/" in jogo.narrador.stream.resource_path, "a narração em inglês toca")
+	await foto("en_rag_00")
+	for i in range(1, 4):
+		tecla(KEY_RIGHT, true)
+		await ate_que(func(e): return e["indice"] == i, 40.0)
+		tecla(KEY_RIGHT, false)
+		await espera(1.0)
+		if i == 1:
+			conferir("without the manual" in jogo.estado_do_jogo()["dica"], "a previsão aparece em inglês")
+			await foto("en_rag_01_previsao")
+			await toque(KEY_2)
+		if i == 3:
+			conferir("Cut into passages" in jogo.estado_do_jogo()["dica"], "a dica do desafio aparece em inglês")
+		await espera(2.5)
+		await foto("en_rag_%02d" % i)
+	jogo.mudar_idioma("pt")
+	await espera(1.0)
+	conferir(Idioma.atual == "pt" and jogo.jornadas["ia-rag"]["titulo"] == "RAG: a prova com consulta", "voltar ao português restaura os textos")
+	await foto("pt_de_volta")
+	await _testar_recomecar_e_assistente()
+
+
+## R recomeça o exercício da estação. F1 abre o assistente, e com ele aberto o jogo não anda.
+func _testar_recomecar_e_assistente() -> void:
+	var mundo: Node = jogo.jornada.mundo
+	var inicial: int = mundo.co_sel
+	await toque(KEY_RIGHT if inicial == 0 else KEY_LEFT)
+	conferir(mundo.co_sel != inicial, "no corte, as setas trocam o tamanho escolhido")
+	await toque(KEY_R)
+	await espera(1.0)
+	mundo = jogo.jornada.mundo
+	conferir(jogo.jornada.indice == 3 and mundo.co_sel == inicial, "R recomeça o exercício na mesma estação")
+	conferir(jogo.jornada.em_desafio(), "depois do R, o desafio está valendo de novo")
+	await foto("pt_recomecado")
+	await toque(KEY_F1)
+	conferir(jogo.assistente.aberto, "F1 abre o assistente")
+	await espera(0.5)
+	tecla(KEY_RIGHT, true)
+	await espera(1.0)
+	tecla(KEY_RIGHT, false)
+	conferir(jogo.jornada.indice == 3 and jogo.jornada.mundo.co_sel == inicial, "com o assistente aberto, as teclas não mexem no jogo")
+	await foto("assistente")
+	await toque(KEY_F1)
+	conferir(not jogo.assistente.aberto, "F1 fecha o assistente")
