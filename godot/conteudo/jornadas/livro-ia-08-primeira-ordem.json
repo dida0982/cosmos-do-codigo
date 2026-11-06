@@ -1,0 +1,173 @@
+{
+  "id": "livro-ia-08-primeira-ordem",
+  "planeta": 15,
+  "titulo": "Capítulo 8: e quando há muitos objetos?",
+  "estacoes": [
+    {
+      "id": "objetos",
+      "titulo": "Para toda sala",
+      "forma": "objeto",
+      "voce": "um objeto sem nome",
+      "narracao": "Lembra da pergunta do fim da caverna? E se desse para dizer, de uma vez, para toda sala? Na lógica do portal 7, cada afirmação era um bloco fechado, como: há poço nesta sala. Não dava para falar das salas em geral. A lógica de primeira ordem abre o bloco: o mundo passa a ser feito de objetos, e de relações entre eles. Você agora é um objeto, ainda sem nome."
+    },
+    {
+      "id": "linguagens",
+      "titulo": "Por que não português?",
+      "forma": "objeto",
+      "voce": "um objeto em busca de uma linguagem",
+      "narracao": "Por que não escrever o conhecimento em português? Porque a língua depende do contexto. Quando alguém aponta e diz: olhe!, a frase sozinha não diz o quê. E a língua é ambígua: bomba pode ser um explosivo, um doce ou um aparelho de puxar água. A lógica pega o melhor dos dois mundos. Da lógica, o significado preciso, que se monta a partir das partes. Da língua natural, os objetos e as relações."
+    },
+    {
+      "id": "pensamento",
+      "titulo": "A língua muda o pensamento?",
+      "forma": "objeto",
+      "voce": "uma lembrança",
+      "narracao": "Há pistas de que a língua influencia o pensamento. Os falantes de guugu yimithirr, uma língua da Austrália, não usam esquerda nem direita, só norte, sul, leste e oeste. E se orientam muito bem em campo aberto. Em um experimento clássico, de 1974, as pessoas viram o mesmo filme de uma batida de carros. Depois, a pergunta mudava uma única palavra.",
+      "previsao": {
+        "pergunta": "Trocar \"se tocaram\" por \"se espatifaram\" na pergunta muda a velocidade que as pessoas lembram?",
+        "opcoes": ["Não muda", "A velocidade lembrada sobe", "A velocidade lembrada cai"],
+        "comentario": "Sobe. Com \"se tocaram\", a média foi de 51 quilômetros por hora. Com \"se espatifaram\", 66. O filme era o mesmo."
+      }
+    },
+    {
+      "id": "compromissos",
+      "titulo": "O que existe no mundo",
+      "forma": "objeto",
+      "voce": "um objeto com relações",
+      "narracao": "Cada lógica faz uma aposta sobre o que existe no mundo. A lógica proposicional só enxerga fatos, verdadeiros ou falsos. A de primeira ordem enxerga objetos, relações entre eles e funções, que levam um objeto a outro. Um mais dois é igual a três: os objetos são os números, a relação é a igualdade e a função é a soma. E cada lógica faz também uma aposta sobre o que o agente sabe: verdadeiro, falso ou desconhecido. A probabilidade, mais à frente, vai permitir graus de crença."
+    },
+    {
+      "id": "modelo",
+      "titulo": "Um mundo com cinco objetos",
+      "forma": "objeto",
+      "voce": "um objeto em um modelo",
+      "narracao": "Este é o exemplo do livro: um mundo com cinco objetos. Ricardo Coração de Leão, seu irmão, o rei João, a perna esquerda de cada um e uma coroa. Ricardo e João são irmãos. A coroa está na cabeça de João, que é o rei. E perna esquerda é uma função: leva cada pessoa à sua perna. Repare em um detalhe: o livro diz que João reinou até 1215, mas ele reinou até morrer, em 1216."
+    },
+    {
+      "id": "simbolos",
+      "titulo": "Nomes, relações e funções",
+      "forma": "relacao",
+      "voce": "um nome que aponta",
+      "narracao": "Na lógica, há três tipos de símbolos. As constantes dão nome a objetos, como Ricardo e João. Os predicados dão nome a relações, como Irmão. E as funções, como PernaEsquerda. A interpretação diz para qual objeto cada nome aponta. Isso abre muitas possibilidades: só com dois nomes e uma relação, o livro conta mais de 100 bilhões de mundos com até 6 objetos. Pela própria definição do livro, conferimos que são mais de 2 trilhões. Por isso, aqui não dá para verificar todos os modelos, como no portal 7."
+    },
+    {
+      "id": "para-todo",
+      "titulo": "Para todo",
+      "forma": "regra",
+      "voce": "uma regra para todos",
+      "narracao": "Agora o grande poder: o para todo. Para dizer que todos os reis são pessoas, escrevemos: para todo x, se x é rei, então x é pessoa. A regra é verdadeira se valer para cada objeto do mundo, um por um. Agora é com você: a regra vai visitar os cinco objetos. Em cada um, diga se ela vale ali. Depois, vem uma versão com um erro muito comum.",
+      "desafio": {
+        "instrucao": "Para cada objeto, aperte ↑ se a regra vale ali e ↓ se não vale.",
+        "sucesso": "Isso! Com o implica, a regra vale em todos. Com o e, ela falha até na coroa. Segure → para continuar."
+      }
+    },
+    {
+      "id": "existe",
+      "titulo": "Existe",
+      "forma": "regra",
+      "voce": "uma regra para algum",
+      "narracao": "O outro quantificador é o existe. Para dizer que João tem uma coroa na cabeça, escrevemos: existe x tal que x é coroa e x está na cabeça de João. Basta um objeto servir. Repare na dupla: o para todo combina com o implica, e o existe combina com o e. Trocar os pares é o erro mais comum. E a ordem dos quantificadores muda tudo.",
+      "previsao": {
+        "pergunta": "\"Todo mundo ama alguém\" e \"existe alguém que todo mundo ama\" dizem a mesma coisa?",
+        "opcoes": ["Sim, é a mesma coisa", "Não"],
+        "comentario": "Não. Na primeira, cada pessoa pode amar uma pessoa diferente. Na segunda, há uma única pessoa amada por todas."
+      }
+    },
+    {
+      "id": "igualdade",
+      "titulo": "Quantos irmãos?",
+      "forma": "relacao",
+      "voce": "dois nomes para um objeto",
+      "narracao": "Um mesmo objeto pode ter dois nomes. Por isso, para dizer que Ricardo tem pelo menos dois irmãos, não basta dizer que existem x e y que são irmãos dele. Os dois podem ser o mesmo João! É preciso acrescentar: x é diferente de y. Os bancos de dados usam outra convenção, mais simples: cada nome é um objeto diferente, e o que não está escrito é falso. Com ela, dois nomes e uma relação dão só 16 mundos possíveis."
+    },
+    {
+      "id": "perguntar",
+      "titulo": "Perguntar quem",
+      "forma": "relacao",
+      "voce": "uma pergunta com variável",
+      "narracao": "A base de conhecimento continua com informar e perguntar. Informamos que João é rei, que Ricardo é pessoa e que todo rei é pessoa. Se perguntarmos se existe alguma pessoa, a resposta é sim. Mas isso é como responder sim a: você sabe que horas são? O mais útil é perguntar quem. A resposta vem como uma substituição: x é João, ou x é Ricardo."
+    },
+    {
+      "id": "familia",
+      "titulo": "Definições em cadeia",
+      "forma": "relacao",
+      "voce": "uma relação de família",
+      "narracao": "Com poucas relações básicas, dá para definir muitas outras. A avó ou o avô de alguém é o pai ou a mãe do pai ou da mãe dessa pessoa. Irmãos são pessoas diferentes com o mesmo pai ou a mesma mãe. Essas regras são axiomas. E algumas verdades decorrem delas sem precisar ser escritas, como: se Ana é irmã de Bia, Bia é irmã de Ana. Isso é um teorema."
+    },
+    {
+      "id": "numeros",
+      "titulo": "Os números a partir do zero",
+      "forma": "relacao",
+      "voce": "o sucessor de um número",
+      "narracao": "Os números naturais mostram como uma teoria inteira nasce de quase nada. Zero é um número. O sucessor de um número é um número. Zero não é sucessor de ninguém. E números diferentes têm sucessores diferentes. Com isso, define-se a soma, depois a multiplicação, os números primos e até a criptografia. Um detalhe que o livro avisa: a indução, que completa esses axiomas, já não cabe na lógica de primeira ordem."
+    },
+    {
+      "id": "caverna",
+      "titulo": "Lembra da caverna?",
+      "forma": "regra",
+      "voce": "uma regra para toda sala",
+      "narracao": "Lembra da caverna do portal 7? Lá, precisávamos de uma regra de brisa para cada sala. Veja: as regras de todas as salas se juntam em uma só. Uma sala tem brisa se e somente se existe uma sala vizinha com poço. Para toda sala. E com o tempo acontece o mesmo: uma regra vale para todo instante. Uma caverna de qualquer tamanho cabe em cerca de dez frases."
+    },
+    {
+      "id": "engenharia",
+      "titulo": "Engenharia de conhecimento",
+      "forma": "regra",
+      "voce": "uma ontologia",
+      "narracao": "Montar uma base de conhecimento é um trabalho com etapas. Definir a tarefa. Reunir o conhecimento, muitas vezes com especialistas. Escolher o vocabulário de objetos, relações e funções, chamado ontologia. Escrever as regras gerais. Descrever o caso específico. Fazer perguntas. E depurar. Vamos fazer isso com um circuito que soma dois bits."
+    },
+    {
+      "id": "circuito",
+      "titulo": "Um circuito que soma",
+      "forma": "sinal",
+      "voce": "um sinal elétrico",
+      "narracao": "Este circuito soma três bits e dá dois resultados: a soma e o vai-um. As portas seguem regras gerais. Uma porta E só dá 1 se as duas entradas forem 1. Uma porta OU dá 1 se alguma entrada for 1. E uma porta OU exclusivo dá 1 se as entradas forem diferentes. Agora você é o sinal. A pergunta é: que entradas dão soma 0 e vai-um 1? Agora é com você: encontre todas as respostas.",
+      "desafio": {
+        "instrucao": "Use ← e → para escolher uma entrada e Enter para trocar entre 0 e 1. Encontre todas as entradas com soma 0 e vai-um 1.",
+        "sucesso": "Três respostas: 0 1 1, 1 0 1 e 1 1 0. Segure → para continuar."
+      }
+    },
+    {
+      "id": "depurar",
+      "titulo": "Depurar a base",
+      "forma": "sinal",
+      "voce": "um axioma esquecido",
+      "narracao": "As respostas raramente saem certas na primeira vez. O livro conta um caso: se a base esquecer que 1 é diferente de 0, ela não consegue provar a saída do circuito para quase nenhuma entrada. Outro: a regra todo objeto com quatro pernas é um mamífero parece boa, até alguém lembrar das mesas. Uma vantagem da lógica é que cada regra pode ser conferida sozinha, sem ler o resto do programa."
+    },
+    {
+      "id": "hoje",
+      "titulo": "O que mudou desde o livro",
+      "forma": "regra",
+      "voce": "uma regra conferida",
+      "narracao": "Raciocinar com regras gerais virou ferramenta de engenharia. Um exemplo: a Amazon usa solucionadores de lógica para conferir as regras de quem pode acessar o quê na sua nuvem. Em 2022, a empresa relatou cerca de um bilhão dessas consultas por dia. E algumas perguntas da matemática continuam abertas, como a conjectura de Goldbach, citada nos exercícios do livro: todo número par maior que dois seria a soma de dois primos."
+    },
+    {
+      "id": "fim",
+      "titulo": "Um objeto com relações",
+      "forma": "objeto",
+      "voce": "um objeto descrito",
+      "narracao": "Você começou como um objeto sem nome e termina descrito por nomes, relações e regras para todos. Agora dá para escrever o conhecimento de forma curta. Mas como o computador usa essas regras gerais para provar algo novo, sozinho, sem testar todos os mundos? Isso nos espera no próximo portal. Antes de sair, responda às perguntas na tela."
+    }
+  ],
+  "quiz": {
+    "pergunta": "Por que \"para todo x, x é rei e x é pessoa\" não serve para dizer que todos os reis são pessoas?",
+    "opcoes": [
+      "Porque obriga todos os objetos a serem reis e pessoas, até a coroa",
+      "Porque o para todo só funciona com números",
+      "Porque falta dizer quem é o rei"
+    ],
+    "correta": 0,
+    "acerto": "Isso! Com o para todo, use o implica: a regra só diz algo sobre quem é rei.",
+    "erro": "Ainda não. Lembre-se do desafio: em que objeto a versão com o e falhou? Tente outra opção."
+  },
+  "revisao": {
+    "pergunta": "Lembra da caverna do portal 7? O que mudou nas regras de brisa da lógica proposicional para a de primeira ordem?",
+    "opcoes": [
+      "Antes era uma regra para cada sala, e agora uma só regra vale para todas",
+      "Antes não havia regras de brisa",
+      "Agora é preciso uma regra para cada poço"
+    ],
+    "correta": 0,
+    "acerto": "Isso! O para todo junta as regras de todas as salas em uma. Segure → para voltar à superfície.",
+    "erro": "Ainda não. Pense em quantas regras de brisa a caverna precisava no portal 7. Tente outra opção."
+  }
+}

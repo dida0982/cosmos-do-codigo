@@ -76,7 +76,7 @@
       "id": "cap08",
       "titulo": "8. Lógica de primeira ordem",
       "subtitulo": "Parte III do livro",
-      "jornada": null,
+      "jornada": "livro-ia-08-primeira-ordem",
       "azimute": 2.9,
       "distancia": 1.245,
       "cor": "#b388ff"

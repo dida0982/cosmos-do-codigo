@@ -1186,6 +1186,108 @@ func _jogar_resolucao(mundo: Node) -> void:
 	conferir(not jogo.estado_do_jogo()["em_desafio"] and (mundo.cartas[mundo.cartas.size() - 1] as Array).is_empty(), "três resoluções chegam à carta vazia")
 
 
+func _jogar_portal_8() -> void:
+	conferir(jogo.estado_do_jogo()["alvo_superficie"] == "cap08", "depois do portal 7, o destino é o portal 8")
+	tecla(KEY_F, true)
+	await espera(0.8)
+	tecla(KEY_F, false)
+	tecla(KEY_UP, true)
+	tecla(KEY_SHIFT, true)
+	var chegou := await ate_que(func(e): return e["perto_superficie"] == "cap08", 30.0)
+	tecla(KEY_SHIFT, false)
+	tecla(KEY_UP, false)
+	conferir(chegou, "seguindo a trilha, o personagem chega ao portal 8")
+	await espera(0.3)
+	await toque(KEY_ENTER)
+	conferir(await ate_que(func(e): return e["tema"] == "cap08" and e["estado"] == "jornada", 10.0), "o portal 8 abre o capítulo do livro")
+	await espera(1.5)
+	conferir(jogo.estado_do_jogo()["narrador_tocando"], "a narração do portal 8 toca")
+	var mundo: Node = jogo.jornada.mundo
+	var respostas := 0
+	for i in 8:
+		var s: Dictionary = mundo.calcular([(i >> 2) & 1, (i >> 1) & 1, i & 1])
+		if s["X2"] == 0 and s["OU"] == 1:
+			respostas += 1
+	conferir(respostas == 3, "o somador tem 3 entradas com soma 0 e vai-um 1")
+	var todas_valem := true
+	for i in 5:
+		if not mundo.vale(0, i):
+			todas_valem = false
+	conferir(todas_valem and not mundo.vale(1, 4), "a regra com implica vale em todos, e a com e falha na coroa")
+	await foto("t00")
+
+	for i in range(1, 18):
+		tecla(KEY_RIGHT, true)
+		var chegou_parada := await ate_que(func(e): return e["indice"] == i, 40.0)
+		tecla(KEY_RIGHT, false)
+		if not chegou_parada:
+			conferir(false, "o jogador chega à parada %d do portal 8" % i)
+		await espera(1.0)
+		match i:
+			2:
+				conferir("se espatifaram" in jogo.estado_do_jogo()["dica"], "a previsão dos carros aparece")
+				await toque(KEY_2)
+				await espera(0.5)
+			6:
+				await _jogar_para_todo(mundo)
+			7:
+				conferir("Todo mundo ama alguém" in jogo.estado_do_jogo()["dica"], "a previsão dos quantificadores aparece")
+				await toque(KEY_2)
+			12:
+				await espera(3.5)
+				conferir(not mundo._cav_regras[0].visible, "as 16 regras de brisa somem e fica uma só")
+			14:
+				await _jogar_circuito(mundo)
+			1, 3, 4, 5, 8, 9, 10, 11, 13, 15, 16, 17:
+				await espera(2.0)
+		await espera(0.8)
+		await foto("t%02d" % i)
+	conferir("x é rei e x é pessoa" in jogo.estado_do_jogo()["dica"] and jogo.estado_do_jogo()["quiz_pendente"], "o quiz do portal 8 aparece na tela")
+	await toque(KEY_3)
+	conferir(jogo.estado_do_jogo()["quiz_pendente"], "a resposta errada mantém o quiz do portal 8")
+	await toque(KEY_1)
+	conferir("caverna do portal 7" in jogo.estado_do_jogo()["dica"] and jogo.estado_do_jogo()["quiz_pendente"], "depois do quiz, vem a revisão do portal 7")
+	await foto("t17_revisao")
+	await toque(KEY_2)
+	conferir(jogo.estado_do_jogo()["quiz_pendente"], "a resposta errada mantém a revisão")
+	await toque(KEY_1)
+	conferir(not jogo.estado_do_jogo()["quiz_pendente"], "a resposta certa libera a saída do portal 8")
+	await espera(0.3)
+	tecla(KEY_RIGHT, true)
+	var voltou := await ate_que(func(e): return e["estado"] == "superficie", 15.0)
+	tecla(KEY_RIGHT, false)
+	conferir(voltou and jogo.estado_do_jogo()["temas_feitos"].has("15:cap08"), "ao terminar, o portal 8 fica concluído")
+	await espera(1.0)
+
+
+func _jogar_para_todo(mundo: Node) -> void:
+	conferir(jogo.estado_do_jogo()["em_desafio"] and mundo.pt_obj == 0, "a regra começa pelo primeiro objeto")
+	await foto("t06_inicio")
+	await toque(KEY_DOWN)
+	conferir("não é rei" in jogo.estado_do_jogo()["dica"] and mundo.pt_obj == 0, "dizer que a regra com implica falha em Ricardo é recusado, com o motivo")
+	for _n in 12:
+		if not jogo.estado_do_jogo()["em_desafio"]:
+			break
+		var fase: int = mini(mundo.pt_fase, 1)
+		await toque(KEY_UP if mundo.vale(fase, mundo.pt_obj) else KEY_DOWN)
+		if mundo.pt_fase == 1 and mundo.pt_obj == 2:
+			await foto("t06_versao2")
+	conferir(not jogo.estado_do_jogo()["em_desafio"] and mundo.pt_fase == 2, "as duas versões da regra são avaliadas em todos os objetos")
+
+
+func _jogar_circuito(mundo: Node) -> void:
+	conferir(jogo.estado_do_jogo()["em_desafio"] and mundo.entradas == [0, 0, 0], "o circuito começa com as entradas em 0")
+	await foto("t14_inicio")
+	var passos: Array = [KEY_RIGHT, KEY_ENTER, KEY_RIGHT, KEY_ENTER, KEY_RIGHT, KEY_ENTER, KEY_RIGHT, KEY_ENTER, KEY_RIGHT, KEY_ENTER, KEY_LEFT, KEY_ENTER]
+	for k in passos:
+		if not jogo.estado_do_jogo()["em_desafio"]:
+			break
+		await toque(k)
+		if mundo.achadas.size() == 1 and mundo.entradas == [0, 1, 1]:
+			await foto("t14_primeira")
+	conferir(not jogo.estado_do_jogo()["em_desafio"] and mundo.achadas.size() == 3, "trocando as entradas, o jogador acha as três respostas")
+
+
 func _visitar_livro() -> void:
 	for _i in 15:
 		if "Livro" in jogo.estado_do_jogo()["alvo"]:
@@ -1225,6 +1327,7 @@ func _visitar_livro() -> void:
 	await _jogar_portal_5()
 	await _jogar_portal_6()
 	await _jogar_portal_7()
+	await _jogar_portal_8()
 	await toque(KEY_ESCAPE)
 	conferir(await ate_que(func(e): return e["estado"] == "cosmos", 10.0), "Esc decola do planeta do livro")
 	await espera(0.5)
