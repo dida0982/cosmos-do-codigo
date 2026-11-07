@@ -1,0 +1,195 @@
+{
+  "id": "livro-ia-17-sequencial",
+  "planeta": 15,
+  "titulo": "Capítulo 17: e quando a decisão de hoje muda as de amanhã?",
+  "estacoes": [
+    {
+      "id": "pergunta",
+      "titulo": "Decidir hoje, de novo amanhã",
+      "forma": "robo",
+      "voce": "um robô num tabuleiro",
+      "narracao": "O portal passado terminou com uma pergunta: e quando a decisão de hoje muda as decisões de amanhã? No portal 16, cada decisão era tomada uma vez só. Agora, cada passo leva a um lugar novo, de onde sai outra decisão. Você agora é um robô num tabuleiro, e a sua nota depende do caminho inteiro."
+    },
+    {
+      "id": "mundo",
+      "titulo": "O mundo 4 por 3",
+      "forma": "robo",
+      "voce": "um robô que escorrega",
+      "narracao": "O exemplo do livro é um tabuleiro de 4 por 3 casas, com uma parede no meio. Uma saída vale mais 1, e a outra, menos 1. Cada passo nas outras casas custa um pouco: menos 0,04. O problema é que o robô escorrega. Ele vai para onde quer em 80 por cento das vezes e, no resto, para um dos lados. Com isso, o plano cima, cima, direita, direita, direita só chega à saída boa em cerca de 33 por cento das vezes. Um plano fixo não basta."
+    },
+    {
+      "id": "politica",
+      "titulo": "Uma política, não um plano",
+      "forma": "robo",
+      "voce": "uma seta em cada casa",
+      "narracao": "A solução é uma política: uma seta em cada casa, dizendo o que fazer onde quer que o robô vá parar. Esse problema, com escorregões, recompensas e estado sempre visível, se chama processo de decisão de Markov. A política ótima é a de maior utilidade esperada. Repare na casa de baixo, na terceira coluna: dali, o caminho mais curto até o mais 1 passa colado no menos 1.",
+      "previsao": {
+        "pergunta": "Cada passo custa só 0,04, e cair no menos 1 por um escorregão custa muito. Naquela casa, o que a política ótima faz?",
+        "opcoes": [
+          "Pega o atalho, colado no menos 1",
+          "Dá a volta pelo caminho longo"
+        ],
+        "comentario": "Dá a volta. Andar custa pouco, e o escorregão para o menos 1 custa caro. Equilibrar risco e recompensa assim é o que diferencia esses problemas da busca do portal 3."
+      }
+    },
+    {
+      "id": "custo",
+      "titulo": "O custo de viver",
+      "forma": "robo",
+      "voce": "um robô com pressa",
+      "narracao": "Agora é com você. Mude o custo de cada passo e veja a política ótima mudar ao vivo. Faça três coisas, em qualquer ordem: um robô tão desesperado que pula de propósito no menos 1, um robô apressado que pega o atalho perigoso, e um robô feliz que não quer sair nunca.",
+      "desafio": {
+        "instrucao": "← e →: mudar a recompensa de cada passo. Siga as tarefas do painel.",
+        "sucesso": "Isso! Com a vida muito ruim, o robô sai pela porta mais próxima, mesmo que seja o menos 1. Com a vida um pouco ruim, ele arrisca o atalho. E, com a vida boa, ele bate na parede de propósito para nunca sair. A recompensa muda o caráter do agente. Segure → para continuar."
+      }
+    },
+    {
+      "id": "desconto",
+      "titulo": "Hoje vale mais que amanhã",
+      "forma": "robo",
+      "voce": "uma recompensa que demora",
+      "narracao": "Como somar recompensas ao longo do tempo? O livro mostra que, se as preferências não mudam com o dia, só há dois jeitos: somar tudo, ou somar com desconto, em que cada passo à frente vale um pouco menos. O fator de desconto funciona como juros: 0,9 equivale a uma taxa de cerca de 11 por cento. O desconto também resolve um problema: sem ele, um caminho infinito poderia somar infinito."
+    },
+    {
+      "id": "bellman",
+      "titulo": "A equação de Bellman",
+      "forma": "robo",
+      "voce": "a utilidade de uma casa",
+      "narracao": "A utilidade de uma casa é a recompensa dela mais o melhor que se pode esperar da próxima. Essa é a equação de Richard Bellman, de 1957, criador da programação dinâmica. No tabuleiro, as casas perto do mais 1 valem mais: a do canto de cima vale 0,918, e a de partida, 0,705. Com as utilidades prontas, a política sai sozinha: em cada casa, siga a ação de maior utilidade esperada."
+    },
+    {
+      "id": "iteracao",
+      "titulo": "A iteração de valor",
+      "forma": "robo",
+      "voce": "uma atualização de Bellman",
+      "narracao": "Como achar as utilidades? Comece com tudo em zero e aplique a equação de Bellman em todas as casas, de novo e de novo. O valor das saídas se espalha pelo tabuleiro, como uma notícia. Agora é com você. Aperte para fazer uma rodada de cada vez e observe as setas. Quando achar que elas não vão mudar mais, mande parar. As utilidades ainda podem estar mudando: o que importa são as setas.",
+      "desafio": {
+        "instrucao": "Enter: mais uma rodada. ↑: parar, as setas já estão certas.",
+        "sucesso": "Isso! As setas ficaram ótimas antes de os números pararem de mudar. É comum: a política certa aparece bem antes de as utilidades convergirem. Segure → para continuar."
+      }
+    },
+    {
+      "id": "politicas",
+      "titulo": "A iteração de política",
+      "forma": "robo",
+      "voce": "uma política melhorando",
+      "narracao": "Há outro caminho. Comece com uma política qualquer, calcule quanto ela vale e melhore cada seta. Repita até nada mudar. Calcular o valor de uma política fixa é mais fácil, porque vira um sistema de equações comum. O livro ainda lembra que não é preciso atualizar todas as casas toda vez: quem não pretende pular de um penhasco não precisa calcular com precisão o valor de cair."
+    },
+    {
+      "id": "pomdp",
+      "titulo": "Sem saber onde está",
+      "forma": "robo",
+      "voce": "um robô no escuro",
+      "narracao": "E se o robô não souber em que casa está? Lembra do guarda no bunker, no portal 15? Aqui, o robô também guarda um estado de crença: uma probabilidade para cada casa. A ação ótima depende só dessa crença. Por isso, às vezes, a melhor ação é olhar em volta, só para saber mais. Esses problemas se chamam processos de decisão de Markov parcialmente observáveis, e resolvê-los exatamente é muito difícil: problemas com poucas dezenas de estados já podem ser inviáveis."
+    },
+    {
+      "id": "agente",
+      "titulo": "Olhar alguns passos à frente",
+      "forma": "robo",
+      "voce": "um agente que planeja",
+      "narracao": "Na prática, o livro junta tudo num agente: uma rede bayesiana dinâmica do portal 15, com nós de decisão e de utilidade do portal 16. O agente filtra o que vê, imagina alguns passos à frente e escolhe a melhor ação, numa árvore com médias nas chances e máximos nas decisões. Lembra do expectiminimax do portal 5? É a mesma ideia, agora sobre crenças."
+    },
+    {
+      "id": "jogos",
+      "titulo": "Quando há outros agentes",
+      "forma": "robo",
+      "voce": "um jogador",
+      "narracao": "E se a incerteza vier de outros agentes, que também decidem? Entra a teoria dos jogos. No par ou ímpar do livro, os dois mostram um ou dois dedos ao mesmo tempo, e quem ganha leva o número de dedos em dólares. Nenhuma escolha fixa funciona, porque o outro se adapta. A saída é sortear: mostrar um dedo com chance de 7 em 12. Com isso, o jogador do par perde em média um doze avos de dólar por partida, faça o outro o que fizer."
+    },
+    {
+      "id": "prisioneiro",
+      "titulo": "O dilema do prisioneiro",
+      "forma": "robo",
+      "voce": "uma suspeita na sala de interrogatório",
+      "narracao": "Alice e Bob são presos e interrogados em salas separadas. Se um testemunhar contra o outro, quem testemunha sai livre, e o outro pega 10 anos. Se os dois testemunharem, 5 anos cada. Se os dois ficarem calados, só 1 ano cada.",
+      "previsao": {
+        "pergunta": "Alice só pensa nela mesma. O que ela faz?",
+        "opcoes": [
+          "Fica calada",
+          "Testemunha"
+        ],
+        "comentario": "Testemunha. Se Bob testemunhar, ela pega 5 em vez de 10. Se Bob ficar calado, ela sai livre em vez de pegar 1. Testemunhar é melhor nos dois casos: é uma estratégia dominante. Bob pensa igual, e os dois pegam 5 anos, quando poderiam pegar 1. Esse é o equilíbrio de Nash, e o dilema."
+      }
+    },
+    {
+      "id": "repetido",
+      "titulo": "O jogo repetido",
+      "forma": "robo",
+      "voce": "Alice, seis vezes",
+      "narracao": "E se o jogo se repetir? Agora é com você. Você é Alice, e serão seis rodadas. Bob joga olho por olho: na primeira rodada fica calado e, depois, repete o que você fez na rodada anterior. Termine as seis rodadas com no máximo seis anos de prisão no total.",
+      "desafio": {
+        "instrucao": "Tecla 1: ficar calada. Tecla 2: testemunhar. Ou setas e Enter.",
+        "sucesso": "Isso! Contra o olho por olho, trair rende uma vez e custa caro depois. Repare: trair na última rodada não tem revanche. É por isso que, com um fim conhecido, a teoria prevê traição de trás para a frente, e por que o fim incerto ajuda a cooperação. Segure → para continuar."
+      }
+    },
+    {
+      "id": "leiloes",
+      "titulo": "Leilões",
+      "forma": "moeda",
+      "voce": "um lance",
+      "narracao": "O projeto de mecanismos faz a pergunta ao contrário: que regras de jogo fazem agentes egoístas produzirem um bom resultado para todos? Os leilões são o exemplo clássico. No leilão inglês, os lances sobem até sobrar um. No leilão de segundo preço, chamado de leilão de Vickrey, cada um entrega um lance fechado, ganha o maior, e o vencedor paga o valor do segundo maior lance.",
+      "previsao": {
+        "pergunta": "Num leilão de segundo preço, o item vale 100 para você. Quanto você deve oferecer?",
+        "opcoes": [
+          "Menos de 100, para pagar menos",
+          "Exatamente 100",
+          "Mais de 100, para garantir"
+        ],
+        "comentario": "Exatamente 100. Como o preço é o segundo lance, oferecer menos só faz você perder leilões que valiam a pena, e oferecer mais só faz você ganhar leilões caros demais. Dizer a verdade é a estratégia dominante. O livro conta que os buscadores da internet fazem mais de um bilhão de leilões por dia, com variações desse."
+      }
+    },
+    {
+      "id": "mecanismos",
+      "titulo": "Regras mal feitas",
+      "forma": "moeda",
+      "voce": "um bem de todos",
+      "narracao": "Regras ruins custam caro. Em 1999, a Alemanha leiloou faixas de telefonia celular com a regra de que cada lance novo subisse pelo menos 10 por cento. Uma empresa ofereceu 18,18 milhões, e 10 por cento a mais dá quase 20: era um recado para a outra dividir os blocos sem disputa. E houve. Outro exemplo é a tragédia dos bens comuns: se cada um de 100 países polui o ar, todos acabam com menos 104 pontos, quando poderiam ter só menos 10. Cobrar pelo uso do bem comum, como num imposto sobre o carbono, corrige o jogo."
+    },
+    {
+      "id": "hoje",
+      "titulo": "O que mudou desde o livro",
+      "forma": "robo",
+      "voce": "um jogador de 2026",
+      "narracao": "O livro dizia que os programas de pôquer ainda não chegavam ao nível dos mestres. Isso mudou: em 2017, o Libratus venceu profissionais de pôquer de dois jogadores sem limite, e em 2019 o Pluribus venceu profissionais em mesas de seis. E, em 2020, o Nobel de Economia foi para Paul Milgrom e Robert Wilson, pelos novos formatos de leilão, usados para vender faixas de rádio. Já os processos de decisão de Markov viraram a base do aprendizado por reforço, que o livro promete para o capítulo 21."
+    },
+    {
+      "id": "fim",
+      "titulo": "O próximo passo",
+      "forma": "robo",
+      "voce": "uma política pronta",
+      "narracao": "Agora o agente decide em sequência: segue uma política, soma recompensas com desconto, calcula utilidades com Bellman, age mesmo sem saber onde está e joga com outros agentes, buscando equilíbrios e regras que funcionem. Mas, até aqui, alguém sempre entregou o modelo pronto, com as chances e as recompensas. E se o agente precisar aprender com exemplos?"
+    }
+  ],
+  "quiz": {
+    "pergunta": "Com cada passo custando 0,04, por que a política ótima dá a volta longa na casa perto do menos 1?",
+    "opcoes": [
+      "Porque o atalho é proibido",
+      "Porque o robô não enxerga o menos 1",
+      "Porque andar custa pouco, e um escorregão para o menos 1 custa muito"
+    ],
+    "correta": 2,
+    "acerto": "Isso! A política pesa o custo de andar contra o risco de escorregar. Quando o passo ficou mais caro, no desafio, o robô passou a arriscar o atalho.",
+    "erro": "Ainda não. Lembre-se de que o robô escorrega 20 por cento das vezes. Tente outra opção.",
+    "por_que": [
+      "O atalho é permitido: com o passo mais caro, a própria política passa a usá-lo.",
+      "No processo de decisão de Markov, o robô sempre sabe onde está e conhece o tabuleiro. A decisão é sobre risco.",
+      ""
+    ]
+  },
+  "revisao": {
+    "pergunta": "Lembra da utilidade esperada, no portal 16? O que o processo de decisão de Markov acrescenta?",
+    "opcoes": [
+      "Decisões em sequência, em que cada ação muda as escolhas seguintes",
+      "Utilidades negativas",
+      "A escolha do local de um aeroporto"
+    ],
+    "correta": 0,
+    "acerto": "Isso! A utilidade agora é de um caminho inteiro, e a solução é uma política, não uma escolha única. Segure → para voltar à superfície.",
+    "erro": "Ainda não. Pense no robô e nas casas seguintes. Tente outra opção.",
+    "por_que": [
+      "",
+      "Utilidades negativas já existiam no portal 16. A novidade é a sequência.",
+      "O aeroporto foi um exemplo do portal 16, de uma decisão tomada uma vez só."
+    ]
+  }
+}

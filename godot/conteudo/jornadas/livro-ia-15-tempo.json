@@ -1,0 +1,196 @@
+{
+  "id": "livro-ia-15-tempo",
+  "planeta": 15,
+  "titulo": "Capítulo 15: e se as coisas mudarem com o tempo?",
+  "estacoes": [
+    {
+      "id": "pergunta",
+      "titulo": "O mundo não para",
+      "forma": "nuvem",
+      "voce": "a chuva lá fora",
+      "narracao": "O portal passado terminou com uma pergunta: e se as coisas mudarem com o tempo, e o agente precisar acompanhar? As redes bayesianas do portal 14 olhavam para um mundo parado. Um carro quebrado continua quebrado durante o conserto. Mas o açúcar no sangue de um paciente muda a cada hora, e um robô muda de lugar a cada passo. Você agora é a chuva lá fora. Ninguém consegue te ver diretamente."
+    },
+    {
+      "id": "bunker",
+      "titulo": "O guarda no bunker",
+      "forma": "nuvem",
+      "voce": "um estado escondido",
+      "narracao": "O exemplo do livro é um guarda de segurança que trabalha numa instalação subterrânea. Ele quer saber se está chovendo, mas não vê o céu. A única pista vem toda manhã: o diretor chega com ou sem guarda-chuva. A chuva é o estado escondido. O guarda-chuva é a evidência. E duas tabelas descrevem tudo. A de transição: se choveu ontem, chove hoje com chance de 70 por cento. A do sensor: com chuva, o diretor traz o guarda-chuva 90 por cento das vezes, e sem chuva, 20 por cento."
+    },
+    {
+      "id": "markov",
+      "titulo": "Só o ontem importa",
+      "forma": "nuvem",
+      "voce": "a chuva de hoje",
+      "narracao": "O passado inteiro não cabe numa tabela. Por isso, o livro faz a suposição de Markov: o estado de hoje depende só de um número fixo de estados anteriores. No caso mais simples, só do de ontem. Andrei Markov estudou essas cadeias em 1913, contando vogais e consoantes num poema de Púchkin. A outra suposição é que o processo é estacionário: as regras que mudam o mundo são as mesmas todos os dias. Com isso, basta uma tabela de transição e uma tabela do sensor."
+    },
+    {
+      "id": "tarefas",
+      "titulo": "Quatro perguntas sobre o tempo",
+      "forma": "nuvem",
+      "voce": "uma pergunta sobre a chuva",
+      "narracao": "Com esse modelo, o guarda pode fazer quatro perguntas. Filtragem: está chovendo hoje, dado tudo o que vi? Previsão: vai chover daqui a três dias? Suavização: choveu na quarta passada, sabendo também o que vi depois? E a explicação mais provável: qual sequência de dias de chuva e de sol melhor explica os guarda-chuvas que eu vi? Todas podem ser respondidas com contas que crescem só na proporção do número de dias."
+    },
+    {
+      "id": "guarda",
+      "titulo": "Você é o guarda",
+      "forma": "guarda",
+      "voce": "o guarda no bunker",
+      "narracao": "Agora é com você. São cinco manhãs. A cada manhã, você vê se o diretor trouxe o guarda-chuva e dá o seu palpite: qual a chance de estar chovendo? Depois, a filtragem mostra a conta certa, que junta a manhã de hoje com tudo o que veio antes. Chegue a até 10 pontos da conta para passar ao dia seguinte.",
+      "desafio": {
+        "instrucao": "← e →: mudar o palpite. Enter: confirmar.",
+        "sucesso": "Cinco manhãs! Repare no dia 3: sem guarda-chuva, a chance caiu para 19 por cento. No dia 4, ela não voltou direto ao topo, porque a chuva de ontem também conta. É assim que a filtragem pensa. Segure → para continuar."
+      }
+    },
+    {
+      "id": "prever",
+      "titulo": "Olhar para o futuro",
+      "forma": "nuvem",
+      "voce": "uma previsão",
+      "narracao": "A previsão é a filtragem sem evidência nova: o guarda aplica só a tabela de transição, um dia depois do outro. No segundo dia, depois de dois guarda-chuvas, a chance de chuva era de 88 por cento.",
+      "previsao": {
+        "pergunta": "Sem nenhuma observação nova, qual será a chance de chuva daqui a 20 dias?",
+        "opcoes": [
+          "Continua em 88 por cento",
+          "Vai para 50 por cento",
+          "Vai para 0 por cento"
+        ],
+        "comentario": "Vai para 50 por cento, a distribuição estacionária deste modelo. A cada dia sem evidência, a certeza se dilui. Por isso, prever o estado exato muito à frente é impossível: quanto mais incerta a transição, mais rápido o futuro fica nublado."
+      }
+    },
+    {
+      "id": "suavizar",
+      "titulo": "Olhar para trás",
+      "forma": "nuvem",
+      "voce": "a chuva de ontem",
+      "narracao": "A suavização revisa o passado com o que veio depois. No dia 1, o guarda calculou 82 por cento de chance de chuva. No dia 2, o guarda-chuva apareceu de novo. Como a chuva costuma continuar, isso também aumenta a chance de ter chovido no dia 1: ela sobe para 88 por cento. O algoritmo para a frente e para trás faz isso com duas mensagens, uma que vem do começo e outra que vem do fim."
+    },
+    {
+      "id": "viterbi",
+      "titulo": "A história mais provável",
+      "forma": "nuvem",
+      "voce": "um caminho entre os dias",
+      "narracao": "Nos cinco dias, o guarda-chuva apareceu, apareceu, faltou, apareceu e apareceu. Qual sequência de chuva e sol melhor explica isso? Choveu no dia 3 e o diretor esqueceu o guarda-chuva? Ou parou de chover? Agora é com você. Monte a sequência dia por dia e procure a história mais provável. O algoritmo de Viterbi, de 1967, encontra a resposta sem testar as 32 sequências.",
+      "desafio": {
+        "instrucao": "↑: chuva. ↓: sem chuva. ←: desfazer o último dia.",
+        "sucesso": "Isso! Chuva, chuva, sem chuva, chuva, chuva. Faltar o guarda-chuva com chuva acontece só 1 vez em 10, então parar de chover explica melhor o dia 3. Viterbi guarda, para cada dia, o melhor caminho até cada estado. Segure → para continuar."
+      }
+    },
+    {
+      "id": "mom",
+      "titulo": "Modelos ocultos de Markov",
+      "forma": "nuvem",
+      "voce": "um estado com muitos valores",
+      "narracao": "Quando o estado escondido é uma única variável com vários valores, o modelo se chama modelo oculto de Markov. O livro usa um para localizar um robô num labirinto de 42 casas, com quatro sensores de parede que erram 20 por cento das vezes cada um. Juntos, eles erram alguma coisa em 59 por cento das leituras. Mesmo assim, depois de 25 passos, o robô costuma saber onde está com erro de até duas casas, porque junta as evidências ao longo do tempo."
+    },
+    {
+      "id": "kalman",
+      "titulo": "O filtro de Kalman",
+      "forma": "passaro",
+      "voce": "um pássaro na mata",
+      "narracao": "E se o estado for contínuo, como a posição de um pássaro voando entre as folhas, ou de um avião num radar? O filtro de Kalman, de 1960, supõe que tudo segue curvas em forma de sino e muda de forma linear. Com isso, a cada passo, basta guardar uma média e uma largura. A nova estimativa é uma média ponderada entre a previsão e a medida, e quem confia mais pesa mais. O livro conta que o filtro foi usado nas missões Apollo.",
+      "previsao": {
+        "pergunta": "A previsão diz que o pássaro está na posição 0, com incerteza grande. O sensor, mais confiável, diz 2,5. Onde fica a nova estimativa?",
+        "opcoes": [
+          "Em 0, porque a previsão veio primeiro",
+          "Perto de 2,1: mais perto do sensor, que é mais confiável",
+          "Exatamente no meio, em 1,25"
+        ],
+        "comentario": "Perto de 2,1, como no exemplo do livro. A previsão tinha variância 5, e o sensor, variância 1. Por isso, o sensor pesa cinco vezes mais, e a média fica um pouco à esquerda da medida."
+      }
+    },
+    {
+      "id": "passaro",
+      "titulo": "Quando o sino não basta",
+      "forma": "passaro",
+      "voce": "um pássaro diante de uma árvore",
+      "narracao": "O filtro de Kalman tem um limite. Imagine o pássaro voando direto para um tronco. O filtro só sabe desenhar um sino, e o centro do sino fica bem no tronco. Mas o pássaro vai desviar para um lado ou para o outro. Para isso, existem vários filtros rodando juntos, um para cada manobra, com pesos que mostram qual explica melhor as medidas. O livro chama isso de filtro de Kalman de comutação."
+    },
+    {
+      "id": "dbn",
+      "titulo": "Redes bayesianas dinâmicas",
+      "forma": "nuvem",
+      "voce": "uma fatia de tempo",
+      "narracao": "Lembra das redes bayesianas do portal 14? Uma rede bayesiana dinâmica é uma rede em que cada fatia de tempo é uma cópia da anterior, com setas de ontem para hoje. Ela inclui os dois modelos anteriores como casos especiais. E é muito mais compacta: com 20 variáveis de sim ou não, cada uma com três pais, a rede precisa de 160 números. O modelo oculto de Markov equivalente precisaria de cerca de um trilhão."
+    },
+    {
+      "id": "bateria",
+      "titulo": "O sensor que mente",
+      "forma": "robo",
+      "voce": "um robô de olho na bateria",
+      "narracao": "Sensores de verdade falham. Um robô parado lê a bateria 20 vezes seguidas: cheia, nível 5. Na leitura seguinte, alguém esbarra nele, e o medidor marca zero.",
+      "previsao": {
+        "pergunta": "Se o modelo do sensor só prevê erros pequenos, em que o robô passa a acreditar depois de duas leituras zero?",
+        "opcoes": [
+          "Que a bateria acabou de repente",
+          "Que o medidor falhou por um instante"
+        ],
+        "comentario": "Que a bateria acabou. Para esse modelo, um erro grande do sensor é ainda menos provável que a bateria zerar. A correção é incluir a falha no modelo: com uma chance de 3 por cento de o medidor marcar zero por engano, o robô desconfia do medidor. E, para falhas que duram, o modelo ganha uma variável escondida a mais: medidor quebrado."
+      }
+    },
+    {
+      "id": "particulas",
+      "titulo": "Uma nuvem de palpites",
+      "forma": "robo",
+      "voce": "um robô perdido no corredor",
+      "narracao": "Com muitas variáveis, a conta exata fica impossível, e o livro usa a filtragem de partículas. Lembra dos mundos sorteados no portal 14? Aqui, cada partícula é um palpite de onde o robô está. A cada passo, as partículas andam como o robô. As que combinam com o que o sensor vê ganham peso, e o sorteio seguinte copia mais as pesadas. Agora é com você. O robô está perdido num corredor com portas. Ande e veja a nuvem de palpites encontrar o robô.",
+      "desafio": {
+        "instrucao": "→ e ←: andar. O sensor diz se há porta. R recomeça.",
+        "sucesso": "Localizado! A maior parte das partículas está a até uma casa do robô. Cada porta vista eliminou os palpites que não combinavam. Robôs de verdade se localizam assim. Segure → para continuar."
+      }
+    },
+    {
+      "id": "associacao",
+      "titulo": "Quem é quem",
+      "forma": "nuvem",
+      "voce": "um ponto num radar",
+      "narracao": "E quando há muitos objetos? Num radar, aparecem dois pontos a cada volta da antena, mas nada diz qual ponto é qual avião. Esse é o problema da associação de dados. Com dois aviões e cinco voltas, já são 32 formas de ligar os pontos, e o número cresce depressa. Escolher sempre o ponto mais próximo funciona quando os objetos estão longe uns dos outros. Quando se cruzam, os métodos com partículas e sorteios funcionam melhor. O livro mostra câmeras de uma rodovia na Califórnia reconhecendo o mesmo carro em duas câmeras a cerca de três quilômetros uma da outra."
+    },
+    {
+      "id": "hoje",
+      "titulo": "O que mudou desde o livro",
+      "forma": "nuvem",
+      "voce": "um sinal de 2026",
+      "narracao": "Os filtros deste capítulo estão por toda parte. O filtro de Kalman ajuda o GPS do celular, os drones e os carros a estimar onde estão, juntando sensores imprecisos. Os modelos ocultos de Markov dominaram o reconhecimento de fala por décadas, até as redes neurais assumirem esse trabalho, ao longo da década de 2010. E a filtragem de partículas continua sendo um jeito comum de um robô descobrir onde está."
+    },
+    {
+      "id": "fim",
+      "titulo": "O próximo passo",
+      "forma": "nuvem",
+      "voce": "a chuva, finalmente estimada",
+      "narracao": "Agora o agente acompanha um mundo que muda: filtra o presente, prevê o futuro, revisa o passado e encontra a história mais provável, com modelos ocultos de Markov, filtros de Kalman, redes dinâmicas e partículas. Mas saber o que está acontecendo é só metade do trabalho. Como decidir o que fazer, pesando o que se ganha e o que se perde?"
+    }
+  ],
+  "quiz": {
+    "pergunta": "É o dia 2. Para saber se choveu no dia 1, qual estimativa é a melhor?",
+    "opcoes": [
+      "A filtragem feita no dia 1",
+      "A previsão feita no dia 0",
+      "A suavização, que usa também o guarda-chuva do dia 2"
+    ],
+    "correta": 2,
+    "acerto": "Isso! A suavização usa mais evidência. Com o guarda-chuva do dia 2, a chance de ter chovido no dia 1 subiu de 82 para 88 por cento.",
+    "erro": "Ainda não. Pense em quem usa mais pistas. Tente outra opção.",
+    "por_que": [
+      "A filtragem do dia 1 não conhecia o guarda-chuva do dia 2. Ela era a melhor estimativa naquele dia, mas agora há mais pistas.",
+      "A previsão do dia 0 não usa nenhum guarda-chuva. É a estimativa com menos informação.",
+      ""
+    ]
+  },
+  "revisao": {
+    "pergunta": "Lembra das redes bayesianas do portal 14? O que torna uma rede bayesiana dinâmica?",
+    "opcoes": [
+      "Uma cópia da rede para cada fatia de tempo, com setas de ontem para hoje",
+      "Usar só números entre 0 e 1",
+      "Não ter setas entre as bolhas"
+    ],
+    "correta": 0,
+    "acerto": "Isso! Cada fatia repete as mesmas tabelas, e as setas ligam um dia ao seguinte. Segure → para voltar à superfície.",
+    "erro": "Ainda não. Pense na chuva de ontem e na de hoje. Tente outra opção.",
+    "por_que": [
+      "",
+      "Toda rede bayesiana usa probabilidades entre 0 e 1. Isso não a torna dinâmica.",
+      "Sem setas não há rede: são as setas, inclusive as de ontem para hoje, que dizem quem influencia quem."
+    ]
+  }
+}

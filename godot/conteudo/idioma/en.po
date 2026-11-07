@@ -3082,7 +3082,7 @@ msgid "Esfera preta: poço"
 msgstr "Black sphere: pit"
 
 msgid "Exemplo do livro"
-msgstr "The book's example"
+msgstr "Example from the book"
 
 msgid "Esse mundo já está riscado."
 msgstr "That world is already crossed out."
@@ -5221,7 +5221,7 @@ msgid "Intervalos"
 msgstr "Intervals"
 
 msgid "Processos"
-msgstr "Processes"
+msgstr "Lawsuits"
 
 msgid "Objetos físicos"
 msgstr "Physical objects"
@@ -6678,6 +6678,1746 @@ msgstr "What if things change over time, and the agent has to keep up?"
 msgid "Setas: escolher a pista. Enter: ligar ou desligar."
 msgstr "Arrows: choose the clue. Enter: turn it on or off."
 
+msgid "Com guarda-chuva, a chuva fica 4,5 vezes mais provável que o sol."
+msgstr "With an umbrella, rain becomes 4.5 times more likely than sun."
+
+msgid "Ontem já era provável chover, a chuva costuma continuar, e o guarda-chuva apareceu de novo."
+msgstr "Rain was already likely yesterday, rain tends to continue, and the umbrella showed up again."
+
+msgid "Sem guarda-chuva, a chuva fica 8 vezes menos provável que o sol."
+msgstr "Without an umbrella, rain becomes 8 times less likely than sun."
+
+msgid "O guarda-chuva voltou, mas ontem provavelmente não choveu, e isso também pesa."
+msgstr "The umbrella is back, but it probably didn't rain yesterday, and that counts too."
+
+msgid "Dois dias seguidos de pistas de chuva: a chance sobe de novo."
+msgstr "Two days in a row of rain clues: the chance goes up again."
+
+msgid "O mundo não para"
+msgstr "The world doesn't stand still"
+
+msgid "Portal 14"
+msgstr "Portal 14"
+
+msgid "um mundo parado"
+msgstr "a world standing still"
+
+msgid "Portal 15"
+msgstr "Portal 15"
+
+msgid "um mundo que muda"
+msgstr "a world that changes"
+
+msgid "açúcar no sangue, hora a hora"
+msgstr "blood sugar, hour by hour"
+
+msgid "O guarda no bunker"
+msgstr "The guard in the bunker"
+
+msgid "guarda   diretor"
+msgstr "guard   director"
+
+msgid "Transição"
+msgstr "Transition"
+
+msgid "choveu ontem: 70% de chuva"
+msgstr "rained yesterday: 70% rain"
+
+msgid "não choveu: 30%"
+msgstr "didn't rain: 30%"
+
+msgid "Sensor"
+msgstr "Sensor"
+
+msgid "com chuva: guarda-chuva 90%"
+msgstr "with rain: umbrella 90%"
+
+msgid "sem chuva: guarda-chuva 20%"
+msgstr "without rain: umbrella 20%"
+
+msgid "Escondido"
+msgstr "Hidden"
+
+msgid "a chuva"
+msgstr "the rain"
+
+msgid "Visível"
+msgstr "Visible"
+
+msgid "o guarda-chuva"
+msgstr "the umbrella"
+
+msgid "Só o ontem importa"
+msgstr "Only yesterday matters"
+
+msgid "Chuva %d"
+msgstr "Rain %d"
+
+msgid "Markov"
+msgstr "Markov"
+
+msgid "o hoje depende só do ontem"
+msgstr "today depends only on yesterday"
+
+msgid "Estacionário"
+msgstr "Stationary"
+
+msgid "as regras não mudam com os dias"
+msgstr "the rules don't change from day to day"
+
+msgid "Andrei Markov, 1913: letras de um poema de Púchkin"
+msgstr "Andrei Markov, 1913: letters from a poem by Pushkin"
+
+msgid "Quatro perguntas sobre o tempo"
+msgstr "Four questions about time"
+
+msgid "Filtragem"
+msgstr "Filtering"
+
+msgid "chove hoje?"
+msgstr "raining today?"
+
+msgid "Previsão"
+msgstr "Prediction"
+
+msgid "vai chover?"
+msgstr "will it rain?"
+
+msgid "Suavização"
+msgstr "Smoothing"
+
+msgid "choveu na quarta?"
+msgstr "did it rain on Wednesday?"
+
+msgid "Mais provável"
+msgstr "Most likely"
+
+msgid "qual a história?"
+msgstr "what's the story?"
+
+msgid "cada uma custa contas proporcionais ao número de dias"
+msgstr "each one costs calculations proportional to the number of days"
+
+msgid "Você é o guarda"
+msgstr "You are the guard"
+
+msgid "dia %d"
+msgstr "day %d"
+
+msgid "chance de chuva"
+msgstr "chance of rain"
+
+msgid "Manhã %d de 5"
+msgstr "Morning %d of 5"
+
+msgid "O diretor trouxe o guarda-chuva."
+msgstr "The director brought the umbrella."
+
+msgid "O diretor veio sem guarda-chuva."
+msgstr "The director came without an umbrella."
+
+msgid "Seu palpite: %d%%"
+msgstr "Your guess: %d%%"
+
+msgid "Cinco manhãs"
+msgstr "Five mornings"
+
+msgid "Isso! A conta deu %d%%."
+msgstr "That's it! The calculation gave %d%%."
+
+msgid "mais alta"
+msgstr "higher"
+
+msgid "mais baixa"
+msgstr "lower"
+
+msgid "Ainda não: a chance é %s."
+msgstr "Not yet: the chance is %s."
+
+msgid "← e →: mudar o palpite. Enter: confirmar."
+msgstr "← and →: change your guess. Enter: confirm."
+
+msgid "Qual a chance de estar chovendo?"
+msgstr "What's the chance it's raining?"
+
+msgid "Olhar para o futuro"
+msgstr "Looking into the future"
+
+msgid "dias sem evidência →"
+msgstr "days without evidence →"
+
+msgid "Dia 2"
+msgstr "Day 2"
+
+msgid "88% de chuva"
+msgstr "88% rain"
+
+msgid "Olhar para trás"
+msgstr "Looking back"
+
+msgid "Dia 1, filtragem"
+msgstr "Day 1, filtering"
+
+msgid "82% de chuva"
+msgstr "82% rain"
+
+msgid "Dia 1, suavização"
+msgstr "Day 1, smoothing"
+
+msgid "+ o guarda-chuva do dia 2"
+msgstr "+ day 2's umbrella"
+
+msgid "Para a frente"
+msgstr "Forward"
+
+msgid "a mensagem do começo"
+msgstr "the message from the beginning"
+
+msgid "Para trás"
+msgstr "Backward"
+
+msgid "a mensagem do fim"
+msgstr "the message from the end"
+
+msgid "A história mais provável"
+msgstr "The most likely story"
+
+msgid "chuva"
+msgstr "rain"
+
+msgid "sol"
+msgstr "sun"
+
+msgid "Dias escolhidos: %d de 5"
+msgstr "Days chosen: %d of 5"
+
+msgid "Chance do seu caminho: %s em 1.000"
+msgstr "Chance of your path: %s in 1,000"
+
+msgid "Existe um caminho %s vezes mais provável."
+msgstr "There's a path %s times more likely."
+
+msgid "↑ chuva   ↓ sem chuva   ← desfazer"
+msgstr "↑ rain   ↓ no rain   ← undo"
+
+msgid "No dia %d, o diretor trouxe o guarda-chuva."
+msgstr "On day %d, the director brought the umbrella."
+
+msgid "No dia %d, o diretor veio sem guarda-chuva."
+msgstr "On day %d, the director came without an umbrella."
+
+msgid "Ainda não: existe uma história mais provável."
+msgstr "Not yet: there's a more likely story."
+
+msgid "Use ← para desfazer."
+msgstr "Use ← to undo."
+
+msgid "↑: chuva. ↓: sem chuva. ←: desfazer o último dia."
+msgstr "↑: rain. ↓: no rain. ←: undo the last day."
+
+msgid "Monte a história do tempo nos cinco dias."
+msgstr "Build the story of the weather over the five days."
+
+msgid "Modelos ocultos de Markov"
+msgstr "Hidden Markov models"
+
+msgid "tamanho do disco: chance de o robô estar ali"
+msgstr "disk size: chance the robot is there"
+
+msgid "Sensores com 20% de erro"
+msgstr "Sensors with 20% error"
+
+msgid "erram algo em 59% das leituras"
+msgstr "get something wrong in 59% of readings"
+
+msgid "Depois de 25 passos"
+msgstr "After 25 steps"
+
+msgid "erro de até duas casas"
+msgstr "error of up to two squares"
+
+msgid "O filtro de Kalman"
+msgstr "The Kalman filter"
+
+msgid "previsão: 0"
+msgstr "prediction: 0"
+
+msgid "sensor: 2,5"
+msgstr "sensor: 2.5"
+
+msgid "nova estimativa: 2,08"
+msgstr "new estimate: 2.08"
+
+msgid "Apollo"
+msgstr "Apollo"
+
+msgid "o filtro ajudou a navegação"
+msgstr "the filter helped navigation"
+
+msgid "Quando o sino não basta"
+msgstr "When the bell isn't enough"
+
+msgid "Kalman: o centro fica no tronco"
+msgstr "Kalman: the center lands on the trunk"
+
+msgid "Filtro de comutação"
+msgstr "Switching filter"
+
+msgid "um filtro para cada manobra"
+msgstr "one filter for each maneuver"
+
+msgid "Pesos"
+msgstr "Weights"
+
+msgid "quem explica melhor as medidas"
+msgstr "who best explains the measurements"
+
+msgid "Redes bayesianas dinâmicas"
+msgstr "Dynamic Bayesian networks"
+
+msgid "Guarda-chuva %d"
+msgstr "Umbrella %d"
+
+msgid "uma fatia por dia, copiada"
+msgstr "one slice per day, copied"
+
+msgid "Rede dinâmica"
+msgstr "Dynamic network"
+
+msgid "160 números"
+msgstr "160 numbers"
+
+msgid "Modelo oculto de Markov"
+msgstr "Hidden Markov model"
+
+msgid "cerca de 1 trilhão"
+msgstr "about 1 trillion"
+
+msgid "20 variáveis de sim ou não, 3 pais cada"
+msgstr "20 yes-or-no variables, 3 parents each"
+
+msgid "O sensor que mente"
+msgstr "The sensor that lies"
+
+msgid "leituras do medidor"
+msgstr "gauge readings"
+
+msgid "crença do robô: a bateria acabou!"
+msgstr "robot's belief: the battery died!"
+
+msgid "Falha passageira"
+msgstr "Transient failure"
+
+msgid "3% de chance de marcar 0 por engano"
+msgstr "3% chance of reading 0 by mistake"
+
+msgid "Falha que dura"
+msgstr "Lasting failure"
+
+msgid "variável nova: medidor quebrado"
+msgstr "new variable: gauge broken"
+
+msgid "Uma nuvem de palpites"
+msgstr "A cloud of guesses"
+
+msgid "altura: quantas partículas acham que o robô está ali"
+msgstr "height: how many particles think the robot is there"
+
+msgid "Sensor: porta!"
+msgstr "Sensor: door!"
+
+msgid "Sensor: parede"
+msgstr "Sensor: wall"
+
+msgid "Sensor: ainda não leu"
+msgstr "Sensor: no reading yet"
+
+msgid "Perto do robô: %d%%"
+msgstr "Near the robot: %d%%"
+
+msgid "meta: 80%"
+msgstr "goal: 80%"
+
+msgid "Porta à vista: os palpites sem porta perdem peso."
+msgstr "Door in sight: the guesses without a door lose weight."
+
+msgid "Sem porta: os palpites em frente a portas perdem peso."
+msgstr "No door: the guesses in front of doors lose weight."
+
+msgid "→ e ←: andar. O sensor diz se há porta. R recomeça."
+msgstr "→ and ←: walk. The sensor says whether there's a door. R restarts."
+
+msgid "Ande até a nuvem de palpites encontrar o robô."
+msgstr "Walk until the cloud of guesses finds the robot."
+
+msgid "Quem é quem"
+msgstr "Who is who"
+
+msgid "2 aviões, 5 voltas"
+msgstr "2 planes, 5 sweeps"
+
+msgid "32 formas de ligar os pontos"
+msgstr "32 ways to connect the dots"
+
+msgid "O mais próximo"
+msgstr "The nearest one"
+
+msgid "funciona se estão longe"
+msgstr "works if they're far apart"
+
+msgid "o mesmo carro em duas câmeras, a cerca de 3 km"
+msgstr "the same car in two cameras, about 3 km apart"
+
+msgid "Filtro de Kalman"
+msgstr "Kalman filter"
+
+msgid "GPS, drones e carros"
+msgstr "GPS, drones and cars"
+
+msgid "Reconhecimento de fala"
+msgstr "Speech recognition"
+
+msgid "dos modelos de Markov às redes neurais"
+msgstr "from Markov models to neural networks"
+
+msgid "Partículas"
+msgstr "Particles"
+
+msgid "robôs descobrindo onde estão"
+msgstr "robots finding out where they are"
+
+msgid "Filtrar"
+msgstr "Filter"
+
+msgid "o presente"
+msgstr "the present"
+
+msgid "Prever"
+msgstr "Predict"
+
+msgid "o futuro"
+msgstr "the future"
+
+msgid "Suavizar"
+msgstr "Smooth"
+
+msgid "o passado"
+msgstr "the past"
+
+msgid "Viterbi"
+msgstr "Viterbi"
+
+msgid "a história"
+msgstr "the story"
+
+msgid "Como decidir o que fazer, pesando o que se ganha e o que se perde?"
+msgstr "How do you decide what to do, weighing what you gain and what you lose?"
+
+msgid "Bicicleta"
+msgstr "Bicycle"
+
+msgid "Patinete"
+msgstr "Scooter"
+
+msgid "Skate"
+msgstr "Skateboard"
+
+msgid "A: 80% de chance de 4.000"
+msgstr "A: 80% chance of 4,000"
+
+msgid "B: 3.000 com certeza"
+msgstr "B: 3,000 for sure"
+
+msgid "C: 20% de chance de 4.000"
+msgstr "C: 20% chance of 4,000"
+
+msgid "D: 25% de chance de 3.000"
+msgstr "D: 25% chance of 3,000"
+
+msgid "Crer e querer"
+msgstr "Believing and wanting"
+
+msgid "no que acreditar"
+msgstr "what to believe"
+
+msgid "o que querer"
+msgstr "what to want"
+
+msgid "Decisão"
+msgstr "Decision"
+
+msgid "o que fazer"
+msgstr "what to do"
+
+msgid "Como decidir, pesando o que se ganha e o que se perde?"
+msgstr "How do you decide, weighing what you gain and what you lose?"
+
+msgid "A utilidade esperada"
+msgstr "Expected utility"
+
+msgid "utilidade 10"
+msgstr "utility 10"
+
+msgid "utilidade 4"
+msgstr "utility 4"
+
+msgid "utilidade 0"
+msgstr "utility 0"
+
+msgid "0,7 × 10 + 0,2 × 4 + 0,1 × 0"
+msgstr "0.7 × 10 + 0.2 × 4 + 0.1 × 0"
+
+msgid "= 7,8"
+msgstr "= 7.8"
+
+msgid "números de exemplo"
+msgstr "example numbers"
+
+msgid "Lembra do voo, no portal 13?"
+msgstr "Remember the flight, in portal 13?"
+
+msgid "Escolher é sortear"
+msgstr "Choosing is drawing a lottery"
+
+msgid "Massa ou frango?"
+msgstr "Pasta or chicken?"
+
+msgid "cada prato é uma loteria"
+msgstr "each dish is a lottery"
+
+msgid "Ordenabilidade"
+msgstr "Orderability"
+
+msgid "Transitividade"
+msgstr "Transitivity"
+
+msgid "Continuidade"
+msgstr "Continuity"
+
+msgid "Substitutibilidade"
+msgstr "Substitutability"
+
+msgid "Monotonicidade"
+msgstr "Monotonicity"
+
+msgid "Decomponibilidade"
+msgstr "Decomposability"
+
+msgid "se A > B e B > C, então A > C"
+msgstr "if A > B and B > C, then A > C"
+
+msgid "A bomba de dinheiro"
+msgstr "The money pump"
+
+msgid "a seta aponta para o preferido"
+msgstr "the arrow points to the preferred one"
+
+msgid "centavos que ele pagou"
+msgstr "cents he has paid"
+
+msgid "Tem: %s"
+msgstr "Has: %s"
+
+msgid "O agente tem: %s"
+msgstr "The agent has: %s"
+
+msgid "Oferecer:"
+msgstr "Offer:"
+
+msgid "Centavos: %d de 3"
+msgstr "Cents: %d of 3"
+
+msgid "Ele já tem %s."
+msgstr "He already has the %s."
+
+msgid "Ele recusa: prefere %s a %s."
+msgstr "He refuses: he prefers the %s to the %s."
+
+msgid "Troca feita! Ele pagou mais um centavo e agora tem %s."
+msgstr "Trade done! He paid one more cent and now has the %s."
+
+msgid "Setas e Enter, ou teclas 1, 2 e 3: oferecer um item."
+msgstr "Arrows and Enter, or keys 1, 2 and 3: offer an item."
+
+msgid "Faça o agente dar a volta no círculo e pagar três centavos."
+msgstr "Make the agent go around the circle and pay three cents."
+
+msgid "Preferências viram números"
+msgstr "Preferences become numbers"
+
+msgid "von Neumann e Morgenstern"
+msgstr "von Neumann and Morgenstern"
+
+msgid "1944: as regras garantem uma utilidade"
+msgstr "1944: the rules guarantee a utility"
+
+msgid "1: o melhor"
+msgstr "1: the best"
+
+msgid "0: o pior"
+msgstr "0: the worst"
+
+msgid "prêmio: 0,7"
+msgstr "prize: 0.7"
+
+msgid "Com 70% de chance do melhor, tanto faz: o prêmio vale 0,7"
+msgstr "With a 70% chance of the best, it's all the same: the prize is worth 0.7"
+
+msgid "O preço de um risco"
+msgstr "The price of a risk"
+
+msgid "Micromorte"
+msgstr "Micromort"
+
+msgid "1 chance em 1 milhão de morrer"
+msgstr "a 1 in a million chance of dying"
+
+msgid "370 km de carro"
+msgstr "370 km by car"
+
+msgid "cerca de 1 micromorte"
+msgstr "about 1 micromort"
+
+msgid "QALY"
+msgstr "QALY"
+
+msgid "1 ano de vida com saúde plena"
+msgstr "1 year of life in full health"
+
+msgid "Pacientes renais"
+msgstr "Kidney patients"
+
+msgid "2 anos de diálise valem 1 de saúde"
+msgstr "2 years on dialysis equal 1 of health"
+
+msgid "cerca de 50 dólares por micromorte, a preços de 2009"
+msgstr "about 50 dollars per micromort, at 2009 prices"
+
+msgid "A utilidade do dinheiro"
+msgstr "The utility of money"
+
+msgid "Ficar com o milhão"
+msgstr "Keep the million"
+
+msgid "utilidade 8"
+msgstr "utility 8"
+
+msgid "Cara ou coroa"
+msgstr "Heads or tails"
+
+msgid "(5 + 9) / 2 = 7"
+msgstr "(5 + 9) / 2 = 7"
+
+msgid "dinheiro →"
+msgstr "money →"
+
+msgid "utilidade"
+msgstr "utility"
+
+msgid "Bernoulli, 1738"
+msgstr "Bernoulli, 1738"
+
+msgid "certo: 400 | média: 500 | seguro: 100"
+msgstr "certain: 400 | average: 500 | insurance: 100"
+
+msgid "A maldição do otimizador"
+msgstr "The optimizer's curse"
+
+msgid "valor verdadeiro de todos"
+msgstr "everyone's true value"
+
+msgid "a escolhida: a que errou mais para cima"
+msgstr "the chosen one: the one that erred most upwards"
+
+msgid "Decepção média"
+msgstr "Average disappointment"
+
+msgid "3 opções: 0,85 desvio"
+msgstr "3 options: 0.85 deviations"
+
+msgid "10 opções: 1,5"
+msgstr "10 options: 1.5"
+
+msgid "30 opções: 2"
+msgstr "30 options: 2"
+
+msgid "A pegadinha de Allais"
+msgstr "Allais's trap"
+
+msgid "Maurice Allais"
+msgstr "Maurice Allais"
+
+msgid "1953"
+msgstr "1953"
+
+msgid "U(0) = 0"
+msgstr "U(0) = 0"
+
+msgid "Escolha %d"
+msgstr "Choice %d"
+
+msgid "Agora, a segunda escolha."
+msgstr "Now, the second choice."
+
+msgid "Você escolheu B e C, como a maioria das pessoas. Mas B no lugar de A pede que U(3.000) seja maior que 0,8 × U(4.000), e C no lugar de D pede que seja menor. Nenhuma função utilidade faz as duas coisas. Tente de novo."
+msgstr "You chose B and C, like most people. But B over A requires U(3,000) to be greater than 0.8 × U(4,000), and C over D requires it to be smaller. No utility function does both. Try again."
+
+msgid "Você escolheu A e D. A no lugar de B pede que U(3.000) seja menor que 0,8 × U(4.000), e D no lugar de C pede que seja maior. Nenhuma função utilidade faz as duas coisas. Tente de novo."
+msgstr "You chose A and D. A over B requires U(3,000) to be smaller than 0.8 × U(4,000), and D over C requires it to be greater. No utility function does both. Try again."
+
+msgid "Teclas 1 e 2, ou setas e Enter: escolher."
+msgstr "Keys 1 and 2, or arrows and Enter: choose."
+
+msgid "Escolha do seu jeito. O jogo confere se existe uma utilidade que explique as duas escolhas."
+msgstr "Choose your own way. The game checks whether a utility explains both choices."
+
+msgid "Previsivelmente irracionais"
+msgstr "Predictably irrational"
+
+msgid "Ellsberg"
+msgstr "Ellsberg"
+
+msgid "fugir das chances desconhecidas"
+msgstr "running from unknown chances"
+
+msgid "Enquadramento"
+msgstr "Framing"
+
+msgid "90% vivos ou 10% mortos?"
+msgstr "90% alive or 10% dead?"
+
+msgid "Ancoragem"
+msgstr "Anchoring"
+
+msgid "o vinho de 200 faz o de 55 parecer barato"
+msgstr "the 200 wine makes the 55 one look cheap"
+
+msgid "como frequência, a escolha melhora"
+msgstr "as frequencies, choices improve"
+
+msgid "Muitos atributos"
+msgstr "Many attributes"
+
+msgid "Custo"
+msgstr "Cost"
+
+msgid "Ruído"
+msgstr "Noise"
+
+msgid "Segurança"
+msgstr "Safety"
+
+msgid "Dominância"
+msgstr "Dominance"
+
+msgid "melhor em tudo: o outro sai"
+msgstr "better at everything: the other goes"
+
+msgid "Dominância estocástica"
+msgstr "Stochastic dominance"
+
+msgid "custo provável sempre abaixo"
+msgstr "likely cost always lower"
+
+msgid "Fora os dominados"
+msgstr "Out with the dominated"
+
+msgid "custo →"
+msgstr "cost →"
+
+msgid "ruído ↑"
+msgstr "noise ↑"
+
+msgid "melhor: embaixo e à esquerda"
+msgstr "better: bottom left"
+
+msgid "Custo: %s bilhões"
+msgstr "Cost: %s billion"
+
+msgid "Vizinhos com ruído: %d mil"
+msgstr "Neighbors with noise: %d thousand"
+
+msgid "Descartados: %d de 3"
+msgstr "Discarded: %d of 3"
+
+msgid "%s já foi descartado."
+msgstr "%s has already been discarded."
+
+msgid "Descartado: %s é mais barato e menos barulhento que %s."
+msgstr "Discarded: %s is cheaper and quieter than %s."
+
+msgid "Ainda não: nenhum local é mais barato e menos barulhento que %s ao mesmo tempo. Ele fica."
+msgstr "Not yet: no site is cheaper and quieter than %s at the same time. It stays."
+
+msgid "← e →: escolher o local. Enter: descartar."
+msgstr "← and →: choose the site. Enter: discard."
+
+msgid "Descarte os locais dominados."
+msgstr "Discard the dominated sites."
+
+msgid "Redes de decisão"
+msgstr "Decision networks"
+
+msgid "Local do aeroporto"
+msgstr "Airport site"
+
+msgid "decisão: retângulo"
+msgstr "decision: rectangle"
+
+msgid "Tráfego"
+msgstr "Traffic"
+
+msgid "Custo da obra"
+msgstr "Construction cost"
+
+msgid "acaso: elipse"
+msgstr "chance: ellipse"
+
+msgid "U"
+msgstr "U"
+
+msgid "utilidade: losango"
+msgstr "utility: diamond"
+
+msgid "Lembra das redes do portal 14?"
+msgstr "Remember the networks of portal 14?"
+
+msgid "O valor da informação"
+msgstr "The value of information"
+
+msgid "sondagem do bloco 3"
+msgstr "survey of block 3"
+
+msgid "só um bloco tem petróleo"
+msgstr "only one block has oil"
+
+msgid "A sondagem vale"
+msgstr "The survey is worth"
+
+msgid "o mesmo que um bloco"
+msgstr "the same as one block"
+
+msgid "Sem mudar o plano"
+msgstr "Without changing the plan"
+
+msgid "a informação não vale nada"
+msgstr "information is worth nothing"
+
+msgid "Sistemas especialistas que decidem"
+msgstr "Expert systems that decide"
+
+msgid "Do mais provável ao menos provável"
+msgstr "From most to least likely"
+
+msgid "1. nada de errado"
+msgstr "1. nothing wrong"
+
+msgid "2. resfriado forte"
+msgstr "2. bad cold"
+
+msgid "3. câncer de pulmão"
+msgstr "3. lung cancer"
+
+msgid "Chance e importância"
+msgstr "Chance and importance"
+
+msgid "a decisão pesa as duas"
+msgstr "the decision weighs both"
+
+msgid "Análise de sensibilidade"
+msgstr "Sensitivity analysis"
+
+msgid "a decisão muda com números parecidos?"
+msgstr "does the decision change with similar numbers?"
+
+msgid "Kahneman, Nobel de 2002"
+msgstr "Kahneman, 2002 Nobel"
+
+msgid "a teoria do prospecto"
+msgstr "prospect theory"
+
+msgid "Thaler, Nobel de 2017"
+msgstr "Thaler, 2017 Nobel"
+
+msgid "um dos autores de Nudge"
+msgstr "one of the authors of Nudge"
+
+msgid "QALY como régua"
+msgstr "QALY as a yardstick"
+
+msgid "decidir o que o sistema público paga"
+msgstr "deciding what public health pays for"
+
+msgid "Utilidade esperada"
+msgstr "Expected utility"
+
+msgid "chances × desejos"
+msgstr "chances × desires"
+
+msgid "Preferências"
+msgstr "Preferences"
+
+msgid "regras contra a exploração"
+msgstr "rules against exploitation"
+
+msgid "descartar sem contas"
+msgstr "discarding without math"
+
+msgid "Informação"
+msgstr "Information"
+
+msgid "quando perguntar"
+msgstr "when to ask"
+
+msgid "E quando a decisão de hoje muda as decisões de amanhã?"
+msgstr "And when today's decision changes tomorrow's decisions?"
+
+msgid "%s: %s bi, %d mil"
+msgstr "%s: %s bn, %d k"
+
+msgid "Decidir hoje, de novo amanhã"
+msgstr "Deciding today, again tomorrow"
+
+msgid "decisão %d"
+msgstr "decision %d"
+
+msgid "O mundo 4 por 3"
+msgstr "The 4 by 3 world"
+
+msgid "O robô escorrega"
+msgstr "The robot slips"
+
+msgid "80%: para onde quer"
+msgstr "80%: where it wants"
+
+msgid "10%: para cada lado"
+msgstr "10%: to each side"
+
+msgid "cada passo: −0,04"
+msgstr "each step: −0.04"
+
+msgid "Plano fixo"
+msgstr "Fixed plan"
+
+msgid "chega ao +1 em 33% das vezes"
+msgstr "reaches +1 33% of the time"
+
+msgid "Uma política, não um plano"
+msgstr "A policy, not a plan"
+
+msgid "Política"
+msgstr "Policy"
+
+msgid "uma seta em cada casa"
+msgstr "an arrow on each square"
+
+msgid "Processo de decisão de Markov"
+msgstr "Markov decision process"
+
+msgid "escorregões, recompensas, estado visível"
+msgstr "slips, rewards, visible state"
+
+msgid "O custo de viver"
+msgstr "The cost of living"
+
+msgid "Pular no −1 de propósito"
+msgstr "Jump into −1 on purpose"
+
+msgid "Pegar o atalho perigoso"
+msgstr "Take the dangerous shortcut"
+
+msgid "Nunca querer sair"
+msgstr "Never want to leave"
+
+msgid "Cada passo: %s"
+msgstr "Each step: %s"
+
+msgid "← mais caro   mais barato →"
+msgstr "← more expensive   cheaper →"
+
+msgid "A vida está tão ruim que qualquer saída serve, até o −1."
+msgstr "Life is so bad that any exit will do, even −1."
+
+msgid "A vida está ruim: o robô arrisca o atalho para sair logo."
+msgstr "Life is bad: the robot risks the shortcut to leave soon."
+
+msgid "A vida está só um pouco ruim: o robô não arrisca nada."
+msgstr "Life is only a bit bad: the robot risks nothing."
+
+msgid "A vida está boa: o robô bate na parede para nunca sair."
+msgstr "Life is good: the robot bumps into the wall so it never leaves."
+
+msgid "← e →: mudar a recompensa de cada passo. Siga as tarefas do painel."
+msgstr "← and →: change the reward of each step. Follow the tasks on the panel."
+
+msgid "Faça as três tarefas mudando o custo de viver."
+msgstr "Do the three tasks by changing the cost of living."
+
+msgid "Hoje vale mais que amanhã"
+msgstr "Today is worth more than tomorrow"
+
+msgid "o mesmo prêmio, um passo mais tarde de cada vez"
+msgstr "the same prize, one step later each time"
+
+msgid "Fator de desconto 0,9"
+msgstr "Discount factor 0.9"
+
+msgid "como juros de cerca de 11%"
+msgstr "like interest of about 11%"
+
+msgid "Sem desconto"
+msgstr "Without discount"
+
+msgid "um caminho infinito pode somar infinito"
+msgstr "an infinite path can add up to infinity"
+
+msgid "A equação de Bellman"
+msgstr "The Bellman equation"
+
+msgid "U(casa) ="
+msgstr "U(square) ="
+
+msgid "recompensa + melhor próxima esperada"
+msgstr "reward + best expected next"
+
+msgid "Richard Bellman"
+msgstr "Richard Bellman"
+
+msgid "1957, programação dinâmica"
+msgstr "1957, dynamic programming"
+
+msgid "A iteração de valor"
+msgstr "Value iteration"
+
+msgid "Rodada: %d"
+msgstr "Round: %d"
+
+msgid "Enter: mais uma rodada"
+msgstr "Enter: one more round"
+
+msgid "↑: parar, as setas já estão certas"
+msgstr "↑: stop, the arrows are already right"
+
+msgid "Ainda não: a seta da casa (%d,%d) ainda vai mudar. Faça mais rodadas."
+msgstr "Not yet: the arrow on square (%d,%d) will still change. Do more rounds."
+
+msgid "Enter: mais uma rodada. ↑: parar, as setas já estão certas."
+msgstr "Enter: one more round. ↑: stop, the arrows are already right."
+
+msgid "Pare quando as setas não forem mais mudar."
+msgstr "Stop when the arrows won't change anymore."
+
+msgid "A iteração de política"
+msgstr "Policy iteration"
+
+msgid "Avaliar"
+msgstr "Evaluate"
+
+msgid "quanto vale esta política?"
+msgstr "how much is this policy worth?"
+
+msgid "Melhorar"
+msgstr "Improve"
+
+msgid "trocar cada seta pela melhor"
+msgstr "swap each arrow for the best"
+
+msgid "repetir"
+msgstr "repeat"
+
+msgid "Quem não pretende pular do penhasco não precisa calcular o valor exato de cair"
+msgstr "Someone who doesn't plan to jump off the cliff doesn't need to compute the exact value of falling"
+
+msgid "Sem saber onde está"
+msgstr "Not knowing where it is"
+
+msgid "disco: chance de estar ali"
+msgstr "disk: chance of being there"
+
+msgid "Lembra do guarda?"
+msgstr "Remember the guard?"
+
+msgid "portal 15: estado de crença"
+msgstr "portal 15: belief state"
+
+msgid "Às vezes, olhar"
+msgstr "Sometimes, looking"
+
+msgid "é a melhor ação"
+msgstr "is the best action"
+
+msgid "Olhar alguns passos à frente"
+msgstr "Looking a few steps ahead"
+
+msgid "máximo nas decisões, média nas chances"
+msgstr "maximum at decisions, average at chances"
+
+msgid "Lembra do portal 5?"
+msgstr "Remember portal 5?"
+
+msgid "o expectiminimax"
+msgstr "expectiminimax"
+
+msgid "Rede de decisão dinâmica"
+msgstr "Dynamic decision network"
+
+msgid "portais 15 e 16 juntos"
+msgstr "portals 15 and 16 together"
+
+msgid "Quando há outros agentes"
+msgstr "When there are other agents"
+
+msgid "Par ou ímpar do livro"
+msgstr "The book's odds and evens"
+
+msgid "1 dedo e 1 dedo: par ganha 2"
+msgstr "1 finger and 1 finger: evens wins 2"
+
+msgid "1 e 2: ímpar ganha 3"
+msgstr "1 and 2: odds wins 3"
+
+msgid "2 e 2: par ganha 4"
+msgstr "2 and 2: evens wins 4"
+
+msgid "Estratégia mista"
+msgstr "Mixed strategy"
+
+msgid "1 dedo com chance de 7 em 12"
+msgstr "1 finger with a chance of 7 in 12"
+
+msgid "Valor do jogo"
+msgstr "Value of the game"
+
+msgid "o par perde 1/12 por partida"
+msgstr "evens loses 1/12 per game"
+
+msgid "O dilema do prisioneiro"
+msgstr "The prisoner's dilemma"
+
+msgid "Os dois testemunham"
+msgstr "Both testify"
+
+msgid "5 e 5 anos"
+msgstr "5 and 5 years"
+
+msgid "Alice testemunha"
+msgstr "Alice testifies"
+
+msgid "Alice 0, Bob 10"
+msgstr "Alice 0, Bob 10"
+
+msgid "Bob testemunha"
+msgstr "Bob testifies"
+
+msgid "Alice 10, Bob 0"
+msgstr "Alice 10, Bob 0"
+
+msgid "Os dois calados"
+msgstr "Both silent"
+
+msgid "1 e 1 ano"
+msgstr "1 and 1 year"
+
+msgid "Equilíbrio de Nash"
+msgstr "Nash equilibrium"
+
+msgid "testemunhar é dominante"
+msgstr "testifying is dominant"
+
+msgid "Melhor para os dois"
+msgstr "Better for both"
+
+msgid "ficar calado, mas não se sustenta"
+msgstr "staying silent, but it doesn't hold"
+
+msgid "O jogo repetido"
+msgstr "The repeated game"
+
+msgid "Rodada %d de 6"
+msgstr "Round %d of 6"
+
+msgid "Alice: %s"
+msgstr "Alice: %s"
+
+msgid "Bob: %s"
+msgstr "Bob: %s"
+
+msgid "C = calado   T = testemunhou"
+msgstr "C = silent   T = testified"
+
+msgid "Anos de Alice: %d (máximo 6)"
+msgstr "Alice's years: %d (max 6)"
+
+msgid "1. Ficar calada"
+msgstr "1. Stay silent"
+
+msgid "2. Testemunhar"
+msgstr "2. Testify"
+
+msgid "Ainda não: Alice já tem %d anos. Bob copia o que você fez na rodada anterior: depois de uma traição, ele também trai. Recomeçando."
+msgstr "Not yet: Alice already has %d years. Bob copies what you did in the previous round: after a betrayal, he betrays too. Starting over."
+
+msgid "Bob ficou calado."
+msgstr "Bob stayed silent."
+
+msgid "Bob testemunhou, como você na rodada anterior."
+msgstr "Bob testified, like you in the previous round."
+
+msgid "Tecla 1: ficar calada. Tecla 2: testemunhar. Ou setas e Enter."
+msgstr "Key 1: stay silent. Key 2: testify. Or arrows and Enter."
+
+msgid "Seis rodadas contra o olho por olho, com no máximo seis anos."
+msgstr "Six rounds against tit for tat, with at most six years."
+
+msgid "Leilões"
+msgstr "Auctions"
+
+msgid "Ana ganha e paga 80, o segundo lance"
+msgstr "Ana wins and pays 80, the second bid"
+
+msgid "Leilão inglês"
+msgstr "English auction"
+
+msgid "os lances sobem até sobrar um"
+msgstr "bids go up until one is left"
+
+msgid "Vickrey: dizer a verdade"
+msgstr "Vickrey: telling the truth"
+
+msgid "é a estratégia dominante"
+msgstr "is the dominant strategy"
+
+msgid "Regras mal feitas"
+msgstr "Badly made rules"
+
+msgid "Alemanha, 1999"
+msgstr "Germany, 1999"
+
+msgid "18,18 milhões + 10% = 20: um recado"
+msgstr "18.18 million + 10% = 20: a message"
+
+msgid "Tragédia dos bens comuns"
+msgstr "Tragedy of the commons"
+
+msgid "todos poluem: −104; ninguém: −10"
+msgstr "everyone pollutes: −104; nobody: −10"
+
+msgid "Imposto sobre o carbono"
+msgstr "Carbon tax"
+
+msgid "cobrar pelo uso do bem comum"
+msgstr "charging for using the common good"
+
+msgid "Vickrey-Clarke-Groves"
+msgstr "Vickrey-Clarke-Groves"
+
+msgid "cada um paga o que tira dos outros"
+msgstr "each pays what they take from the others"
+
+msgid "Libratus, 2017"
+msgstr "Libratus, 2017"
+
+msgid "vence profissionais de pôquer a dois"
+msgstr "beats pros at two-player poker"
+
+msgid "Pluribus, 2019"
+msgstr "Pluribus, 2019"
+
+msgid "vence em mesas de seis"
+msgstr "wins at six-player tables"
+
+msgid "Nobel de 2020"
+msgstr "2020 Nobel"
+
+msgid "Milgrom e Wilson: leilões"
+msgstr "Milgrom and Wilson: auctions"
+
+msgid "Processos de decisão de Markov"
+msgstr "Markov decision processes"
+
+msgid "a base do aprendizado por reforço (capítulo 21)"
+msgstr "the basis of reinforcement learning (chapter 21)"
+
+msgid "uma seta por casa"
+msgstr "one arrow per square"
+
+msgid "Bellman"
+msgstr "Bellman"
+
+msgid "utilidades que se espalham"
+msgstr "utilities that spread"
+
+msgid "agir sem ver tudo"
+msgstr "acting without seeing everything"
+
+msgid "Jogos"
+msgstr "Games"
+
+msgid "equilíbrios e regras"
+msgstr "equilibria and rules"
+
+msgid "E se o agente precisar aprender com exemplos?"
+msgstr "What if the agent needs to learn from examples?"
+
+msgid "Alternativa"
+msgstr "Alternate"
+
+msgid "Bar"
+msgstr "Bar"
+
+msgid "Sex/Sáb"
+msgstr "Fri/Sat"
+
+msgid "Faminto"
+msgstr "Hungry"
+
+msgid "Clientes"
+msgstr "Patrons"
+
+msgid "Preço"
+msgstr "Price"
+
+msgid "Chovendo"
+msgstr "Raining"
+
+msgid "Reserva"
+msgstr "Reservation"
+
+msgid "Tipo"
+msgstr "Type"
+
+msgid "Espera"
+msgstr "Wait estimate"
+
+msgid "Alguns"
+msgstr "Some"
+
+msgid "Cheio"
+msgstr "Full"
+
+msgid "Nenhum"
+msgstr "None"
+
+msgid "Francês"
+msgstr "French"
+
+msgid "Tailandês"
+msgstr "Thai"
+
+msgid "Hambúrguer"
+msgstr "Burger"
+
+msgid "Italiano"
+msgstr "Italian"
+
+msgid "Aprender com exemplos"
+msgstr "Learning from examples"
+
+msgid "Situações novas"
+msgstr "New situations"
+
+msgid "ninguém prevê todas"
+msgstr "nobody foresees them all"
+
+msgid "o que valia ontem não vale hoje"
+msgstr "what held yesterday doesn't today"
+
+msgid "Não sabemos programar"
+msgstr "We can't program it"
+
+msgid "reconhecer o rosto da mãe"
+msgstr "recognizing your mother's face"
+
+msgid "Três jeitos de aprender"
+msgstr "Three ways to learn"
+
+msgid "Supervisionada"
+msgstr "Supervised"
+
+msgid "cada exemplo vem com a resposta"
+msgstr "each example comes with the answer"
+
+msgid "Não supervisionada"
+msgstr "Unsupervised"
+
+msgid "achar grupos sem resposta"
+msgstr "finding groups without answers"
+
+msgid "Por reforço"
+msgstr "Reinforcement"
+
+msgid "prêmios e castigos"
+msgstr "rewards and punishments"
+
+msgid "este portal: a primeira"
+msgstr "this portal: the first one"
+
+msgid "Uma função escondida"
+msgstr "A hidden function"
+
+msgid "verde: simples   vermelha: cheia de voltas"
+msgstr "green: simple   red: full of wiggles"
+
+msgid "Navalha de Ockham"
+msgstr "Ockham's razor"
+
+msgid "prefira a hipótese mais simples"
+msgstr "prefer the simplest hypothesis"
+
+msgid "Classificação ou regressão"
+msgstr "Classification or regression"
+
+msgid "categoria ou número"
+msgstr "category or number"
+
+msgid "Esperar ou não esperar"
+msgstr "To wait or not to wait"
+
+msgid "Dez atributos"
+msgstr "Ten attributes"
+
+msgid "%s · %s"
+msgstr "%s · %s"
+
+msgid "12 noites anotadas: 6 sim, 6 não"
+msgstr "12 nights recorded: 6 yes, 6 no"
+
+msgid "Funções demais"
+msgstr "Too many functions"
+
+msgid "10 atributos de sim ou não"
+msgstr "10 yes-or-no attributes"
+
+msgid "1.024 combinações"
+msgstr "1,024 combinations"
+
+msgid "2 elevado a 1.024 funções"
+msgstr "2 to the power of 1,024 functions"
+
+msgid "cerca de 10 elevado a 308"
+msgstr "about 10 to the power of 308"
+
+msgid "é preciso um jeito esperto de escolher"
+msgstr "you need a clever way to choose"
+
+msgid "Medir a dúvida"
+msgstr "Measuring doubt"
+
+msgid "Moeda honesta"
+msgstr "Fair coin"
+
+msgid "1 bit"
+msgstr "1 bit"
+
+msgid "Moeda 99% cara"
+msgstr "Coin 99% heads"
+
+msgid "0,08 bit"
+msgstr "0.08 bits"
+
+msgid "As 12 noites"
+msgstr "The 12 nights"
+
+msgid "1 bit (6 sim, 6 não)"
+msgstr "1 bit (6 yes, 6 no)"
+
+msgid "Claude Shannon"
+msgstr "Claude Shannon"
+
+msgid "teoria da informação"
+msgstr "information theory"
+
+msgid "Ganho de informação"
+msgstr "Information gain"
+
+msgid "quanto a pergunta reduz a dúvida"
+msgstr "how much the question reduces doubt"
+
+msgid "A melhor pergunta"
+msgstr "The best question"
+
+msgid "Pergunta da raiz"
+msgstr "Root question"
+
+msgid "Ramo Cheio: 6 noites"
+msgstr "Full branch: 6 nights"
+
+msgid "Ganho: %s bit"
+msgstr "Gain: %s bits"
+
+msgid "verde: esperamos   vermelho: não"
+msgstr "green: we wait   red: we don't"
+
+msgid "Isso! Clientes ganha %s bit. Nenhum: não esperamos. Alguns: esperamos. Agora, o ramo Cheio, que ficou misturado."
+msgstr "That's it! Patrons gains %s bits. None: we don't wait. Some: we wait. Now, the Full branch, which stayed mixed."
+
+msgid "Ainda não: %s deixa cada ramo meio a meio. Ganho zero."
+msgstr "Not yet: %s leaves each branch half and half. Zero gain."
+
+msgid "Ainda não: %s ganha só %s bit. Existe pergunta que separa melhor."
+msgstr "Not yet: %s gains only %s bits. There's a question that separates better."
+
+msgid "← e →: ver cada pergunta. Enter: escolher."
+msgstr "← and →: see each question. Enter: choose."
+
+msgid "Escolha a pergunta de maior ganho de informação."
+msgstr "Choose the question with the highest information gain."
+
+msgid "Decorar não é aprender"
+msgstr "Memorizing isn't learning"
+
+msgid "dado azul, 7 g, dedos cruzados: deu 6 duas vezes"
+msgstr "blue die, 7 g, crossed fingers: rolled 6 twice"
+
+msgid "Superadaptação"
+msgstr "Overfitting"
+
+msgid "decorar o acaso dos exemplos"
+msgstr "memorizing the chance quirks of the examples"
+
+msgid "Poda"
+msgstr "Pruning"
+
+msgid "cortar ramos que não passam no teste"
+msgstr "cutting branches that fail the test"
+
+msgid "Simples, mas nem tanto"
+msgstr "Simple, but not too simple"
+
+msgid "azul: treino   amarelo: validação"
+msgstr "blue: training   yellow: validation"
+
+msgid "Grau %d"
+msgstr "Degree %d"
+
+msgid "Erro no treino: %s"
+msgstr "Training error: %s"
+
+msgid "Erro na validação: %s"
+msgstr "Validation error: %s"
+
+msgid "← e →: grau   Enter: escolher"
+msgstr "← and →: degree   Enter: choose"
+
+msgid "Ainda não: com grau %d, a curva nem acompanha os pontos. Erra no treino (%s) e na validação (%s)."
+msgstr "Not yet: with degree %d, the curve doesn't even follow the points. It misses on training (%s) and on validation (%s)."
+
+msgid "Ainda não: com grau %d, o erro no treino caiu para %s, mas na validação subiu para %s. A curva começou a decorar o ruído."
+msgstr "Not yet: with degree %d, the training error dropped to %s, but the validation error rose to %s. The curve started memorizing the noise."
+
+msgid "← e →: mudar o grau. Enter: escolher este."
+msgstr "← and →: change the degree. Enter: choose this one."
+
+msgid "Escolha o grau com o menor erro na validação."
+msgstr "Choose the degree with the lowest validation error."
+
+msgid "Não espie a prova"
+msgstr "Don't peek at the exam"
+
+msgid "5 partes: cada uma vira teste uma vez"
+msgstr "5 parts: each one becomes the test once"
+
+msgid "Espiar o teste"
+msgstr "Peeking at the test"
+
+msgid "a nota deixa de valer"
+msgstr "the grade stops being valid"
+
+msgid "Spam"
+msgstr "Spam"
+
+msgid "perder uma carta importante custa 10 vezes mais"
+msgstr "losing an important letter costs 10 times more"
+
+msgid "Retas que aprendem"
+msgstr "Lines that learn"
+
+msgid "Casas em Berkeley, 2009"
+msgstr "Houses in Berkeley, 2009"
+
+msgid "preço = 0,232 × área + 246"
+msgstr "price = 0.232 × area + 246"
+
+msgid "Descida pelo gradiente"
+msgstr "Gradient descent"
+
+msgid "descer o erro passo a passo"
+msgstr "lowering the error step by step"
+
+msgid "Terremoto ou explosão?"
+msgstr "Earthquake or explosion?"
+
+msgid "uma reta separa as ondas"
+msgstr "a line separates the waves"
+
+msgid "Regressão logística"
+msgstr "Logistic regression"
+
+msgid "uma curva em S no lugar do degrau"
+msgstr "an S curve instead of the step"
+
+msgid "Lembra da subida de encosta, no portal 4?"
+msgstr "Remember hill climbing, in portal 4?"
+
+msgid "Uma linha para separar"
+msgstr "A line to separate"
+
+msgid "%d %d"
+msgstr "%d %d"
+
+msgid "E de dois bits (o vai-um)"
+msgstr "Two-bit AND (the carry)"
+
+msgid "OU exclusivo (a soma)"
+msgstr "Exclusive OR (the sum)"
+
+msgid "Problema %d de 2"
+msgstr "Problem %d of 2"
+
+msgid "verde: responde 1   vermelho: 0"
+msgstr "green: answers 1   red: 0"
+
+msgid "Separou!"
+msgstr "Separated!"
+
+msgid "Ainda misturado"
+msgstr "Still mixed"
+
+msgid "Enter: não existe linha"
+msgstr "Enter: no line exists"
+
+msgid "Ainda não: para o E existe, sim, uma linha. Gire e mova até o ponto 1 1 ficar sozinho de um lado."
+msgstr "Not yet: for AND there is a line. Rotate and move it until point 1 1 is alone on one side."
+
+msgid "Isso: o E se separa com uma linha. Agora o OU exclusivo: 1 quando os bits são diferentes."
+msgstr "That's it: AND separates with a line. Now exclusive OR: 1 when the bits are different."
+
+msgid "← e →: girar a linha. ↑ e ↓: mover a linha. Enter: não existe linha."
+msgstr "← and →: rotate the line. ↑ and ↓: move the line. Enter: no line exists."
+
+msgid "Separe os pontos de resposta 1 dos de resposta 0 com uma linha."
+msgstr "Separate the points answering 1 from those answering 0 with a line."
+
+msgid "Redes com camadas"
+msgstr "Networks with layers"
+
+msgid "o erro volta"
+msgstr "the error goes back"
+
+msgid "Lembra do planeta da IA?"
+msgstr "Remember the AI planet?"
+
+msgid "o tema da rede neural"
+msgstr "the neural network theme"
+
+msgid "Retropropagação"
+msgstr "Backpropagation"
+
+msgid "famosa em 1986 (4ª edição)"
+msgstr "famous in 1986 (4th edition)"
+
+msgid "Perguntar aos vizinhos"
+msgstr "Asking the neighbors"
+
+msgid "Maldição da dimensionalidade"
+msgstr "Curse of dimensionality"
+
+msgid "em 17 dimensões, o vizinho fica longe"
+msgstr "in 17 dimensions, the neighbor is far away"
+
+msgid "Vetores de suporte"
+msgstr "Support vectors"
+
+msgid "a linha com a maior folga"
+msgstr "the line with the widest margin"
+
+msgid "Muitos votando"
+msgstr "Many voting"
+
+msgid "modelo %d"
+msgstr "model %d"
+
+msgid "a maioria decide"
+msgstr "the majority decides"
+
+msgid "Erro do grupo"
+msgstr "Group error"
+
+msgid "menos de 1 em 100"
+msgstr "less than 1 in 100"
+
+msgid "Restaurante com reforço"
+msgstr "Restaurant with boosting"
+
+msgid "de 81% para 93% de acerto"
+msgstr "from 81% to 93% correct"
+
+msgid "Dígitos e dados"
+msgstr "Digits and data"
+
+msgid "3 vizinhos"
+msgstr "3 neighbors"
+
+msgid "Rede, 1 camada"
+msgstr "Network, 1 layer"
+
+msgid "LeNet"
+msgstr "LeNet"
+
+msgid "erro em 60 mil dígitos escritos à mão"
+msgstr "error on 60 thousand handwritten digits"
+
+msgid "Banko e Brill, 2001"
+msgstr "Banko and Brill, 2001"
+
+msgid "mais dados venceram o melhor algoritmo"
+msgstr "more data beat the best algorithm"
+
+msgid "ImageNet, 2012"
+msgstr "ImageNet, 2012"
+
+msgid "uma rede profunda vence com folga"
+msgstr "a deep network wins by a wide margin"
+
+msgid "Prêmio Turing de 2018"
+msgstr "2018 Turing Award"
+
+msgid "LeCun, Hinton e Bengio"
+msgstr "LeCun, Hinton and Bengio"
+
+msgid "Modelos de linguagem"
+msgstr "Language models"
+
+msgid "trilhões de palavras"
+msgstr "trillions of words"
+
+msgid "Árvores"
+msgstr "Trees"
+
+msgid "a pergunta de maior ganho"
+msgstr "the question with the highest gain"
+
+msgid "Validação"
+msgstr "Validation"
+
+msgid "sem espiar a prova"
+msgstr "without peeking at the exam"
+
+msgid "Retas e redes"
+msgstr "Lines and networks"
+
+msgid "descer o erro"
+msgstr "lowering the error"
+
+msgid "Comitês"
+msgstr "Committees"
+
+msgid "E se o agente já souber alguma coisa antes de aprender?"
+msgstr "What if the agent already knows something before learning?"
+
+msgid "muitos votando"
+msgstr "many voting"
+
 msgid "Você pode trocar em até 30 dias, com a nota fiscal."
 msgstr "You can exchange it within 30 days, with the receipt."
 
@@ -6782,9 +8522,6 @@ msgstr "Ten output neurons"
 
 msgid "Função de perda"
 msgstr "Loss function"
-
-msgid "Retropropagação"
-msgstr "Backpropagation"
 
 msgid "Quanto cada peso contribuiu para o erro?"
 msgstr "How much did each weight contribute to the error?"

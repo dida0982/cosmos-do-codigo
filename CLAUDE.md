@@ -53,6 +53,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File ferramentas\teste\testar_god
 powershell -NoProfile -ExecutionPolicy Bypass -File ferramentas\teste\testar_godot.ps1 -Pasta <capturas> -Estacoes
 # Só o planeta da 4ª edição do livro (uns 3 minutos), para conferir um portal novo antes do teste completo
 powershell -NoProfile -ExecutionPolicy Bypass -File ferramentas\teste\testar_godot.ps1 -Pasta <capturas> -Livro4
+# Entra direto no portal mais novo da 3ª edição (troque o tema no bloco --so-livro3 de teste_jogo.gd)
+powershell -NoProfile -ExecutionPolicy Bypass -File ferramentas\teste\testar_godot.ps1 -Pasta <capturas> -Livro3
 
 # Narração de um tema. Rode de dentro de ferramentas\voz. A voz é o Kokoro pm_alex, escolhida pelo Guilherme: não troque sem ele pedir.
 uv run --no-project --python 3.11 --with "kokoro>=0.9" --with soundfile --with numpy python gerar_jornada.py ..\..\godot\conteudo\jornadas\<jornada>.json ..\..\godot\conteudo\audio\<jornada>

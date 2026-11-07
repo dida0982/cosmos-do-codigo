@@ -1,0 +1,195 @@
+{
+  "id": "livro-ia-17-sequencial",
+  "planeta": 15,
+  "titulo": "Chapter 17: and when today's decision changes tomorrow's?",
+  "estacoes": [
+    {
+      "id": "pergunta",
+      "titulo": "Deciding today, again tomorrow",
+      "forma": "robo",
+      "voce": "a robot on a board",
+      "narracao": "The last portal ended with a question: and when today's decision changes tomorrow's decisions? In portal 16, each decision was made only once. Now, each step leads to a new place, from which another decision comes. You are now a robot on a board, and your score depends on the whole path."
+    },
+    {
+      "id": "mundo",
+      "titulo": "The 4 by 3 world",
+      "forma": "robo",
+      "voce": "a robot that slips",
+      "narracao": "The book's example is a board of 4 by 3 squares, with a wall in the middle. One exit is worth plus 1, and the other, minus 1. Each step on the other squares costs a little: minus 0.04. The problem is that the robot slips. It goes where it wants 80 percent of the time and, the rest of the time, to one of the sides. Because of that, the plan up, up, right, right, right only reaches the good exit about 33 percent of the time. A fixed plan isn't enough."
+    },
+    {
+      "id": "politica",
+      "titulo": "A policy, not a plan",
+      "forma": "robo",
+      "voce": "an arrow on each square",
+      "narracao": "The solution is a policy: an arrow on each square, saying what to do wherever the robot ends up. This problem, with slips, rewards and an always visible state, is called a Markov decision process. The optimal policy is the one with the highest expected utility. Notice the bottom square in the third column: from there, the shortest path to plus 1 runs right next to minus 1.",
+      "previsao": {
+        "pergunta": "Each step costs only 0.04, and slipping into minus 1 costs a lot. On that square, what does the optimal policy do?",
+        "opcoes": [
+          "Takes the shortcut, right next to minus 1",
+          "Goes the long way around"
+        ],
+        "comentario": "It goes around. Walking costs little, and slipping into minus 1 costs a lot. Balancing risk and reward like this is what sets these problems apart from the search of portal 3."
+      }
+    },
+    {
+      "id": "custo",
+      "titulo": "The cost of living",
+      "forma": "robo",
+      "voce": "a robot in a hurry",
+      "narracao": "Now it's your turn. Change the cost of each step and watch the optimal policy change live. Do three things, in any order: a robot so desperate it jumps into minus 1 on purpose, a hurried robot that takes the dangerous shortcut, and a happy robot that never wants to leave.",
+      "desafio": {
+        "instrucao": "← and →: change the reward of each step. Follow the tasks on the panel.",
+        "sucesso": "That's it! With life very bad, the robot leaves through the nearest door, even if it's minus 1. With life a bit bad, it risks the shortcut. And, with life good, it bumps into the wall on purpose so it never leaves. The reward changes the agent's character. Hold → to continue."
+      }
+    },
+    {
+      "id": "desconto",
+      "titulo": "Today is worth more than tomorrow",
+      "forma": "robo",
+      "voce": "a reward that takes its time",
+      "narracao": "How do you add up rewards over time? The book shows that, if preferences don't change from day to day, there are only two ways: add everything, or add with a discount, where each step ahead is worth a little less. The discount factor works like interest: 0.9 is equivalent to a rate of about 11 percent. Discounting also solves a problem: without it, an infinite path could add up to infinity."
+    },
+    {
+      "id": "bellman",
+      "titulo": "The Bellman equation",
+      "forma": "robo",
+      "voce": "the utility of a square",
+      "narracao": "The utility of a square is its reward plus the best that can be expected from the next one. That's the equation of Richard Bellman, from 1957, the creator of dynamic programming. On the board, the squares near plus 1 are worth more: the top corner one is worth 0.918, and the starting one, 0.705. With the utilities ready, the policy follows on its own: on each square, take the action with the highest expected utility."
+    },
+    {
+      "id": "iteracao",
+      "titulo": "Value iteration",
+      "forma": "robo",
+      "voce": "a Bellman update",
+      "narracao": "How do you find the utilities? Start with everything at zero and apply the Bellman equation on all squares, again and again. The value of the exits spreads across the board, like news. Now it's your turn. Press to do one round at a time and watch the arrows. When you think they won't change anymore, tell it to stop. The utilities may still be changing: what matters are the arrows.",
+      "desafio": {
+        "instrucao": "Enter: one more round. ↑: stop, the arrows are already right.",
+        "sucesso": "That's it! The arrows became optimal before the numbers stopped changing. It's common: the right policy shows up well before the utilities converge. Hold → to continue."
+      }
+    },
+    {
+      "id": "politicas",
+      "titulo": "Policy iteration",
+      "forma": "robo",
+      "voce": "a policy improving",
+      "narracao": "There's another way. Start with any policy, compute how much it's worth and improve each arrow. Repeat until nothing changes. Computing the value of a fixed policy is easier, because it becomes an ordinary system of equations. The book also notes that you don't need to update every square every time: someone who doesn't plan to jump off a cliff doesn't need to compute precisely the value of falling."
+    },
+    {
+      "id": "pomdp",
+      "titulo": "Not knowing where it is",
+      "forma": "robo",
+      "voce": "a robot in the dark",
+      "narracao": "What if the robot doesn't know which square it's on? Remember the guard in the bunker, in portal 15? Here, the robot also keeps a belief state: a probability for each square. The optimal action depends only on that belief. That's why, sometimes, the best action is to look around, just to learn more. These problems are called partially observable Markov decision processes, and solving them exactly is very hard: problems with a few dozen states can already be infeasible."
+    },
+    {
+      "id": "agente",
+      "titulo": "Looking a few steps ahead",
+      "forma": "robo",
+      "voce": "an agent that plans",
+      "narracao": "In practice, the book puts it all together in one agent: a dynamic Bayesian network from portal 15, with decision and utility nodes from portal 16. The agent filters what it sees, imagines a few steps ahead and picks the best action, in a tree with averages at the chances and maximums at the decisions. Remember expectiminimax from portal 5? It's the same idea, now over beliefs."
+    },
+    {
+      "id": "jogos",
+      "titulo": "When there are other agents",
+      "forma": "robo",
+      "voce": "a player",
+      "narracao": "What if the uncertainty comes from other agents, who also decide? Enter game theory. In the book's odds and evens, both show one or two fingers at the same time, and the winner takes the number of fingers in dollars. No fixed choice works, because the other adapts. The way out is to randomize: show one finger with a chance of 7 in 12. With that, the evens player loses one twelfth of a dollar per game on average, whatever the other does."
+    },
+    {
+      "id": "prisioneiro",
+      "titulo": "The prisoner's dilemma",
+      "forma": "robo",
+      "voce": "a suspect in the interrogation room",
+      "narracao": "Alice and Bob are arrested and questioned in separate rooms. If one testifies against the other, whoever testifies walks free, and the other gets 10 years. If both testify, 5 years each. If both stay silent, only 1 year each.",
+      "previsao": {
+        "pergunta": "Alice only thinks about herself. What does she do?",
+        "opcoes": [
+          "Stays silent",
+          "Testifies"
+        ],
+        "comentario": "Testifies. If Bob testifies, she gets 5 instead of 10. If Bob stays silent, she walks free instead of getting 1. Testifying is better in both cases: it's a dominant strategy. Bob thinks the same way, and both get 5 years, when they could get 1. That's the Nash equilibrium, and the dilemma."
+      }
+    },
+    {
+      "id": "repetido",
+      "titulo": "The repeated game",
+      "forma": "robo",
+      "voce": "Alice, six times",
+      "narracao": "And what if the game repeats? Now it's your turn. You are Alice, and there will be six rounds. Bob plays tit for tat: in the first round he stays silent and, after that, repeats what you did in the previous round. Finish the six rounds with at most six years in prison in total.",
+      "desafio": {
+        "instrucao": "Key 1: stay silent. Key 2: testify. Or arrows and Enter.",
+        "sucesso": "That's it! Against tit for tat, betraying pays once and costs a lot afterwards. Notice: betraying in the last round has no payback. That's why, with a known end, the theory predicts betrayal working backwards, and why an uncertain end helps cooperation. Hold → to continue."
+      }
+    },
+    {
+      "id": "leiloes",
+      "titulo": "Auctions",
+      "forma": "moeda",
+      "voce": "a bid",
+      "narracao": "Mechanism design asks the question backwards: what rules of the game make selfish agents produce a good result for everyone? Auctions are the classic example. In the English auction, the bids go up until one bidder is left. In the second-price auction, called the Vickrey auction, everyone hands in a sealed bid, the highest wins, and the winner pays the second highest bid.",
+      "previsao": {
+        "pergunta": "In a second-price auction, the item is worth 100 to you. How much should you bid?",
+        "opcoes": [
+          "Less than 100, to pay less",
+          "Exactly 100",
+          "More than 100, to make sure"
+        ],
+        "comentario": "Exactly 100. Since the price is the second bid, bidding less only makes you lose auctions that were worth it, and bidding more only makes you win auctions that are too expensive. Telling the truth is the dominant strategy. The book says internet search engines run more than a billion auctions a day, with variations of this one."
+      }
+    },
+    {
+      "id": "mecanismos",
+      "titulo": "Badly made rules",
+      "forma": "moeda",
+      "voce": "a common good",
+      "narracao": "Bad rules are expensive. In 1999, Germany auctioned cell phone bands with the rule that each new bid had to be at least 10 percent higher. One company bid 18.18 million, and 10 percent more is almost 20: it was a message for the other to split the blocks without a fight. And so it happened. Another example is the tragedy of the commons: if each of 100 countries pollutes the air, they all end up with minus 104 points, when they could have just minus 10. Charging for the use of the common good, as with a carbon tax, fixes the game."
+    },
+    {
+      "id": "hoje",
+      "titulo": "What has changed since the book",
+      "forma": "robo",
+      "voce": "a player from 2026",
+      "narracao": "The book said poker programs were not yet at the level of masters. That changed: in 2017, Libratus beat professionals at two-player no-limit poker, and in 2019 Pluribus beat professionals at six-player tables. And, in 2020, the Nobel Prize in Economics went to Paul Milgrom and Robert Wilson, for new auction formats, used to sell radio bands. Markov decision processes, meanwhile, became the basis of reinforcement learning, which the book promises for chapter 21."
+    },
+    {
+      "id": "fim",
+      "titulo": "The next step",
+      "forma": "robo",
+      "voce": "a finished policy",
+      "narracao": "Now the agent decides in sequence: it follows a policy, adds discounted rewards, computes utilities with Bellman, acts even without knowing where it is and plays with other agents, seeking equilibria and rules that work. But, so far, someone always handed over the model ready-made, with the chances and the rewards. What if the agent needs to learn from examples?"
+    }
+  ],
+  "quiz": {
+    "pergunta": "With each step costing 0.04, why does the optimal policy go the long way on the square near minus 1?",
+    "opcoes": [
+      "Because the shortcut is forbidden",
+      "Because the robot can't see minus 1",
+      "Because walking costs little, and a slip into minus 1 costs a lot"
+    ],
+    "correta": 2,
+    "acerto": "That's it! The policy weighs the cost of walking against the risk of slipping. When the step got more expensive, in the challenge, the robot started risking the shortcut.",
+    "erro": "Not yet. Remember that the robot slips 20 percent of the time. Try another option.",
+    "por_que": [
+      "The shortcut is allowed: with a more expensive step, the policy itself starts using it.",
+      "In a Markov decision process, the robot always knows where it is and knows the board. The decision is about risk.",
+      ""
+    ]
+  },
+  "revisao": {
+    "pergunta": "Remember expected utility, in portal 16? What does the Markov decision process add?",
+    "opcoes": [
+      "Decisions in sequence, where each action changes the next choices",
+      "Negative utilities",
+      "Choosing an airport site"
+    ],
+    "correta": 0,
+    "acerto": "That's it! The utility is now of a whole path, and the solution is a policy, not a single choice. Hold → to return to the surface.",
+    "erro": "Not yet. Think of the robot and the next squares. Try another option.",
+    "por_que": [
+      "",
+      "Negative utilities already existed in portal 16. What's new is the sequence.",
+      "The airport was an example from portal 16, of a decision made only once."
+    ]
+  }
+}

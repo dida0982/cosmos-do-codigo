@@ -139,7 +139,7 @@
       "id": "cap15",
       "titulo": "15. Raciocínio probabilístico temporal",
       "subtitulo": "Parte IV do livro",
-      "jornada": null,
+      "jornada": "livro-ia-15-tempo",
       "azimute": 284.98,
       "distancia": 1.731,
       "cor": "#45e08a"
@@ -148,7 +148,7 @@
       "id": "cap16",
       "titulo": "16. Tomada de decisões simples",
       "subtitulo": "Parte IV do livro",
-      "jornada": null,
+      "jornada": "livro-ia-16-decisoes",
       "azimute": 325.12,
       "distancia": 1.8,
       "cor": "#45e08a"
@@ -157,7 +157,7 @@
       "id": "cap17",
       "titulo": "17. Tomada de decisões complexas",
       "subtitulo": "Parte IV do livro",
-      "jornada": null,
+      "jornada": "livro-ia-17-sequencial",
       "azimute": 5.82,
       "distancia": 1.87,
       "cor": "#45e08a"

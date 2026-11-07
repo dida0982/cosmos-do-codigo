@@ -18,7 +18,7 @@
 | 12 | Código Limpo | O Ofício | Jardim bem cuidado ao lado de uma selva de código abandonada | 7, 8, 13 | ⬜ A fazer |
 | 13 | Engenharia de Software | O Ofício | Estaleiro orbital: equipes, requisitos, testes e entregas construindo naves | 8, 12 | ⬜ A fazer |
 | 14 | Inteligência Artificial | Fronteira | Planeta de neurônios luminosos que aprende e muda de forma | 2, 5, 6, 7 | 🟨 Superfície e 3 de 6 temas prontos (chatbot, rede neural, RAG) |
-| 15 | Livro de IA, 3ª edição (Russell e Norvig) | Fronteira | Planeta cor de papel antigo, com pilhas de livros gigantes e uma trilha que liga 27 portais, um por capítulo | 1, 6, 14, 16 | 🟨 Superfície pronta, 14 de 27 portais |
+| 15 | Livro de IA, 3ª edição (Russell e Norvig) | Fronteira | Planeta cor de papel antigo, com pilhas de livros gigantes e uma trilha que liga 27 portais, um por capítulo | 1, 6, 14, 16 | 🟨 Superfície pronta, 17 de 27 portais |
 | 16 | Livro de IA, 4ª edição (Russell e Norvig) | Fronteira | Planeta verde-água, com o mesmo cenário de livros e uma trilha de 28 portais. Feito a partir de fotos do livro físico do Guilherme | 14, 15 | 🟨 Superfície pronta, 2 de 28 portais |
 
 Status: ⬜ A fazer · 🟨 Em produção · ✅ Concluído
@@ -64,5 +64,5 @@ Conexões reais entre os conceitos, usadas nos momentos "lembra?":
 - **06/11/2026, à noite:** o Guilherme pediu um planeta para a 4ª edição do livro (28 capítulos), feito a partir de fotos do livro físico. O planeta 16 já existe, com os 28 portais "em breve". Plano em [docs/PLANETA_LIVRO_IA_4.md](../docs/PLANETA_LIVRO_IA_4.md).
 - **06/11/2026, à noite:** chegaram as fotos da capa, do sumário e do resumo do capítulo 1. O portal 1 da 4ª edição ficou pronto: entrega com racionalidade limitada, sala com o robô que pergunta na dúvida e linha do tempo da IA.
 - **06/11/2026, à noite:** chegaram as fotos do sumário e do resumo do capítulo 2. O portal 2 da 4ª edição ficou pronto: a nota do cortador de grama, o robô na neblina e as rotas dos dois passageiros.
-- **Próximo passo:** portal 3 da 4ª edição (Resolução de problemas por meio de busca), assim que chegarem as fotos do capítulo 3 e do resumo. Na 3ª edição, o próximo é o portal 15, Raciocínio probabilístico ao longo do tempo (capítulo 15).
+- **Próximo passo:** portal 3 da 4ª edição (Resolução de problemas por meio de busca), assim que chegarem as fotos do capítulo 3 e do resumo. Na 3ª edição, os portais 15, 16 e 17 ficaram prontos durante a noite de 06 para 07/11/2026, e o próximo é o portal 18, Aprendendo a partir de exemplos (capítulo 18).
 - **Pendente:** levar o desafio e o quiz ao tema do chatbot.

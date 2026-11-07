@@ -93,6 +93,45 @@ A memória da série. Atualize ao fechar cada episódio. É isto que permite con
 - Ativos reutilizáveis: robô com olho de luz, gráfico de barras de tempo pensando e tempo de estrada, sala com lixeira e mesa, fichas da linha do tempo, tabuleiro de xadrez, botão de desligar.
 - Sementes plantadas: "o que é um agente, e em que tipo de mundo ele vive?" abre o portal 2 da 4ª edição. O livro promete, e o portal repete, que os capítulos 16, 18 e 22 mostram o botão de desligar, os jogos de assistência e o aprendizado das preferências humanas.
 
+### Planeta do livro, portal 17: tomada de decisões complexas (em teste)
+
+- O que foi ensinado: problemas de decisão sequencial e o mundo 4 × 3 (escorregões de 80%, 10% e 10%; o plano fixo chega ao +1 em 33%), política e processo de decisão de Markov, risco contra recompensa (a volta longa em (3,1)), como o custo de viver muda a política, recompensas descontadas (desconto como juros), a equação de Bellman e as utilidades do livro (0,705 a 0,918), iteração de valor (a política fica ótima antes das utilidades), iteração de política, POMDPs e estados de crença, agente com rede de decisão dinâmica, teoria dos jogos (par ou ímpar e a estratégia mista de 7/12), dilema do prisioneiro, equilíbrio de Nash, jogo repetido e olho por olho, leilões (inglês e Vickrey), projeto de mecanismos (Alemanha 1999, tragédia dos bens comuns, VCG) e o que mudou (Libratus, Pluribus, Nobel de 2020).
+- O jogador é: um robô no mundo 4 × 3 (também moeda e Alice).
+- Interação:
+  - mudar o custo de viver e ver a política mudar ao vivo (pular no −1, pegar o atalho, nunca sair);
+  - rodar a iteração de valor rodada a rodada e parar quando as setas estiverem certas (rodada 12);
+  - seis rodadas do dilema do prisioneiro contra o olho por olho, com no máximo 6 anos;
+  - três previsões, um quiz e uma revisão.
+- "Lembra?": a busca do portal 3, o expectiminimax do portal 5, o guarda e a filtragem do portal 15, as redes de decisão e a utilidade esperada do portal 16.
+- Ativos reutilizáveis: tabuleiro 4 × 3 com setas e utilidades, árvore de decisões e chances, matriz do dilema do prisioneiro, barras de lances.
+- Sementes plantadas: "e se o agente precisar aprender com exemplos?" abre o portal 18. Os processos de decisão de Markov voltam no capítulo 21 (aprendizado por reforço), como o livro promete.
+
+### Planeta do livro, portal 16: tomada de decisões simples (em teste)
+
+- O que foi ensinado: crer, querer e decidir; utilidade esperada e o princípio da utilidade máxima esperada; loterias e as seis restrições das preferências; a bomba de dinheiro (transitividade); von Neumann e Morgenstern; medir a utilidade com a loteria-padrão; micromorte e QALY; a utilidade do dinheiro (programa de TV, Bernoulli, aversão ao risco, equivalente de certeza e prêmio de seguro); a maldição do otimizador; paradoxos de Allais e Ellsberg, enquadramento e ancoragem; atributos múltiplos e dominância (estrita e estocástica); redes de decisão; valor da informação (a sondagem do petróleo); sistemas especialistas de decisão e análise de sensibilidade; e o que mudou (Kahneman, Thaler, QALY no NICE).
+- O jogador é: uma decisão, como uma balança (também bilhete de loteria e moeda).
+- Interação:
+  - fazer um agente com preferências em círculo pagar três centavos;
+  - o paradoxo de Allais, em que o jogo confere se existe uma utilidade para as duas escolhas;
+  - descartar os locais de aeroporto dominados;
+  - três previsões, um quiz e uma revisão.
+- "Lembra?": o voo do portal 13, as redes bayesianas do portal 14, o guarda do portal 15.
+- Ativos reutilizáveis: balança, bilhete, círculo de preferências, curva côncava do dinheiro, barras da maldição do otimizador, gráfico de dominância, rede de decisão com retângulo, elipses e losango, blocos de petróleo.
+- Sementes plantadas: "e quando a decisão de hoje muda as decisões de amanhã?" abre o portal 17.
+
+### Planeta do livro, portal 15: raciocínio probabilístico temporal (em teste)
+
+- O que foi ensinado: estado escondido e evidência ao longo do tempo (o guarda no bunker e o guarda-chuva), modelos de transição e de sensor, suposição de Markov e processo estacionário, filtragem (0,818 e 0,883), previsão que converge para 0,5, suavização (0,818 → 0,883), Viterbi (chuva, chuva, sem chuva, chuva, chuva), modelos ocultos de Markov e a localização do robô, filtro de Kalman (média ponderada, 2,08) e o pássaro diante da árvore, redes bayesianas dinâmicas (160 contra um trilhão), falhas de sensor (transiente e persistente), filtragem de partículas, associação de dados e o que mudou (GPS, fala, robôs).
+- O jogador é: a chuva lá fora (também o guarda, um pássaro e um robô).
+- Interação:
+  - dar palpites de chance de chuva em cinco manhãs e comparar com a filtragem;
+  - montar a sequência mais provável dia a dia (Viterbi);
+  - andar num corredor com portas e ver a nuvem de partículas encontrar o robô;
+  - três previsões, um quiz e uma revisão.
+- "Lembra?": as redes bayesianas e o sorteio de mundos do portal 14.
+- Ativos reutilizáveis: guarda-chuva aberto e fechado, bunker, treliça de Viterbi, curvas em sino, corredor com portas e colunas de partículas, tela de radar.
+- Sementes plantadas: "como decidir o que fazer, pesando o que se ganha e o que se perde?" abre o portal 16.
+
 ### Planeta do livro, portal 14: raciocínio probabilístico, redes bayesianas (em teste)
 
 - O que foi ensinado: rede bayesiana (bolhas, setas sem ciclo, uma tabela por bolha), o alarme de Judea Pearl, construção na ordem das causas, compacidade (10 números contra 31; 960 contra mais de 1 bilhão), a ordem ruim (13 e 31), o OU ruidoso e a rede CPCS, a evidência se espalhando (28,4%, 37,4% e 0,3%), explicar pelo outro lado (irrigador e chuva), eliminação de variáveis e variáveis irrelevantes, poliárvores e o caso geral #P-difícil, amostragem de rejeição, Gibbs e cadeias de Markov de Monte Carlo, alternativas (fatores de certeza, lógica difusa, Dempster-Shafer) e o que mudou (Pearl com o Prêmio Turing, o clipe do Office 97, medicina).
@@ -218,7 +257,8 @@ Modelo:
 
 ## Sementes abertas
 
-- Portal 14 do livro: "e se as coisas mudarem com o tempo, e o agente precisar acompanhar?" abre o portal 15.
+- Portal 17 do livro: "e se o agente precisar aprender com exemplos?" abre o portal 18.
+- Portal 17 do livro: os processos de decisão de Markov voltam no capítulo 21 (aprendizado por reforço).
 - Portal 2 da 4ª edição: "e quando chegar ao objetivo exige pensar muitos passos à frente?" abre o portal 3 da 4ª edição.
 - Portal 1 da 4ª edição: os capítulos 16 (o botão de desligar), 18 (jogos de assistência) e 22 (aprender as preferências humanas) foram prometidos.
 

@@ -79,9 +79,9 @@ O capítulo 19 da 3ª, Conhecimento em aprendizagem, não aparece como capítulo
 | 12 | Representação de conhecimento | III | 516-563 | Um fato em busca do seu lugar | Pronto para jogar |
 | 13 | Quantificando a incerteza | IV | 565-598 | Uma crença com uma probabilidade | Pronto para jogar |
 | 14 | Raciocínio probabilístico | IV | 599-659 | Uma evidência em uma rede bayesiana | Pronto para jogar |
-| 15 | Raciocínio probabilístico temporal | IV | 660-710 | Um estado oculto ao longo do tempo | A fazer |
-| 16 | Tomada de decisões simples | IV | 711-749 | Uma decisão com utilidade | A fazer |
-| 17 | Tomada de decisões complexas | IV | 750-803 | Um agente em um processo de decisão | A fazer |
+| 15 | Raciocínio probabilístico temporal | IV | 660-710 | Um estado oculto ao longo do tempo | Pronto para jogar |
+| 16 | Tomada de decisões simples | IV | 711-749 | Uma decisão com utilidade | Pronto para jogar |
+| 17 | Tomada de decisões complexas | IV | 750-803 | Um agente em um processo de decisão | Pronto para jogar |
 | 18 | Aprendendo a partir de exemplos | V | 805-885 | Um exemplo de treino | A fazer |
 | 19 | Conhecimento em aprendizagem | V | 886-923 | Uma hipótese sendo refinada | A fazer |
 | 20 | Aprendizagem de modelos probabilísticos | V | 924-955 | Um dado que atualiza um modelo | A fazer |

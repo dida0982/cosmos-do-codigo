@@ -1,0 +1,197 @@
+{
+  "id": "livro-ia-16-decisoes",
+  "planeta": 15,
+  "titulo": "Chapter 16: how do you decide, weighing what you gain and what you lose?",
+  "estacoes": [
+    {
+      "id": "pergunta",
+      "titulo": "Believing and wanting",
+      "forma": "balanca",
+      "voce": "a decision",
+      "narracao": "The last portal ended with a question: how do you decide what to do, weighing what you gain and what you lose? Until now, the agent learned what to believe. Probability says what to believe. Utility says what the agent wants. And decision theory combines the two to say what it should do. You are now a decision, with one pan of chances and another of desires."
+    },
+    {
+      "id": "ume",
+      "titulo": "Expected utility",
+      "forma": "balanca",
+      "voce": "an action with several outcomes",
+      "narracao": "Each action can lead to several outcomes, each with its own chance. The expected utility of the action is the average of the outcomes' utilities, weighted by the chances. The principle of maximum expected utility says: choose the action where that average is highest. Remember the flight and the 90 minutes early, in portal 13? That was the calculation. The book warns: the rule is simple, but computing the chances and utilities can take all of AI."
+    },
+    {
+      "id": "loterias",
+      "titulo": "Choosing is drawing a lottery",
+      "forma": "bilhete",
+      "voce": "a lottery ticket",
+      "narracao": "On a plane, the flight attendant offers pasta or chicken. You don't know what's under the foil: each dish is a lottery. The book lists six rules that any reasonable preference between lotteries must follow. Among them: any two can be compared, and if you prefer A to B and B to C, you must prefer A to C. That's transitivity. Whoever breaks these rules can be exploited."
+    },
+    {
+      "id": "bomba",
+      "titulo": "The money pump",
+      "forma": "bilhete",
+      "voce": "a clever trader",
+      "narracao": "Now it's your turn. An agent prefers the skateboard to the bicycle, the scooter to the skateboard and the bicycle to the scooter. His preferences go in a circle. He has a bicycle. For each trade he wants to make, you charge one cent. Offer trades until he's back to the bicycle, poorer, after paying three cents.",
+      "desafio": {
+        "instrucao": "Arrows and Enter, or keys 1, 2 and 3: offer an item.",
+        "sucesso": "That's it! The agent is back to the bicycle and paid three cents. You can repeat the circle until his wallet is empty. That's why rational preferences must be transitive. Hold → to continue."
+      }
+    },
+    {
+      "id": "utilidade",
+      "titulo": "Preferences become numbers",
+      "forma": "balanca",
+      "voce": "a utility ruler",
+      "narracao": "In 1944, von Neumann and Morgenstern showed that, if preferences follow the six rules, there is a utility function that gives a number to each outcome, and the agent acts as if it maximizes expected utility. The scale is free, like a temperature scale. To measure the utility of a prize, give 1 to the best outcome and 0 to the worst, and ask: with what chance of winning the best would you swap this prize for a draw? That chance is the utility."
+    },
+    {
+      "id": "vida",
+      "titulo": "The price of a risk",
+      "forma": "balanca",
+      "voce": "a very small risk",
+      "narracao": "Nobody likes to put a price on life, but every safety decision does. The book uses two measures. A micromort is a one in a million chance of dying. Driving 370 kilometers costs about one micromort, and people's behavior suggests a value of about 50 dollars, at 2009 prices, per micromort. A QALY is a year of life in full health. Kidney patients, on average, find two years on dialysis equivalent to one year in full health."
+    },
+    {
+      "id": "dinheiro",
+      "titulo": "The utility of money",
+      "forma": "moeda",
+      "voce": "a million dollars",
+      "narracao": "On a TV show, you won a million. The host offers: swap it for a coin toss. Tails, two and a half million. Heads, nothing. On average, the coin is worth one million two hundred fifty thousand. Even so, almost everyone keeps the million. And it isn't irrational: the first million changes your life much more than the second. With utility 5 for today, 8 for one more million and 9 for two and a half million more, the coin is worth only 7. Since Bernoulli, in 1738, we've known that the utility of money grows more slowly than money.",
+      "previsao": {
+        "pergunta": "A bet gives a thousand dollars half the time and nothing the other half. On average, how much do people accept, for sure, so as not to bet?",
+        "opcoes": [
+          "500 dollars, the bet's average",
+          "About 400 dollars",
+          "About 50 dollars"
+        ],
+        "comentario": "About 400 dollars. That's the bet's certainty equivalent. The 100 dollar difference from the average is the insurance premium: how much we pay to escape the risk. That's why insurance companies exist."
+      }
+    },
+    {
+      "id": "maldicao",
+      "titulo": "The optimizer's curse",
+      "forma": "moeda",
+      "voce": "the best estimate",
+      "narracao": "Every estimate has error, sometimes upwards, sometimes downwards. When you choose the option with the best estimate, you tend to choose precisely the one that erred upwards.",
+      "previsao": {
+        "pergunta": "Among 30 investment funds, you choose the one with the highest estimated return. The real return, on average, tends to be...",
+        "opcoes": [
+          "Equal to the estimate",
+          "Lower than the estimate",
+          "Higher than the estimate"
+        ],
+        "comentario": "Lower. With 3 options, the average disappointment is 0.85 standard deviations of the error. With 30, about 2. That's the optimizer's curse. So a drug that cured 9 out of 10 patients is probably worse than one that cured 800 out of 1,000."
+      }
+    },
+    {
+      "id": "allais",
+      "titulo": "Allais's trap",
+      "forma": "bilhete",
+      "voce": "two choices",
+      "narracao": "Now it's your turn. First, choose between A, an 80 percent chance of winning 4 thousand, and B, 3 thousand for sure. Then, between C, a 20 percent chance of 4 thousand, and D, a 25 percent chance of 3 thousand. Choose your own way. The game checks whether any utility function explains your two choices together.",
+      "desafio": {
+        "instrucao": "Keys 1 and 2, or arrows and Enter: choose.",
+        "sucesso": "Consistent! There's a utility function that explains your two choices. Most people choose B and then C, and no utility function explains that. Maurice Allais showed this paradox in 1953. The most accepted explanation is the certainty effect: what is guaranteed attracts too much. Hold → to continue."
+      }
+    },
+    {
+      "id": "vieses",
+      "titulo": "Predictably irrational",
+      "forma": "balanca",
+      "voce": "a human choice",
+      "narracao": "There are other stumbles. In the Ellsberg paradox, people run away from unknown chances. In the framing effect, a treatment with 90 percent survival is chosen about twice as often as one with 10 percent mortality, which is the same thing. And, with anchoring, a 200 dollar wine on the menu makes the 55 dollar one look cheap. But some defend the brain: when risks appear as frequencies, and not as loose numbers, people decide much better."
+    },
+    {
+      "id": "multi",
+      "titulo": "Many attributes",
+      "forma": "balanca",
+      "voce": "an airport being planned",
+      "narracao": "Choosing an airport site involves cost, noise for the neighbors and safety. Sometimes you don't even need to combine everything into one number. If one site is cheaper and quieter than another, the other can be discarded: that's dominance. When chances are involved, there is stochastic dominance: a site whose likely cost is always below another's also wins, for anyone who prefers to spend less."
+    },
+    {
+      "id": "dominancia",
+      "titulo": "Out with the dominated",
+      "forma": "balanca",
+      "voce": "an airport site",
+      "narracao": "Now it's your turn. There are six possible sites, each with a cost and a number of neighbors bothered by noise. Discard every dominated site: those for which there's another one that is cheaper and quieter at the same time. The numbers are made up.",
+      "desafio": {
+        "instrucao": "← and →: choose the site. Enter: discard.",
+        "sucesso": "That's it! Three sites are left, and none of them beats the others on both attributes. To choose among them, you need to weigh cost against noise, with a value function. Hold → to continue."
+      }
+    },
+    {
+      "id": "rede",
+      "titulo": "Decision networks",
+      "forma": "balanca",
+      "voce": "a utility diamond",
+      "narracao": "Remember the Bayesian networks of portal 14? A decision network adds two kinds of node. The rectangles are decisions, like the airport site. The diamonds are utilities. The ellipses are still chance: traffic, construction cost, lawsuits. To decide, the network tries each value of the rectangle, computes the chances and picks the one with the highest expected utility. They are also called influence diagrams."
+    },
+    {
+      "id": "informacao",
+      "titulo": "The value of information",
+      "forma": "moeda",
+      "voce": "a question that costs a lot",
+      "narracao": "Sometimes the best thing to do is ask before acting. The book's example: an oil company will buy one of several offshore blocks, and only one has oil. A geologist offers a survey that says for sure whether block 3 has oil.",
+      "previsao": {
+        "pergunta": "There are 10 blocks, each with a fair price of one tenth of the oil. How much is the survey of block 3 worth?",
+        "opcoes": [
+          "Nothing: it's just one of 10 blocks",
+          "The same as a whole block",
+          "The value of all the oil"
+        ],
+        "comentario": "The same as a whole block: one tenth of the oil. Information is valuable because it can change the decision. If the survey never changed the plan, it would be worth nothing. And, on average, information never has negative value: at worst, you just ignore it."
+      }
+    },
+    {
+      "id": "especialistas",
+      "titulo": "Expert systems that decide",
+      "forma": "balanca",
+      "voce": "a medical advice",
+      "narracao": "The first medical systems listed diagnoses from most to least likely. That can be disastrous: the most likely is usually nothing wrong, or a cold. But if third on the list is lung cancer, that's what matters. A decision system weighs chances and consequences. The book shows a system for choosing the treatment of a narrowing of the aorta in children, built with cardiologists, and ends with sensitivity analysis: nudging the numbers a little and seeing whether the decision changes."
+    },
+    {
+      "id": "hoje",
+      "titulo": "What has changed since the book",
+      "forma": "balanca",
+      "voce": "a decision from 2026",
+      "narracao": "Behavioral economics won two Nobel prizes: Daniel Kahneman in 2002, for prospect theory, which explains the certainty effect, and Richard Thaler in 2017, one of the authors of the book Nudge. And the QALY became an official yardstick: in the United Kingdom, the NICE institute compares the cost of each treatment with the years of healthy life it brings to decide what the public health system pays for."
+    },
+    {
+      "id": "fim",
+      "titulo": "The next step",
+      "forma": "balanca",
+      "voce": "a decision made",
+      "narracao": "Now the agent knows how to decide: it adds up utilities weighted by chances, follows rules that protect it from being exploited, understands why money isn't utility, distrusts the best estimate, discards what is dominated and knows when it's worth asking. But here each decision was made only once. And when today's decision changes tomorrow's decisions?"
+    }
+  ],
+  "quiz": {
+    "pergunta": "In the Allais paradox, why is choosing B and then C a problem for the theory?",
+    "opcoes": [
+      "Because B gives less money than A",
+      "Because C has a small chance of winning",
+      "Because no utility function explains both choices together"
+    ],
+    "correta": 2,
+    "acerto": "That's it! B over A requires 3 thousand to be worth more than 0.8 times 4 thousand. C over D requires the opposite. No utility does both.",
+    "erro": "Not yet. Think about the two inequalities. Try another option.",
+    "por_que": [
+      "Preferring something certain, even with a lower average, isn't a problem: it's risk aversion. The problem is the combination with the second choice.",
+      "Choosing a small chance isn't a problem on its own either. The problem is that the two choices, together, contradict each other.",
+      ""
+    ]
+  },
+  "revisao": {
+    "pergunta": "Remember the guard in the bunker, in portal 15? Filtering says what to believe. What does decision theory add?",
+    "opcoes": [
+      "What the agent wants, the utility, to choose what to do",
+      "More umbrellas to observe",
+      "A longer prediction"
+    ],
+    "correta": 0,
+    "acerto": "That's it! Beliefs plus desires give decisions: probability times utility. Hold → to return to the surface.",
+    "erro": "Not yet. Think of believing and wanting. Try another option.",
+    "por_que": [
+      "",
+      "More observations improve beliefs, but don't say what to do with them.",
+      "A longer prediction is still belief. To act, you still need to know what the agent wants."
+    ]
+  }
+}

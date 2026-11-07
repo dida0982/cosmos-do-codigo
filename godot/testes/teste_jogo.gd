@@ -40,6 +40,21 @@ func _ready() -> void:
 	await espera(0.5)
 	if so_estacoes:
 		await _capturar_estacoes()
+	elif "--so-livro3" in OS.get_cmdline_user_args():
+		# Só o portal mais novo da 3ª edição, entrando direto nele (rápido).
+		jogo.perguntas_esperam_voz = false
+		await toque(KEY_ENTER)
+		await ate_que(func(e): return e["estado"] == "cosmos")
+		await espera(1.0)
+		jogo.pousar(jogo.cosmos.planeta_por_id(15))
+		await espera(1.5)
+		# Os portais mais novos, entrando direto em cada um.
+		for par in [["cap16", _percorrer_portal_16], ["cap17", _percorrer_portal_17]]:
+			for tema in jogo.construidos[15]["temas"]:
+				if tema["id"] == par[0]:
+					jogo.entrar_no_tema(tema, 0)
+			await espera(1.5)
+			await par[1].call()
 	elif "--so-livro4" in OS.get_cmdline_user_args():
 		jogo.perguntas_esperam_voz = false
 		await toque(KEY_ENTER)
@@ -2251,6 +2266,9 @@ func _visitar_livro() -> void:
 	await _jogar_portal_12()
 	await _jogar_portal_13()
 	await _jogar_portal_14()
+	await _jogar_portal_15()
+	await _jogar_portal_16()
+	await _jogar_portal_17()
 	await toque(KEY_ESCAPE)
 	conferir(await ate_que(func(e): return e["estado"] == "cosmos", 10.0), "Esc decola do planeta do livro")
 	await espera(0.5)
@@ -2792,3 +2810,358 @@ func _jogar_rotas(mundo: Node) -> void:
 	conferir(not jogo.estado_do_jogo()["em_desafio"], "a ponte é a melhor para o Bruno")
 	await espera(0.8)
 	await foto("r11_fim")
+
+
+## Portal 15 da 3ª edição: o guarda-chuva, Viterbi e as partículas.
+func _jogar_portal_15() -> void:
+	conferir(jogo.estado_do_jogo()["alvo_superficie"] == "cap15", "depois do portal 14, o destino é o portal 15")
+	tecla(KEY_F, true)
+	await espera(0.8)
+	tecla(KEY_F, false)
+	tecla(KEY_UP, true)
+	tecla(KEY_SHIFT, true)
+	var chegou := await ate_que(func(e): return e["perto_superficie"] == "cap15", 30.0)
+	tecla(KEY_SHIFT, false)
+	tecla(KEY_UP, false)
+	conferir(chegou, "seguindo a trilha, o personagem chega ao portal 15")
+	await espera(0.3)
+	await toque(KEY_ENTER)
+	await _percorrer_portal_15()
+
+
+func _percorrer_portal_15() -> void:
+	conferir(await ate_que(func(e): return e["tema"] == "cap15" and e["estado"] == "jornada", 10.0), "o portal 15 abre o capítulo do livro")
+	await espera(1.5)
+	conferir(jogo.estado_do_jogo()["narrador_tocando"], "a narração do portal 15 toca")
+	var mundo: Node = jogo.jornada.mundo
+	var f: Array = mundo.filtragem()
+	conferir(absf(f[0] - 0.818) < 0.001 and absf(f[1] - 0.883) < 0.001, "a filtragem dá 0,818 e 0,883, como no livro")
+	conferir(mundo.melhor_caminho() == [1, 1, 0, 1, 1], "Viterbi: chuva, chuva, sem chuva, chuva, chuva")
+	await foto("v00")
+	for i in range(1, 17):
+		tecla(KEY_RIGHT, true)
+		var chegou_parada := await ate_que(func(e): return e["indice"] == i, 40.0)
+		tecla(KEY_RIGHT, false)
+		if not chegou_parada:
+			conferir(false, "o jogador chega à parada %d do portal 15" % i)
+		await espera(1.0)
+		match i:
+			4:
+				await _jogar_guarda(mundo)
+			5:
+				conferir("daqui a 20 dias" in jogo.estado_do_jogo()["dica"] and not mundo._prever_curva.visible, "a previsão do futuro aparece, com a curva escondida")
+				await toque(KEY_2)
+				await espera(0.5)
+				conferir(mundo._prever_curva.visible, "depois da previsão, a curva que vai para 50% aparece")
+			7:
+				await _jogar_viterbi(mundo)
+			9:
+				conferir("sensor, mais confiável" in jogo.estado_do_jogo()["dica"], "a previsão do filtro de Kalman aparece")
+				await toque(KEY_2)
+			12:
+				conferir("duas leituras zero" in jogo.estado_do_jogo()["dica"], "a previsão do sensor que mente aparece")
+				await toque(KEY_1)
+			13:
+				await _jogar_particulas(mundo)
+			_:
+				await espera(2.0)
+		await espera(0.8)
+		await foto("v%02d" % i)
+	conferir("choveu no dia 1" in jogo.estado_do_jogo()["dica"] and jogo.estado_do_jogo()["quiz_pendente"], "o quiz do portal 15 aparece")
+	await toque(_tecla_quiz(false))
+	conferir(jogo.estado_do_jogo()["quiz_pendente"] and "Ainda não." in jogo.estado_do_jogo()["dica"], "a resposta errada do portal 15 explica o erro")
+	await toque(_tecla_quiz(true))
+	conferir("portal 14" in jogo.estado_do_jogo()["dica"] and jogo.estado_do_jogo()["quiz_pendente"], "depois do quiz, vem a revisão do portal 14")
+	await foto("v16_revisao")
+	await toque(_tecla_quiz(true))
+	conferir(not jogo.estado_do_jogo()["quiz_pendente"], "a resposta certa libera a saída do portal 15")
+	await espera(0.3)
+	tecla(KEY_RIGHT, true)
+	var voltou := await ate_que(func(e): return e["estado"] == "superficie", 15.0)
+	tecla(KEY_RIGHT, false)
+	conferir(voltou and jogo.estado_do_jogo()["temas_feitos"].has("15:cap15"), "ao terminar, o portal 15 fica concluído")
+	await espera(1.0)
+
+
+func _jogar_guarda(mundo: Node) -> void:
+	conferir(jogo.estado_do_jogo()["em_desafio"] and mundo.gu_dia == 0 and mundo.gu_palpite == 50, "o guarda começa no dia 1, com palpite de 50%")
+	await toque(KEY_ENTER)
+	conferir(mundo.gu_dia == 0 and "4,5 vezes" in jogo.estado_do_jogo()["dica"], "50% no dia 1 não vale e explica o peso do guarda-chuva")
+	await foto("v04_erro")
+	var alvos := [80, 90, 20, 70, 90]
+	for d in 5:
+		while mundo.gu_palpite != alvos[d]:
+			await toque(KEY_RIGHT if mundo.gu_palpite < alvos[d] else KEY_LEFT)
+		await toque(KEY_ENTER)
+		if d == 2:
+			await foto("v04_meio")
+	conferir(not jogo.estado_do_jogo()["em_desafio"], "com palpites perto da conta nos cinco dias, o desafio termina")
+	await espera(0.8)
+	await foto("v04_fim")
+
+
+func _jogar_viterbi(mundo: Node) -> void:
+	conferir(jogo.estado_do_jogo()["em_desafio"] and mundo.vi_caminho.is_empty(), "a história começa vazia")
+	for k in 5:
+		await toque(KEY_UP)
+	conferir(jogo.estado_do_jogo()["em_desafio"] and "dia 3" in jogo.estado_do_jogo()["dica"], "chuva todos os dias não é a mais provável, e a pista aponta o dia 3")
+	await foto("v07_erro")
+	for k in 3:
+		await toque(KEY_LEFT)
+	await toque(KEY_DOWN)
+	await toque(KEY_UP)
+	await toque(KEY_UP)
+	conferir(not jogo.estado_do_jogo()["em_desafio"], "chuva, chuva, sem chuva, chuva, chuva resolve o desafio")
+	await espera(0.8)
+	await foto("v07_fim")
+
+
+func _jogar_particulas(mundo: Node) -> void:
+	conferir(jogo.estado_do_jogo()["em_desafio"] and mundo.pa_passos == 0, "as partículas começam espalhadas")
+	await foto("v13_inicio")
+	var guarda := 0
+	while jogo.estado_do_jogo()["em_desafio"] and guarda < 25:
+		await toque(KEY_RIGHT)
+		guarda += 1
+		if guarda == 2:
+			await foto("v13_meio")
+	conferir(not jogo.estado_do_jogo()["em_desafio"] and mundo.perto_do_robo() >= 0.8, "andando, a nuvem de partículas encontra o robô (%d passos)" % mundo.pa_passos)
+	await espera(0.8)
+	await foto("v13_fim")
+
+
+## Portal 16 da 3ª edição: a bomba de dinheiro, Allais e a dominância.
+func _jogar_portal_16() -> void:
+	conferir(jogo.estado_do_jogo()["alvo_superficie"] == "cap16", "depois do portal 15, o destino é o portal 16")
+	tecla(KEY_F, true)
+	await espera(0.8)
+	tecla(KEY_F, false)
+	tecla(KEY_UP, true)
+	tecla(KEY_SHIFT, true)
+	var chegou := await ate_que(func(e): return e["perto_superficie"] == "cap16", 30.0)
+	tecla(KEY_SHIFT, false)
+	tecla(KEY_UP, false)
+	conferir(chegou, "seguindo a trilha, o personagem chega ao portal 16")
+	await espera(0.3)
+	await toque(KEY_ENTER)
+	await _percorrer_portal_16()
+
+
+func _percorrer_portal_16() -> void:
+	conferir(await ate_que(func(e): return e["tema"] == "cap16" and e["estado"] == "jornada", 10.0), "o portal 16 abre o capítulo do livro")
+	await espera(1.5)
+	conferir(jogo.estado_do_jogo()["narrador_tocando"], "a narração do portal 16 toca")
+	var mundo: Node = jogo.jornada.mundo
+	conferir(mundo.coerente([0, 0]) and mundo.coerente([1, 1]) and not mundo.coerente([1, 0]), "Allais: só A com C ou B com D são coerentes")
+	conferir(mundo.dominado(2) and mundo.dominado(4) and mundo.dominado(5) and not mundo.dominado(0), "os locais S3, S5 e S6 são dominados, e S1 não")
+	await foto("u00")
+	for i in range(1, 17):
+		tecla(KEY_RIGHT, true)
+		var chegou_parada := await ate_que(func(e): return e["indice"] == i, 40.0)
+		tecla(KEY_RIGHT, false)
+		if not chegou_parada:
+			conferir(false, "o jogador chega à parada %d do portal 16" % i)
+		await espera(1.0)
+		match i:
+			3:
+				await _jogar_bomba(mundo)
+			6:
+				conferir("mil dólares na metade" in jogo.estado_do_jogo()["dica"] and not mundo._dinheiro_depois.visible, "a previsão do equivalente de certeza aparece")
+				await toque(KEY_2)
+				await espera(0.5)
+				conferir(mundo._dinheiro_depois.visible, "depois da previsão, aparece o prêmio de seguro")
+			7:
+				conferir("30 fundos" in jogo.estado_do_jogo()["dica"], "a previsão da maldição do otimizador aparece")
+				await toque(KEY_2)
+			8:
+				await _jogar_allais(mundo)
+			11:
+				await _jogar_dominancia(mundo)
+			13:
+				conferir("sondagem do bloco 3" in jogo.estado_do_jogo()["dica"], "a previsão do valor da informação aparece")
+				await toque(KEY_2)
+			_:
+				await espera(2.0)
+		await espera(0.8)
+		await foto("u%02d" % i)
+	conferir("paradoxo de Allais" in jogo.estado_do_jogo()["dica"] and jogo.estado_do_jogo()["quiz_pendente"], "o quiz do portal 16 aparece")
+	await toque(_tecla_quiz(false))
+	conferir(jogo.estado_do_jogo()["quiz_pendente"] and "Ainda não." in jogo.estado_do_jogo()["dica"], "a resposta errada do portal 16 explica o erro")
+	await toque(_tecla_quiz(true))
+	conferir("portal 15" in jogo.estado_do_jogo()["dica"] and jogo.estado_do_jogo()["quiz_pendente"], "depois do quiz, vem a revisão do portal 15")
+	await foto("u16_revisao")
+	await toque(_tecla_quiz(true))
+	conferir(not jogo.estado_do_jogo()["quiz_pendente"], "a resposta certa libera a saída do portal 16")
+	await espera(0.3)
+	tecla(KEY_RIGHT, true)
+	var voltou := await ate_que(func(e): return e["estado"] == "superficie", 15.0)
+	tecla(KEY_RIGHT, false)
+	conferir(voltou and jogo.estado_do_jogo()["temas_feitos"].has("15:cap16"), "ao terminar, o portal 16 fica concluído")
+	await espera(1.0)
+
+
+func _jogar_bomba(mundo: Node) -> void:
+	conferir(jogo.estado_do_jogo()["em_desafio"] and mundo.bo_item == "Bicicleta" and mundo.bo_centavos == 0, "o agente começa com a bicicleta e sem pagar nada")
+	await toque(KEY_2)
+	conferir(mundo.bo_centavos == 0 and "recusa" in jogo.estado_do_jogo()["dica"], "oferecer o patinete primeiro é recusado e explica a preferência")
+	await foto("u03_recusa")
+	await toque(KEY_3)
+	await toque(KEY_2)
+	conferir(mundo.bo_centavos == 2 and mundo.bo_item == "Patinete", "skate e depois patinete: dois centavos")
+	# A última troca, pelas setas e Enter.
+	while mundo.bo_sel != 0:
+		await toque(KEY_LEFT)
+	await toque(KEY_ENTER)
+	conferir(not jogo.estado_do_jogo()["em_desafio"] and mundo.bo_centavos == 3, "de volta à bicicleta, o agente pagou três centavos")
+	await espera(0.8)
+	await foto("u03_fim")
+
+
+func _jogar_allais(mundo: Node) -> void:
+	conferir(jogo.estado_do_jogo()["em_desafio"] and mundo.al_passo == 0, "Allais começa na primeira escolha")
+	await toque(KEY_2)
+	await toque(KEY_1)
+	conferir(jogo.estado_do_jogo()["em_desafio"] and "como a maioria das pessoas" in jogo.estado_do_jogo()["dica"], "B e C não são coerentes, e o jogo explica por quê")
+	await foto("u08_erro")
+	await toque(KEY_DOWN)
+	await toque(KEY_ENTER)
+	await toque(KEY_2)
+	conferir(not jogo.estado_do_jogo()["em_desafio"], "B e D são coerentes e resolvem o desafio")
+	await espera(0.8)
+	await foto("u08_fim")
+
+
+func _jogar_dominancia(mundo: Node) -> void:
+	conferir(jogo.estado_do_jogo()["em_desafio"] and mundo.do_sel == 0, "a dominância começa no S1")
+	await toque(KEY_ENTER)
+	conferir(mundo.do_descartados.is_empty() and "Ele fica" in jogo.estado_do_jogo()["dica"], "descartar o S1 não vale e explica por quê")
+	await foto("u11_erro")
+	for alvo in [2, 4, 5]:
+		while mundo.do_sel != alvo:
+			await toque(KEY_RIGHT)
+		await toque(KEY_ENTER)
+	conferir(not jogo.estado_do_jogo()["em_desafio"] and mundo.do_descartados.size() == 3, "descartando S3, S5 e S6, sobra a fronteira")
+	await espera(0.8)
+	await foto("u11_fim")
+
+
+## Portal 17 da 3ª edição: o custo de viver, a iteração de valor e o jogo repetido.
+func _jogar_portal_17() -> void:
+	conferir(jogo.estado_do_jogo()["alvo_superficie"] == "cap17", "depois do portal 16, o destino é o portal 17")
+	tecla(KEY_F, true)
+	await espera(0.8)
+	tecla(KEY_F, false)
+	tecla(KEY_UP, true)
+	tecla(KEY_SHIFT, true)
+	var chegou := await ate_que(func(e): return e["perto_superficie"] == "cap17", 30.0)
+	tecla(KEY_SHIFT, false)
+	tecla(KEY_UP, false)
+	conferir(chegou, "seguindo a trilha, o personagem chega ao portal 17")
+	await espera(0.3)
+	await toque(KEY_ENTER)
+	await _percorrer_portal_17()
+
+
+func _percorrer_portal_17() -> void:
+	conferir(await ate_que(func(e): return e["tema"] == "cap17" and e["estado"] == "jornada", 10.0), "o portal 17 abre o capítulo do livro")
+	await espera(1.5)
+	conferir(jogo.estado_do_jogo()["narrador_tocando"], "a narração do portal 17 toca")
+	var mundo: Node = jogo.jornada.mundo
+	var U: Dictionary = mundo.utilidades(-0.04)
+	conferir(absf(U[Vector2i(1, 1)] - 0.705) < 0.001 and absf(U[Vector2i(3, 3)] - 0.918) < 0.001, "as utilidades do mundo 4 por 3 batem com o livro (0,705 e 0,918)")
+	conferir(mundo.politica(U)[Vector2i(3, 1)] == "E", "com −0,04, a política dá a volta longa em (3,1)")
+	await foto("t00")
+	for i in range(1, 17):
+		tecla(KEY_RIGHT, true)
+		var chegou_parada := await ate_que(func(e): return e["indice"] == i, 40.0)
+		tecla(KEY_RIGHT, false)
+		if not chegou_parada:
+			conferir(false, "o jogador chega à parada %d do portal 17" % i)
+		await espera(1.0)
+		match i:
+			2:
+				conferir("Cada passo custa só 0,04" in jogo.estado_do_jogo()["dica"] and not mundo._politica_depois.visible, "a previsão da política aparece, com as setas escondidas")
+				await toque(KEY_2)
+				await espera(0.5)
+				conferir(mundo._politica_depois.visible, "depois da previsão, as setas da política aparecem")
+			3:
+				await _jogar_custo(mundo)
+			6:
+				await _jogar_iteracao(mundo)
+			11:
+				conferir("Alice só pensa" in jogo.estado_do_jogo()["dica"], "a previsão do dilema do prisioneiro aparece")
+				await toque(KEY_2)
+			12:
+				await _jogar_repetido(mundo)
+			13:
+				conferir("segundo preço" in jogo.estado_do_jogo()["dica"], "a previsão do leilão de Vickrey aparece")
+				await toque(KEY_2)
+			_:
+				await espera(2.0)
+		await espera(0.8)
+		await foto("t%02d" % i)
+	conferir("volta longa" in jogo.estado_do_jogo()["dica"] and jogo.estado_do_jogo()["quiz_pendente"], "o quiz do portal 17 aparece")
+	await toque(_tecla_quiz(false))
+	conferir(jogo.estado_do_jogo()["quiz_pendente"] and "Ainda não." in jogo.estado_do_jogo()["dica"], "a resposta errada do portal 17 explica o erro")
+	await toque(_tecla_quiz(true))
+	conferir("portal 16" in jogo.estado_do_jogo()["dica"] and jogo.estado_do_jogo()["quiz_pendente"], "depois do quiz, vem a revisão do portal 16")
+	await foto("t16_revisao")
+	await toque(_tecla_quiz(true))
+	conferir(not jogo.estado_do_jogo()["quiz_pendente"], "a resposta certa libera a saída do portal 17")
+	await espera(0.3)
+	tecla(KEY_RIGHT, true)
+	var voltou := await ate_que(func(e): return e["estado"] == "superficie", 15.0)
+	tecla(KEY_RIGHT, false)
+	conferir(voltou and jogo.estado_do_jogo()["temas_feitos"].has("15:cap17"), "ao terminar, o portal 17 fica concluído")
+	await espera(1.0)
+
+
+func _jogar_custo(mundo: Node) -> void:
+	conferir(jogo.estado_do_jogo()["em_desafio"] and mundo.cu_feitas.is_empty(), "o custo de viver começa em −0,04, sem tarefas feitas")
+	for k in 2:
+		await toque(KEY_LEFT)
+	conferir(mundo.cu_feitas.has("atalho"), "com o passo mais caro, o robô pega o atalho")
+	await foto("t03_atalho")
+	while mundo.cu_indice > 0:
+		await toque(KEY_LEFT)
+	conferir(mundo.cu_feitas.has("pular"), "com a vida muito ruim, o robô pula no −1")
+	await foto("t03_pular")
+	while jogo.estado_do_jogo()["em_desafio"] and mundo.cu_indice < mundo.RECOMPENSAS.size() - 1:
+		await toque(KEY_RIGHT)
+	conferir(not jogo.estado_do_jogo()["em_desafio"] and mundo.cu_feitas.has("feliz"), "com a vida boa, o robô nunca sai, e as três tarefas terminam o desafio")
+	await espera(0.8)
+	await foto("t03_fim")
+
+
+func _jogar_iteracao(mundo: Node) -> void:
+	conferir(jogo.estado_do_jogo()["em_desafio"] and mundo.it_rodada == 0, "a iteração de valor começa na rodada 0")
+	for k in 3:
+		await toque(KEY_ENTER)
+	await toque(KEY_UP)
+	conferir(jogo.estado_do_jogo()["em_desafio"] and "ainda vai mudar" in jogo.estado_do_jogo()["dica"], "parar cedo demais não vale e aponta a seta que vai mudar")
+	await foto("t06_cedo")
+	var guarda := 0
+	while mundo.politica(mundo.it_U) != mundo.politica(mundo.utilidades(-0.04)) and guarda < 40:
+		await toque(KEY_ENTER)
+		guarda += 1
+	conferir(mundo.it_rodada == 12, "a política fica ótima na rodada 12 (%d)" % mundo.it_rodada)
+	await toque(KEY_UP)
+	conferir(not jogo.estado_do_jogo()["em_desafio"], "parar com as setas certas resolve o desafio")
+	await espera(0.8)
+	await foto("t06_fim")
+
+
+func _jogar_repetido(mundo: Node) -> void:
+	conferir(jogo.estado_do_jogo()["em_desafio"] and mundo.re_rodada == 0, "o jogo repetido começa na rodada 1")
+	await toque(KEY_2)
+	await toque(KEY_1)
+	conferir(mundo.re_rodada == 0 and "Recomeçando" in jogo.estado_do_jogo()["dica"], "trair cedo e voltar a cooperar passa de 6 anos, e o jogo explica o olho por olho")
+	await foto("t12_erro")
+	for k in 5:
+		await toque(KEY_1)
+	await foto("t12_meio")
+	await toque(KEY_DOWN)
+	await toque(KEY_ENTER)
+	conferir(not jogo.estado_do_jogo()["em_desafio"] and mundo.re_alice == 5, "cinco rodadas caladas e a traição na última dão 5 anos")
+	await espera(0.8)
+	await foto("t12_fim")

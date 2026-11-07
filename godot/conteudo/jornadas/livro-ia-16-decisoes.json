@@ -1,0 +1,197 @@
+{
+  "id": "livro-ia-16-decisoes",
+  "planeta": 15,
+  "titulo": "Capítulo 16: como decidir, pesando o que se ganha e o que se perde?",
+  "estacoes": [
+    {
+      "id": "pergunta",
+      "titulo": "Crer e querer",
+      "forma": "balanca",
+      "voce": "uma decisão",
+      "narracao": "O portal passado terminou com uma pergunta: como decidir o que fazer, pesando o que se ganha e o que se perde? Até aqui, o agente aprendeu no que acreditar. A probabilidade diz no que crer. A utilidade diz o que o agente quer. E a teoria da decisão junta as duas para dizer o que ele deve fazer. Você agora é uma decisão, com um prato de chances e outro de desejos."
+    },
+    {
+      "id": "ume",
+      "titulo": "A utilidade esperada",
+      "forma": "balanca",
+      "voce": "uma ação com vários resultados",
+      "narracao": "Cada ação pode dar vários resultados, cada um com a sua chance. A utilidade esperada da ação é a média das utilidades dos resultados, pesada pelas chances. O princípio da utilidade máxima esperada diz: escolha a ação em que essa média é maior. Lembra do voo e dos 90 minutos de antecedência, no portal 13? Era essa a conta. O livro avisa: a regra é simples, mas calcular as chances e as utilidades pode exigir toda a IA."
+    },
+    {
+      "id": "loterias",
+      "titulo": "Escolher é sortear",
+      "forma": "bilhete",
+      "voce": "um bilhete de loteria",
+      "narracao": "Num avião, a comissária oferece massa ou frango. Você não sabe o que está embaixo do papel-alumínio: cada prato é uma loteria. O livro lista seis regras que qualquer preferência razoável entre loterias deve seguir. Entre elas: dá para comparar quaisquer duas, e, se você prefere A a B e B a C, deve preferir A a C. Essa é a transitividade. Quem quebra essas regras pode ser explorado."
+    },
+    {
+      "id": "bomba",
+      "titulo": "A bomba de dinheiro",
+      "forma": "bilhete",
+      "voce": "um negociante esperto",
+      "narracao": "Agora é com você. Um agente prefere o skate à bicicleta, o patinete ao skate e a bicicleta ao patinete. As preferências dele andam em círculo. Ele tem uma bicicleta. Por cada troca que ele quiser fazer, você cobra um centavo. Ofereça trocas até ele voltar à bicicleta, mais pobre, depois de pagar três centavos.",
+      "desafio": {
+        "instrucao": "Setas e Enter, ou teclas 1, 2 e 3: oferecer um item.",
+        "sucesso": "Isso! O agente voltou à bicicleta e pagou três centavos. Dá para repetir o círculo até a carteira dele acabar. Por isso, preferências racionais precisam ser transitivas. Segure → para continuar."
+      }
+    },
+    {
+      "id": "utilidade",
+      "titulo": "Preferências viram números",
+      "forma": "balanca",
+      "voce": "uma régua de utilidade",
+      "narracao": "Em 1944, von Neumann e Morgenstern mostraram que, se as preferências seguem as seis regras, existe uma função utilidade que dá um número a cada resultado, e o agente age como quem maximiza a utilidade esperada. A escala é livre, como a de temperatura. Para medir a utilidade de um prêmio, dá 1 ao melhor resultado e 0 ao pior, e pergunta-se: com que chance de ganhar o melhor você trocaria esse prêmio por um sorteio? Essa chance é a utilidade."
+    },
+    {
+      "id": "vida",
+      "titulo": "O preço de um risco",
+      "forma": "balanca",
+      "voce": "um risco muito pequeno",
+      "narracao": "Ninguém gosta de pôr preço na vida, mas toda decisão de segurança faz isso. O livro usa duas medidas. A micromorte é uma chance em um milhão de morrer. Dirigir 370 quilômetros custa mais ou menos uma micromorte, e o comportamento das pessoas sugere um valor de uns 50 dólares, a preços de 2009, por micromorte. O QALY é um ano de vida com saúde plena. Pacientes renais, em média, acham dois anos de diálise equivalentes a um ano de saúde plena."
+    },
+    {
+      "id": "dinheiro",
+      "titulo": "A utilidade do dinheiro",
+      "forma": "moeda",
+      "voce": "um milhão de dólares",
+      "narracao": "Num programa de TV, você ganhou um milhão. O apresentador oferece: troque pelo cara ou coroa. Coroa, dois milhões e meio. Cara, nada. Em média, a moeda vale um milhão e duzentos e cinquenta mil. Mesmo assim, quase todos ficam com o milhão. E não é irracional: o primeiro milhão muda a sua vida muito mais que o segundo. Com utilidade 5 para hoje, 8 para mais um milhão e 9 para mais dois milhões e meio, a moeda vale só 7. Desde Bernoulli, em 1738, sabe-se que a utilidade do dinheiro cresce mais devagar que o dinheiro.",
+      "previsao": {
+        "pergunta": "Uma aposta dá mil dólares na metade das vezes e nada na outra metade. Em média, quanto as pessoas aceitam, com certeza, para não apostar?",
+        "opcoes": [
+          "500 dólares, a média da aposta",
+          "Uns 400 dólares",
+          "Uns 50 dólares"
+        ],
+        "comentario": "Uns 400 dólares. Esse é o equivalente de certeza da aposta. Os 100 dólares de diferença para a média são o prêmio de seguro: o quanto pagamos para fugir do risco. É por isso que existem seguradoras."
+      }
+    },
+    {
+      "id": "maldicao",
+      "titulo": "A maldição do otimizador",
+      "forma": "moeda",
+      "voce": "a melhor estimativa",
+      "narracao": "Toda estimativa tem erro, às vezes para cima, às vezes para baixo. Quando você escolhe a opção com a melhor estimativa, tende a escolher justamente a que errou para cima.",
+      "previsao": {
+        "pergunta": "Entre 30 fundos de investimento, você escolhe o de maior retorno estimado. O retorno real, em média, tende a ser...",
+        "opcoes": [
+          "Igual à estimativa",
+          "Menor que a estimativa",
+          "Maior que a estimativa"
+        ],
+        "comentario": "Menor. Com 3 opções, a decepção média é de 0,85 desvio-padrão do erro. Com 30, de cerca de 2. É a maldição do otimizador. Por isso, um remédio que curou 9 de 10 pacientes provavelmente é pior que um que curou 800 de 1.000."
+      }
+    },
+    {
+      "id": "allais",
+      "titulo": "A pegadinha de Allais",
+      "forma": "bilhete",
+      "voce": "duas escolhas",
+      "narracao": "Agora é com você. Primeiro, escolha entre A, 80 por cento de chance de ganhar 4 mil, e B, 3 mil com certeza. Depois, entre C, 20 por cento de chance de 4 mil, e D, 25 por cento de chance de 3 mil. Escolha do seu jeito. O jogo confere se existe alguma função utilidade que explique as suas duas escolhas juntas.",
+      "desafio": {
+        "instrucao": "Teclas 1 e 2, ou setas e Enter: escolher.",
+        "sucesso": "Coerente! Existe uma função utilidade que explica as suas duas escolhas. A maioria das pessoas escolhe B e depois C, e nenhuma função utilidade explica isso. Maurice Allais mostrou esse paradoxo em 1953. A explicação mais aceita é o efeito certeza: o que é garantido atrai demais. Segure → para continuar."
+      }
+    },
+    {
+      "id": "vieses",
+      "titulo": "Previsivelmente irracionais",
+      "forma": "balanca",
+      "voce": "uma escolha humana",
+      "narracao": "Há outros tropeços. No paradoxo de Ellsberg, as pessoas fogem das chances desconhecidas. No efeito de enquadramento, um tratamento com 90 por cento de sobrevivência é escolhido cerca de duas vezes mais que um com 10 por cento de mortalidade, que é a mesma coisa. E, na ancoragem, um vinho de 200 dólares no cardápio faz o de 55 parecer barato. Mas há quem defenda o cérebro: quando os riscos aparecem como frequências, e não como números soltos, as pessoas decidem bem melhor."
+    },
+    {
+      "id": "multi",
+      "titulo": "Muitos atributos",
+      "forma": "balanca",
+      "voce": "um aeroporto em projeto",
+      "narracao": "Escolher o local de um aeroporto envolve custo, ruído para os vizinhos e segurança. Às vezes, nem é preciso juntar tudo num número. Se um local é mais barato e menos barulhento que outro, o outro pode ser descartado: isso é dominância. Quando há chances no meio, existe a dominância estocástica: um local cujo custo provável fica sempre abaixo do de outro também vence, para qualquer pessoa que prefira gastar menos."
+    },
+    {
+      "id": "dominancia",
+      "titulo": "Fora os dominados",
+      "forma": "balanca",
+      "voce": "um local de aeroporto",
+      "narracao": "Agora é com você. São seis locais possíveis, cada um com um custo e um número de vizinhos incomodados pelo ruído. Descarte todos os locais dominados: aqueles para os quais existe outro mais barato e menos barulhento ao mesmo tempo. Os números são inventados.",
+      "desafio": {
+        "instrucao": "← e →: escolher o local. Enter: descartar.",
+        "sucesso": "Isso! Sobraram três locais, e nenhum deles vence os outros nos dois atributos. Para escolher entre eles, é preciso pesar custo contra ruído, com uma função de valor. Segure → para continuar."
+      }
+    },
+    {
+      "id": "rede",
+      "titulo": "Redes de decisão",
+      "forma": "balanca",
+      "voce": "um losango de utilidade",
+      "narracao": "Lembra das redes bayesianas do portal 14? A rede de decisão acrescenta dois tipos de nó. Os retângulos são as decisões, como o local do aeroporto. Os losangos são as utilidades. As elipses continuam sendo o acaso: tráfego, custo da obra, processos na justiça. Para decidir, a rede testa cada valor do retângulo, calcula as chances e escolhe o de maior utilidade esperada. Elas também são chamadas de diagramas de influência."
+    },
+    {
+      "id": "informacao",
+      "titulo": "O valor da informação",
+      "forma": "moeda",
+      "voce": "uma pergunta que custa caro",
+      "narracao": "Às vezes, o melhor a fazer é perguntar antes de agir. O exemplo do livro: uma petroleira vai comprar um de vários blocos no mar, e só um tem petróleo. Um geólogo oferece uma sondagem que diz com certeza se o bloco 3 tem petróleo.",
+      "previsao": {
+        "pergunta": "São 10 blocos, cada um com o preço justo de um décimo do petróleo. Quanto vale a sondagem do bloco 3?",
+        "opcoes": [
+          "Nada: é só um de 10 blocos",
+          "O mesmo que um bloco inteiro",
+          "O valor de todo o petróleo"
+        ],
+        "comentario": "O mesmo que um bloco inteiro: um décimo do petróleo. A informação vale porque pode mudar a decisão. Se a sondagem nunca mudasse o plano, ela não valeria nada. E, em média, informação nunca tem valor negativo: no pior caso, basta ignorá-la."
+      }
+    },
+    {
+      "id": "especialistas",
+      "titulo": "Sistemas especialistas que decidem",
+      "forma": "balanca",
+      "voce": "um conselho médico",
+      "narracao": "Os primeiros sistemas médicos listavam os diagnósticos do mais provável ao menos provável. Isso pode ser desastroso: o mais provável costuma ser nada de errado, ou um resfriado. Mas, se o terceiro da lista for câncer de pulmão, é ele que importa. Um sistema de decisão pesa chances e consequências. O livro mostra um sistema para escolher o tratamento de um estreitamento da aorta em crianças, montado com cardiologistas, e termina com a análise de sensibilidade: mexer um pouco nos números e ver se a decisão muda."
+    },
+    {
+      "id": "hoje",
+      "titulo": "O que mudou desde o livro",
+      "forma": "balanca",
+      "voce": "uma decisão de 2026",
+      "narracao": "A economia comportamental ganhou dois prêmios Nobel: Daniel Kahneman em 2002, pela teoria do prospecto, que explica o efeito certeza, e Richard Thaler em 2017, um dos autores do livro Nudge. E o QALY virou régua oficial: no Reino Unido, o instituto NICE compara o custo de cada tratamento com os anos de vida com saúde que ele traz para decidir o que o sistema público paga."
+    },
+    {
+      "id": "fim",
+      "titulo": "O próximo passo",
+      "forma": "balanca",
+      "voce": "uma decisão tomada",
+      "narracao": "Agora o agente sabe decidir: soma utilidades pesadas pelas chances, segue regras que o protegem de ser explorado, entende por que o dinheiro não é utilidade, desconfia da melhor estimativa, descarta o que é dominado e sabe quando vale a pena perguntar. Mas aqui cada decisão foi tomada uma vez só. E quando a decisão de hoje muda as decisões de amanhã?"
+    }
+  ],
+  "quiz": {
+    "pergunta": "No paradoxo de Allais, por que escolher B e depois C é um problema para a teoria?",
+    "opcoes": [
+      "Porque B dá menos dinheiro que A",
+      "Porque C tem chance pequena de ganhar",
+      "Porque nenhuma função utilidade explica as duas escolhas juntas"
+    ],
+    "correta": 2,
+    "acerto": "Isso! B no lugar de A pede que 3 mil valham mais que 0,8 vez 4 mil. C no lugar de D pede o contrário. Nenhuma utilidade faz as duas coisas.",
+    "erro": "Ainda não. Pense nas duas desigualdades. Tente outra opção.",
+    "por_que": [
+      "Preferir algo certo, mesmo com média menor, não é problema: é aversão ao risco. O problema é a combinação com a segunda escolha.",
+      "Escolher uma chance pequena também não é problema sozinho. O problema é que as duas escolhas, juntas, se contradizem.",
+      ""
+    ]
+  },
+  "revisao": {
+    "pergunta": "Lembra do guarda no bunker, no portal 15? A filtragem diz no que acreditar. O que a teoria da decisão acrescenta?",
+    "opcoes": [
+      "O que o agente quer, a utilidade, para escolher o que fazer",
+      "Mais guarda-chuvas para observar",
+      "Uma previsão mais longa"
+    ],
+    "correta": 0,
+    "acerto": "Isso! Crenças mais desejos dão decisões: probabilidade vezes utilidade. Segure → para voltar à superfície.",
+    "erro": "Ainda não. Pense em crer e querer. Tente outra opção.",
+    "por_que": [
+      "",
+      "Mais observações melhoram as crenças, mas não dizem o que fazer com elas.",
+      "Uma previsão mais longa continua sendo crença. Para agir, falta saber o que o agente quer."
+    ]
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "id": "livro-ia-15-tempo",
+  "planeta": 15,
+  "titulo": "Chapter 15: what if things change over time?",
+  "estacoes": [
+    {
+      "id": "pergunta",
+      "titulo": "The world doesn't stand still",
+      "forma": "nuvem",
+      "voce": "the rain outside",
+      "narracao": "The last portal ended with a question: what if things change over time, and the agent has to keep up? The Bayesian networks of portal 14 looked at a world standing still. A broken car stays broken during the repair. But a patient's blood sugar changes every hour, and a robot changes place at every step. You are now the rain outside. Nobody can see you directly."
+    },
+    {
+      "id": "bunker",
+      "titulo": "The guard in the bunker",
+      "forma": "nuvem",
+      "voce": "a hidden state",
+      "narracao": "The book's example is a security guard working in an underground facility. He wants to know whether it's raining, but he can't see the sky. The only clue comes every morning: the director arrives with or without an umbrella. The rain is the hidden state. The umbrella is the evidence. And two tables describe everything. The transition table: if it rained yesterday, it rains today with a 70 percent chance. The sensor table: with rain, the director brings the umbrella 90 percent of the time, and without rain, 20 percent."
+    },
+    {
+      "id": "markov",
+      "titulo": "Only yesterday matters",
+      "forma": "nuvem",
+      "voce": "today's rain",
+      "narracao": "The whole past doesn't fit in a table. So the book makes the Markov assumption: today's state depends only on a fixed number of earlier states. In the simplest case, only on yesterday's. Andrei Markov studied these chains in 1913, counting vowels and consonants in a poem by Pushkin. The other assumption is that the process is stationary: the rules that change the world are the same every day. With that, one transition table and one sensor table are enough."
+    },
+    {
+      "id": "tarefas",
+      "titulo": "Four questions about time",
+      "forma": "nuvem",
+      "voce": "a question about the rain",
+      "narracao": "With this model, the guard can ask four questions. Filtering: is it raining today, given everything I've seen? Prediction: will it rain three days from now? Smoothing: did it rain last Wednesday, knowing also what I saw afterwards? And the most likely explanation: which sequence of rainy and sunny days best explains the umbrellas I saw? All of them can be answered with calculations that grow only in proportion to the number of days."
+    },
+    {
+      "id": "guarda",
+      "titulo": "You are the guard",
+      "forma": "guarda",
+      "voce": "the guard in the bunker",
+      "narracao": "Now it's your turn. There are five mornings. Each morning, you see whether the director brought the umbrella and give your guess: what's the chance it's raining? Then filtering shows the right calculation, which combines this morning with everything that came before. Get within 10 points of the calculation to move on to the next day.",
+      "desafio": {
+        "instrucao": "← and →: change your guess. Enter: confirm.",
+        "sucesso": "Five mornings! Notice day 3: without an umbrella, the chance dropped to 19 percent. On day 4, it didn't go straight back to the top, because yesterday's rain also counts. That's how filtering thinks. Hold → to continue."
+      }
+    },
+    {
+      "id": "prever",
+      "titulo": "Looking into the future",
+      "forma": "nuvem",
+      "voce": "a prediction",
+      "narracao": "Prediction is filtering without new evidence: the guard applies only the transition table, one day after another. On the second day, after two umbrellas, the chance of rain was 88 percent.",
+      "previsao": {
+        "pergunta": "With no new observations, what will the chance of rain be 20 days from now?",
+        "opcoes": [
+          "It stays at 88 percent",
+          "It goes to 50 percent",
+          "It goes to 0 percent"
+        ],
+        "comentario": "It goes to 50 percent, the stationary distribution of this model. Each day without evidence, the certainty dilutes. That's why predicting the exact state far ahead is impossible: the more uncertain the transition, the faster the future clouds over."
+      }
+    },
+    {
+      "id": "suavizar",
+      "titulo": "Looking back",
+      "forma": "nuvem",
+      "voce": "yesterday's rain",
+      "narracao": "Smoothing revises the past with what came later. On day 1, the guard computed an 82 percent chance of rain. On day 2, the umbrella showed up again. Since rain tends to continue, that also raises the chance that it rained on day 1: it goes up to 88 percent. The forward-backward algorithm does this with two messages, one coming from the beginning and one coming from the end."
+    },
+    {
+      "id": "viterbi",
+      "titulo": "The most likely story",
+      "forma": "nuvem",
+      "voce": "a path through the days",
+      "narracao": "Over the five days, the umbrella appeared, appeared, was missing, appeared and appeared. Which sequence of rain and sun best explains that? Did it rain on day 3 and the director forget his umbrella? Or did the rain stop? Now it's your turn. Build the sequence day by day and look for the most likely story. The Viterbi algorithm, from 1967, finds the answer without testing all 32 sequences.",
+      "desafio": {
+        "instrucao": "↑: rain. ↓: no rain. ←: undo the last day.",
+        "sucesso": "That's it! Rain, rain, no rain, rain, rain. Missing the umbrella when it rains happens only 1 time in 10, so the rain stopping explains day 3 better. Viterbi keeps, for each day, the best path to each state. Hold → to continue."
+      }
+    },
+    {
+      "id": "mom",
+      "titulo": "Hidden Markov models",
+      "forma": "nuvem",
+      "voce": "a state with many values",
+      "narracao": "When the hidden state is a single variable with several values, the model is called a hidden Markov model. The book uses one to locate a robot in a maze with 42 squares, with four wall sensors that are each wrong 20 percent of the time. Together, they get something wrong in 59 percent of the readings. Even so, after 25 steps, the robot usually knows where it is to within two squares, because it combines the evidence over time."
+    },
+    {
+      "id": "kalman",
+      "titulo": "The Kalman filter",
+      "forma": "passaro",
+      "voce": "a bird in the woods",
+      "narracao": "What if the state is continuous, like the position of a bird flying among the leaves, or a plane on radar? The Kalman filter, from 1960, assumes that everything follows bell-shaped curves and changes linearly. With that, at each step, it only needs to keep a mean and a width. The new estimate is a weighted average between the prediction and the measurement, and whichever is more trustworthy weighs more. The book says the filter was used on the Apollo missions.",
+      "previsao": {
+        "pergunta": "The prediction says the bird is at position 0, with large uncertainty. The sensor, more trustworthy, says 2.5. Where does the new estimate land?",
+        "opcoes": [
+          "At 0, because the prediction came first",
+          "Near 2.1: closer to the sensor, which is more trustworthy",
+          "Exactly in the middle, at 1.25"
+        ],
+        "comentario": "Near 2.1, as in the book's example. The prediction had variance 5, and the sensor, variance 1. So the sensor weighs five times more, and the mean ends up slightly to the left of the measurement."
+      }
+    },
+    {
+      "id": "passaro",
+      "titulo": "When the bell isn't enough",
+      "forma": "passaro",
+      "voce": "a bird facing a tree",
+      "narracao": "The Kalman filter has a limit. Imagine the bird flying straight at a tree trunk. The filter can only draw one bell, and the center of the bell lands right on the trunk. But the bird will swerve to one side or the other. For that, several filters run together, one for each maneuver, with weights showing which one best explains the measurements. The book calls this a switching Kalman filter."
+    },
+    {
+      "id": "dbn",
+      "titulo": "Dynamic Bayesian networks",
+      "forma": "nuvem",
+      "voce": "a time slice",
+      "narracao": "Remember the Bayesian networks of portal 14? A dynamic Bayesian network is a network in which each time slice is a copy of the previous one, with arrows from yesterday to today. It includes the two previous models as special cases. And it's much more compact: with 20 yes-or-no variables, each with three parents, the network needs 160 numbers. The equivalent hidden Markov model would need about a trillion."
+    },
+    {
+      "id": "bateria",
+      "titulo": "The sensor that lies",
+      "forma": "robo",
+      "voce": "a robot watching its battery",
+      "narracao": "Real sensors fail. A robot standing still reads its battery 20 times in a row: full, level 5. On the next reading, someone bumps into it, and the gauge reads zero.",
+      "previsao": {
+        "pergunta": "If the sensor model only expects small errors, what does the robot come to believe after two zero readings?",
+        "opcoes": [
+          "That the battery suddenly died",
+          "That the gauge failed for a moment"
+        ],
+        "comentario": "That the battery died. For that model, a big sensor error is even less likely than the battery hitting zero. The fix is to include failure in the model: with a 3 percent chance of the gauge reading zero by mistake, the robot distrusts the gauge. And, for failures that last, the model gains one more hidden variable: gauge broken."
+      }
+    },
+    {
+      "id": "particulas",
+      "titulo": "A cloud of guesses",
+      "forma": "robo",
+      "voce": "a robot lost in the hallway",
+      "narracao": "With many variables, the exact calculation becomes impossible, and the book uses particle filtering. Remember the sampled worlds in portal 14? Here, each particle is a guess of where the robot is. At each step, the particles move like the robot. Those that match what the sensor sees gain weight, and the next draw copies the heavy ones more. Now it's your turn. The robot is lost in a hallway with doors. Walk and watch the cloud of guesses find the robot.",
+      "desafio": {
+        "instrucao": "→ and ←: walk. The sensor says whether there's a door. R restarts.",
+        "sucesso": "Located! Most of the particles are within one square of the robot. Each door seen eliminated the guesses that didn't match. Real robots locate themselves this way. Hold → to continue."
+      }
+    },
+    {
+      "id": "associacao",
+      "titulo": "Who is who",
+      "forma": "nuvem",
+      "voce": "a dot on a radar",
+      "narracao": "And when there are many objects? On a radar, two dots appear at each sweep of the antenna, but nothing says which dot is which plane. That's the data association problem. With two planes and five sweeps, there are already 32 ways to connect the dots, and the number grows quickly. Always picking the nearest dot works when the objects are far apart. When they cross, methods with particles and sampling work better. The book shows cameras on a California highway recognizing the same car in two cameras about three kilometers apart."
+    },
+    {
+      "id": "hoje",
+      "titulo": "What has changed since the book",
+      "forma": "nuvem",
+      "voce": "a signal from 2026",
+      "narracao": "The filters in this chapter are everywhere. The Kalman filter helps phone GPS, drones and cars estimate where they are, combining imprecise sensors. Hidden Markov models dominated speech recognition for decades, until neural networks took over that job over the course of the 2010s. And particle filtering is still a common way for a robot to find out where it is."
+    },
+    {
+      "id": "fim",
+      "titulo": "The next step",
+      "forma": "nuvem",
+      "voce": "the rain, finally estimated",
+      "narracao": "Now the agent keeps up with a changing world: it filters the present, predicts the future, revises the past and finds the most likely story, with hidden Markov models, Kalman filters, dynamic networks and particles. But knowing what's going on is only half the job. How do you decide what to do, weighing what you gain and what you lose?"
+    }
+  ],
+  "quiz": {
+    "pergunta": "It's day 2. To know whether it rained on day 1, which estimate is best?",
+    "opcoes": [
+      "The filtering done on day 1",
+      "The prediction made on day 0",
+      "Smoothing, which also uses day 2's umbrella"
+    ],
+    "correta": 2,
+    "acerto": "That's it! Smoothing uses more evidence. With day 2's umbrella, the chance that it rained on day 1 rose from 82 to 88 percent.",
+    "erro": "Not yet. Think about who uses more clues. Try another option.",
+    "por_que": [
+      "Day 1's filtering didn't know about day 2's umbrella. It was the best estimate that day, but now there are more clues.",
+      "Day 0's prediction uses no umbrella at all. It's the estimate with the least information.",
+      ""
+    ]
+  },
+  "revisao": {
+    "pergunta": "Remember the Bayesian networks of portal 14? What makes a Bayesian network dynamic?",
+    "opcoes": [
+      "A copy of the network for each time slice, with arrows from yesterday to today",
+      "Using only numbers between 0 and 1",
+      "Having no arrows between the bubbles"
+    ],
+    "correta": 0,
+    "acerto": "That's it! Each slice repeats the same tables, and the arrows link one day to the next. Hold → to return to the surface.",
+    "erro": "Not yet. Think about yesterday's rain and today's. Try another option.",
+    "por_que": [
+      "",
+      "Every Bayesian network uses probabilities between 0 and 1. That doesn't make it dynamic.",
+      "Without arrows there's no network: it's the arrows, including those from yesterday to today, that say who influences whom."
+    ]
+  }
+}
