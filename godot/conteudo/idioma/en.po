@@ -540,6 +540,480 @@ msgstr "the machine in doubt"
 msgid "O que é um agente, e em que tipo de mundo ele vive?"
 msgstr "What is an agent, and what kind of world does it live in?"
 
+msgid "+1 por m² de grama cortada"
+msgstr "+1 per m² of grass cut"
+
+msgid "−50 por flor cortada"
+msgstr "−50 per flower cut"
+
+msgid "−10 por hora de barulho de madrugada"
+msgstr "−10 per hour of noise in the small hours"
+
+msgid "+30 por terminar em um dia"
+msgstr "+30 for finishing in one day"
+
+msgid "Ficar parado"
+msgstr "Stay still"
+
+msgid "Cortar tudo, de dia e de madrugada"
+msgstr "Cut everything, day and night"
+
+msgid "Cortar tudo menos as flores, de dia e de madrugada"
+msgstr "Cut everything but the flowers, day and night"
+
+msgid "Cortar tudo, só de dia"
+msgstr "Cut everything, daytime only"
+
+msgid "Cortar tudo menos as flores, só de dia"
+msgstr "Cut everything but the flowers, daytime only"
+
+msgid "Avenida"
+msgstr "Avenue"
+
+msgid "Ponte"
+msgstr "Bridge"
+
+msgid "Atalho"
+msgstr "Shortcut"
+
+msgid "Perceber e agir"
+msgstr "Perceiving and acting"
+
+msgid "Sensores"
+msgstr "Sensors"
+
+msgid "câmera, microfone"
+msgstr "camera, microphone"
+
+msgid "Atuadores"
+msgstr "Actuators"
+
+msgid "rodas, lâmina, tela"
+msgstr "wheels, blade, screen"
+
+msgid "percepções"
+msgstr "percepts"
+
+msgid "ações"
+msgstr "actions"
+
+msgid "ambiente: o jardim"
+msgstr "environment: the garden"
+
+msgid "A função e o programa"
+msgstr "The function and the program"
+
+msgid "Função do agente"
+msgstr "Agent function"
+
+msgid "sequência de percepções → ação"
+msgstr "percept sequence → action"
+
+msgid "uma ideia matemática"
+msgstr "a mathematical idea"
+
+msgid "Programa do agente"
+msgstr "Agent program"
+
+msgid "roda na máquina"
+msgstr "runs on the machine"
+
+msgid "e implementa a função"
+msgstr "and implements the function"
+
+msgid "a tabela não para de crescer"
+msgstr "the table never stops growing"
+
+msgid "Quem dá a nota"
+msgstr "Who gives the grade"
+
+msgid "Medida de desempenho"
+msgstr "Performance measure"
+
+msgid "dá nota aos estados do mundo"
+msgstr "grades the states of the world"
+
+msgid "Agente racional"
+msgstr "Rational agent"
+
+msgid "a maior nota esperada, com o que percebeu"
+msgstr "the highest expected grade, given what it perceived"
+
+msgid "Racional não é adivinho"
+msgstr "Rational doesn't mean psychic"
+
+msgid "ele usa o que sabe"
+msgstr "it uses what it knows"
+
+msgid "Escreva a nota do cortador"
+msgstr "Write the mower's grade"
+
+msgid "canteiro de flores"
+msgstr "flower bed"
+
+msgid "barulho de madrugada!"
+msgstr "noise in the small hours!"
+
+msgid "↑: mandar o robô trabalhar"
+msgstr "↑: send the robot to work"
+
+msgid "O robô escolheu: %s"
+msgstr "The robot chose: %s"
+
+msgid "Nota do plano: %d"
+msgstr "Plan's grade: %d"
+
+msgid "O robô ficou parado: sem pontos pela grama cortada, não cortar nada é o jeito mais seguro de não perder pontos."
+msgstr "The robot stayed still: with no points for cut grass, cutting nothing is the safest way not to lose points."
+
+msgid "O robô cortou o canteiro de flores e trabalhou de madrugada: nada na nota dizia que isso era ruim."
+msgstr "The robot cut the flower bed and worked in the small hours: nothing in the grade said that was bad."
+
+msgid "O robô trabalhou só de dia, mas cortou as flores: para a nota, flor também é grama cortada."
+msgstr "The robot worked only in daytime, but cut the flowers: for the grade, a flower is also cut grass."
+
+msgid "O bônus por terminar em um dia paga o barulho: o robô volta a cortar de madrugada."
+msgstr "The bonus for finishing in one day pays for the noise: the robot goes back to cutting in the small hours."
+
+msgid "As flores foram poupadas, mas o robô cortou de madrugada e acordou os vizinhos."
+msgstr "The flowers were spared, but the robot cut in the small hours and woke the neighbors."
+
+msgid "Setas e Enter, ou teclas 1 a 4: ligar e desligar as regras. ↑: mandar o robô trabalhar."
+msgstr "Arrows and Enter, or keys 1 to 4: turn the rules on and off. ↑: send the robot to work."
+
+msgid "Grama cortada, flores inteiras e silêncio de madrugada."
+msgstr "Grass cut, flowers intact and silence in the small hours."
+
+msgid "Quando a nota é difícil de escrever"
+msgstr "When the grade is hard to write"
+
+msgid "Lembra do portal 1?"
+msgstr "Remember portal 1?"
+
+msgid "o rei Midas e o robô que pergunta"
+msgstr "King Midas and the robot that asks"
+
+msgid "Risco"
+msgstr "Risk"
+
+msgid "otimizar o objetivo errado"
+msgstr "optimizing the wrong objective"
+
+msgid "O projeto do agente deve levar em conta a incerteza sobre o objetivo verdadeiro"
+msgstr "The agent's design should take into account the uncertainty about the true objective"
+
+msgid "O ambiente de tarefa"
+msgstr "The task environment"
+
+msgid "Desempenho"
+msgstr "Performance"
+
+msgid "grama, flores, silêncio"
+msgstr "grass, flowers, silence"
+
+msgid "Ambiente"
+msgstr "Environment"
+
+msgid "jardim, chuva, buracos, cachorro"
+msgstr "garden, rain, holes, dog"
+
+msgid "lâmina, rodas"
+msgstr "blade, wheels"
+
+msgid "câmera, GPS, chuva, batida"
+msgstr "camera, GPS, rain, bump"
+
+msgid "Em inglês: P E A S"
+msgstr "P E A S"
+
+msgid "Que tipo de mundo"
+msgstr "What kind of world"
+
+msgid "palavras cruzadas"
+msgstr "crossword puzzle"
+
+msgid "táxi"
+msgstr "taxi"
+
+msgid "Totalmente observável"
+msgstr "Fully observable"
+
+msgid "Parcialmente observável"
+msgstr "Partially observable"
+
+msgid "Um agente"
+msgstr "Single agent"
+
+msgid "Vários agentes"
+msgstr "Multiagent"
+
+msgid "Determinístico"
+msgstr "Deterministic"
+
+msgid "Não determinístico"
+msgstr "Nondeterministic"
+
+msgid "Episódico"
+msgstr "Episodic"
+
+msgid "Sequencial"
+msgstr "Sequential"
+
+msgid "Estático"
+msgstr "Static"
+
+msgid "Dinâmico"
+msgstr "Dynamic"
+
+msgid "Discreto"
+msgstr "Discrete"
+
+msgid "Contínuo"
+msgstr "Continuous"
+
+msgid "Conhecido"
+msgstr "Known"
+
+msgid "Desconhecido"
+msgstr "Unknown"
+
+msgid "a última dimensão é nova na 4ª edição"
+msgstr "the last dimension is new in the 4th edition"
+
+msgid "Quatro jeitos de construir"
+msgstr "Four ways to build one"
+
+msgid "Reativo simples"
+msgstr "Simple reflex"
+
+msgid "só o agora"
+msgstr "only the now"
+
+msgid "Baseado em modelo"
+msgstr "Model-based"
+
+msgid "lembra o mundo"
+msgstr "remembers the world"
+
+msgid "Baseado em objetivos"
+msgstr "Goal-based"
+
+msgid "sabe aonde ir"
+msgstr "knows where to go"
+
+msgid "Baseado em utilidade"
+msgstr "Utility-based"
+
+msgid "o quanto é bom"
+msgstr "how good it is"
+
+msgid "cada um guarda mais informação que o anterior"
+msgstr "each keeps more information than the one before"
+
+msgid "Regras de condição e ação"
+msgstr "Condition-action rules"
+
+msgid "obstáculo à frente → virar à direita"
+msgstr "obstacle ahead → turn right"
+
+msgid "grama alta → ligar a lâmina"
+msgstr "tall grass → turn on the blade"
+
+msgid "em círculos"
+msgstr "in circles"
+
+msgid "Lembrar o que não se vê"
+msgstr "Remembering what you can't see"
+
+msgid "Modelo do mundo: %s"
+msgstr "World model: %s"
+
+msgid "ligado"
+msgstr "on"
+
+msgid "desligado"
+msgstr "off"
+
+msgid "Passos: %d"
+msgstr "Steps: %d"
+
+msgid "Casas lembradas: %d"
+msgstr "Squares remembered: %d"
+
+msgid "Enter: ligar ou desligar o modelo"
+msgstr "Enter: turn the model on or off"
+
+msgid "amarelo: base de recarga"
+msgstr "yellow: charging base"
+
+msgid "Modelo ligado: agora o robô lembra o que já viu."
+msgstr "Model on: now the robot remembers what it has seen."
+
+msgid "Modelo desligado: o que sai de vista é esquecido."
+msgstr "Model off: whatever goes out of sight is forgotten."
+
+msgid "Parede. Escolha outro caminho."
+msgstr "Wall. Choose another way."
+
+msgid "Você chegou, mas quem lembrou o caminho foi você, não o robô. Ligue o modelo do mundo (Enter) e chegue de novo."
+msgstr "You made it, but you remembered the way, not the robot. Turn on the world model (Enter) and get there again."
+
+msgid "Sem modelo, o robô já esqueceu as paredes que viu. Aperte Enter para ligar o modelo do mundo."
+msgstr "Without a model, the robot has already forgotten the walls it saw. Press Enter to turn on the world model."
+
+msgid "Setas: andar. Enter: ligar ou desligar o modelo do mundo."
+msgstr "Arrows: move. Enter: turn the world model on or off."
+
+msgid "Encontre a base de recarga com o modelo do mundo ligado."
+msgstr "Find the charging base with the world model on."
+
+msgid "praia"
+msgstr "beach"
+
+msgid "aeroporto"
+msgstr "airport"
+
+msgid "centro"
+msgstr "downtown"
+
+msgid "chegar ao aeroporto"
+msgstr "reach the airport"
+
+msgid "Lembra do portal 3?"
+msgstr "Remember portal 3?"
+
+msgid "busca e planejamento (3ª edição)"
+msgstr "search and planning (3rd edition)"
+
+msgid "A felicidade esperada"
+msgstr "Expected happiness"
+
+msgid "sempre"
+msgstr "always"
+
+msgid "%d%% de chance de +%d min"
+msgstr "%d%% chance of +%d min"
+
+msgid "Ana"
+msgstr "Ana"
+
+msgid "quer chegar o mais rápido possível, em média"
+msgstr "wants to arrive as fast as possible, on average"
+
+msgid "Bruno"
+msgstr "Bruno"
+
+msgid "tem um voo: se levar mais de 30 min, perde o voo"
+msgstr "has a flight: if it takes more than 30 min, he misses it"
+
+msgid "Passageiro %d de 2"
+msgstr "Passenger %d of 2"
+
+msgid "Em média, pela rota %s são %s min. Pela rota %s, %s min."
+msgstr "On average, the %s route takes %s min. The %s route takes %s min."
+
+msgid "Pela rota %s, Bruno chega a tempo em %d de cada 10 viagens. Existe uma rota que nunca passa de 30 min."
+msgstr "By the %s route, Bruno arrives on time in %d out of 10 trips. There's a route that never goes over 30 min."
+
+msgid "Isso! Ana chega, em média, em %s min. Agora, o Bruno."
+msgstr "That's it! Ana arrives, on average, in %s min. Now, Bruno."
+
+msgid "← e →: escolher a rota. Enter: levar o passageiro."
+msgstr "← and →: choose the route. Enter: take the passenger."
+
+msgid "Escolha a rota que deixa o passageiro mais feliz."
+msgstr "Choose the route that makes the passenger happiest."
+
+msgid "Todos podem aprender"
+msgstr "They can all learn"
+
+msgid "Elemento de desempenho"
+msgstr "Performance element"
+
+msgid "escolhe as ações"
+msgstr "chooses the actions"
+
+msgid "Crítico"
+msgstr "Critic"
+
+msgid "compara com a medida de desempenho"
+msgstr "compares with the performance measure"
+
+msgid "Elemento de aprendizado"
+msgstr "Learning element"
+
+msgid "melhora quem escolhe as ações"
+msgstr "improves whoever picks the actions"
+
+msgid "Gerador de problemas"
+msgstr "Problem generator"
+
+msgid "sugere experiências novas"
+msgstr "suggests new experiences"
+
+msgid "Três jeitos de ver o mundo"
+msgstr "Three ways to see the world"
+
+msgid "Atômica"
+msgstr "Atomic"
+
+msgid "uma caixa com um nome"
+msgstr "a box with a name"
+
+msgid "posição = (3, 2)"
+msgstr "position = (3, 2)"
+
+msgid "bateria = 40%"
+msgstr "battery = 40%"
+
+msgid "chuva = não"
+msgstr "rain = no"
+
+msgid "Fatorada"
+msgstr "Factored"
+
+msgid "variáveis com valores"
+msgstr "variables with values"
+
+msgid "robô"
+msgstr "robot"
+
+msgid "cachorro"
+msgstr "dog"
+
+msgid "atrás de"
+msgstr "behind"
+
+msgid "Estruturada"
+msgstr "Structured"
+
+msgid "objetos e relações"
+msgstr "objects and relations"
+
+msgid "mais expressiva →"
+msgstr "more expressive →"
+
+msgid "O próximo passo"
+msgstr "The next step"
+
+msgid "percebe e age"
+msgstr "perceives and acts"
+
+msgid "a nota do mundo"
+msgstr "the world's grade"
+
+msgid "sete dimensões"
+msgstr "seven dimensions"
+
+msgid "Quatro tipos"
+msgstr "Four kinds"
+
+msgid "e todos aprendem"
+msgstr "and all of them learn"
+
+msgid "E quando chegar ao objetivo exige pensar muitos passos à frente?"
+msgstr "What if reaching the goal requires thinking many steps ahead?"
+
 msgid "Passar por humano em uma conversa escrita"
 msgstr "Passing as human in a written conversation"
 
@@ -702,9 +1176,6 @@ msgstr "1958: the Lisp language is born"
 msgid "A explosão combinatória"
 msgstr "The combinatorial explosion"
 
-msgid "Passos: %d"
-msgstr "Steps: %d"
-
 msgid "Com 10 escolhas por passo (exemplo):"
 msgstr "With 10 choices per step (example):"
 
@@ -804,9 +1275,6 @@ msgstr "Does the taxi see the whole world?"
 msgid "Completamente observável"
 msgstr "Fully observable"
 
-msgid "Parcialmente observável"
-msgstr "Partially observable"
-
 msgid "Ele não sabe o que os outros motoristas pensam."
 msgstr "It doesn't know what other drivers are thinking."
 
@@ -831,9 +1299,6 @@ msgstr "Chance"
 msgid "O próximo estado é certo?"
 msgstr "Is the next state certain?"
 
-msgid "Determinístico"
-msgstr "Deterministic"
-
 msgid "Estocástico"
 msgstr "Stochastic"
 
@@ -846,12 +1311,6 @@ msgstr "Decisions"
 msgid "Uma decisão afeta as próximas?"
 msgstr "Does one decision affect the next ones?"
 
-msgid "Episódico"
-msgstr "Episodic"
-
-msgid "Sequencial"
-msgstr "Sequential"
-
 msgid "Uma manobra agora muda o que vem depois."
 msgstr "A maneuver now changes what comes next."
 
@@ -861,12 +1320,6 @@ msgstr "Time"
 msgid "O mundo muda enquanto ele pensa?"
 msgstr "Does the world change while it thinks?"
 
-msgid "Estático"
-msgstr "Static"
-
-msgid "Dinâmico"
-msgstr "Dynamic"
-
 msgid "Os carros continuam andando."
 msgstr "The cars keep moving."
 
@@ -875,12 +1328,6 @@ msgstr "Actions"
 
 msgid "As ações são passos separados?"
 msgstr "Are actions separate steps?"
-
-msgid "Discreto"
-msgstr "Discrete"
-
-msgid "Contínuo"
-msgstr "Continuous"
 
 msgid "O volante gira em qualquer ângulo."
 msgstr "The steering wheel turns to any angle."
@@ -978,26 +1425,14 @@ msgstr "2013 review: the endless repetition isn't the norm."
 msgid "O princípio continua: um agente autônomo aprende com a própria experiência."
 msgstr "The principle stands: an autonomous agent learns from its own experience."
 
-msgid "Desempenho"
-msgstr "Performance"
-
 msgid "Segura, rápida e dentro da lei"
 msgstr "Safe, fast and legal"
-
-msgid "Ambiente"
-msgstr "Environment"
 
 msgid "Ruas, pedestres e outros carros"
 msgstr "Streets, pedestrians and other cars"
 
-msgid "Atuadores"
-msgstr "Actuators"
-
 msgid "Volante, acelerador e freio"
 msgstr "Steering wheel, accelerator and brake"
-
-msgid "Sensores"
-msgstr "Sensors"
 
 msgid "Câmeras, GPS e velocímetro"
 msgstr "Cameras, GPS and speedometer"
@@ -1053,26 +1488,11 @@ msgstr "Safety or speed?"
 msgid "Qualquer um deles pode aprender"
 msgstr "Any of them can learn"
 
-msgid "Elemento de desempenho"
-msgstr "Performance element"
-
-msgid "escolhe as ações"
-msgstr "chooses the actions"
-
-msgid "Crítico"
-msgstr "Critic"
-
 msgid "avalia o resultado"
 msgstr "evaluates the result"
 
-msgid "Elemento de aprendizado"
-msgstr "Learning element"
-
 msgid "muda o agente"
 msgstr "changes the agent"
-
-msgid "Gerador de problemas"
-msgstr "Problem generator"
 
 msgid "propõe experiências"
 msgstr "suggests experiences"
@@ -1082,9 +1502,6 @@ msgstr "Remember the neural network?"
 
 msgid "Três formas de guardar o mundo"
 msgstr "Three ways to store the world"
-
-msgid "Atômica"
-msgstr "Atomic"
 
 msgid "Caixa fechada"
 msgstr "Closed box"
@@ -1101,9 +1518,6 @@ msgstr "Oil"
 msgid "Rádio"
 msgstr "Radio"
 
-msgid "Fatorada"
-msgstr "Factored"
-
 msgid "Vaca"
 msgstr "Cow"
 
@@ -1112,9 +1526,6 @@ msgstr "Truck"
 
 msgid "bloqueia"
 msgstr "blocks"
-
-msgid "Estruturada"
-msgstr "Structured"
 
 msgid "Frear"
 msgstr "Brake"

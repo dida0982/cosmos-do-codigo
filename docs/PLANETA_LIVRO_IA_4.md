@@ -32,8 +32,8 @@ Muitos capítulos existem nas duas edições (busca, lógica, probabilidade). Os
 | Portal | Capítulo | Parte | Situação |
 |--------|----------|-------|----------|
 | 1 | Introdução | 1 | Pronto (feito a partir do resumo) |
-| 2 | Agentes inteligentes | 1 | Esperando as fotos |
-| 3 | Resolução de problemas por meio de busca | 2 | A fazer |
+| 2 | Agentes inteligentes | 1 | Pronto (feito a partir do resumo) |
+| 3 | Resolução de problemas por meio de busca | 2 | Esperando as fotos |
 | 4 | Busca em ambientes complexos | 2 | A fazer |
 | 5 | Busca competitiva e jogos | 2 | A fazer |
 | 6 | Problemas de satisfação de restrições | 2 | A fazer |

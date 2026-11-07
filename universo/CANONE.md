@@ -69,6 +69,20 @@ A memória da série. Atualize ao fechar cada episódio. É isto que permite con
 - "Lembra?": a pergunta, o banco vetorial e o prompt do chatbot voltam iguais. A revisão liga aos pesos e ao vale do erro da rede neural.
 - Ativos reutilizáveis: manual da loja inventado com 8 trechos e vetores reais (`ia-rag.vetores.json`, modelo paraphrase-multilingual-mpnet-base-v2), mapa do significado em 2D, estante de vetores, linha do tempo do RAG.
 
+### Planeta do livro, 4ª edição, portal 2: o que é um agente, e em que mundo ele vive? (em teste)
+
+- O que foi ensinado: agente, sensores e atuadores, sequência de percepções, função e programa do agente (a tabela que não cabe no universo), medida de desempenho e racionalidade, o risco de otimizar o objetivo errado quando a medida é difícil de escrever, ambiente de tarefa (PEAS), as sete dimensões dos ambientes (com conhecido ou desconhecido), os quatro tipos de agente, o agente que aprende (elemento de desempenho, crítico, elemento de aprendizado e gerador de problemas) e as representações atômica, fatorada e estruturada.
+- O jogador é: um robô cortador de grama (também táxi robô).
+- Interação:
+  - escrever a medida de desempenho do cortador ligando regras, e ver o robô escolher o plano ao pé da letra (o bônus por terminar logo estraga tudo);
+  - andar num labirinto com neblina e ligar o modelo do mundo para o robô lembrar o que viu;
+  - escolher rotas para dois passageiros com utilidades diferentes (média contra chance de perder o voo);
+  - três previsões, um quiz e uma revisão.
+- "Lembra?": o rei Midas e o robô que pergunta (portal 1 da 4ª edição), a busca do portal 3 da 3ª edição.
+- Feito a partir das fotos do resumo e do sumário.
+- Ativos reutilizáveis: robô cortador com rodas, canteiro de flores, casa com lua, labirinto com neblina, três estradas até o aeroporto.
+- Sementes plantadas: "e quando chegar ao objetivo exige pensar muitos passos à frente?" abre o portal 3 da 4ª edição.
+
 ### Planeta do livro, 4ª edição, portal 1: e se a máquina fizer exatamente o que pedimos? (em teste)
 
 - O que foi ensinado: as quatro abordagens organizadas por duas perguntas, o modelo padrão (e seus nomes no controle, na estatística e na economia), a racionalidade limitada, o rei Midas e o alinhamento de valores (com a nota do livro sobre os botões de desfazer e pausar), a máquina de xadrez que leva o objetivo a sério demais, máquinas benéficas que não sabem ao certo o que queremos, o botão de desligar, os oito fundamentos, os ciclos de euforia e inverno, a virada da lógica para a probabilidade e das regras para os dados, o que mudou depois de 2020 (ChatGPT, os Nobel de 2024), riscos e benefícios e a lei europeia de IA.
@@ -205,7 +219,7 @@ Modelo:
 ## Sementes abertas
 
 - Portal 14 do livro: "e se as coisas mudarem com o tempo, e o agente precisar acompanhar?" abre o portal 15.
-- Portal 1 da 4ª edição: "o que é um agente, e em que tipo de mundo ele vive?" abre o portal 2 da 4ª edição.
+- Portal 2 da 4ª edição: "e quando chegar ao objetivo exige pensar muitos passos à frente?" abre o portal 3 da 4ª edição.
 - Portal 1 da 4ª edição: os capítulos 16 (o botão de desligar), 18 (jogos de assistência) e 22 (aprender as preferências humanas) foram prometidos.
 
 Promessas feitas ao jogador e ainda não cumpridas:

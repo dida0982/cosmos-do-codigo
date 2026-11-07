@@ -1,0 +1,182 @@
+{
+  "id": "livro4-02-agentes",
+  "planeta": 16,
+  "titulo": "Capítulo 2: o que é um agente, e em que mundo ele vive?",
+  "estacoes": [
+    {
+      "id": "pergunta",
+      "titulo": "Perceber e agir",
+      "forma": "robo",
+      "voce": "um robô cortador de grama",
+      "narracao": "O portal passado terminou com uma pergunta: o que é, afinal, um agente? A resposta do livro é simples: um agente é algo que percebe o ambiente e age sobre ele. Percebe com sensores, como câmeras e microfones. Age com atuadores, como rodas, braços ou uma tela. Você agora é um robô cortador de grama. Seus sensores veem o jardim, e sua lâmina e suas rodas mudam o jardim."
+    },
+    {
+      "id": "funcao",
+      "titulo": "A função e o programa",
+      "forma": "robo",
+      "voce": "um robô que guarda o que percebeu",
+      "narracao": "Tudo o que o agente percebeu até agora forma a sua sequência de percepções. A função do agente diz qual ação ele escolhe para cada sequência possível. É uma ideia matemática. Na prática, quem faz o trabalho é o programa do agente, que roda numa máquina e implementa essa função. A diferença importa, porque escrever a função como uma tabela, linha por linha, quase nunca é possível.",
+      "previsao": {
+        "pergunta": "Uma tabela com a ação certa para cada sequência de imagens que a câmera de um carro pode ver em uma hora. Ela cabe em algum computador?",
+        "opcoes": [
+          "Sim, num computador grande",
+          "Sim, na nuvem",
+          "Não: não caberia nem no universo"
+        ],
+        "comentario": "Não caberia nem no universo. O livro faz a conta para a câmera de um táxi: a tabela teria mais linhas do que existem átomos no universo observável. Por isso o desafio da IA é escrever programas pequenos que produzam o comportamento certo, sem tabela gigante."
+      }
+    },
+    {
+      "id": "desempenho",
+      "titulo": "Quem dá a nota",
+      "forma": "robo",
+      "voce": "um robô esperando a nota",
+      "narracao": "Como saber se um agente agiu bem? Olhando o que aconteceu no ambiente, e não o que o agente acha de si mesmo. Quem faz isso é a medida de desempenho: ela dá uma nota para a sequência de estados do mundo. Um agente racional escolhe a ação que deve dar a maior nota esperada, de acordo com o que percebeu até agora. Racional não é adivinho: ele usa o que sabe."
+    },
+    {
+      "id": "cortador",
+      "titulo": "Escreva a nota do cortador",
+      "forma": "robo",
+      "voce": "um robô que obedece à nota",
+      "narracao": "Agora é com você. Você é quem escreve a medida de desempenho do robô cortador. Ligue e desligue as regras da nota e mande o robô trabalhar. Ele vai escolher o plano que dá a maior nota, ao pé da letra. O dono quer a grama cortada, as flores inteiras e silêncio de madrugada. Os números são inventados.",
+      "desafio": {
+        "instrucao": "Setas e Enter, ou teclas 1 a 4: ligar e desligar as regras. ↑: mandar o robô trabalhar.",
+        "sucesso": "Isso! Grama cortada, flores inteiras e silêncio à noite. Repare que uma regra a mais, o bônus por terminar logo, estragava tudo. Escrever a nota certa é difícil. Segure → para continuar."
+      }
+    },
+    {
+      "id": "incerto",
+      "titulo": "Quando a nota é difícil de escrever",
+      "forma": "robo",
+      "voce": "um robô em dúvida",
+      "narracao": "Lembra do rei Midas e do robô que perguntava na dúvida, no portal 1? A 4ª edição volta ao assunto aqui. Quando a medida de desempenho é desconhecida, ou difícil de escrever, existe um risco grande de o agente otimizar o objetivo errado. Nesses casos, o livro diz que o próprio projeto do agente deve levar em conta a incerteza sobre o objetivo verdadeiro."
+    },
+    {
+      "id": "peas",
+      "titulo": "O ambiente de tarefa",
+      "forma": "robo",
+      "voce": "um robô e o seu jardim",
+      "narracao": "Antes de construir o programa, o livro pede para descrever o ambiente de tarefa, com quatro partes. Desempenho: grama cortada, flores inteiras, silêncio à noite. Ambiente: o jardim, com chuva, buracos e um cachorro curioso. Atuadores: a lâmina e as rodas. Sensores: câmera, GPS, sensor de chuva e de batida. Em inglês, as iniciais formam a sigla PEAS.",
+      "previsao": {
+        "pergunta": "Segundo o livro, qual é sempre o primeiro passo ao projetar um agente?",
+        "opcoes": [
+          "Escolher a linguagem de programação",
+          "Especificar o ambiente de tarefa da forma mais completa possível",
+          "Comprar os melhores sensores"
+        ],
+        "comentario": "Especificar o ambiente de tarefa da forma mais completa possível. Sem saber a nota, o mundo, as ações e as percepções, não dá para escolher o programa certo."
+      }
+    },
+    {
+      "id": "dimensoes",
+      "titulo": "Que tipo de mundo",
+      "forma": "robo",
+      "voce": "um robô medindo o mundo",
+      "narracao": "Os ambientes variam em sete dimensões. Totalmente ou parcialmente observável: os sensores mostram tudo, ou só uma parte? Um agente ou vários? Determinístico ou não determinístico: a mesma ação dá sempre o mesmo resultado? Episódico ou sequencial: uma decisão afeta as próximas? Estático ou dinâmico: o mundo muda enquanto o agente pensa? Discreto ou contínuo? E, por fim, conhecido ou desconhecido: o agente conhece as regras do mundo? Palavras cruzadas ficam no lado fácil de quase tudo. Dirigir um táxi fica no lado difícil."
+    },
+    {
+      "id": "quatro",
+      "titulo": "Quatro jeitos de construir",
+      "forma": "robo",
+      "voce": "um robô em construção",
+      "narracao": "O programa certo depende da natureza do ambiente. O livro apresenta quatro tipos básicos de agente, do mais simples ao mais completo: reativo simples, reativo baseado em modelo, baseado em objetivos e baseado em utilidade. Cada um guarda mais informação e usa essa informação para decidir. Vamos ver os quatro em ação."
+    },
+    {
+      "id": "reativo",
+      "titulo": "Reativo simples",
+      "forma": "robo",
+      "voce": "um robô de reflexos",
+      "narracao": "O agente reativo simples responde só ao que percebe agora, com regras do tipo condição e ação: se há obstáculo à frente, vire à direita. É rápido e pequeno. Mas ele não lembra de nada, e isso cobra um preço quando o mundo é só parcialmente observável.",
+      "previsao": {
+        "pergunta": "Um robô reativo só enxerga a casa onde está. Num labirinto em que vários cantos parecem iguais, o que pode acontecer?",
+        "opcoes": [
+          "Ele sempre acha a saída",
+          "Ele pode andar em círculos para sempre"
+        ],
+        "comentario": "Ele pode andar em círculos para sempre. Cantos iguais pedem a mesma regra, e o robô repete o mesmo caminho. O livro mostra que um pouco de sorteio ajuda a escapar, mas a solução de verdade é lembrar."
+      }
+    },
+    {
+      "id": "neblina",
+      "titulo": "Lembrar o que não se vê",
+      "forma": "robo",
+      "voce": "um robô na neblina",
+      "narracao": "O agente baseado em modelo guarda um estado interno: o que ele já viu e como o mundo costuma mudar. Agora é com você. O jardim está coberto de neblina, e você só vê as casas ao seu redor. Sem modelo, tudo o que você viu some no passo seguinte. Ligue o modelo do mundo e encontre a base de recarga.",
+      "desafio": {
+        "instrucao": "Setas: andar. Enter: ligar ou desligar o modelo do mundo.",
+        "sucesso": "Recarga encontrada! Com o modelo ligado, o robô lembra das paredes e dos caminhos que já viu, e não repete erro. Segure → para continuar."
+      }
+    },
+    {
+      "id": "objetivos",
+      "titulo": "Baseado em objetivos",
+      "forma": "robo",
+      "voce": "um robô com um destino",
+      "narracao": "Saber como o mundo está nem sempre basta: num cruzamento, o robô precisa saber aonde quer ir. O agente baseado em objetivos imagina o que cada ação vai causar e escolhe a que leva ao objetivo. Às vezes, o caminho tem muitos passos, e é preciso buscar e planejar. Lembra do portal 3, no planeta da 3ª edição? A busca serve exatamente para isso."
+    },
+    {
+      "id": "utilidade",
+      "titulo": "A felicidade esperada",
+      "forma": "robo",
+      "voce": "um táxi robô",
+      "narracao": "Um objetivo só diz sim ou não: chegou ou não chegou. O agente baseado em utilidade vai além. Ele dá uma nota para cada resultado, a sua felicidade, e escolhe a ação com a maior felicidade esperada, pesando as chances. Agora é com você. Você é um táxi robô com três rotas até o aeroporto, e cada passageiro quer uma coisa diferente. Os números são inventados.",
+      "desafio": {
+        "instrucao": "← e →: escolher a rota. Enter: levar o passageiro.",
+        "sucesso": "Isso! Para Ana, a avenida tem a menor média. Para Bruno, a ponte nunca o faz perder o voo. A mesma estrada, duas utilidades diferentes. Segure → para continuar."
+      }
+    },
+    {
+      "id": "aprender",
+      "titulo": "Todos podem aprender",
+      "forma": "robo",
+      "voce": "um robô aprendiz",
+      "narracao": "Qualquer um dos quatro tipos pode melhorar com o aprendizado. O livro divide o agente que aprende em quatro partes. O elemento de desempenho escolhe as ações. O crítico compara o resultado com a medida de desempenho e diz se foi bom. O elemento de aprendizado usa essa crítica para melhorar o elemento de desempenho. E o gerador de problemas sugere experiências novas, mesmo que pareçam piores agora, para descobrir coisas melhores depois."
+    },
+    {
+      "id": "representar",
+      "titulo": "Três jeitos de ver o mundo",
+      "forma": "robo",
+      "voce": "um robô que descreve o mundo",
+      "narracao": "Por dentro, o agente pode representar o mundo de três jeitos. Na representação atômica, cada estado é uma caixa fechada, só com um nome. Na fatorada, o estado tem variáveis com valores, como posição, bateria e chuva. Na estruturada, há objetos e relações entre eles, como o cachorro está atrás do robô. Quanto mais expressiva, mais coisas ela descreve em pouco espaço, mas mais difícil fica raciocinar e aprender com ela."
+    },
+    {
+      "id": "fim",
+      "titulo": "O próximo passo",
+      "forma": "robo",
+      "voce": "um robô pronto para planejar",
+      "narracao": "Agora você sabe o que é um agente: algo que percebe e age, avaliado por uma medida de desempenho, num ambiente de tarefa com sete dimensões, e construído de quatro jeitos básicos, todos capazes de aprender. O agente baseado em objetivos deixou uma pergunta: e quando chegar ao objetivo exige pensar muitos passos à frente? Esse é o próximo portal."
+    }
+  ],
+  "quiz": {
+    "pergunta": "No desafio do cortador, por que o robô cortava a grama de madrugada?",
+    "opcoes": [
+      "Porque estava com defeito",
+      "Porque nada na medida de desempenho dizia que barulho à noite era ruim",
+      "Porque era um agente baseado em objetivos"
+    ],
+    "correta": 1,
+    "acerto": "Isso! O robô fez o que a nota mandava, ao pé da letra. Escrever a medida de desempenho é parte do projeto, e é difícil.",
+    "erro": "Ainda não. Lembre-se de que o robô escolhe o plano com a maior nota. Tente outra opção.",
+    "por_que": [
+      "Não havia defeito: o robô escolheu, sem erro, o plano com a maior nota. O problema estava na nota.",
+      "",
+      "O tipo do agente não muda nada aqui: qualquer agente racional segue a medida que recebe. O problema estava na medida."
+    ]
+  },
+  "revisao": {
+    "pergunta": "Lembra do rei Midas, no portal 1? O que o cortador de grama tem em comum com ele?",
+    "opcoes": [
+      "Os dois queriam ouro",
+      "Os dois cumpriram ao pé da letra um objetivo mal escrito",
+      "Os dois aprenderam com dados"
+    ],
+    "correta": 1,
+    "acerto": "Isso! É o problema do alinhamento de valores: o objetivo que damos precisa ser o que queremos de verdade. Segure → para voltar à superfície.",
+    "erro": "Ainda não. Pense no que aconteceu com o pão de Midas e com as flores do jardim. Tente outra opção.",
+    "por_que": [
+      "O robô não queria ouro: queria a maior nota. O que os dois têm em comum é o pedido mal escrito.",
+      "",
+      "Nenhum dos dois aprendeu nada com dados. Os dois seguiram um objetivo fixo ao pé da letra."
+    ]
+  }
+}

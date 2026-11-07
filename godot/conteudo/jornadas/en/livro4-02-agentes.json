@@ -1,0 +1,182 @@
+{
+  "id": "livro4-02-agentes",
+  "planeta": 16,
+  "titulo": "Chapter 2: what is an agent, and what world does it live in?",
+  "estacoes": [
+    {
+      "id": "pergunta",
+      "titulo": "Perceiving and acting",
+      "forma": "robo",
+      "voce": "a robot lawnmower",
+      "narracao": "The last portal ended with a question: what, after all, is an agent? The book's answer is simple: an agent is anything that perceives its environment and acts on it. It perceives through sensors, like cameras and microphones. It acts through actuators, like wheels, arms or a screen. You are now a robot lawnmower. Your sensors see the garden, and your blade and wheels change the garden."
+    },
+    {
+      "id": "funcao",
+      "titulo": "The function and the program",
+      "forma": "robo",
+      "voce": "a robot that keeps what it perceived",
+      "narracao": "Everything the agent has perceived so far forms its percept sequence. The agent function says which action it picks for each possible sequence. It's a mathematical idea. In practice, the work is done by the agent program, which runs on a machine and implements that function. The difference matters, because writing the function as a table, row by row, is almost never possible.",
+      "previsao": {
+        "pergunta": "A table with the right action for every sequence of images a car's camera can see in one hour. Does it fit in any computer?",
+        "opcoes": [
+          "Yes, in a big computer",
+          "Yes, in the cloud",
+          "No: it wouldn't fit even in the universe"
+        ],
+        "comentario": "It wouldn't fit even in the universe. The book does the math for a taxi's camera: the table would have more rows than there are atoms in the observable universe. That's why the challenge of AI is writing small programs that produce the right behavior, without a giant table."
+      }
+    },
+    {
+      "id": "desempenho",
+      "titulo": "Who gives the grade",
+      "forma": "robo",
+      "voce": "a robot waiting for its grade",
+      "narracao": "How do we know whether an agent behaved well? By looking at what happened in the environment, not at what the agent thinks of itself. That's the job of the performance measure: it grades the sequence of world states. A rational agent picks the action that should give the highest expected grade, based on what it has perceived so far. Rational doesn't mean psychic: it uses what it knows."
+    },
+    {
+      "id": "cortador",
+      "titulo": "Write the mower's grade",
+      "forma": "robo",
+      "voce": "a robot that obeys its grade",
+      "narracao": "Now it's your turn. You are the one who writes the robot mower's performance measure. Turn the grading rules on and off and send the robot to work. It will pick the plan with the highest grade, to the letter. The owner wants the grass cut, the flowers intact and silence in the small hours. The numbers are made up.",
+      "desafio": {
+        "instrucao": "Arrows and Enter, or keys 1 to 4: turn the rules on and off. ↑: send the robot to work.",
+        "sucesso": "That's it! Grass cut, flowers intact and silence at night. Notice that one extra rule, the bonus for finishing early, ruined everything. Writing the right grade is hard. Hold → to continue."
+      }
+    },
+    {
+      "id": "incerto",
+      "titulo": "When the grade is hard to write",
+      "forma": "robo",
+      "voce": "a robot in doubt",
+      "narracao": "Remember King Midas and the robot that asked when in doubt, in portal 1? The 4th edition comes back to it here. When the performance measure is unknown, or hard to write, there's a big risk that the agent optimizes the wrong objective. In those cases, the book says the agent's design itself should take the uncertainty about the true objective into account."
+    },
+    {
+      "id": "peas",
+      "titulo": "The task environment",
+      "forma": "robo",
+      "voce": "a robot and its garden",
+      "narracao": "Before building the program, the book asks us to describe the task environment, in four parts. Performance: grass cut, flowers intact, silence at night. Environment: the garden, with rain, holes and a curious dog. Actuators: the blade and the wheels. Sensors: camera, GPS, rain sensor and bump sensor. The initials form the acronym PEAS.",
+      "previsao": {
+        "pergunta": "According to the book, what is always the first step in designing an agent?",
+        "opcoes": [
+          "Choosing the programming language",
+          "Specifying the task environment as fully as possible",
+          "Buying the best sensors"
+        ],
+        "comentario": "Specifying the task environment as fully as possible. Without knowing the grade, the world, the actions and the percepts, you can't choose the right program."
+      }
+    },
+    {
+      "id": "dimensoes",
+      "titulo": "What kind of world",
+      "forma": "robo",
+      "voce": "a robot measuring the world",
+      "narracao": "Environments vary along seven dimensions. Fully or partially observable: do the sensors show everything, or only part of it? One agent or several? Deterministic or nondeterministic: does the same action always give the same result? Episodic or sequential: does one decision affect the next ones? Static or dynamic: does the world change while the agent thinks? Discrete or continuous? And, finally, known or unknown: does the agent know the rules of the world? Crossword puzzles sit on the easy side of almost everything. Driving a taxi sits on the hard side."
+    },
+    {
+      "id": "quatro",
+      "titulo": "Four ways to build one",
+      "forma": "robo",
+      "voce": "a robot under construction",
+      "narracao": "The right program depends on the nature of the environment. The book presents four basic kinds of agent, from the simplest to the most complete: simple reflex, model-based reflex, goal-based and utility-based. Each one keeps more information and uses it to decide. Let's see all four in action."
+    },
+    {
+      "id": "reativo",
+      "titulo": "Simple reflex",
+      "forma": "robo",
+      "voce": "a robot of reflexes",
+      "narracao": "The simple reflex agent responds only to what it perceives right now, with condition-action rules: if there's an obstacle ahead, turn right. It's fast and small. But it remembers nothing, and that has a price when the world is only partially observable.",
+      "previsao": {
+        "pergunta": "A reflex robot only sees the square it's on. In a maze where several corners look alike, what can happen?",
+        "opcoes": [
+          "It always finds the way out",
+          "It can go around in circles forever"
+        ],
+        "comentario": "It can go around in circles forever. Identical corners trigger the same rule, and the robot repeats the same path. The book shows that a bit of randomness helps it escape, but the real solution is remembering."
+      }
+    },
+    {
+      "id": "neblina",
+      "titulo": "Remembering what you can't see",
+      "forma": "robo",
+      "voce": "a robot in the fog",
+      "narracao": "The model-based agent keeps an internal state: what it has already seen and how the world usually changes. Now it's your turn. The garden is covered in fog, and you only see the squares around you. Without a model, everything you saw disappears at the next step. Turn on the world model and find the charging base.",
+      "desafio": {
+        "instrucao": "Arrows: move. Enter: turn the world model on or off.",
+        "sucesso": "Charger found! With the model on, the robot remembers the walls and paths it has seen, and doesn't repeat mistakes. Hold → to continue."
+      }
+    },
+    {
+      "id": "objetivos",
+      "titulo": "Goal-based",
+      "forma": "robo",
+      "voce": "a robot with a destination",
+      "narracao": "Knowing how the world is isn't always enough: at an intersection, the robot needs to know where it wants to go. The goal-based agent imagines what each action will cause and picks the one that leads to the goal. Sometimes the path has many steps, and it has to search and plan. Remember portal 3, on the 3rd edition planet? Search is exactly for that."
+    },
+    {
+      "id": "utilidade",
+      "titulo": "Expected happiness",
+      "forma": "robo",
+      "voce": "a robot taxi",
+      "narracao": "A goal only says yes or no: arrived or didn't. The utility-based agent goes further. It gives each outcome a grade, its happiness, and picks the action with the highest expected happiness, weighing the chances. Now it's your turn. You are a robot taxi with three routes to the airport, and each passenger wants something different. The numbers are made up.",
+      "desafio": {
+        "instrucao": "← and →: choose the route. Enter: take the passenger.",
+        "sucesso": "That's it! For Ana, the avenue has the lowest average. For Bruno, the bridge never makes him miss his flight. The same road, two different utilities. Hold → to continue."
+      }
+    },
+    {
+      "id": "aprender",
+      "titulo": "They can all learn",
+      "forma": "robo",
+      "voce": "an apprentice robot",
+      "narracao": "Any of the four kinds can improve by learning. The book splits the learning agent into four parts. The performance element picks the actions. The critic compares the result with the performance measure and says whether it went well. The learning element uses that critique to improve the performance element. And the problem generator suggests new experiences, even if they look worse now, to discover better things later."
+    },
+    {
+      "id": "representar",
+      "titulo": "Three ways to see the world",
+      "forma": "robo",
+      "voce": "a robot that describes the world",
+      "narracao": "Inside, the agent can represent the world in three ways. In an atomic representation, each state is a closed box, with just a name. In a factored one, the state has variables with values, like position, battery and rain. In a structured one, there are objects and relations between them, like the dog is behind the robot. The more expressive, the more it describes in little space, but the harder it gets to reason and learn with it."
+    },
+    {
+      "id": "fim",
+      "titulo": "The next step",
+      "forma": "robo",
+      "voce": "a robot ready to plan",
+      "narracao": "Now you know what an agent is: something that perceives and acts, judged by a performance measure, in a task environment with seven dimensions, and built in four basic ways, all able to learn. The goal-based agent left a question: what if reaching the goal requires thinking many steps ahead? That's the next portal."
+    }
+  ],
+  "quiz": {
+    "pergunta": "In the mower challenge, why did the robot cut the grass in the small hours?",
+    "opcoes": [
+      "Because it was broken",
+      "Because nothing in the performance measure said noise at night was bad",
+      "Because it was a goal-based agent"
+    ],
+    "correta": 1,
+    "acerto": "That's it! The robot did what the grade told it, to the letter. Writing the performance measure is part of the design, and it's hard.",
+    "erro": "Not yet. Remember that the robot picks the plan with the highest grade. Try another option.",
+    "por_que": [
+      "It wasn't broken: it picked, without error, the plan with the highest grade. The problem was the grade.",
+      "",
+      "The kind of agent changes nothing here: any rational agent follows the measure it's given. The problem was the measure."
+    ]
+  },
+  "revisao": {
+    "pergunta": "Remember King Midas, in portal 1? What does the lawnmower have in common with him?",
+    "opcoes": [
+      "They both wanted gold",
+      "They both carried out a badly written objective to the letter",
+      "They both learned from data"
+    ],
+    "correta": 1,
+    "acerto": "That's it! It's the value alignment problem: the objective we give must be what we really want. Hold → to return to the surface.",
+    "erro": "Not yet. Think about what happened to Midas's bread and to the garden's flowers. Try another option.",
+    "por_que": [
+      "The robot didn't want gold: it wanted the highest grade. What they share is the badly written request.",
+      "",
+      "Neither of them learned anything from data. Both followed a fixed objective to the letter."
+    ]
+  }
+}

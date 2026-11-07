@@ -27,6 +27,7 @@ const MUNDOS := {
 	"livro-ia-13-incerteza": preload("res://planetas/livro/mundo_incerteza.gd"),
 	"livro-ia-14-redes": preload("res://planetas/livro/mundo_redes.gd"),
 	"livro4-01-introducao": preload("res://planetas/livro4/mundo4_introducao.gd"),
+	"livro4-02-agentes": preload("res://planetas/livro4/mundo4_agentes.gd"),
 }
 const VOLUME_MUSICA_DB := -3.0
 
