@@ -113,7 +113,7 @@
       "titulo": "Build the timeline",
       "forma": "ficha",
       "voce": "a card out of place",
-      "narracao": "Now it's your turn. Eight cards from the history of AI are out of order, and the years are hidden. Put them from oldest to newest. When you check, the panel tells you which card is still out of place, and what year it's from.",
+      "narracao": "Now it's your turn. Eight cards from the history of AI are out of order, and the years are hidden. Put them from oldest to newest. When you check, the panel shows the oldest card that's out of place, its year and where it goes. Carry the card there and check again.",
       "desafio": {
         "instrucao": "← and →: move along the cards. Enter: pick up or drop. With the card in hand, ← and → carry it along. ↑: check.",
         "sucesso": "Timeline done, from 1943 to 2022. Notice the two winters: one after 1973 and another at the end of the 1980s. Hold → to continue."

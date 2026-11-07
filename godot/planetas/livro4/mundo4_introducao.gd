@@ -133,6 +133,8 @@ var li_aviso := ""
 var _li_fichas: Array[Placa] = []
 var _li_invernos: Node3D
 var _li_marca: MeshInstance3D
+var li_alvo := -1
+var _li_alvo_marca: Node3D
 var _mat_marca := Kit.luz(AMARELO, 1.6)
 var _mat_marca_mao := Kit.luz(VERDE, 1.6)
 
@@ -636,6 +638,14 @@ func _criar_linha() -> void:
 	_li_invernos.visible = false
 	_li_marca = Kit.caixa(6.4, 0.4, 0.4, Kit.luz(AMARELO, 1.6), Vector3(0, 8.6, -6))
 	_objeto(_li_marca)
+	# Mostra onde vai a ficha que está fora do lugar.
+	_li_alvo_marca = Node3D.new()
+	_pai.add_child(_li_alvo_marca)
+	_pai = _li_alvo_marca
+	_texto("vai aqui ↓", 1.3, VERDE, Vector3(0, 19.6, -6))
+	_objeto(Kit.caixa(6.4, 0.4, 0.4, Kit.luz(VERDE, 1.6), Vector3(0, 18.2, -6)))
+	_pai = antigo
+	_li_alvo_marca.visible = false
 	_texto("mais antiga", 1.1, CLARO, Vector3(_x_ficha(0), 22, -6.5))
 	_texto("mais nova", 1.1, CLARO, Vector3(_x_ficha(7), 22, -6.5))
 	_atualizar_li()
@@ -659,12 +669,17 @@ func _atualizar_li() -> void:
 		var no_cursor := pos == li_cursor
 		p.position = Vector3(_x_ficha(pos), 13.0 + (2.5 if no_cursor and li_segurando else 0.0), -6)
 		var ano := str(FICHAS[c][0]) if li_revelados.has(c) else "????"
-		var cor := VERDE if li_revelados.has(c) else (AMARELO if no_cursor else Color.WHITE)
+		var cor := AMARELO if no_cursor else Color.WHITE
+		if li_revelados.has(c):
+			cor = VERDE if c == pos else LARANJA
 		_escrever(p, [{"t": ano, "tam": 46, "forte": true, "cor": cor}, {"t": FICHAS[c][1], "tam": 30, "cor": Color.WHITE}])
 		p.modulate = Color(1.4, 1.4, 1.0) if no_cursor else Color.WHITE
 	_li_marca.position = Vector3(_x_ficha(li_cursor), 8.6 + (2.5 if li_segurando else 0.0), -6)
 	_li_marca.material_override = _mat_marca_mao if li_segurando else _mat_marca
 	_li_marca.visible = not linha_certa() or not li_revelados.has(7)
+	_li_alvo_marca.visible = li_alvo >= 0
+	if li_alvo >= 0:
+		_li_alvo_marca.position = Vector3(_x_ficha(li_alvo), 0, 0)
 
 
 func _tecla_li(tecla: Key) -> bool:
@@ -685,23 +700,43 @@ func _tecla_li(tecla: Key) -> bool:
 				li_cursor += 1
 		KEY_ENTER, KEY_KP_ENTER:
 			li_segurando = not li_segurando
-			li_aviso = ""
+			if li_segurando:
+				li_aviso = Idioma.t("Ficha na mão: leve com ← ou → e solte com Enter.")
+			elif li_alvo >= 0 and li_ordem[li_alvo] == li_alvo:
+				li_aviso = Idioma.t("Isso! \"%s\" está no lugar certo. Aperte ↑ para conferir o resto.") % Idioma.t(FICHAS[li_alvo][1])
+				li_alvo = -1
+				_revelar_certas()
+				efeito.emit("acerto")
+			elif li_alvo >= 0:
+				li_aviso = Idioma.t("Ainda não: a ficha \"%s\" vai onde está escrito \"vai aqui\".") % Idioma.t(FICHAS[li_alvo][1])
+			else:
+				li_aviso = ""
 		KEY_UP, KEY_W:
 			li_segurando = false
-			# Revela as fichas que já estão certas, a partir da mais antiga.
+			_revelar_certas()
 			for pos in li_ordem.size():
 				if li_ordem[pos] != pos:
+					# A ficha que vai nesta posição está mais à direita: o cursor pula para ela.
 					li_revelados[pos] = true
-					li_aviso = Idioma.t("Ainda não. A ficha mais antiga fora do lugar é \"%s\", de %d.") % [Idioma.t(FICHAS[pos][1]), FICHAS[pos][0]]
+					li_alvo = pos
+					li_cursor = li_ordem.find(pos)
+					li_aviso = Idioma.t("Ainda não. \"%s\" é de %d e vai onde está escrito \"vai aqui\". O cursor já está nela: Enter pega, ← leva, Enter solta.") % [Idioma.t(FICHAS[pos][1]), FICHAS[pos][0]]
 					efeito.emit("erro")
 					_atualizar_li()
 					return false
-				li_revelados[pos] = true
 			_li_invernos.visible = true
 			_atualizar_li()
 			return true
 	_atualizar_li()
 	return false
+
+
+## Mostra o ano das fichas que já estão certas, a partir da mais antiga.
+func _revelar_certas() -> void:
+	for pos in li_ordem.size():
+		if li_ordem[pos] != pos:
+			return
+		li_revelados[pos] = true
 
 
 func _texto_li() -> String:

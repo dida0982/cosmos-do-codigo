@@ -381,14 +381,26 @@ msgstr "oldest"
 msgid "mais nova"
 msgstr "newest"
 
-msgid "Ainda não. A ficha mais antiga fora do lugar é \"%s\", de %d."
-msgstr "Not yet. The oldest card out of place is \"%s\", from %d."
-
 msgid "← e →: andar pelas fichas. Enter: pegar ou soltar. Com a ficha na mão, ← e → a levam junto. ↑: conferir."
 msgstr "← and →: move along the cards. Enter: pick up or drop. With the card in hand, ← and → carry it along. ↑: check."
 
 msgid "Ficha na mão."
 msgstr "Card in hand."
+
+msgid "vai aqui ↓"
+msgstr "goes here ↓"
+
+msgid "Ficha na mão: leve com ← ou → e solte com Enter."
+msgstr "Card in hand: carry it with ← or → and drop it with Enter."
+
+msgid "Isso! \"%s\" está no lugar certo. Aperte ↑ para conferir o resto."
+msgstr "That's it! \"%s\" is in the right place. Press ↑ to check the rest."
+
+msgid "Ainda não: a ficha \"%s\" vai onde está escrito \"vai aqui\"."
+msgstr "Not yet: the card \"%s\" goes where it says \"goes here\"."
+
+msgid "Ainda não. \"%s\" é de %d e vai onde está escrito \"vai aqui\". O cursor já está nela: Enter pega, ← leva, Enter solta."
+msgstr "Not yet. \"%s\" is from %d and goes where it says \"goes here\". The cursor is already on it: Enter picks it up, ← carries it, Enter drops it."
 
 msgid "Da mais antiga para a mais nova."
 msgstr "From oldest to newest."

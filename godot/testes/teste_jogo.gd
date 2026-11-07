@@ -2644,7 +2644,8 @@ func _jogar_duvida(mundo: Node) -> void:
 func _jogar_linha(mundo: Node) -> void:
 	conferir(jogo.estado_do_jogo()["em_desafio"] and not mundo.linha_certa(), "a linha do tempo começa fora de ordem")
 	await toque(KEY_UP)
-	conferir("1943" in jogo.estado_do_jogo()["dica"], "conferir cedo mostra a ficha mais antiga fora do lugar e o ano dela")
+	conferir("1943" in jogo.estado_do_jogo()["dica"] and "vai aqui" in jogo.estado_do_jogo()["dica"], "conferir cedo mostra a ficha mais antiga fora do lugar, o ano dela e onde ela vai")
+	conferir(mundo.li_cursor == mundo.li_ordem.find(0) and mundo._li_alvo_marca.visible, "o cursor pula para a ficha fora do lugar, e a marca mostra o destino")
 	await foto("q10_inicio")
 	for alvo in mundo.li_ordem.size():
 		var p: int = mundo.li_ordem.find(alvo)
@@ -2654,6 +2655,8 @@ func _jogar_linha(mundo: Node) -> void:
 		while mundo.li_cursor > alvo:
 			await toque(KEY_LEFT)
 		await toque(KEY_ENTER)
+		if alvo == 0:
+			conferir("lugar certo" in jogo.estado_do_jogo()["dica"] and not mundo._li_alvo_marca.visible, "soltando a ficha no destino, o jogo confirma e o ano aparece")
 		if alvo == 3:
 			await foto("q10_meio")
 	conferir(mundo.linha_certa(), "as fichas ficam em ordem, de 1943 a 2022")

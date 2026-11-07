@@ -113,7 +113,7 @@
       "titulo": "Monte a linha do tempo",
       "forma": "ficha",
       "voce": "uma ficha fora do lugar",
-      "narracao": "Agora é com você. Oito fichas da história da IA estão fora de ordem, e os anos estão escondidos. Coloque-as da mais antiga para a mais nova. Quando você conferir, o painel conta qual ficha ainda está fora do lugar, e de que ano ela é.",
+      "narracao": "Agora é com você. Oito fichas da história da IA estão fora de ordem, e os anos estão escondidos. Coloque-as da mais antiga para a mais nova. Quando você conferir, o painel mostra a ficha mais antiga que está fora do lugar, o ano dela e onde ela vai. Leve a ficha até lá e confira de novo.",
       "desafio": {
         "instrucao": "← e →: andar pelas fichas. Enter: pegar ou soltar. Com a ficha na mão, ← e → a levam junto. ↑: conferir.",
         "sucesso": "Linha do tempo pronta, de 1943 a 2022. Repare nos dois invernos: um depois de 1973 e outro no fim dos anos 1980. Segure → para continuar."
