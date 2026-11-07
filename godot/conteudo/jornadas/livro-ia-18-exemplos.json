@@ -1,0 +1,203 @@
+{
+  "id": "livro-ia-18-exemplos",
+  "planeta": 15,
+  "titulo": "Capítulo 18: e se o agente precisar aprender com exemplos?",
+  "estacoes": [
+    {
+      "id": "pergunta",
+      "titulo": "Aprender com exemplos",
+      "forma": "exemplo",
+      "voce": "um exemplo de treino",
+      "narracao": "O portal passado terminou com uma pergunta: e se o agente precisar aprender com exemplos? Por que não programar tudo de uma vez? O livro dá três motivos. Ninguém prevê todas as situações. O mundo muda com o tempo. E, às vezes, nem sabemos programar a solução: todo mundo reconhece o rosto da mãe, mas ninguém sabe escrever as regras para isso. Você agora é um exemplo de treino: uma entrada com a resposta certa ao lado."
+    },
+    {
+      "id": "formas",
+      "titulo": "Três jeitos de aprender",
+      "forma": "exemplo",
+      "voce": "um exemplo com resposta",
+      "narracao": "O jeito de aprender depende do retorno que o agente recebe. Na aprendizagem supervisionada, cada exemplo vem com a resposta: um instrutor diz isso é um ônibus. Na não supervisionada, não há resposta, e o agente procura grupos sozinho, como dias de trânsito bom e dias de trânsito ruim. E, na aprendizagem por reforço, só chegam prêmios e castigos, como a gorjeta que o táxi não ganhou. Este portal é sobre a primeira."
+    },
+    {
+      "id": "supervisionada",
+      "titulo": "Uma função escondida",
+      "forma": "exemplo",
+      "voce": "um ponto num gráfico",
+      "narracao": "Existe uma função escondida que gera as respostas. O agente vê pares de entrada e resposta e procura uma hipótese parecida com ela. Se a resposta é uma categoria, como sol ou chuva, é classificação. Se é um número, como a temperatura de amanhã, é regressão. A hipótese boa é a que acerta exemplos novos, e não só os que viu. E, entre duas hipóteses que explicam os dados, a navalha de Ockham manda ficar com a mais simples: uma reta, e não uma curva cheia de voltas."
+    },
+    {
+      "id": "restaurante",
+      "titulo": "Esperar ou não esperar",
+      "forma": "exemplo",
+      "voce": "uma noite no restaurante",
+      "narracao": "O exemplo do livro é uma decisão do dia a dia: vale a pena esperar por uma mesa no restaurante? Há dez atributos: se há outro restaurante perto, se há bar, se é sexta ou sábado, se estamos com fome, quantos clientes há, o preço, se chove, se há reserva, o tipo de comida e a espera estimada. Um dos autores anotou 12 noites, com a resposta de cada uma. Uma árvore de decisão responde com perguntas em sequência, como um manual de conserto de carro."
+    },
+    {
+      "id": "expressividade",
+      "titulo": "Funções demais",
+      "forma": "exemplo",
+      "voce": "uma tabela de respostas",
+      "narracao": "Uma árvore de decisão consegue representar qualquer função de sim ou não sobre os atributos. O problema é escolher entre elas.",
+      "previsao": {
+        "pergunta": "Com só 10 atributos de sim ou não, quantas funções diferentes existem para escolher?",
+        "opcoes": [
+          "1.024",
+          "Cerca de um milhão",
+          "Cerca de 10 elevado a 308"
+        ],
+        "comentario": "Cerca de 10 elevado a 308. São 1.024 combinações de atributos, e cada uma pode ter resposta sim ou não: 2 elevado a 1.024 funções. Com 20 atributos, o número tem cerca de 300 mil dígitos. Não dá para testar todas: é preciso um jeito esperto de escolher."
+      }
+    },
+    {
+      "id": "entropia",
+      "titulo": "Medir a dúvida",
+      "forma": "exemplo",
+      "voce": "um bit de dúvida",
+      "narracao": "O jeito esperto vem da teoria da informação de Claude Shannon. A entropia mede a dúvida. Uma moeda honesta tem 1 bit de dúvida. Uma moeda que dá cara 99 por cento das vezes tem só 0,08 bit. Nas 12 noites, metade foi sim e metade foi não: 1 bit inteiro. Uma boa pergunta é a que mais reduz essa dúvida. Essa redução se chama ganho de informação."
+    },
+    {
+      "id": "arvore",
+      "titulo": "A melhor pergunta",
+      "forma": "exemplo",
+      "voce": "uma pergunta na raiz",
+      "narracao": "Agora é com você. Escolha a pergunta que vai na raiz da árvore, aquela que separa melhor as noites de sim das noites de não. O painel mostra como cada pergunta divide as 12 noites. Depois, escolha a segunda pergunta, para o ramo que ficou misturado.",
+      "desafio": {
+        "instrucao": "← e →: ver cada pergunta. Enter: escolher.",
+        "sucesso": "Isso! Clientes ganha 0,54 bit: com nenhum cliente, não esperamos; com alguns, esperamos. Só o restaurante cheio fica em dúvida, e aí entra a segunda pergunta. O algoritmo sempre escolhe a pergunta de maior ganho primeiro. Segure → para continuar."
+      }
+    },
+    {
+      "id": "superadaptacao",
+      "titulo": "Decorar não é aprender",
+      "forma": "exemplo",
+      "voce": "um padrão que não existe",
+      "narracao": "Imagine tentar prever se um dado vai dar 6, anotando a cor do dado, o peso, a hora do lançamento e se a pessoa cruzou os dedos. Se, por acaso, dois lançamentos de um dado azul com dedos cruzados deram 6, a árvore cria uma regra para isso. É a superadaptação: decorar o acaso dos exemplos. A poda corta os ramos que não passam num teste estatístico, e a árvore fica menor e acerta mais."
+    },
+    {
+      "id": "grau",
+      "titulo": "Simples, mas nem tanto",
+      "forma": "exemplo",
+      "voce": "uma curva escolhendo o grau",
+      "narracao": "Agora é com você. Sete pontos de treino, em azul, vieram de uma reta com ruído. Escolha o grau do polinômio que passa por eles. Quanto maior o grau, menor o erro no treino. Mas a nota de verdade vem de outros sete pontos, em amarelo, que a curva nunca viu: a validação. Escolha o grau com o menor erro na validação. Os dados são inventados.",
+      "desafio": {
+        "instrucao": "← e →: mudar o grau. Enter: escolher este.",
+        "sucesso": "Isso! O grau 1, uma reta, tem o menor erro na validação. O grau 6 passa por todos os pontos de treino, com erro zero, mas erra muito nos pontos novos. Esse é o equilíbrio entre não aprender e decorar. Segure → para continuar."
+      }
+    },
+    {
+      "id": "validacao",
+      "titulo": "Não espie a prova",
+      "forma": "exemplo",
+      "voce": "um exemplo guardado para a prova",
+      "narracao": "Para medir de verdade, separe exemplos que o aprendiz nunca viu. Na validação cruzada, os dados são divididos em, por exemplo, 5 ou 10 partes, e cada parte vira teste uma vez. O livro alerta para um erro comum: escolher o melhor ajuste olhando o conjunto de teste. Isso é espiar a prova, e a nota deixa de valer. E nem todo erro custa igual: marcar uma carta importante como spam é muito pior que deixar passar um spam."
+    },
+    {
+      "id": "lineares",
+      "titulo": "Retas que aprendem",
+      "forma": "exemplo",
+      "voce": "um peso sendo ajustado",
+      "narracao": "Um modelo simples e antigo é a reta. Com o preço de casas em Berkeley, em 2009, o livro ajusta uma reta pelo método dos mínimos quadrados, de Gauss. Quando não há fórmula pronta, desce-se pelo gradiente, passo a passo, como na subida de encosta do portal 4, só que descendo o erro. A mesma reta separa classes: terremotos de explosões nucleares, pela forma das ondas sísmicas. Com uma curva em S no lugar do degrau, vem a regressão logística, uma das técnicas mais usadas na medicina e no crédito."
+    },
+    {
+      "id": "separar",
+      "titulo": "Uma linha para separar",
+      "forma": "exemplo",
+      "voce": "uma linha de decisão",
+      "narracao": "Agora é com você. Um neurônio artificial simples, o perceptron, só sabe traçar uma linha: de um lado responde 1, do outro, 0. Primeiro, ele vai aprender o E de dois bits, que só dá 1 quando os dois bits são 1. Gire e mova a linha até separar o ponto sim dos pontos não. Depois vem o OU exclusivo, que dá 1 quando os bits são diferentes. Se achar que não existe linha que sirva, diga ao jogo.",
+      "desafio": {
+        "instrucao": "← e →: girar a linha. ↑ e ↓: mover a linha. Enter: não existe linha.",
+        "sucesso": "Isso! O OU exclusivo não se separa com uma linha só. Essa limitação abalou as redes neurais nos anos 1960. A saída é uma camada escondida: com dois neurônios no meio, a rede desenha duas linhas e resolve. Segure → para continuar."
+      }
+    },
+    {
+      "id": "redes",
+      "titulo": "Redes com camadas",
+      "forma": "exemplo",
+      "voce": "um erro voltando pela rede",
+      "narracao": "Com camadas escondidas, uma rede representa quase qualquer função. O problema era treinar as camadas do meio, porque ninguém diz qual deveria ser a resposta delas. A retropropagação resolve: o erro da saída volta pela rede, e cada neurônio do meio recebe a sua parte da culpa. Lembra do tema da rede neural, no planeta da IA? Era isso. E lembra da linha do tempo, no planeta da 4ª edição? A retropropagação ficou famosa em 1986."
+    },
+    {
+      "id": "vizinhos",
+      "titulo": "Perguntar aos vizinhos",
+      "forma": "exemplo",
+      "voce": "um ponto novo",
+      "narracao": "Há modelos que guardam todos os exemplos. Os k vizinhos mais próximos classificam um ponto novo pelo voto dos exemplos mais parecidos. Funcionam bem com poucas dimensões, mas sofrem com a maldição da dimensionalidade: em 17 dimensões, os 10 vizinhos mais próximos entre um milhão de pontos ocupam um cubo com metade do tamanho do espaço inteiro. Já a máquina de vetores de suporte traça a linha com a maior folga possível, e o truque do kernel a deixa traçar linhas em espaços com muito mais dimensões."
+    },
+    {
+      "id": "agrupamento",
+      "titulo": "Muitos votando",
+      "forma": "exemplo",
+      "voce": "um voto num comitê",
+      "narracao": "E se, em vez de um modelo, vários votarem? Se os erros forem independentes, a maioria erra bem menos que cada um. O método mais usado é o reforço, ou boosting: cada modelo novo presta mais atenção aos exemplos que os anteriores erraram.",
+      "previsao": {
+        "pergunta": "Cinco classificadores erram 10 por cento das vezes cada um, de forma independente. Votando, qual é o erro do grupo?",
+        "opcoes": [
+          "Os mesmos 10 por cento",
+          "Menos de 1 por cento",
+          "50 por cento"
+        ],
+        "comentario": "Menos de 1 por cento: o grupo só erra se três ou mais errarem juntos, o que acontece em menos de 1 vez em 100. Na prática, os erros não são totalmente independentes, mas o ganho continua. No restaurante, cinco perguntas simples em reforço subiram de 81 para 93 por cento de acerto."
+      }
+    },
+    {
+      "id": "pratica",
+      "titulo": "Dígitos e dados",
+      "forma": "exemplo",
+      "voce": "um dígito escrito à mão",
+      "narracao": "O livro compara métodos num problema clássico: ler dígitos escritos à mão, com 60 mil exemplos. Os 3 vizinhos mais próximos erram 2,4 por cento. Uma rede com uma camada escondida, 1,6. A rede especial LeNet, que olha pedaços da imagem, 0,9. E uma máquina de vetores de suporte ajustada, 0,56. Mas o livro termina com um recado sobre os dados.",
+      "previsao": {
+        "pergunta": "Numa tarefa de linguagem, o pior algoritmo treina com 10 milhões de palavras, e o melhor, com 1 milhão. Quem vence?",
+        "opcoes": [
+          "O melhor algoritmo, com 1 milhão",
+          "O pior algoritmo, com 10 milhões"
+        ],
+        "comentario": "O pior algoritmo com mais dados. No estudo de Banko e Brill, de 2001, até o pior método com 10 milhões de palavras superou o melhor com 1 milhão. Muitas vezes, juntar e limpar os dados certos importa mais que inventar um algoritmo novo."
+      }
+    },
+    {
+      "id": "hoje",
+      "titulo": "O que mudou desde o livro",
+      "forma": "exemplo",
+      "voce": "um exemplo de 2026",
+      "narracao": "O livro ainda chamava a máquina de vetores de suporte de primeira escolha. Isso mudou com o aprendizado profundo: em 2012, uma rede neural grande venceu com folga a disputa de reconhecimento de imagens ImageNet. Em 2018, Yann LeCun, criador da LeNet, recebeu o Prêmio Turing com Geoffrey Hinton e Yoshua Bengio. E o recado sobre os dados ficou mais verdadeiro: os grandes modelos de linguagem aprendem com trilhões de palavras."
+    },
+    {
+      "id": "fim",
+      "titulo": "O próximo passo",
+      "forma": "exemplo",
+      "voce": "uma hipótese aprendida",
+      "narracao": "Agora o agente aprende com exemplos: escolhe perguntas pelo ganho de informação, evita decorar o acaso, mede com exemplos guardados, ajusta retas e redes, pergunta aos vizinhos e junta modelos num comitê. Mas, até aqui, ele começou cada problema sem saber nada. E se o agente já souber alguma coisa antes de aprender?"
+    }
+  ],
+  "quiz": {
+    "pergunta": "No desafio do polinômio, por que o grau 6 foi uma escolha ruim, mesmo com erro zero no treino?",
+    "opcoes": [
+      "Porque decorou os pontos de treino, com o ruído junto, e errou nos pontos novos",
+      "Porque polinômios de grau alto são proibidos",
+      "Porque o erro zero no treino é impossível"
+    ],
+    "correta": 0,
+    "acerto": "Isso! É a superadaptação: a curva passou por todos os pontos azuis e errou feio nos amarelos. O que importa é acertar exemplos novos.",
+    "erro": "Ainda não. Lembre-se dos pontos amarelos, que a curva nunca viu. Tente outra opção.",
+    "por_que": [
+      "",
+      "Nada proíbe o grau alto. Ele só precisa provar que funciona em exemplos novos, e o grau 6 não provou.",
+      "O erro zero no treino aconteceu de verdade: com 7 coeficientes e 7 pontos, a curva passa por todos. O problema é o que vem depois."
+    ]
+  },
+  "revisao": {
+    "pergunta": "Lembra da iteração de valor, no portal 17? O que ela tem em comum com a descida pelo gradiente deste portal?",
+    "opcoes": [
+      "As duas melhoram uma estimativa passo a passo, até parar de mudar",
+      "As duas precisam de um oponente",
+      "As duas só funcionam com dados de imagem"
+    ],
+    "correta": 0,
+    "acerto": "Isso! Uma espalha utilidades pelo tabuleiro, a outra desce o erro pelos pesos: as duas repetem uma atualização até convergir. Segure → para voltar à superfície.",
+    "erro": "Ainda não. Pense nas rodadas do tabuleiro e nos passos do gradiente. Tente outra opção.",
+    "por_que": [
+      "",
+      "Nenhuma das duas precisa de oponente: o tabuleiro 4 por 3 e o ajuste da reta têm um agente só.",
+      "A iteração de valor usou um tabuleiro, e a descida pelo gradiente ajustou retas: nenhuma das duas precisa de imagens."
+    ]
+  }
+}

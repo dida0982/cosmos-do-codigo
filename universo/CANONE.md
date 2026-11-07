@@ -93,6 +93,19 @@ A memória da série. Atualize ao fechar cada episódio. É isto que permite con
 - Ativos reutilizáveis: robô com olho de luz, gráfico de barras de tempo pensando e tempo de estrada, sala com lixeira e mesa, fichas da linha do tempo, tabuleiro de xadrez, botão de desligar.
 - Sementes plantadas: "o que é um agente, e em que tipo de mundo ele vive?" abre o portal 2 da 4ª edição. O livro promete, e o portal repete, que os capítulos 16, 18 e 22 mostram o botão de desligar, os jogos de assistência e o aprendizado das preferências humanas.
 
+### Planeta do livro, portal 18: aprendendo a partir de exemplos (em teste)
+
+- O que foi ensinado: por que aprender; aprendizagem supervisionada, não supervisionada e por reforço; hipótese, generalização, classificação e regressão; navalha de Ockham; o restaurante e as árvores de decisão; 2^1024 funções; entropia e ganho de informação (Clientes, 0,541 bit); superadaptação e poda; seleção de modelo e validação cruzada; espiar o teste; perda; regressão linear (casas em Berkeley), descida pelo gradiente, perceptron e regressão logística; o OU exclusivo e as camadas escondidas; retropropagação; vizinhos mais próximos e a maldição da dimensionalidade; vetores de suporte e o truque do kernel; comitês e reforço (boosting); os dígitos do NIST; mais dados contra algoritmo melhor (Banko e Brill); e o que mudou (ImageNet 2012, Prêmio Turing de 2018, modelos de linguagem).
+- O jogador é: um exemplo de treino.
+- Interação:
+  - escolher a pergunta da raiz e do ramo Cheio pelo ganho de informação;
+  - escolher o grau do polinômio pelo erro na validação (grau 1, contra o grau 6 que decora);
+  - girar e mover a linha do perceptron, que separa o E mas não o OU exclusivo;
+  - três previsões, um quiz e uma revisão.
+- "Lembra?": a subida de encosta do portal 4, a iteração de valor do portal 17, o tema da rede neural do planeta da IA, a linha do tempo do planeta da 4ª edição.
+- Ativos reutilizáveis: fichas das 12 noites, divisão por atributo, gráfico de polinômios com treino e validação, quatro pontos de dois bits com a linha do perceptron, rede de três camadas, barras dos dígitos.
+- Sementes plantadas: "e se o agente já souber alguma coisa antes de aprender?" abre o portal 19.
+
 ### Planeta do livro, portal 17: tomada de decisões complexas (em teste)
 
 - O que foi ensinado: problemas de decisão sequencial e o mundo 4 × 3 (escorregões de 80%, 10% e 10%; o plano fixo chega ao +1 em 33%), política e processo de decisão de Markov, risco contra recompensa (a volta longa em (3,1)), como o custo de viver muda a política, recompensas descontadas (desconto como juros), a equação de Bellman e as utilidades do livro (0,705 a 0,918), iteração de valor (a política fica ótima antes das utilidades), iteração de política, POMDPs e estados de crença, agente com rede de decisão dinâmica, teoria dos jogos (par ou ímpar e a estratégia mista de 7/12), dilema do prisioneiro, equilíbrio de Nash, jogo repetido e olho por olho, leilões (inglês e Vickrey), projeto de mecanismos (Alemanha 1999, tragédia dos bens comuns, VCG) e o que mudou (Libratus, Pluribus, Nobel de 2020).
@@ -257,7 +270,7 @@ Modelo:
 
 ## Sementes abertas
 
-- Portal 17 do livro: "e se o agente precisar aprender com exemplos?" abre o portal 18.
+- Portal 18 do livro: "e se o agente já souber alguma coisa antes de aprender?" abre o portal 19.
 - Portal 17 do livro: os processos de decisão de Markov voltam no capítulo 21 (aprendizado por reforço).
 - Portal 2 da 4ª edição: "e quando chegar ao objetivo exige pensar muitos passos à frente?" abre o portal 3 da 4ª edição.
 - Portal 1 da 4ª edição: os capítulos 16 (o botão de desligar), 18 (jogos de assistência) e 22 (aprender as preferências humanas) foram prometidos.

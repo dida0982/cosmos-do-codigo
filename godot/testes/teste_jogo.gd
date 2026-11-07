@@ -49,7 +49,7 @@ func _ready() -> void:
 		jogo.pousar(jogo.cosmos.planeta_por_id(15))
 		await espera(1.5)
 		# Os portais mais novos, entrando direto em cada um.
-		for par in [["cap16", _percorrer_portal_16], ["cap17", _percorrer_portal_17]]:
+		for par in [["cap18", _percorrer_portal_18]]:
 			for tema in jogo.construidos[15]["temas"]:
 				if tema["id"] == par[0]:
 					jogo.entrar_no_tema(tema, 0)
@@ -2269,6 +2269,7 @@ func _visitar_livro() -> void:
 	await _jogar_portal_15()
 	await _jogar_portal_16()
 	await _jogar_portal_17()
+	await _jogar_portal_18()
 	await toque(KEY_ESCAPE)
 	conferir(await ate_que(func(e): return e["estado"] == "cosmos", 10.0), "Esc decola do planeta do livro")
 	await espera(0.5)
@@ -3165,3 +3166,122 @@ func _jogar_repetido(mundo: Node) -> void:
 	conferir(not jogo.estado_do_jogo()["em_desafio"] and mundo.re_alice == 5, "cinco rodadas caladas e a traição na última dão 5 anos")
 	await espera(0.8)
 	await foto("t12_fim")
+
+
+## Portal 18 da 3ª edição: a árvore de decisão, o grau do polinômio e a linha do perceptron.
+func _jogar_portal_18() -> void:
+	conferir(jogo.estado_do_jogo()["alvo_superficie"] == "cap18", "depois do portal 17, o destino é o portal 18")
+	tecla(KEY_F, true)
+	await espera(0.8)
+	tecla(KEY_F, false)
+	tecla(KEY_UP, true)
+	tecla(KEY_SHIFT, true)
+	var chegou := await ate_que(func(e): return e["perto_superficie"] == "cap18", 30.0)
+	tecla(KEY_SHIFT, false)
+	tecla(KEY_UP, false)
+	conferir(chegou, "seguindo a trilha, o personagem chega ao portal 18")
+	await espera(0.3)
+	await toque(KEY_ENTER)
+	await _percorrer_portal_18()
+
+
+func _percorrer_portal_18() -> void:
+	conferir(await ate_que(func(e): return e["tema"] == "cap18" and e["estado"] == "jornada", 10.0), "o portal 18 abre o capítulo do livro")
+	await espera(1.5)
+	conferir(jogo.estado_do_jogo()["narrador_tocando"], "a narração do portal 18 toca")
+	var mundo: Node = jogo.jornada.mundo
+	conferir(absf(mundo.ganho(mundo.CLIENTES, mundo.NOITES) - 0.541) < 0.001 and mundo.ganho(8, mundo.NOITES) < 0.001, "o ganho de Clientes é 0,541 e o de Tipo é zero, como no livro")
+	await foto("s00")
+	for i in range(1, 18):
+		tecla(KEY_RIGHT, true)
+		var chegou_parada := await ate_que(func(e): return e["indice"] == i, 40.0)
+		tecla(KEY_RIGHT, false)
+		if not chegou_parada:
+			conferir(false, "o jogador chega à parada %d do portal 18" % i)
+		await espera(1.0)
+		match i:
+			4:
+				conferir("10 atributos de sim ou não" in jogo.estado_do_jogo()["dica"] and not mundo._expressividade_depois.visible, "a previsão das funções aparece, com a resposta escondida")
+				await toque(KEY_3)
+				await espera(0.5)
+				conferir(mundo._expressividade_depois.visible, "depois da previsão, aparece o 10 elevado a 308")
+			6:
+				await _jogar_arvore(mundo)
+			8:
+				await _jogar_grau(mundo)
+			11:
+				await _jogar_separar(mundo)
+			14:
+				conferir("Cinco classificadores" in jogo.estado_do_jogo()["dica"], "a previsão do comitê aparece")
+				await toque(KEY_2)
+			15:
+				conferir("10 milhões de palavras" in jogo.estado_do_jogo()["dica"], "a previsão dos dados aparece")
+				await toque(KEY_2)
+			_:
+				await espera(2.0)
+		await espera(0.8)
+		await foto("s%02d" % i)
+	conferir("grau 6" in jogo.estado_do_jogo()["dica"] and jogo.estado_do_jogo()["quiz_pendente"], "o quiz do portal 18 aparece")
+	await toque(_tecla_quiz(false))
+	conferir(jogo.estado_do_jogo()["quiz_pendente"] and "Ainda não." in jogo.estado_do_jogo()["dica"], "a resposta errada do portal 18 explica o erro")
+	await toque(_tecla_quiz(true))
+	conferir("portal 17" in jogo.estado_do_jogo()["dica"] and jogo.estado_do_jogo()["quiz_pendente"], "depois do quiz, vem a revisão do portal 17")
+	await foto("s17_revisao")
+	await toque(_tecla_quiz(true))
+	conferir(not jogo.estado_do_jogo()["quiz_pendente"], "a resposta certa libera a saída do portal 18")
+	await espera(0.3)
+	tecla(KEY_RIGHT, true)
+	var voltou := await ate_que(func(e): return e["estado"] == "superficie", 15.0)
+	tecla(KEY_RIGHT, false)
+	conferir(voltou and jogo.estado_do_jogo()["temas_feitos"].has("15:cap18"), "ao terminar, o portal 18 fica concluído")
+	await espera(1.0)
+
+
+func _jogar_arvore(mundo: Node) -> void:
+	conferir(jogo.estado_do_jogo()["em_desafio"] and mundo.ar_passo == 0, "a árvore começa pela pergunta da raiz")
+	while mundo._candidatos_ar()[mundo.ar_sel] != 8:
+		await toque(KEY_RIGHT)
+	await toque(KEY_ENTER)
+	conferir(mundo.ar_passo == 0 and "meio a meio" in jogo.estado_do_jogo()["dica"], "Tipo na raiz não vale: ganho zero")
+	await foto("s06_tipo")
+	while mundo._candidatos_ar()[mundo.ar_sel] != mundo.CLIENTES:
+		await toque(KEY_LEFT)
+	await foto("s06_clientes")
+	await toque(KEY_ENTER)
+	conferir(mundo.ar_passo == 1, "Clientes na raiz vale, e vem o ramo Cheio")
+	while mundo._candidatos_ar()[mundo.ar_sel] != 3:
+		await toque(KEY_RIGHT)
+	await toque(KEY_ENTER)
+	conferir(not jogo.estado_do_jogo()["em_desafio"], "Faminto no ramo Cheio termina a árvore")
+	await espera(0.8)
+	await foto("s06_fim")
+
+
+func _jogar_grau(mundo: Node) -> void:
+	conferir(jogo.estado_do_jogo()["em_desafio"] and mundo.gr_grau == 0, "o polinômio começa no grau 0")
+	for k in 6:
+		await toque(KEY_RIGHT)
+	await foto("s08_grau6")
+	await toque(KEY_ENTER)
+	conferir(mundo.gr_grau == 6 and "decorar o ruído" in jogo.estado_do_jogo()["dica"], "o grau 6 não vale e explica a superadaptação")
+	for k in 5:
+		await toque(KEY_LEFT)
+	await toque(KEY_ENTER)
+	conferir(not jogo.estado_do_jogo()["em_desafio"] and mundo.gr_grau == 1, "o grau 1 tem o menor erro na validação")
+	await espera(0.8)
+	await foto("s08_fim")
+
+
+func _jogar_separar(mundo: Node) -> void:
+	conferir(jogo.estado_do_jogo()["em_desafio"] and mundo.se_fase == 0, "a linha começa no problema do E")
+	await toque(KEY_ENTER)
+	conferir(mundo.se_fase == 0 and "existe, sim, uma linha" in jogo.estado_do_jogo()["dica"], "dizer que não existe linha para o E não vale")
+	for k in 3:
+		await toque(KEY_RIGHT)
+	await toque(KEY_UP)
+	conferir(mundo.se_fase == 1, "girando 45 graus e movendo a linha, o E se separa")
+	await foto("s11_xor")
+	await toque(KEY_ENTER)
+	conferir(not jogo.estado_do_jogo()["em_desafio"], "para o OU exclusivo, não existe linha, e o desafio termina")
+	await espera(0.8)
+	await foto("s11_fim")

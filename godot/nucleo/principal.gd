@@ -29,6 +29,7 @@ const MUNDOS := {
 	"livro-ia-15-tempo": preload("res://planetas/livro/mundo_tempo.gd"),
 	"livro-ia-16-decisoes": preload("res://planetas/livro/mundo_decisoes.gd"),
 	"livro-ia-17-sequencial": preload("res://planetas/livro/mundo_sequencial.gd"),
+	"livro-ia-18-exemplos": preload("res://planetas/livro/mundo_exemplos.gd"),
 	"livro4-01-introducao": preload("res://planetas/livro4/mundo4_introducao.gd"),
 	"livro4-02-agentes": preload("res://planetas/livro4/mundo4_agentes.gd"),
 }

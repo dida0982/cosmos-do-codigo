@@ -1,0 +1,203 @@
+{
+  "id": "livro-ia-18-exemplos",
+  "planeta": 15,
+  "titulo": "Chapter 18: what if the agent needs to learn from examples?",
+  "estacoes": [
+    {
+      "id": "pergunta",
+      "titulo": "Learning from examples",
+      "forma": "exemplo",
+      "voce": "a training example",
+      "narracao": "The last portal ended with a question: what if the agent needs to learn from examples? Why not program everything at once? The book gives three reasons. Nobody foresees every situation. The world changes over time. And sometimes we don't even know how to program the solution: everyone recognizes their mother's face, but nobody knows how to write the rules for it. You are now a training example: an input with the right answer next to it."
+    },
+    {
+      "id": "formas",
+      "titulo": "Three ways to learn",
+      "forma": "exemplo",
+      "voce": "an example with an answer",
+      "narracao": "The way of learning depends on the feedback the agent gets. In supervised learning, each example comes with the answer: an instructor says this is a bus. In unsupervised learning, there is no answer, and the agent looks for groups on its own, like good traffic days and bad traffic days. And, in reinforcement learning, only rewards and punishments arrive, like the tip the taxi didn't get. This portal is about the first one."
+    },
+    {
+      "id": "supervisionada",
+      "titulo": "A hidden function",
+      "forma": "exemplo",
+      "voce": "a point on a graph",
+      "narracao": "There's a hidden function that generates the answers. The agent sees pairs of input and answer and looks for a hypothesis similar to it. If the answer is a category, like sun or rain, it's classification. If it's a number, like tomorrow's temperature, it's regression. A good hypothesis is one that gets new examples right, not just the ones it saw. And, between two hypotheses that explain the data, Ockham's razor says to keep the simpler one: a straight line, not a curve full of wiggles."
+    },
+    {
+      "id": "restaurante",
+      "titulo": "To wait or not to wait",
+      "forma": "exemplo",
+      "voce": "a night at the restaurant",
+      "narracao": "The book's example is an everyday decision: is it worth waiting for a table at the restaurant? There are ten attributes: whether there's another restaurant nearby, whether there's a bar, whether it's Friday or Saturday, whether we're hungry, how many patrons there are, the price, whether it's raining, whether there's a reservation, the type of food and the estimated wait. One of the authors wrote down 12 nights, with the answer for each. A decision tree answers with questions in sequence, like a car repair manual."
+    },
+    {
+      "id": "expressividade",
+      "titulo": "Too many functions",
+      "forma": "exemplo",
+      "voce": "a table of answers",
+      "narracao": "A decision tree can represent any yes-or-no function over the attributes. The problem is choosing among them.",
+      "previsao": {
+        "pergunta": "With only 10 yes-or-no attributes, how many different functions are there to choose from?",
+        "opcoes": [
+          "1,024",
+          "About a million",
+          "About 10 to the power of 308"
+        ],
+        "comentario": "About 10 to the power of 308. There are 1,024 combinations of attributes, and each can have a yes or no answer: 2 to the power of 1,024 functions. With 20 attributes, the number has about 300 thousand digits. You can't test them all: you need a clever way to choose."
+      }
+    },
+    {
+      "id": "entropia",
+      "titulo": "Measuring doubt",
+      "forma": "exemplo",
+      "voce": "a bit of doubt",
+      "narracao": "The clever way comes from Claude Shannon's information theory. Entropy measures doubt. A fair coin has 1 bit of doubt. A coin that lands heads 99 percent of the time has only 0.08 bits. Over the 12 nights, half were yes and half were no: a whole bit. A good question is the one that reduces that doubt the most. That reduction is called information gain."
+    },
+    {
+      "id": "arvore",
+      "titulo": "The best question",
+      "forma": "exemplo",
+      "voce": "a question at the root",
+      "narracao": "Now it's your turn. Choose the question that goes at the root of the tree, the one that best separates the yes nights from the no nights. The panel shows how each question splits the 12 nights. Then, choose the second question, for the branch that stayed mixed.",
+      "desafio": {
+        "instrucao": "← and →: see each question. Enter: choose.",
+        "sucesso": "That's it! Patrons gains 0.54 bits: with no patrons, we don't wait; with some, we wait. Only the full restaurant stays in doubt, and that's where the second question comes in. The algorithm always picks the question with the highest gain first. Hold → to continue."
+      }
+    },
+    {
+      "id": "superadaptacao",
+      "titulo": "Memorizing isn't learning",
+      "forma": "exemplo",
+      "voce": "a pattern that doesn't exist",
+      "narracao": "Imagine trying to predict whether a die will roll a 6, writing down the die's color, its weight, the time of the throw and whether the person crossed their fingers. If, by chance, two throws of a blue die with crossed fingers came up 6, the tree creates a rule for it. That's overfitting: memorizing the chance quirks of the examples. Pruning cuts the branches that don't pass a statistical test, and the tree becomes smaller and more accurate."
+    },
+    {
+      "id": "grau",
+      "titulo": "Simple, but not too simple",
+      "forma": "exemplo",
+      "voce": "a curve choosing its degree",
+      "narracao": "Now it's your turn. Seven training points, in blue, came from a straight line with noise. Choose the degree of the polynomial that goes through them. The higher the degree, the lower the training error. But the real grade comes from seven other points, in yellow, that the curve has never seen: the validation. Choose the degree with the lowest validation error. The data is made up.",
+      "desafio": {
+        "instrucao": "← and →: change the degree. Enter: choose this one.",
+        "sucesso": "That's it! Degree 1, a straight line, has the lowest validation error. Degree 6 goes through every training point, with zero error, but misses badly on the new points. That's the balance between not learning and memorizing. Hold → to continue."
+      }
+    },
+    {
+      "id": "validacao",
+      "titulo": "Don't peek at the exam",
+      "forma": "exemplo",
+      "voce": "an example saved for the exam",
+      "narracao": "To measure for real, set aside examples the learner has never seen. In cross-validation, the data is split into, say, 5 or 10 parts, and each part becomes the test once. The book warns about a common mistake: choosing the best fit by looking at the test set. That's peeking at the exam, and the grade stops being valid. And not every error costs the same: marking an important letter as spam is much worse than letting a spam through."
+    },
+    {
+      "id": "lineares",
+      "titulo": "Lines that learn",
+      "forma": "exemplo",
+      "voce": "a weight being adjusted",
+      "narracao": "A simple and old model is the straight line. With house prices in Berkeley, in 2009, the book fits a line by Gauss's least squares method. When there's no ready formula, you go down the gradient, step by step, like the hill climbing of portal 4, only going down the error. The same line separates classes: earthquakes from nuclear explosions, by the shape of the seismic waves. With an S curve instead of the step, you get logistic regression, one of the most used techniques in medicine and credit."
+    },
+    {
+      "id": "separar",
+      "titulo": "A line to separate",
+      "forma": "exemplo",
+      "voce": "a decision line",
+      "narracao": "Now it's your turn. A simple artificial neuron, the perceptron, can only draw a line: on one side it answers 1, on the other, 0. First, it will learn the AND of two bits, which is 1 only when both bits are 1. Rotate and move the line until it separates the yes point from the no points. Then comes exclusive OR, which is 1 when the bits are different. If you think no line works, tell the game.",
+      "desafio": {
+        "instrucao": "← and →: rotate the line. ↑ and ↓: move the line. Enter: no line exists.",
+        "sucesso": "That's it! Exclusive OR can't be separated with a single line. That limitation shook neural networks in the 1960s. The way out is a hidden layer: with two neurons in the middle, the network draws two lines and solves it. Hold → to continue."
+      }
+    },
+    {
+      "id": "redes",
+      "titulo": "Networks with layers",
+      "forma": "exemplo",
+      "voce": "an error going back through the network",
+      "narracao": "With hidden layers, a network can represent almost any function. The problem was training the middle layers, because nobody says what their answer should be. Backpropagation solves it: the output error goes back through the network, and each middle neuron gets its share of the blame. Remember the neural network theme, on the AI planet? That was it. And remember the timeline, on the 4th edition planet? Backpropagation became famous in 1986."
+    },
+    {
+      "id": "vizinhos",
+      "titulo": "Asking the neighbors",
+      "forma": "exemplo",
+      "voce": "a new point",
+      "narracao": "Some models keep all the examples. The k nearest neighbors classify a new point by the vote of the most similar examples. They work well with few dimensions, but suffer from the curse of dimensionality: in 17 dimensions, the 10 nearest neighbors among a million points fill a cube half the size of the whole space. The support vector machine, on the other hand, draws the line with the widest possible margin, and the kernel trick lets it draw lines in spaces with many more dimensions."
+    },
+    {
+      "id": "agrupamento",
+      "titulo": "Many voting",
+      "forma": "exemplo",
+      "voce": "a vote on a committee",
+      "narracao": "What if, instead of one model, several vote? If the errors are independent, the majority errs much less than each one. The most used method is boosting: each new model pays more attention to the examples the previous ones got wrong.",
+      "previsao": {
+        "pergunta": "Five classifiers each get 10 percent wrong, independently. Voting, what is the group's error?",
+        "opcoes": [
+          "The same 10 percent",
+          "Less than 1 percent",
+          "50 percent"
+        ],
+        "comentario": "Less than 1 percent: the group only errs if three or more err together, which happens less than 1 time in 100. In practice, errors aren't fully independent, but the gain remains. On the restaurant, five simple questions with boosting went from 81 to 93 percent correct."
+      }
+    },
+    {
+      "id": "pratica",
+      "titulo": "Digits and data",
+      "forma": "exemplo",
+      "voce": "a handwritten digit",
+      "narracao": "The book compares methods on a classic problem: reading handwritten digits, with 60 thousand examples. The 3 nearest neighbors get 2.4 percent wrong. A network with one hidden layer, 1.6. The special LeNet network, which looks at pieces of the image, 0.9. And a tuned support vector machine, 0.56. But the book ends with a message about data.",
+      "previsao": {
+        "pergunta": "On a language task, the worst algorithm trains on 10 million words, and the best one, on 1 million. Who wins?",
+        "opcoes": [
+          "The best algorithm, with 1 million",
+          "The worst algorithm, with 10 million"
+        ],
+        "comentario": "The worst algorithm with more data. In Banko and Brill's 2001 study, even the worst method with 10 million words beat the best with 1 million. Often, gathering and cleaning the right data matters more than inventing a new algorithm."
+      }
+    },
+    {
+      "id": "hoje",
+      "titulo": "What has changed since the book",
+      "forma": "exemplo",
+      "voce": "an example from 2026",
+      "narracao": "The book still called the support vector machine the first choice. That changed with deep learning: in 2012, a large neural network won the ImageNet image recognition contest by a wide margin. In 2018, Yann LeCun, creator of LeNet, received the Turing Award with Geoffrey Hinton and Yoshua Bengio. And the message about data became even truer: large language models learn from trillions of words."
+    },
+    {
+      "id": "fim",
+      "titulo": "The next step",
+      "forma": "exemplo",
+      "voce": "a learned hypothesis",
+      "narracao": "Now the agent learns from examples: it chooses questions by information gain, avoids memorizing chance, measures with saved examples, fits lines and networks, asks the neighbors and brings models together on a committee. But, so far, it started each problem knowing nothing. What if the agent already knows something before learning?"
+    }
+  ],
+  "quiz": {
+    "pergunta": "In the polynomial challenge, why was degree 6 a bad choice, even with zero training error?",
+    "opcoes": [
+      "Because it memorized the training points, noise included, and missed the new points",
+      "Because high-degree polynomials are forbidden",
+      "Because zero training error is impossible"
+    ],
+    "correta": 0,
+    "acerto": "That's it! It's overfitting: the curve went through all the blue points and missed the yellow ones badly. What matters is getting new examples right.",
+    "erro": "Not yet. Remember the yellow points, which the curve never saw. Try another option.",
+    "por_que": [
+      "",
+      "Nothing forbids a high degree. It just has to prove it works on new examples, and degree 6 didn't.",
+      "Zero training error really happened: with 7 coefficients and 7 points, the curve goes through all of them. The problem is what comes after."
+    ]
+  },
+  "revisao": {
+    "pergunta": "Remember value iteration, in portal 17? What does it have in common with this portal's gradient descent?",
+    "opcoes": [
+      "Both improve an estimate step by step, until it stops changing",
+      "Both need an opponent",
+      "Both only work with image data"
+    ],
+    "correta": 0,
+    "acerto": "That's it! One spreads utilities across the board, the other lowers the error through the weights: both repeat an update until it converges. Hold → to return to the surface.",
+    "erro": "Not yet. Think of the board's rounds and the gradient's steps. Try another option.",
+    "por_que": [
+      "",
+      "Neither needs an opponent: the 4 by 3 board and the line fitting have a single agent.",
+      "Value iteration used a board, and gradient descent fitted lines: neither needs images."
+    ]
+  }
+}
