@@ -44,8 +44,8 @@ Cada planeta tem céu, relevo, plantas e cores próprias, com luas e planetas gi
 
 ## ✨ O que já dá para jogar
 
-- **23 portais prontos**, com 365 paradas narradas e 61 desafios
-- **O livro *Inteligência Artificial*, de Russell e Norvig, virando jogo:** 18 de 27 capítulos da 3ª edição e 2 de 28 da 4ª
+- **24 portais prontos**, com 382 paradas narradas e 65 desafios
+- **O livro *Inteligência Artificial*, de Russell e Norvig, virando jogo:** 19 de 27 capítulos da 3ª edição e 2 de 28 da 4ª
 - **Três temas de IA moderna:** como um chatbot responde, como uma rede neural aprende e como funciona o RAG
 - **Português e inglês**, com narração nos dois idiomas
 - **Um assistente dentro do jogo** (`F1`): pergunte por texto ou voz, e ele responde com base nas lições. Tudo roda no seu computador
@@ -91,7 +91,7 @@ O assistente precisa do [uv](https://docs.astral.sh/uv/) e do [Ollama](https://o
 
 O mapa tem 16 planetas. Três já recebem visitantes, e os outros 13 aparecem no espaço, à espera da vez: Lógica, Organização de Computadores, Sistemas Operacionais, Redes, Estrutura de Dados, Algoritmos, Python, Java, HTML, CSS, JS, Código Limpo e Engenharia de Software.
 
-Próxima parada: o capítulo 19 da 3ª edição, *Conhecimento em aprendizagem*.
+Próxima parada: o capítulo 20 da 3ª edição, *Aprendizagem de modelos probabilísticos*.
 
 ## 🛠️ Como é feito
 

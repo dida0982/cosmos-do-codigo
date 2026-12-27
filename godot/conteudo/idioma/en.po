@@ -8418,6 +8418,468 @@ msgstr "What if the agent already knows something before learning?"
 msgid "muitos votando"
 msgstr "many voting"
 
+msgid "esquerdo"
+msgstr "left"
+
+msgid "direito"
+msgstr "right"
+
+msgid "de baixo"
+msgstr "bottom"
+
+msgid "de cima"
+msgstr "top"
+
+msgid "Massa"
+msgstr "Mass"
+
+msgid "Temperatura"
+msgstr "Temperature"
+
+msgid "Material"
+msgstr "Material"
+
+msgid "Tamanho"
+msgstr "Size"
+
+msgid "Cobre"
+msgstr "Copper"
+
+msgid "Chumbo"
+msgstr "Lead"
+
+msgid "Aprender já sabendo"
+msgstr "Learning when you already know"
+
+msgid "Até aqui"
+msgstr "Until now"
+
+msgid "começar do zero"
+msgstr "start from scratch"
+
+msgid "Neste portal"
+msgstr "In this portal"
+
+msgid "somar o que já se sabe"
+msgstr "add what you already know"
+
+msgid "Um palpite escrito em lógica"
+msgstr "A guess written in logic"
+
+msgid "Vou esperar ⇔ há alguns clientes"
+msgstr "I will wait ⇔ there are some customers"
+
+msgid "Falso negativo"
+msgstr "False negative"
+
+msgid "ela disse não, mas era sim"
+msgstr "it said no, but it was yes"
+
+msgid "Falso positivo"
+msgstr "False positive"
+
+msgid "ela disse sim, mas era não"
+msgstr "it said yes, but it was no"
+
+msgid "conserto: aceitar mais"
+msgstr "repair: accept more"
+
+msgid "conserto: aceitar menos"
+msgstr "repair: accept less"
+
+msgid "Esticar e cortar"
+msgstr "Stretch and trim"
+
+msgid "SIM"
+msgstr "YES"
+
+msgid "NÃO"
+msgstr "NO"
+
+msgid "Exemplo %d de %d"
+msgstr "Example %d of %d"
+
+msgid "Lado %s"
+msgstr "Side: %s"
+
+msgid "verde: precisa ficar dentro"
+msgstr "green: must be inside"
+
+msgid "vermelho: precisa ficar fora"
+msgstr "red: must be outside"
+
+msgid "Ainda não: o exemplo com o anel branco é um falso negativo. Estique a hipótese até ele."
+msgstr "Not yet: the example with the white ring is a false negative. Stretch the hypothesis to reach it."
+
+msgid "Ainda não: o exemplo com o anel branco é um falso positivo. Corte a hipótese até ele ficar de fora."
+msgstr "Not yet: the example with the white ring is a false positive. Trim the hypothesis until it is outside."
+
+msgid "O exemplo novo já concorda com a hipótese: não é preciso mudar nada. Enter para o próximo."
+msgstr "The new example already agrees with the hypothesis: nothing needs to change. Enter for the next one."
+
+msgid "Chegou um sim que ficou de fora. Generalize: estique um lado."
+msgstr "A yes arrived and it is outside. Generalize: stretch a side."
+
+msgid "Chegou um não que ficou dentro. Especialize: corte um lado."
+msgstr "A no arrived and it is inside. Specialize: trim a side."
+
+msgid "← e →: escolher o lado. ↑: esticar. ↓: cortar. Enter: testar."
+msgstr "← and →: choose the side. ↑: stretch. ↓: trim. Enter: test."
+
+msgid "Deixe os verdes dentro e os vermelhos fora. Enter testa e traz o próximo exemplo."
+msgstr "Keep the greens inside and the reds outside. Enter tests and brings the next example."
+
+msgid "Guardar todas as hipóteses"
+msgstr "Keep every hypothesis"
+
+msgid "Hipóteses vivas: %d"
+msgstr "Hypotheses alive: %d"
+
+msgid "Perguntas feitas: %d"
+msgstr "Questions asked: %d"
+
+msgid "Nesta casa: %d sim, %d não"
+msgstr "On this square: %d yes, %d no"
+
+msgid "verde: todas dizem sim"
+msgstr "green: they all say yes"
+
+msgid "amarelo: elas discordam"
+msgstr "yellow: they disagree"
+
+msgid "Aqui todas já dizem sim: a pergunta não elimina ninguém. Procure uma casa amarela."
+msgstr "Here they all already say yes: the question eliminates no one. Look for a yellow square."
+
+msgid "Aqui todas já dizem não: a pergunta não elimina ninguém. Procure uma casa amarela."
+msgstr "Here they all already say no: the question eliminates no one. Look for a yellow square."
+
+msgid "A resposta foi %s: de %d hipóteses, sobraram %d."
+msgstr "The answer was %s: out of %d hypotheses, %d are left."
+
+msgid "Setas: mover. Enter: perguntar esta casa."
+msgstr "Arrows: move. Enter: ask about this square."
+
+msgid "Pergunte até sobrar uma hipótese só."
+msgstr "Ask until only one hypothesis is left."
+
+msgid "Dois limites e um defeito"
+msgstr "Two boundaries and a flaw"
+
+msgid "a mais geral"
+msgstr "the most general"
+
+msgid "a mais específica"
+msgstr "the most specific"
+
+msgid "Meta-DENDRAL, 1978"
+msgstr "Meta-DENDRAL, 1978"
+
+msgid "regras de química publicadas"
+msgstr "published chemistry rules"
+
+msgid "O ponto fraco"
+msgstr "The weak spot"
+
+msgid "um exemplo errado esvazia tudo"
+msgstr "one wrong example empties it all"
+
+msgid "Um exemplo só"
+msgstr "Just one example"
+
+msgid "viajante"
+msgstr "traveler"
+
+msgid "Fernando"
+msgstr "Fernando"
+
+msgid "Oi! Eu sou o Fernando."
+msgstr "Oi! Eu sou o Fernando."
+
+msgid "País determina língua"
+msgstr "Country determines language"
+
+msgid "dá para generalizar"
+msgstr "you can generalize"
+
+msgid "País não determina nome"
+msgstr "Country doesn't determine name"
+
+msgid "não dá para generalizar"
+msgstr "you can't generalize"
+
+msgid "Três jeitos de usar o que já se sabe"
+msgstr "Three ways to use what you know"
+
+msgid "1. Explicar"
+msgstr "1. Explain"
+
+msgid "Zog, o lagarto e o espeto"
+msgstr "Zog, the lizard and the stick"
+
+msgid "2. Apontar o que importa"
+msgstr "2. Point to what matters"
+
+msgid "o viajante e a língua"
+msgstr "the traveler and the language"
+
+msgid "3. Completar"
+msgstr "3. Complete"
+
+msgid "o estudante e o remédio"
+msgstr "the student and the drug"
+
+msgid "a mão fica longe do fogo"
+msgstr "the hand stays away from the fire"
+
+msgid "nacionalidade"
+msgstr "nationality"
+
+msgid "língua"
+msgstr "language"
+
+msgid "doença + remédio = regra nova"
+msgstr "disease + drug = new rule"
+
+msgid "Entender uma vez, usar sempre"
+msgstr "Understand once, use forever"
+
+msgid "136 passos: 99 em becos sem saída"
+msgstr "136 steps: 99 in dead ends"
+
+msgid "Decorar"
+msgstr "Memorize"
+
+msgid "a derivada de X² é 2X"
+msgstr "the derivative of X² is 2X"
+
+msgid "Generalizar"
+msgstr "Generalize"
+
+msgid "para qualquer u, a de u² é 2u"
+msgstr "for any u, that of u² is 2u"
+
+msgid "Regras demais"
+msgstr "Too many rules"
+
+msgid "a estante de regras guardadas"
+msgstr "the shelf of stored rules"
+
+msgid "Pode ficar mais lento"
+msgstr "It may get slower"
+
+msgid "cada regra guardada é testada"
+msgstr "every stored rule is tested"
+
+msgid "Vale guardar"
+msgstr "Worth keeping"
+
+msgid "a que serve para muitos casos"
+msgstr "the one that covers many cases"
+
+msgid "Saber o que importa"
+msgstr "Knowing what matters"
+
+msgid "16 atributos"
+msgstr "16 attributes"
+
+msgid "65.536 combinações"
+msgstr "65,536 combinations"
+
+msgid "Só 5 importam"
+msgstr "Only 5 matter"
+
+msgid "32 combinações"
+msgstr "32 combinations"
+
+msgid "acesos: os atributos que determinam a resposta"
+msgstr "lit: the attributes that determine the answer"
+
+msgid "O que determina a condutância?"
+msgstr "What determines conductance?"
+
+msgid "Condutância"
+msgstr "Conductance"
+
+msgid "Colunas ligadas: %d"
+msgstr "Columns on: %d"
+
+msgid "Há conflito"
+msgstr "There is a conflict"
+
+msgid "Nenhum conflito"
+msgstr "No conflict"
+
+msgid "conflito: iguais nas colunas ligadas, com condutância diferente"
+msgstr "conflict: they match in the columns that are on, with different conductance"
+
+msgid "Ainda não: as duas amostras em vermelho são iguais nas colunas ligadas, mas a condutância é diferente. Falta uma coluna."
+msgstr "Not yet: the two samples in red match in the columns that are on, but their conductance is different. A column is missing."
+
+msgid "Também explica as seis! Mas é coincidência, e o livro não comenta. Chegou uma sétima amostra, inventada: chumbo do tamanho 3. Veja o conflito."
+msgstr "That explains all six too, but by coincidence. The book doesn't mention it. Here is a seventh, made-up sample: lead of size 3."
+
+msgid "Não há conflito, mas dá para explicar com menos colunas. Desligue uma e veja."
+msgstr "There is no conflict, but fewer columns can explain it. Switch one off and see."
+
+msgid "← e →: escolher a coluna. ↑ ou ↓: ligar e desligar. Enter: responder."
+msgstr "← and →: choose the column. ↑ or ↓: switch on and off. Enter: answer."
+
+msgid "Ligue o menor grupo de colunas que explica a condutância."
+msgstr "Find the smallest group of columns that explains it."
+
+msgid "Quando colunas não bastam"
+msgstr "When columns aren't enough"
+
+msgid "pai"
+msgstr "father"
+
+msgid "pai ou mãe"
+msgstr "parent"
+
+msgid "Coluna"
+msgstr "Column"
+
+msgid "uma característica de uma pessoa"
+msgstr "a feature of one person"
+
+msgid "Relação"
+msgstr "Relation"
+
+msgid "liga duas pessoas ou mais"
+msgstr "connects two or more people"
+
+msgid "%s é pai de %s"
+msgstr "%s is the father of %s"
+
+msgid "%s é mãe de %s"
+msgstr "%s is the mother of %s"
+
+msgid "%s é pai ou mãe de %s"
+msgstr "%s is a parent of %s"
+
+msgid "%s é casado com %s"
+msgstr "%s is married to %s"
+
+msgid "Ensine o que é um avô"
+msgstr "Teach what a grandfather is"
+
+msgid "400 pares: verdes são avô e neto"
+msgstr "400 pairs: green ones are grandfather and grandchild"
+
+msgid "X é avô de Y se"
+msgstr "X is the grandfather of Y if"
+
+msgid "e"
+msgstr "and"
+
+msgid "certos: %d de 12"
+msgstr "right: %d of 12"
+
+msgid "errados aceitos: %d"
+msgstr "wrong ones accepted: %d"
+
+msgid "Isso: os 12 certos continuam, e sobram só %d errados. Falta uma condição para tirar esses."
+msgstr "Yes: the 12 right ones stay, and only %d wrong ones are left. One more condition will remove those."
+
+msgid "Ainda não: essa condição perde pares certos. Ficaram só %d de 12."
+msgstr "Not yet: that condition loses right pairs. Only %d of 12 are left."
+
+msgid "Quase: mantém os 12 certos, mas aceita %d errados. Existe uma que aceita menos."
+msgstr "Almost: it keeps the 12 right ones, but accepts %d wrong ones. There is one that accepts fewer."
+
+msgid "← e →: ver cada condição. Enter: acrescentar."
+msgstr "← and →: see each condition. Enter: add it."
+
+msgid "Mantenha os 12 certos e tire o maior número de errados."
+msgstr "Keep the 12 right ones and remove as many wrong ones as you can."
+
+msgid "A prova de trás para a frente"
+msgstr "A proof in reverse"
+
+msgid "Abel é avô de Hugo"
+msgstr "Abel is the grandfather of Hugo"
+
+msgid "Abel é pai de Elsa"
+msgstr "Abel is the father of Elsa"
+
+msgid "qual regra faltava?"
+msgstr "which rule was missing?"
+
+msgid "a seta sobe: da conclusão para as causas"
+msgstr "the arrow goes up: from conclusion to causes"
+
+msgid "Palavra nova"
+msgstr "New word"
+
+msgid "o programa inventa P: pai ou mãe"
+msgstr "the program invents P: parent"
+
+msgid "a resolução juntava duas cartas"
+msgstr "resolution joined two cards"
+
+msgid "Regras que viraram ciência"
+msgstr "Rules that became science"
+
+msgid "PROGOL"
+msgstr "PROGOL"
+
+msgid "regras de dobra das proteínas"
+msgstr "protein folding rules"
+
+msgid "Adam, 2009"
+msgstr "Adam, 2009"
+
+msgid "um robô que fez ciência"
+msgstr "a robot that did science"
+
+msgid "Lógica indutiva"
+msgstr "Inductive logic"
+
+msgid "viva, com regras que se leem"
+msgstr "alive, with readable rules"
+
+msgid "AlphaFold"
+msgstr "AlphaFold"
+
+msgid "Nobel de Química de 2024"
+msgstr "2024 Nobel Prize in Chemistry"
+
+msgid "GPT-3, 2020"
+msgstr "GPT-3, 2020"
+
+msgid "tarefa nova com poucos exemplos"
+msgstr "a new task from a few examples"
+
+msgid "o conhecimento prévio agora mora nos pesos da rede"
+msgstr "prior knowledge now lives in the network's weights"
+
+msgid "Consertar"
+msgstr "Repair"
+
+msgid "esticar e cortar"
+msgstr "stretch and trim"
+
+msgid "Guardar todas"
+msgstr "Keep them all"
+
+msgid "perguntar onde discordam"
+msgstr "ask where they disagree"
+
+msgid "Explicar"
+msgstr "Explain"
+
+msgid "um caso vira regra"
+msgstr "one case becomes a rule"
+
+msgid "Relacionar"
+msgstr "Relate"
+
+msgid "regras sobre pessoas"
+msgstr "rules about people"
+
+msgid "E se os dados tiverem ruído, e nenhuma hipótese for certeza?"
+msgstr "What if the data is noisy, and no hypothesis is certain?"
+
 msgid "Você pode trocar em até 30 dias, com a nota fiscal."
 msgstr "You can exchange it within 30 days, with the receipt."
 

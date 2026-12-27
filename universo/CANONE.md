@@ -93,6 +93,16 @@ A memória da série. Atualize ao fechar cada episódio. É isto que permite con
 - Ativos reutilizáveis: robô com olho de luz, gráfico de barras de tempo pensando e tempo de estrada, sala com lixeira e mesa, fichas da linha do tempo, tabuleiro de xadrez, botão de desligar.
 - Sementes plantadas: "o que é um agente, e em que tipo de mundo ele vive?" abre o portal 2 da 4ª edição. O livro promete, e o portal repete, que os capítulos 16, 18 e 22 mostram o botão de desligar, os jogos de assistência e o aprendizado das preferências humanas.
 
+### Planeta do livro, portal 19: conhecimento em aprendizagem (em teste)
+
+- O que foi ensinado: hipótese como frase lógica, falso positivo e falso negativo, generalizar e especializar, melhor hipótese corrente, espaço de versões e os seus dois limites, ruído, aprendizagem baseada em explicação, custo de guardar regras, determinações e atributos relevantes, relações contra atributos, programação em lógica indutiva, FOIL, resolução inversa, predicados inventados, PROGOL, o robô Adam e o que mudou (AlphaFold, GPT-3).
+- O jogador é: uma hipótese, uma moldura elástica que é esticada, cortada e testada.
+- Interação: esticar e cortar um retângulo conforme os exemplos chegam, perguntar casas até sobrar uma hipótese, ligar o menor grupo de colunas (com uma coincidência que a sétima amostra desfaz), construir a regra do avô vendo 400 pares, duas previsões, um quiz e uma revisão.
+- "Lembra?": o restaurante e a superadaptação do portal 18, a resolução do portal 7 e a lógica do portal 8.
+- Ativos reutilizáveis: quadro com retângulo elástico, mapa de votos das hipóteses, tabela com colunas que ligam e desligam, família inventada de 20 pessoas, braço de robô, hélice.
+- Correção do livro: a tabela de condutância tem duas determinações mínimas, e não uma.
+- Sementes plantadas: "e se os dados tiverem ruído, e nenhuma hipótese for certeza?" abre o portal 20.
+
 ### Planeta do livro, portal 18: aprendendo a partir de exemplos (em teste)
 
 - O que foi ensinado: por que aprender; aprendizagem supervisionada, não supervisionada e por reforço; hipótese, generalização, classificação e regressão; navalha de Ockham; o restaurante e as árvores de decisão; 2^1024 funções; entropia e ganho de informação (Clientes, 0,541 bit); superadaptação e poda; seleção de modelo e validação cruzada; espiar o teste; perda; regressão linear (casas em Berkeley), descida pelo gradiente, perceptron e regressão logística; o OU exclusivo e as camadas escondidas; retropropagação; vizinhos mais próximos e a maldição da dimensionalidade; vetores de suporte e o truque do kernel; comitês e reforço (boosting); os dígitos do NIST; mais dados contra algoritmo melhor (Banko e Brill); e o que mudou (ImageNet 2012, Prêmio Turing de 2018, modelos de linguagem).
@@ -270,7 +280,7 @@ Modelo:
 
 ## Sementes abertas
 
-- Portal 18 do livro: "e se o agente já souber alguma coisa antes de aprender?" abre o portal 19.
+- Portal 19 do livro: "e se os dados tiverem ruído, e nenhuma hipótese for certeza?" abre o portal 20.
 - Portal 17 do livro: os processos de decisão de Markov voltam no capítulo 21 (aprendizado por reforço).
 - Portal 2 da 4ª edição: "e quando chegar ao objetivo exige pensar muitos passos à frente?" abre o portal 3 da 4ª edição.
 - Portal 1 da 4ª edição: os capítulos 16 (o botão de desligar), 18 (jogos de assistência) e 22 (aprender as preferências humanas) foram prometidos.

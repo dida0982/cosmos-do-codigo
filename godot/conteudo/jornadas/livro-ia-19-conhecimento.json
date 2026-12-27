@@ -1,0 +1,192 @@
+{
+  "id": "livro-ia-19-conhecimento",
+  "planeta": 15,
+  "titulo": "Capítulo 19: e se o agente já souber alguma coisa antes de aprender?",
+  "estacoes": [
+    {
+      "id": "pergunta",
+      "titulo": "Aprender já sabendo",
+      "forma": "hipotese",
+      "voce": "uma hipótese",
+      "narracao": "O portal passado terminou com uma pergunta: e se o agente já souber alguma coisa antes de aprender? Até aqui, ele começava do zero. Só que ninguém aprende assim. Quem já sabe dirigir um carro aprende a dirigir um caminhão muito mais rápido. Neste portal, o conhecimento que o agente já tem entra na conta. Você agora é uma hipótese: um palpite que vai ser esticado, cortado e testado."
+    },
+    {
+      "id": "logica",
+      "titulo": "Um palpite escrito em lógica",
+      "forma": "hipotese",
+      "voce": "uma frase lógica",
+      "narracao": "Lembra do restaurante? Uma hipótese pode ser escrita como uma frase: vou esperar se, e somente se, há alguns clientes. Essa frase separa o mundo em dois: o que ela aceita e o que ela recusa. Ela pode errar de dois jeitos. No falso negativo, ela diz não, mas a resposta era sim. No falso positivo, ela diz sim, mas a resposta era não. Cada erro pede um conserto diferente."
+    },
+    {
+      "id": "ajustar",
+      "titulo": "Esticar e cortar",
+      "forma": "hipotese",
+      "voce": "um retângulo que muda",
+      "narracao": "Agora é com você. A hipótese é o retângulo: ela diz sim para tudo que está dentro. Os exemplos chegam um por um. Se um exemplo verde ficar de fora, estique um lado: isso é generalizar. Se um vermelho ficar dentro, corte um lado: isso é especializar. Só não vale estragar os exemplos que já estavam certos.",
+      "desafio": {
+        "instrucao": "← e →: escolher o lado. ↑: esticar. ↓: cortar. Enter: testar.",
+        "sucesso": "Isso! Você manteve um único palpite e o consertou a cada erro. John Stuart Mill já descrevia essa ideia em 1843. O problema é que cada conserto obriga a rever todos os exemplos antigos e, às vezes, a voltar atrás. Segure → para continuar."
+      }
+    },
+    {
+      "id": "versoes",
+      "titulo": "Guardar todas as hipóteses",
+      "forma": "hipotese",
+      "voce": "muitas hipóteses juntas",
+      "narracao": "E se, em vez de escolher uma hipótese, o agente guardasse todas as que ainda servem? Esse conjunto se chama espaço de versões. Agora é com você: aqui estão todos os retângulos possíveis que contêm o primeiro exemplo. Verde é onde todos dizem sim. Escuro, onde todos dizem não. Amarelo é onde eles discordam. Pergunte até sobrar uma hipótese só.",
+      "desafio": {
+        "instrucao": "Setas: mover. Enter: perguntar esta casa.",
+        "sucesso": "Isso! Sobrou uma só. Perguntar onde todas concordam não ensina nada. A melhor pergunta é aquela em que as hipóteses se dividem ao meio. E nunca foi preciso rever um exemplo antigo. Segure → para continuar."
+      }
+    },
+    {
+      "id": "limites",
+      "titulo": "Dois limites e um defeito",
+      "forma": "hipotese",
+      "voce": "um limite do espaço",
+      "narracao": "Guardar todas as hipóteses parece impossível, porque elas podem ser infinitas. O truque é guardar só as pontas: as mais específicas e as mais gerais. Tudo o que está no meio também serve. É como dizer de 1 a 2 em vez de listar todos os números. Um programa com essa ideia, o Meta-DENDRAL, descobriu regras de química que foram publicadas em revista científica. Mas há um defeito grave: um único exemplo anotado errado pode eliminar a hipótese certa, e o espaço fica vazio."
+    },
+    {
+      "id": "viajante",
+      "titulo": "Um exemplo só",
+      "forma": "hipotese",
+      "voce": "a primeira impressão de um viajante",
+      "narracao": "Às vezes, um único exemplo basta. Um viajante chega ao Brasil e conhece a primeira pessoa. Ela fala português e se chama Fernando.",
+      "previsao": {
+        "pergunta": "O que o viajante conclui sobre os brasileiros?",
+        "opcoes": [
+          "Que falam português e se chamam Fernando",
+          "Que falam português, mas não que se chamam Fernando",
+          "Nada, porque um exemplo nunca basta"
+        ],
+        "comentario": "Que falam português, mas não que se chamam Fernando. Os dois fatos apareceram uma vez cada. A diferença está no que o viajante já sabia: pessoas do mesmo país costumam falar a mesma língua, mas não têm o mesmo nome. O conhecimento diz o que dá para generalizar."
+      }
+    },
+    {
+      "id": "papeis",
+      "titulo": "Três jeitos de usar o que já se sabe",
+      "forma": "hipotese",
+      "voce": "uma hipótese com ajuda",
+      "narracao": "O conhecimento ajuda de três jeitos. No primeiro, ele explica o exemplo: um homem das cavernas vê o amigo Zog assar um lagarto num espeto, entende por que a mão não queima e já sabe assar qualquer comida. No segundo, ele aponta o que importa, como o viajante e a língua. No terceiro, ele se junta a uma hipótese nova: um estudante sabe a doença, vê o médico receitar um remédio e supõe que o remédio serve para ela."
+    },
+    {
+      "id": "explicar",
+      "titulo": "Entender uma vez, usar sempre",
+      "forma": "hipotese",
+      "voce": "uma conta que virou regra",
+      "narracao": "O primeiro jeito se chama aprendizagem baseada em explicação. O agente resolve um problema passo a passo e depois olha para a própria solução: quais partes eram deste caso, e quais valem sempre? No livro, um programa gasta 136 passos para achar a derivada de xis ao quadrado, e 99 deles são becos sem saída. Se ele só decorar a resposta, ela serve para xis. Se trocar xis por uma variável, vira uma regra que serve para qualquer letra. Ele não descobriu um fato novo: ficou mais rápido no que já podia fazer."
+    },
+    {
+      "id": "custo",
+      "titulo": "Regras demais",
+      "forma": "hipotese",
+      "voce": "uma regra na estante",
+      "narracao": "Então, parece uma boa ideia guardar uma regra nova para cada problema resolvido. Será?",
+      "previsao": {
+        "pergunta": "O agente guarda uma regra nova a cada problema que resolve. O que acontece com a velocidade dele?",
+        "opcoes": [
+          "Só aumenta, porque ele sabe cada vez mais",
+          "Pode até cair, porque ele precisa testar todas as regras",
+          "Não muda nada"
+        ],
+        "comentario": "Pode até cair. A cada passo, o agente testa as regras guardadas, até as que não servem. Em 1988, Steven Minton mostrou que, sem cuidado, isso deixa o programa mais lento. Vale guardar as regras que servem para muitos casos e que são fáceis de testar."
+      }
+    },
+    {
+      "id": "relevancia",
+      "titulo": "Saber o que importa",
+      "forma": "hipotese",
+      "voce": "um atributo que importa",
+      "narracao": "O segundo jeito é saber o que importa. O livro chama isso de determinação: a nacionalidade determina a língua. O material e a temperatura determinam a condutância de um metal, ou seja, o quanto ele deixa a corrente passar. O dia da semana, não. O ganho é enorme: com 16 atributos de sim ou não, há 65.536 combinações para observar. Se o agente sabe que só 5 importam, sobram 32."
+    },
+    {
+      "id": "cobre",
+      "titulo": "O que determina a condutância?",
+      "forma": "hipotese",
+      "voce": "uma medição de laboratório",
+      "narracao": "Agora é com você. Estas são as seis medições do livro. Ligue o menor grupo de colunas que explica a condutância. A regra é simples: se duas amostras são iguais nas colunas ligadas, a condutância delas também precisa ser igual. Quando não é, o jogo mostra o conflito em vermelho.",
+      "desafio": {
+        "instrucao": "← e →: escolher a coluna. ↑ ou ↓: ligar e desligar. Enter: responder.",
+        "sucesso": "Isso! Material e temperatura. Massa e tamanho mudam de amostra para amostra, mas não é preciso olhar para eles. Achar o menor grupo é difícil quando há muitas colunas, mas depois disso falta muito menos para aprender. Segure → para continuar."
+      }
+    },
+    {
+      "id": "relacoes",
+      "titulo": "Quando colunas não bastam",
+      "forma": "hipotese",
+      "voce": "uma relação entre pessoas",
+      "narracao": "Tente ensinar a palavra avô com uma tabela de colunas. Não dá: ser avô não é uma característica de uma pessoa, e sim uma relação entre duas, que passa por uma terceira. Para isso existe a programação em lógica indutiva, que aprende regras em lógica de primeira ordem, como as do portal 8. E tem um bônus: a regra que sai pode ser lida e discutida por uma pessoa."
+    },
+    {
+      "id": "avo",
+      "titulo": "Ensine o que é um avô",
+      "forma": "hipotese",
+      "voce": "uma regra crescendo",
+      "narracao": "Agora é com você. Numa família inventada de 20 pessoas, há 400 pares, e só 12 são de avô e neto. A regra começa vazia e aceita todos os 400. Acrescente uma condição por vez. A boa condição mantém os 12 pares certos e joga fora o maior número de errados. Foi assim que trabalhou o FOIL, um programa de 1990.",
+      "desafio": {
+        "instrucao": "← e →: ver cada condição. Enter: acrescentar.",
+        "sucesso": "Isso! X é avô de Y se X é pai de Z, e Z é pai ou mãe de Y. A regra aceita os 12 pares certos e nenhum errado, e serve para qualquer família. Uma árvore de decisão com colunas não chegaria lá. Segure → para continuar."
+      }
+    },
+    {
+      "id": "inversa",
+      "titulo": "A prova de trás para a frente",
+      "forma": "hipotese",
+      "voce": "uma prova ao contrário",
+      "narracao": "Há outro caminho. No portal 7, a resolução juntava duas cartas e tirava uma conclusão. A resolução inversa faz o contrário: parte da conclusão e pergunta quais cartas a teriam produzido. No meio do caminho, ela pode inventar uma palavra nova. Procurando a regra de ancestral, o programa cria um símbolo sem nome, que nós reconhecemos: pai ou mãe. O livro lembra que grandes saltos da ciência foram assim, como quando Galileu passou a falar em aceleração."
+    },
+    {
+      "id": "descobertas",
+      "titulo": "Regras que viraram ciência",
+      "forma": "hipotese",
+      "voce": "uma descoberta",
+      "narracao": "Essas regras saíram do laboratório de computação. O programa PROGOL aprendeu regras sobre como as proteínas se dobram, publicadas numa revista de biologia. E, em 2009, um robô cientista chamado Adam criou hipóteses sobre os genes da levedura do pão, fez os experimentos sozinho e acertou. Os pesquisadores confirmaram as conclusões dele à mão."
+    },
+    {
+      "id": "hoje",
+      "titulo": "O que mudou desde o livro",
+      "forma": "hipotese",
+      "voce": "uma hipótese de 2026",
+      "narracao": "A programação em lógica indutiva continua viva, mas não virou o caminho principal. Na dobra das proteínas, quem deu o grande salto foi uma rede neural, o AlphaFold, premiada com o Nobel de Química de 2024. Ela acerta muito, mas não entrega uma regra que se possa ler. E a ideia deste capítulo voltou com outra roupa: em 2020, o GPT-3 mostrou que um modelo que já leu muito texto aprende uma tarefa nova com poucos exemplos. O conhecimento prévio agora mora nos pesos da rede."
+    },
+    {
+      "id": "fim",
+      "titulo": "O próximo passo",
+      "forma": "hipotese",
+      "voce": "uma regra aprendida",
+      "narracao": "Agora o agente aprende com o que já sabe: conserta um palpite, guarda todos os que servem, entende um exemplo e tira uma regra, escolhe o que importa e aprende relações. Mas quase tudo aqui supôs exemplos sem erro e hipóteses que são verdadeiras ou falsas. E se os dados tiverem ruído, e nenhuma hipótese for certeza?"
+    }
+  ],
+  "quiz": {
+    "pergunta": "No desafio do espaço de versões, por que perguntar uma casa verde não ajudava em nada?",
+    "opcoes": [
+      "Porque casas verdes sempre são ruído",
+      "Porque todas as hipóteses que restavam já diziam sim para ela",
+      "Porque o jogo só aceita perguntas em casas escuras"
+    ],
+    "correta": 1,
+    "acerto": "Isso! Se todas concordam, a resposta já é conhecida e nenhuma hipótese é eliminada. Só se aprende onde há discordância.",
+    "erro": "Ainda não. Pense no que a cor verde queria dizer. Tente outra opção.",
+    "por_que": [
+      "Não havia ruído nesse desafio. O verde mostrava onde todas as hipóteses concordavam no sim.",
+      "",
+      "O jogo aceita perguntar qualquer casa, mas as escuras também não ensinam: ali, todas já diziam não."
+    ]
+  },
+  "revisao": {
+    "pergunta": "Lembra da superadaptação, no portal 18? No desafio do cobre, tamanho e temperatura explicavam as seis medições. O que as duas situações têm em comum?",
+    "opcoes": [
+      "Uma coincidência dos poucos exemplos parece uma regra",
+      "As duas precisam de um robô no laboratório",
+      "As duas só acontecem com metais"
+    ],
+    "correta": 0,
+    "acerto": "Isso! Com poucos exemplos, o acaso pode imitar uma regra. Uma medição nova desfez a coincidência, assim como os pontos amarelos desmascararam o grau 6. Segure → para voltar à superfície.",
+    "erro": "Ainda não. Pense no que aconteceu quando chegou uma medição nova. Tente outra opção.",
+    "por_que": [
+      "",
+      "O robô apareceu na estação das descobertas. A coincidência do cobre e a do polinômio não dependem dele.",
+      "No portal 18, a superadaptação apareceu com um dado e com um polinômio, sem metal nenhum."
+    ]
+  }
+}

@@ -58,6 +58,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File ferramentas\teste\testar_god
 
 # Narração de um tema. Rode de dentro de ferramentas\voz. A voz é o Kokoro pm_alex, escolhida pelo Guilherme: não troque sem ele pedir.
 uv run --no-project --python 3.11 --with "kokoro>=0.9" --with soundfile --with numpy python gerar_jornada.py ..\..\godot\conteudo\jornadas\<jornada>.json ..\..\godot\conteudo\audio\<jornada>
+# Em inglês (--en), acrescente --exclude-newer 2026-11-08 depois de "uv run": a versão nova do torch quebrou uma dependência do Kokoro.
 # Depois, converta cada .wav para MP3 e apague o .wav
 ffmpeg -i <estacao>.wav -codec:a libmp3lame -b:a 96k <estacao>.mp3
 

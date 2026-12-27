@@ -175,7 +175,7 @@
       "id": "cap19",
       "titulo": "19. Conhecimento em aprendizagem",
       "subtitulo": "Parte V do livro",
-      "jornada": null,
+      "jornada": "livro-ia-19-conhecimento",
       "azimute": 89.77,
       "distancia": 2.015,
       "cor": "#ff8a3d"

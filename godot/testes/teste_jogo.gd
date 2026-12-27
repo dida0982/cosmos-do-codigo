@@ -49,7 +49,7 @@ func _ready() -> void:
 		jogo.pousar(jogo.cosmos.planeta_por_id(15))
 		await espera(1.5)
 		# Os portais mais novos, entrando direto em cada um.
-		for par in [["cap18", _percorrer_portal_18]]:
+		for par in [["cap19", _percorrer_portal_19]]:
 			for tema in jogo.construidos[15]["temas"]:
 				if tema["id"] == par[0]:
 					jogo.entrar_no_tema(tema, 0)
@@ -2270,6 +2270,7 @@ func _visitar_livro() -> void:
 	await _jogar_portal_16()
 	await _jogar_portal_17()
 	await _jogar_portal_18()
+	await _jogar_portal_19()
 	await toque(KEY_ESCAPE)
 	conferir(await ate_que(func(e): return e["estado"] == "cosmos", 10.0), "Esc decola do planeta do livro")
 	await espera(0.5)
@@ -3285,3 +3286,166 @@ func _jogar_separar(mundo: Node) -> void:
 	conferir(not jogo.estado_do_jogo()["em_desafio"], "para o OU exclusivo, não existe linha, e o desafio termina")
 	await espera(0.8)
 	await foto("s11_fim")
+
+
+func _jogar_portal_19() -> void:
+	conferir(jogo.estado_do_jogo()["alvo_superficie"] == "cap19", "depois do portal 18, o destino é o portal 19")
+	tecla(KEY_F, true)
+	await espera(0.8)
+	tecla(KEY_F, false)
+	tecla(KEY_UP, true)
+	tecla(KEY_SHIFT, true)
+	var chegou := await ate_que(func(e): return e["perto_superficie"] == "cap19", 30.0)
+	tecla(KEY_SHIFT, false)
+	tecla(KEY_UP, false)
+	conferir(chegou, "seguindo a trilha, o personagem chega ao portal 19")
+	await espera(0.3)
+	await toque(KEY_ENTER)
+	await _percorrer_portal_19()
+
+
+func _percorrer_portal_19() -> void:
+	conferir(await ate_que(func(e): return e["tema"] == "cap19" and e["estado"] == "jornada", 10.0), "o portal 19 abre o capítulo do livro")
+	await espera(1.5)
+	conferir(jogo.estado_do_jogo()["narrador_tocando"], "a narração do portal 19 toca")
+	var mundo: Node = jogo.jornada.mundo
+	conferir(mundo.cobertura([]) == Vector2i(12, 388), "a família tem 12 pares de avô e 388 errados, como no livro")
+	await foto("t00")
+	for i in range(1, 17):
+		tecla(KEY_RIGHT, true)
+		var chegou_parada := await ate_que(func(e): return e["indice"] == i, 40.0)
+		tecla(KEY_RIGHT, false)
+		if not chegou_parada:
+			conferir(false, "o jogador chega à parada %d do portal 19" % i)
+		await espera(1.0)
+		match i:
+			2:
+				await _jogar_esticar(mundo)
+			3:
+				await _jogar_versoes(mundo)
+			5:
+				conferir("viajante conclui" in jogo.estado_do_jogo()["dica"] and not mundo._viajante_depois.visible, "a previsão do viajante aparece, com a resposta escondida")
+				await toque(KEY_2)
+				await espera(0.5)
+				conferir(mundo._viajante_depois.visible, "depois da previsão, aparece o que o país determina")
+			8:
+				conferir("velocidade" in jogo.estado_do_jogo()["dica"] and not mundo._custo_depois.visible, "a previsão das regras aparece, com a resposta escondida")
+				await toque(KEY_2)
+			10:
+				await _jogar_cobre(mundo)
+			12:
+				await _jogar_avo(mundo)
+			_:
+				await espera(2.0)
+		await espera(0.8)
+		await foto("t%02d" % i)
+	conferir("casa verde" in jogo.estado_do_jogo()["dica"] and jogo.estado_do_jogo()["quiz_pendente"], "o quiz do portal 19 aparece")
+	await toque(_tecla_quiz(false))
+	conferir(jogo.estado_do_jogo()["quiz_pendente"] and "Ainda não." in jogo.estado_do_jogo()["dica"], "a resposta errada do portal 19 explica o erro")
+	await toque(_tecla_quiz(true))
+	conferir("portal 18" in jogo.estado_do_jogo()["dica"] and jogo.estado_do_jogo()["quiz_pendente"], "depois do quiz, vem a revisão do portal 18")
+	await foto("t16_revisao")
+	await toque(_tecla_quiz(true))
+	conferir(not jogo.estado_do_jogo()["quiz_pendente"], "a resposta certa libera a saída do portal 19")
+	await espera(0.3)
+	tecla(KEY_RIGHT, true)
+	var voltou := await ate_que(func(e): return e["estado"] == "superficie", 15.0)
+	tecla(KEY_RIGHT, false)
+	conferir(voltou and jogo.estado_do_jogo()["temas_feitos"].has("15:cap19"), "ao terminar, o portal 19 fica concluído")
+	await espera(1.0)
+
+
+func _toques(codigo: Key, vezes: int) -> void:
+	for _i in vezes:
+		await toque(codigo)
+
+
+func _jogar_esticar(mundo: Node) -> void:
+	conferir(jogo.estado_do_jogo()["em_desafio"] and mundo.aj_vistos == 1, "a hipótese começa com um exemplo")
+	await toque(KEY_ENTER)
+	conferir(mundo.aj_vistos == 2 and "Generalize" in jogo.estado_do_jogo()["dica"], "chega um falso negativo")
+	await toque(KEY_ENTER)
+	conferir(mundo.aj_vistos == 2 and "falso negativo" in jogo.estado_do_jogo()["dica"], "sem consertar, o teste explica o falso negativo")
+	await foto("t02_falso_negativo")
+	await toque(KEY_RIGHT)
+	await _toques(KEY_UP, 2)
+	await toque(KEY_ENTER)
+	conferir(mundo.aj_vistos == 3 and "Especialize" in jogo.estado_do_jogo()["dica"], "esticando a direita, chega um falso positivo")
+	await _toques(KEY_RIGHT, 2)
+	await toque(KEY_DOWN)
+	await toque(KEY_ENTER)
+	conferir(mundo.aj_vistos == 4, "cortando em cima, o falso positivo sai")
+	await toque(KEY_RIGHT)
+	await toque(KEY_DOWN)
+	await toque(KEY_ENTER)
+	conferir(mundo.aj_vistos == 5, "cortando a esquerda, chega o último exemplo")
+	await _toques(KEY_RIGHT, 2)
+	await toque(KEY_UP)
+	await toque(KEY_ENTER)
+	conferir(not jogo.estado_do_jogo()["em_desafio"] and mundo.aj_ret == [2, 5, 0, 3], "a hipótese final concorda com os cinco exemplos")
+
+
+func _perguntar_casa(mundo: Node, casa: Vector2i) -> void:
+	while mundo.ve_cursor.x != casa.x:
+		await toque(KEY_RIGHT if mundo.ve_cursor.x < casa.x else KEY_LEFT)
+	while mundo.ve_cursor.y != casa.y:
+		await toque(KEY_UP if mundo.ve_cursor.y < casa.y else KEY_DOWN)
+	await toque(KEY_ENTER)
+
+
+func _jogar_versoes(mundo: Node) -> void:
+	conferir(jogo.estado_do_jogo()["em_desafio"] and mundo.ve_hipoteses.size() == 108, "o espaço de versões começa com 108 retângulos")
+	await foto("t03_inicio")
+	await toque(KEY_ENTER)
+	conferir(mundo.ve_hipoteses.size() == 108 and "todas já dizem sim" in jogo.estado_do_jogo()["dica"], "perguntar uma casa verde não elimina nada")
+	await _perguntar_casa(mundo, Vector2i(3, 1))
+	conferir(mundo.ve_hipoteses.size() == 54, "uma boa pergunta corta o espaço ao meio")
+	await _perguntar_casa(mundo, Vector2i(2, 0))
+	await _perguntar_casa(mundo, Vector2i(1, 3))
+	await foto("t03_meio")
+	await _perguntar_casa(mundo, Vector2i(0, 1))
+	await _perguntar_casa(mundo, Vector2i(1, 4))
+	conferir(jogo.estado_do_jogo()["em_desafio"], "com 3 hipóteses, o desafio continua")
+	await _perguntar_casa(mundo, Vector2i(4, 1))
+	conferir(not jogo.estado_do_jogo()["em_desafio"] and mundo.ve_hipoteses == [[1, 3, 1, 3]], "seis boas perguntas acham a hipótese certa")
+
+
+func _jogar_cobre(mundo: Node) -> void:
+	conferir(jogo.estado_do_jogo()["em_desafio"], "o desafio do cobre começa")
+	await toque(KEY_RIGHT)
+	await toque(KEY_UP)
+	await toque(KEY_ENTER)
+	conferir("Falta uma coluna" in jogo.estado_do_jogo()["dica"], "só a temperatura deixa um conflito")
+	await foto("t10_conflito")
+	await _toques(KEY_RIGHT, 2)
+	await toque(KEY_UP)
+	await toque(KEY_ENTER)
+	conferir(mundo.co_nova and "coincidência" in jogo.estado_do_jogo()["dica"], "tamanho e temperatura explicam as seis, e a sétima amostra desfaz a coincidência")
+	await foto("t10_coincidencia")
+	await toque(KEY_LEFT)
+	await toque(KEY_UP)
+	await toque(KEY_ENTER)
+	conferir(jogo.estado_do_jogo()["em_desafio"] and "menos colunas" in jogo.estado_do_jogo()["dica"], "três colunas explicam, mas não são o menor grupo")
+	await toque(KEY_RIGHT)
+	await toque(KEY_UP)
+	await toque(KEY_ENTER)
+	conferir(not jogo.estado_do_jogo()["em_desafio"], "material e temperatura resolvem o desafio")
+
+
+func _jogar_avo(mundo: Node) -> void:
+	conferir(jogo.estado_do_jogo()["em_desafio"] and mundo.av_passo == 0, "a regra do avô começa vazia")
+	await toque(KEY_ENTER)
+	conferir(mundo.av_passo == 0 and "perde pares certos" in jogo.estado_do_jogo()["dica"], "ser mãe perde os pares certos")
+	await _toques(KEY_RIGHT, 2)
+	await toque(KEY_ENTER)
+	conferir(mundo.av_passo == 0 and "228" in jogo.estado_do_jogo()["dica"], "pai ou mãe aceita 228 errados, e existe condição melhor")
+	await foto("t12_quase")
+	await toque(KEY_RIGHT)
+	await toque(KEY_ENTER)
+	conferir(mundo.av_passo == 1 and "108" in jogo.estado_do_jogo()["dica"], "ser pai de Z deixa 108 errados")
+	await _toques(KEY_RIGHT, 2)
+	await toque(KEY_ENTER)
+	conferir(mundo.av_passo == 1 and "4 de 12" in jogo.estado_do_jogo()["dica"], "só o pai na segunda condição perde avôs")
+	await toque(KEY_RIGHT)
+	await toque(KEY_ENTER)
+	conferir(not jogo.estado_do_jogo()["em_desafio"] and mundo.cobertura(mundo._regra_av(false)) == Vector2i(12, 0), "a regra final aceita os 12 avôs e nenhum errado")

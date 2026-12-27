@@ -1,0 +1,192 @@
+{
+  "id": "livro-ia-19-conhecimento",
+  "planeta": 15,
+  "titulo": "Chapter 19: what if the agent already knows something before it learns?",
+  "estacoes": [
+    {
+      "id": "pergunta",
+      "titulo": "Learning when you already know",
+      "forma": "hipotese",
+      "voce": "a hypothesis",
+      "narracao": "The last portal ended with a question: what if the agent already knows something before it learns? Until now, it started from scratch. But nobody learns like that. If you can drive a car, you learn to drive a truck much faster. In this portal, what the agent already knows joins the calculation. You are now a hypothesis: a guess that will be stretched, trimmed, and tested."
+    },
+    {
+      "id": "logica",
+      "titulo": "A guess written in logic",
+      "forma": "hipotese",
+      "voce": "a logical sentence",
+      "narracao": "Remember the restaurant? A hypothesis can be written as a sentence: I will wait if, and only if, there are some customers. That sentence splits the world in two: what it accepts and what it rejects. It can be wrong in two ways. In a false negative, it says no, but the answer was yes. In a false positive, it says yes, but the answer was no. Each mistake needs a different repair."
+    },
+    {
+      "id": "ajustar",
+      "titulo": "Stretch and trim",
+      "forma": "hipotese",
+      "voce": "a changing rectangle",
+      "narracao": "Now it's your turn. The hypothesis is the rectangle: it says yes to everything inside. Examples arrive one by one. If a green example is left outside, stretch a side: that is generalizing. If a red one is inside, trim a side: that is specializing. Just don't break the examples that were already right.",
+      "desafio": {
+        "instrucao": "← and →: choose the side. ↑: stretch. ↓: trim. Enter: test.",
+        "sucesso": "That's it! You kept a single guess and repaired it after each mistake. John Stuart Mill described this idea back in 1843. The trouble is that every repair means checking all the old examples again and, sometimes, backing up. Hold → to continue."
+      }
+    },
+    {
+      "id": "versoes",
+      "titulo": "Keep every hypothesis",
+      "forma": "hipotese",
+      "voce": "many hypotheses together",
+      "narracao": "What if, instead of picking one hypothesis, the agent kept every one that still fits? That set is called the version space. Now it's your turn: here are all the possible rectangles that contain the first example. Green is where they all say yes. Dark is where they all say no. Yellow is where they disagree. Ask until only one hypothesis is left.",
+      "desafio": {
+        "instrucao": "Arrows: move. Enter: ask about this square.",
+        "sucesso": "That's it! Only one is left. Asking where they all agree teaches nothing. The best question is the one that splits the hypotheses in half. And you never had to look back at an old example. Hold → to continue."
+      }
+    },
+    {
+      "id": "limites",
+      "titulo": "Two boundaries and a flaw",
+      "forma": "hipotese",
+      "voce": "a boundary of the space",
+      "narracao": "Keeping every hypothesis sounds impossible, because there may be infinitely many. The trick is to keep only the ends: the most specific ones and the most general ones. Everything in between also fits. It's like saying from 1 to 2 instead of listing every number. A program built on this idea, Meta-DENDRAL, found chemistry rules that were published in a scientific journal. But there is a serious flaw: a single mislabeled example can eliminate the right hypothesis, and the space ends up empty."
+    },
+    {
+      "id": "viajante",
+      "titulo": "Just one example",
+      "forma": "hipotese",
+      "voce": "a traveler's first impression",
+      "narracao": "Sometimes a single example is enough. A traveler arrives in Brazil and meets the first person. He speaks Portuguese, and his name is Fernando.",
+      "previsao": {
+        "pergunta": "What does the traveler conclude about Brazilians?",
+        "opcoes": [
+          "That they speak Portuguese and are named Fernando",
+          "That they speak Portuguese, but not that they are named Fernando",
+          "Nothing, because one example is never enough"
+        ],
+        "comentario": "That they speak Portuguese, but not that they are named Fernando. Each fact showed up once. The difference is what the traveler already knew: people from the same country tend to speak the same language, but they don't share a name. Knowledge tells you what can be generalized."
+      }
+    },
+    {
+      "id": "papeis",
+      "titulo": "Three ways to use what you know",
+      "forma": "hipotese",
+      "voce": "a hypothesis with help",
+      "narracao": "Knowledge helps in three ways. In the first, it explains the example: a caveman watches his friend Zog roast a lizard on a stick, understands why the hand doesn't burn, and now knows how to roast any food. In the second, it points to what matters, like the traveler and the language. In the third, it joins a new hypothesis: a student knows the disease, sees the doctor prescribe a drug, and guesses that the drug treats it."
+    },
+    {
+      "id": "explicar",
+      "titulo": "Understand once, use forever",
+      "forma": "hipotese",
+      "voce": "a calculation turned into a rule",
+      "narracao": "The first way is called explanation-based learning. The agent solves a problem step by step, then looks back at its own solution: which parts belonged to this case, and which always hold? In the book, a program takes 136 steps to find the derivative of x squared, and 99 of them are dead ends. If it only memorizes the answer, it works for x. If it swaps x for a variable, it gets a rule that works for any letter. It didn't discover a new fact: it got faster at something it could already do."
+    },
+    {
+      "id": "custo",
+      "titulo": "Too many rules",
+      "forma": "hipotese",
+      "voce": "a rule on the shelf",
+      "narracao": "So it seems like a good idea to keep a new rule for every solved problem. Is it?",
+      "previsao": {
+        "pergunta": "The agent keeps a new rule for every problem it solves. What happens to its speed?",
+        "opcoes": [
+          "It only goes up, because it knows more and more",
+          "It may even go down, because it has to test every rule",
+          "Nothing changes"
+        ],
+        "comentario": "It may even go down. At each step, the agent tests the stored rules, even the useless ones. In 1988, Steven Minton showed that, without care, this makes the program slower. The rules worth keeping are the ones that cover many cases and are easy to test."
+      }
+    },
+    {
+      "id": "relevancia",
+      "titulo": "Knowing what matters",
+      "forma": "hipotese",
+      "voce": "an attribute that matters",
+      "narracao": "The second way is knowing what matters. The book calls this a determination: nationality determines language. Material and temperature determine a metal's conductance, that is, how easily current flows through it. The day of the week doesn't. The gain is huge: with 16 yes-or-no attributes, there are 65,536 combinations to observe. If the agent knows that only 5 matter, 32 are left."
+    },
+    {
+      "id": "cobre",
+      "titulo": "What determines conductance?",
+      "forma": "hipotese",
+      "voce": "a lab measurement",
+      "narracao": "Now it's your turn. These are the six measurements from the book. Switch on the smallest group of columns that explains conductance. The rule is simple: if two samples match in the columns that are on, their conductance must match too. When it doesn't, the game shows the conflict in red.",
+      "desafio": {
+        "instrucao": "← and →: choose the column. ↑ or ↓: switch on and off. Enter: answer.",
+        "sucesso": "That's it! Material and temperature. Mass and size change from sample to sample, but you don't need to look at them. Finding the smallest group is hard when there are many columns, but after that there is much less left to learn. Hold → to continue."
+      }
+    },
+    {
+      "id": "relacoes",
+      "titulo": "When columns aren't enough",
+      "forma": "hipotese",
+      "voce": "a relation between people",
+      "narracao": "Try to teach the word grandfather with a table of columns. You can't: being a grandfather isn't a feature of one person, it's a relation between two, and it goes through a third. That's what inductive logic programming is for. It learns rules in first-order logic, like the ones in portal 8. And there's a bonus: the rule that comes out can be read and debated by a person."
+    },
+    {
+      "id": "avo",
+      "titulo": "Teach what a grandfather is",
+      "forma": "hipotese",
+      "voce": "a growing rule",
+      "narracao": "Now it's your turn. In a made-up family of 20 people, there are 400 pairs, and only 12 are a grandfather and a grandchild. The rule starts empty and accepts all 400. Add one condition at a time. A good condition keeps the 12 right pairs and throws out as many wrong ones as possible. That's how FOIL worked, a program from 1990.",
+      "desafio": {
+        "instrucao": "← and →: see each condition. Enter: add it.",
+        "sucesso": "That's it! X is the grandfather of Y if X is the father of Z, and Z is a parent of Y. The rule accepts the 12 right pairs and no wrong ones, and it works for any family. A decision tree with columns would never get there. Hold → to continue."
+      }
+    },
+    {
+      "id": "inversa",
+      "titulo": "A proof in reverse",
+      "forma": "hipotese",
+      "voce": "a proof running backwards",
+      "narracao": "There's another path. In portal 7, resolution joined two cards and drew a conclusion. Inverse resolution does the opposite: it starts from the conclusion and asks which cards would have produced it. Along the way, it can invent a new word. Looking for the rule for ancestor, the program creates a nameless symbol that we recognize: parent. The book recalls that great leaps in science were like this, as when Galileo started to speak of acceleration."
+    },
+    {
+      "id": "descobertas",
+      "titulo": "Rules that became science",
+      "forma": "hipotese",
+      "voce": "a discovery",
+      "narracao": "These rules made it out of the computer lab. The program PROGOL learned rules about how proteins fold, published in a biology journal. And in 2009, a robot scientist named Adam came up with hypotheses about the genes of baker's yeast, ran the experiments by itself, and got them right. The researchers confirmed its conclusions by hand."
+    },
+    {
+      "id": "hoje",
+      "titulo": "What changed since the book",
+      "forma": "hipotese",
+      "voce": "a hypothesis from 2026",
+      "narracao": "Inductive logic programming is still alive, but it didn't become the main road. In protein folding, the big leap came from a neural network, AlphaFold, honored with the 2024 Nobel Prize in Chemistry. It is very accurate, but it doesn't hand you a rule you can read. And this chapter's idea came back in new clothes: in 2020, GPT-3 showed that a model that has already read a lot of text can learn a new task from a few examples. Prior knowledge now lives in the network's weights."
+    },
+    {
+      "id": "fim",
+      "titulo": "The next step",
+      "forma": "hipotese",
+      "voce": "a learned rule",
+      "narracao": "Now the agent learns with what it already knows: it repairs a guess, keeps every guess that fits, understands one example and draws a rule, picks what matters, and learns relations. But almost everything here assumed examples without mistakes, and hypotheses that are either true or false. What if the data is noisy, and no hypothesis is certain?"
+    }
+  ],
+  "quiz": {
+    "pergunta": "In the version space challenge, why was asking about a green square no help at all?",
+    "opcoes": [
+      "Because green squares are always noise",
+      "Because every remaining hypothesis already said yes to it",
+      "Because the game only accepts questions on dark squares"
+    ],
+    "correta": 1,
+    "acerto": "That's it! If they all agree, the answer is already known and no hypothesis is eliminated. You only learn where there is disagreement.",
+    "erro": "Not yet. Think about what the green color meant. Try another option.",
+    "por_que": [
+      "There was no noise in this challenge. Green showed where every hypothesis agreed on yes.",
+      "",
+      "The game accepts questions on any square, but the dark ones don't teach either: there, they all already said no."
+    ]
+  },
+  "revisao": {
+    "pergunta": "Remember overfitting, in portal 18? In the copper challenge, size and temperature explained the six measurements. What do the two situations have in common?",
+    "opcoes": [
+      "A coincidence in a few examples looks like a rule",
+      "Both need a robot in the lab",
+      "Both only happen with metals"
+    ],
+    "correta": 0,
+    "acerto": "That's it! With few examples, chance can imitate a rule. A new measurement broke the coincidence, just as the yellow points exposed degree 6. Hold → to return to the surface.",
+    "erro": "Not yet. Think about what happened when a new measurement arrived. Try another option.",
+    "por_que": [
+      "",
+      "The robot showed up at the discoveries stop. The copper coincidence and the polynomial one don't depend on it.",
+      "In portal 18, overfitting showed up with a die and with a polynomial, with no metal at all."
+    ]
+  }
+}
