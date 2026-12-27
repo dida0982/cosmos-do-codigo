@@ -6,7 +6,7 @@
 
 ![Tela de abertura do Cosmos do Código](docs/imagens/abertura.jpg)
 
-**Um jogo 3D de exploração, em português e inglês, em que cada planeta é um assunto e cada portal é uma aula que se joga.**
+**Um jogo 3D de exploração, em português e inglês, em que cada planeta é um livro e cada portal é um capítulo que se joga.**
 
 Feito no Godot 4, só com ferramentas gratuitas · Em desenvolvimento
 
@@ -21,6 +21,32 @@ Você tem uma nave e um universo de 16 planetas. Escolha um destino, atravesse n
 Lá dentro, ninguém dá aula para você. **Você é a aula.** Em um portal, você é a mensagem que atravessa um chatbot de ponta a ponta. Em outro, é um número correndo por uma rede neural, ou um robô perdido na neblina.
 
 ![A nave em alta velocidade, a caminho de um planeta](docs/imagens/voo.jpg)
+
+## 📚 Cada planeta é um livro. Cada portal é um capítulo.
+
+O universo nasce de uma estante de verdade. A ideia é simples: **você pousa em um livro, entra em um capítulo e joga a explicação**, com animações 3D em que você faz parte da cena.
+
+| Na estante | No jogo |
+|:---:|:---:|
+| 📖 Livro | 🪐 Planeta |
+| 🔖 Capítulo | 🌀 Portal |
+| 💬 Explicação | 🎬 Animação 3D que você joga |
+
+![Os livros que dão origem ao jogo](docs/imagens/livros/mesa.jpg)
+
+### Os 15 livros
+
+| <img src="docs/imagens/livros/logica-de-programacao.jpg" alt="Capa de Lógica de Programação" width="150"> | <img src="docs/imagens/livros/algoritmos.jpg" alt="Capa de Algoritmos" width="150"> | <img src="docs/imagens/livros/entendendo-algoritmos.jpg" alt="Capa de Entendendo Algoritmos" width="150"> | <img src="docs/imagens/livros/entendendo-estruturas-de-dados.jpg" alt="Capa de Entendendo Estruturas de Dados" width="150"> | <img src="docs/imagens/livros/logica-e-algoritmos-com-javascript.jpg" alt="Capa de Lógica de Programação e Algoritmos com JavaScript" width="150"> |
+|:---:|:---:|:---:|:---:|:---:|
+| **Lógica de Programação**<br>Paulo Silveira e Adriano Almeida | **Algoritmos**, 30ª ed.<br>José Augusto N. G. Manzano e Jayr Figueiredo de Oliveira | **Entendendo Algoritmos**<br>Aditya Y. Bhargava | **Entendendo Estruturas de Dados**<br>Marcello La Rocca | **Lógica de Programação e Algoritmos com JavaScript**<br>Edécio Fernando Iepsen |
+| <img src="docs/imagens/livros/use-a-cabeca-python.jpg" alt="Capa de Use a Cabeça Python" width="150"> | <img src="docs/imagens/livros/use-a-cabeca-java.jpg" alt="Capa de Use a Cabeça Java" width="150"> | <img src="docs/imagens/livros/html5-e-css3.jpg" alt="Capa de HTML5 e CSS3" width="150"> | <img src="docs/imagens/livros/introducao-a-linguagem-sql.jpg" alt="Capa de Introdução à Linguagem SQL" width="150"> | <img src="docs/imagens/livros/codigo-limpo.jpg" alt="Capa de Código Limpo" width="150"> |
+| **Use a Cabeça Python**, 3ª ed.<br>Paul Barry | **Use a Cabeça Java**<br>Kathy Sierra, Bert Bates e Trisha Gee | **HTML5 e CSS3**<br>Elizabeth Castro e Bruce Hyslop | **Introdução à Linguagem SQL**<br>Thomas Nield | **Código Limpo**<br>Robert C. Martin |
+| <img src="docs/imagens/livros/engenharia-de-software.jpg" alt="Capa de Engenharia de Software" width="150"> | <img src="docs/imagens/livros/organizacao-estruturada-de-computadores.jpg" alt="Capa de Organização Estruturada de Computadores" width="150"> | <img src="docs/imagens/livros/sistemas-operacionais-modernos.jpg" alt="Capa de Sistemas Operacionais Modernos" width="150"> | <img src="docs/imagens/livros/redes-de-computadores.jpg" alt="Capa de Redes de Computadores" width="150"> | <img src="docs/imagens/livros/inteligencia-artificial-4-edicao.jpg" alt="Capa de Inteligência Artificial" width="150"> |
+| **Engenharia de Software**, 10ª ed.<br>Ian Sommerville | **Organização Estruturada de Computadores**, 6ª ed.<br>Andrew S. Tanenbaum e Todd Austin | **Sistemas Operacionais Modernos**, 5ª ed.<br>Andrew S. Tanenbaum e Herbert Bos | **Redes de Computadores**, 6ª ed.<br>Andrew Tanenbaum, Nick Feamster e David Wetherall | **Inteligência Artificial**, 4ª ed.<br>Stuart Russell e Peter Norvig |
+
+O planeta de *Inteligência Artificial* já está em construção, capítulo a capítulo. Os outros livros entram um de cada vez.
+
+**Editoras, edições e o planeta de cada livro:** [catálogo completo](docs/LIVROS.md)
 
 ## 🪐 Mundos que dão vontade de explorar
 
@@ -91,6 +117,8 @@ O assistente precisa do [uv](https://docs.astral.sh/uv/) e do [Ollama](https://o
 
 O mapa tem 16 planetas. Três já recebem visitantes, e os outros 13 aparecem no espaço, à espera da vez: Lógica, Organização de Computadores, Sistemas Operacionais, Redes, Estrutura de Dados, Algoritmos, Python, Java, HTML, CSS, JS, Código Limpo e Engenharia de Software.
 
+Dois livros da estante ainda vão ganhar planeta: *Introdução à Linguagem SQL* e *Algoritmos*, de Manzano e Oliveira.
+
 Próxima parada: o capítulo 20 da 3ª edição, *Aprendizagem de modelos probabilísticos*.
 
 ## 🛠️ Como é feito
@@ -109,13 +137,15 @@ ferramentas/  voz, música, idioma, assistente e testes
 docs/         formato, pesquisa, decisões e diário de trabalho
 ```
 
-**Para se aprofundar:** [mapa do universo](universo/MAPA.md) · [como um planeta é feito](docs/BIBLIA_DO_FORMATO.md) · [pesquisa e licenças](docs/PESQUISA.md)
+**Para se aprofundar:** [os livros do universo](docs/LIVROS.md) · [mapa do universo](universo/MAPA.md) · [como um planeta é feito](docs/BIBLIA_DO_FORMATO.md) · [pesquisa e licenças](docs/PESQUISA.md)
 
 ---
 
 <div align="center">
 
-As imagens desta página são capturas do próprio jogo, sem retoque.
+As cenas do jogo são capturas reais, sem retoque. As fotos dos livros são do Guilherme.
+
+As capas pertencem às editoras e aparecem só para identificar os livros. O jogo explica tudo com palavras próprias e não tem vínculo com autores ou editoras.
 
 Criado por [Guilherme Barros](https://github.com/dida0982)
 

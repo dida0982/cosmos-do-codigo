@@ -1,5 +1,7 @@
 # Mapa do Universo
 
+**Cada planeta é um livro, e cada portal é um capítulo** (Guilherme, 27/12/2026). Os 15 livros, com autores, capas e o planeta de cada um, estão em [docs/LIVROS.md](../docs/LIVROS.md).
+
 ## Os 16 planetas
 
 | # | Planeta | Sistema | Como o mundo é (ideia visual) | Conecta com | Status |
@@ -66,5 +68,6 @@ Conexões reais entre os conceitos, usadas nos momentos "lembra?":
 - **06/11/2026, à noite:** chegaram as fotos do sumário e do resumo do capítulo 2. O portal 2 da 4ª edição ficou pronto: a nota do cortador de grama, o robô na neblina e as rotas dos dois passageiros.
 - **27/12/2026:** visual novo em todo o jogo (céus, relevo, plantas, nave, planetas e nebulosas), a pedido do Guilherme, com inspiração em No Man's Sky. README refeito com prints. Falta conferir o desempenho no PC dele.
 - **27/12/2026:** portal 19 da 3ª edição pronto (Conhecimento em aprendizagem), com quatro desafios.
+- **27/12/2026:** o Guilherme definiu que cada planeta é um livro da estante dele e cada portal é um capítulo. Catálogo com 15 livros em [docs/LIVROS.md](../docs/LIVROS.md). Faltam os sumários, dois planetas novos (SQL e Algoritmos, de Manzano e Oliveira) e decidir se HTML e CSS viram um planeta só. O jogo ainda não mudou.
 - **Próximo passo:** na 3ª edição, o portal 20, Aprendizagem de modelos probabilísticos. Na 4ª edição, o portal 3 (Resolução de problemas por meio de busca), assim que chegarem as fotos do capítulo 3 e do resumo.
 - **Pendente:** levar o desafio e o quiz ao tema do chatbot.

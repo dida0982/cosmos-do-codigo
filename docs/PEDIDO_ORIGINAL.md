@@ -26,6 +26,14 @@ Perguntado se preferia assistir ou pilotar, ele respondeu: **pilotar**.
 
 > coloque uma musiquinha  relxante estilo zelda e gams antigos na parte da nave voando pelos planetas
 
+## Cada planeta é um livro (27/12/2026)
+
+Mensagem enviada com 16 fotos: 15 capas e a mesa com os livros.
+
+> deixe esses livros e os nomes deles e os nomes do autores e etc tudo organizadinho salvo la no repositorioa do github do jogo que nos estamos fazendo o jogo cosmos do codigo alguma coisa assim. e deixe as umagens salvas la no repositorio tmb se der deixa no readme tmv para mostrar que o jogo vai ser baseado nessas livros onde cada planeta é  um desses livros e cada portal dentro do planeta é  um capitulo do livro que vai ser explicado de forma ilustratiuva atravers de videos 3d. atualiza o readme desse projeto para mim
+
+"Vídeos 3D" foi lido como as animações 3D jogáveis de sempre, por causa da correção de 04/11/2026: "quiero como se fosse um jogo".
+
 ## O que isso exige
 
 - Gratuito do começo ao fim
