@@ -5,6 +5,7 @@ config_version=5
 config/name="Cosmos do Código"
 config/description="Um jogo 3D em português sobre computação."
 run/main_scene="res://principal.tscn"
+run/max_fps=60
 config/features=PackedStringArray("4.7", "Forward Plus")
 
 [display]

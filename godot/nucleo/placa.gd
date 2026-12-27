@@ -24,7 +24,7 @@ func _init(linhas: Array, largura: float, opcoes := {}) -> void:
 	var painel := PanelContainer.new()
 	painel.size = Vector2(LARGURA_PIXELS, altura_pixels)
 	var estilo := StyleBoxFlat.new()
-	estilo.bg_color = Color(0.024, 0.035, 0.094, 0.93)
+	estilo.bg_color = Color(0.024, 0.035, 0.094, opcoes.get("fundo", 0.93))
 	estilo.border_color = opcoes.get("borda", Color(1, 1, 1, 0.35))
 	estilo.set_border_width_all(4)
 	estilo.set_corner_radius_all(26)

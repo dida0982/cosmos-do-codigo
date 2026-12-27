@@ -1,43 +1,122 @@
+<div align="center">
+
 # 🌌 Cosmos do Código
 
-Um jogo 3D em português sobre computação, feito só com ferramentas gratuitas. Você pilota uma nave entre planetas, pousa, anda a pé e escolhe um tema. Dentro do tema, você vira parte da explicação: no planeta da Inteligência Artificial, você pode ser a mensagem que atravessa um chatbot de ponta a ponta.
+### E se, em vez de ler sobre computação, você pudesse voar até ela?
 
-## Como jogar
+![Tela de abertura do Cosmos do Código](docs/imagens/abertura.jpg)
 
-Clique duas vezes em `jogar.bat`. Ele precisa do [Godot 4](https://godotengine.org/), que pode ser instalado com `winget install --id GodotEngine.GodotEngine`.
+**Um jogo 3D de exploração, em português e inglês, em que cada planeta é um assunto e cada portal é uma aula que se joga.**
+
+Feito no Godot 4, só com ferramentas gratuitas · Em desenvolvimento
+
+</div>
+
+---
+
+## 🚀 Pilote. Pouse. Vire parte da explicação.
+
+Você tem uma nave e um universo de 16 planetas. Escolha um destino, atravesse nebulosas e campos de asteroides, pouse e siga a pé até um portal.
+
+Lá dentro, ninguém dá aula para você. **Você é a aula.** Em um portal, você é a mensagem que atravessa um chatbot de ponta a ponta. Em outro, é um número correndo por uma rede neural, ou um robô perdido na neblina.
+
+![A nave em alta velocidade, a caminho de um planeta](docs/imagens/voo.jpg)
+
+## 🪐 Mundos que dão vontade de explorar
+
+Cada planeta tem céu, relevo, plantas e cores próprias, com luas e planetas gigantes no horizonte.
+
+| Inteligência Artificial | Livro de IA, 3ª edição | Livro de IA, 4ª edição |
+|:---:|:---:|:---:|
+| ![Planeta da Inteligência Artificial](docs/imagens/planeta-ia.jpg) | ![Planeta do livro de IA, 3ª edição](docs/imagens/planeta-livro-3.jpg) | ![Planeta do livro de IA, 4ª edição](docs/imagens/planeta-livro-4.jpg) |
+| Neurônios luminosos entre montanhas vermelhas | Pilhas de livros gigantes em campos dourados | Campos verde-água sob um céu violeta |
+
+## 🧠 Aprender jogando, de verdade
+
+| | |
+|:---:|:---:|
+| ![Dentro de uma rede neural](docs/imagens/rede-neural.jpg) | ![Desafio da descida do gradiente](docs/imagens/desafio-gradiente.jpg) |
+| **Entre em uma rede neural** e veja os pesos em ação | **Empurre o peso até o fundo do vale** e entenda a descida do gradiente |
+| ![Dentro do servidor de um chatbot](docs/imagens/chatbot.jpg) | ![Busca gulosa no mapa](docs/imagens/busca.jpg) |
+| **Seja a mensagem** que passa pelo servidor de um chatbot | **Corra pelo mapa** e descubra por que a rota óbvia pode enganar |
+| ![Desafio da têmpera simulada](docs/imagens/tempera.jpg) | ![Pergunta no fim de um tema](docs/imagens/quiz.jpg) |
+| **Controle a temperatura** e tire a bola do buraco errado | **Responda ao quiz** e saiba por que cada resposta errada está errada |
+
+## ✨ O que já dá para jogar
+
+- **23 portais prontos**, com 365 paradas narradas e 61 desafios
+- **O livro *Inteligência Artificial*, de Russell e Norvig, virando jogo:** 18 de 27 capítulos da 3ª edição e 2 de 28 da 4ª
+- **Três temas de IA moderna:** como um chatbot responde, como uma rede neural aprende e como funciona o RAG
+- **Português e inglês**, com narração nos dois idiomas
+- **Um assistente dentro do jogo** (`F1`): pergunte por texto ou voz, e ele responde com base nas lições. Tudo roda no seu computador
+- **Seu progresso acende o universo:** cada planeta concluído brilha e se liga aos vizinhos
+
+> O jogo ensina com palavras próprias e confere o conteúdo com os dias de hoje. Quando algo no livro envelheceu, ele avisa.
+
+## 💡 Para quem é
+
+- **Quem estuda computação** e quer ver a ideia funcionando antes de encarar a fórmula
+- **Quem está lendo o Russell e Norvig** e quer revisar um capítulo jogando
+- **Quem ensina** e precisa de um exemplo visual para abrir a aula
+- **Quem é curioso** e quer entender o que acontece por trás de um chatbot
+
+## 🎮 Como jogar
+
+1. Instale o [Godot 4](https://godotengine.org/), que é gratuito: `winget install --id GodotEngine.GodotEngine`
+2. Baixe este repositório
+3. Clique duas vezes em `jogar.bat`
+
+A primeira abertura demora mais, porque o Godot prepara os arquivos.
+
+<details>
+<summary><b>Controles</b></summary>
 
 | Onde | Teclas |
 |------|--------|
-| No espaço | `Shift` acelera (segurando, chega ao turbo; soltando, a nave para), `←` `→` ou `A` `D` viram, `↑` `↓` ou `W` `S` sobem e descem, `Tab` troca o destino, `F` aponta para o destino, `Enter` pousa, `M` liga e desliga o som, `O` abre as opções, com o volume da música. Em qualquer lugar, `F5` reinicia o jogo e carrega as novidades |
-| Na superfície | `↑` anda, `↓` recua, `←` `→` viram, `Espaço` pula, `Shift` corre, `Tab` troca o destino, `F` olha para o destino, `Enter` entra no portal ou decola perto da nave, `Esc` decola |
-| Dentro de um tema | Segure `→` para avançar, `←` volta, `Espaço` repete a narração, `M` liga e desliga o som, arraste o mouse para olhar, `Esc` sai do tema. Nos desafios, `←` e `→` movem o desafio. Nos quizzes, responda com `1`, `2` ou `3` |
+| **No espaço** | `Shift` acelera (segure para o turbo) · setas ou `W` `A` `S` `D` pilotam · `Tab` troca o destino · `F` aponta para ele · `Enter` pousa |
+| **Na superfície** | `↑` anda · `↓` recua · `←` `→` viram · `Shift` corre · `Espaço` pula · `Tab` troca o destino · `F` olha para ele · `Enter` entra no portal · `Esc` decola |
+| **Dentro de um tema** | Segure `→` para avançar · `←` volta · `Espaço` repete a narração · `R` recomeça o exercício · arraste o mouse para olhar · `1` `2` `3` respondem · `Esc` sai |
+| **Em qualquer lugar** | `F1` assistente · `O` opções · `M` som · `F5` reinicia o jogo |
 
-## O que já existe
+</details>
 
-- O Cosmos com os 15 planetas, para pilotar, com músicas originais e calmas no espaço e na superfície dos planetas
-- A superfície do planeta **Inteligência Artificial**, para andar a pé, com 5 portais
-- Dois temas prontos: a viagem de uma mensagem por um chatbot com RAG e como uma rede neural aprende, com desafio e quiz. Os outros 3 são propostas, marcadas como "em breve"
-- O planeta do livro de IA, com 27 portais, um por capítulo. Os portais ainda estão "em breve"
-- Os outros 13 planetas aparecem no mapa, mas ainda não dá para pousar neles
+<details>
+<summary><b>Assistente (opcional)</b></summary>
 
-## Documentos
+O assistente precisa do [uv](https://docs.astral.sh/uv/) e do [Ollama](https://ollama.com/), com o modelo Qwen 2.5 7B. O jogo liga o assistente sozinho quando você abre o chat. Sem ele, o resto do jogo funciona normalmente.
 
-- **O mapa com os 14 planetas:** [universo/MAPA.md](universo/MAPA.md)
-- **Memória do universo:** [universo/CANONE.md](universo/CANONE.md)
-- **Como um planeta é feito:** [docs/BIBLIA_DO_FORMATO.md](docs/BIBLIA_DO_FORMATO.md)
-- **Pesquisa, ferramentas e licenças:** [docs/PESQUISA.md](docs/PESQUISA.md)
-- **Modelos e texturas livres:** [docs/RECURSOS_3D.md](docs/RECURSOS_3D.md)
+</details>
 
-## Estrutura
+## 🗺️ O que vem por aí
+
+O mapa tem 16 planetas. Três já recebem visitantes, e os outros 13 aparecem no espaço, à espera da vez: Lógica, Organização de Computadores, Sistemas Operacionais, Redes, Estrutura de Dados, Algoritmos, Python, Java, HTML, CSS, JS, Código Limpo e Engenharia de Software.
+
+Próxima parada: o capítulo 19 da 3ª edição, *Conhecimento em aprendizagem*.
+
+## 🛠️ Como é feito
+
+| Parte | Ferramenta |
+|-------|------------|
+| Jogo | Godot 4.7 e GDScript |
+| Céus, terreno, plantas, nave e planetas | Gerados por código e shaders próprios |
+| Narração | Kokoro, voz sintética de código aberto |
+| Assistente | Qwen 2.5 pelo Ollama, faster-whisper e Kokoro, tudo local |
 
 ```text
-godot/        o jogo: código, mundos, testes e conteúdo (planetas, jornadas, áudio, música)
-universo/     mapa e cânone
-ferramentas/  voz, música e testes. Também guarda os scripts antigos do Blender
-docs/         pesquisa, Bíblia, decisões e diário de trabalho
-episodios/    testes da fase de vídeo, guardados como histórico
-referencias/  vídeos de exemplo (fora do Git)
-renders/      saída de vídeo da fase antiga (fora do Git)
+godot/        o jogo: código, mundos, conteúdo e testes
+universo/     o mapa dos planetas e o que cada um já ensinou
+ferramentas/  voz, música, idioma, assistente e testes
+docs/         formato, pesquisa, decisões e diário de trabalho
 ```
 
-Para criar um planeta ou um tema novo, abra o Claude Code nesta pasta e digite `/novo-planeta Python`.
+**Para se aprofundar:** [mapa do universo](universo/MAPA.md) · [como um planeta é feito](docs/BIBLIA_DO_FORMATO.md) · [pesquisa e licenças](docs/PESQUISA.md)
+
+---
+
+<div align="center">
+
+As imagens desta página são capturas do próprio jogo, sem retoque.
+
+Criado por [Guilherme Barros](https://github.com/dida0982)
+
+</div>

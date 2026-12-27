@@ -6,6 +6,7 @@ const ESCALA_ORBITA := 12.0
 const ESCALA_RAIO := 6.0
 const VELOCIDADE := 70.0
 const TURBO := 3.0
+const COM_ANEIS := [4, 8, 13, 15]
 
 var camera := Camera3D.new()
 var nave: Node3D
@@ -18,6 +19,7 @@ var rumo := 0.0
 var inclinacao := 0.0
 var vel := 0.0
 var tempo_acelerando := 0.0
+var poeira: ShaderMaterial
 var cam_pos := Vector3.ZERO
 var cam_olhar := Vector3.ZERO
 
@@ -28,47 +30,16 @@ static func posicao_planeta(indice: int, total: int) -> Vector3:
 	return Vector3(cos(angulo) * raio, sin(indice * 1.4) * 3.2 * ESCALA_ORBITA, sin(angulo) * raio)
 
 
-static func material_planeta(cor: Color, semente: int) -> StandardMaterial3D:
-	var ruido := FastNoiseLite.new()
-	ruido.seed = semente * 37
-	ruido.frequency = 0.012
-	ruido.fractal_octaves = 5
-	var g := Gradient.new()
-	g.set_color(0, cor * 0.42)
-	g.set_color(1, cor.lightened(0.28))
-	g.add_point(0.5, cor)
-	var t := NoiseTexture2D.new()
-	t.width = 1024
-	t.height = 512
-	t.seamless = true
-	t.noise = ruido
-	t.color_ramp = g
-	var m := StandardMaterial3D.new()
-	m.albedo_texture = t
-	m.roughness = 0.85
-	m.metallic = 0.0
-	return m
-
-
 static func criar_nave() -> Node3D:
-	var n := Node3D.new()
-	var corpo := Kit.cilindro(0.0, 1.1, 5.4, Kit.solido(Color("#dfe6f5"), 0.0, 0.3, 0.6), Vector3.ZERO, 16)
-	corpo.rotation.x = PI / 2.0
-	n.add_child(corpo)
-	n.add_child(Kit.caixa(6.2, 0.14, 1.7, Kit.solido(Color("#8fa3c9"), 0.0, 0.4, 0.5), Vector3(0, 0, -1.3)))
-	var cabine := Kit.esfera(0.55, Kit.solido(Color("#1b2a4a"), 0.0, 0.1, 0.9), Vector3(0, 0.5, 0.2), 16)
-	cabine.scale = Vector3(1, 0.7, 1.6)
-	n.add_child(cabine)
-	var luz_motor := Kit.brilho(3.2, Color("#66ccff"))
-	luz_motor.position.z = -3.0
-	luz_motor.name = "Motor"
-	n.add_child(luz_motor)
-	return n
+	return Visual.nave()
 
 
 func _init(lista: Array, prontos: Dictionary) -> void:
-	add_child(Kit.ambiente(Color("#25305a"), 0.12, 0.45))
-	add_child(Kit.sol(Vector3(-40, 60, 0), 2.0))
+	add_child(Visual.ambiente_espacial())
+	var luz := Kit.sol(Vector3(-32, 60, 0), 2.2)
+	luz.light_color = Color("#fff0dc")
+	luz.directional_shadow_max_distance = 120.0
+	add_child(luz)
 	camera.fov = 55.0
 	camera.far = 7000.0
 	add_child(camera)
@@ -79,10 +50,12 @@ func _init(lista: Array, prontos: Dictionary) -> void:
 		var raio: float = p["raio"] * ESCALA_RAIO
 		var cor := Color(p["cor"])
 		var pronto := prontos.has(int(p["id"]))
-		var material := material_planeta(cor, int(p["id"]))
+		var material := Visual.material_planeta(cor, int(p["id"]))
 		var malha := Kit.esfera(raio, material, pos, 64)
 		add_child(malha)
-		var halo := Kit.brilho(raio * 3.4, cor, 0.55 if pronto else 0.12)
+		if int(p["id"]) in COM_ANEIS:
+			malha.add_child(Visual.aneis(raio, cor))
+		var halo := Kit.brilho(raio * 3.0, cor.lightened(0.2), 0.3)
 		halo.position = pos
 		add_child(halo)
 		var nome := Kit.rotulo_de_tela(p["nome"], Color("#cfd5e6"))
@@ -109,6 +82,12 @@ func _init(lista: Array, prontos: Dictionary) -> void:
 			add_child(l)
 			pontes.append({"a": a, "b": b, "linha": l})
 
+	for a in Visual.asteroides(planetas):
+		add_child(a)
+	var graos := Visual.poeira()
+	poeira = graos.material_override
+	add_child(graos)
+
 	nave = criar_nave()
 	motor = nave.get_node("Motor")
 	add_child(nave)
@@ -121,14 +100,11 @@ func _init(lista: Array, prontos: Dictionary) -> void:
 func aplicar_progresso(concluidos: Array) -> void:
 	for p in planetas:
 		var feito: bool = concluidos.has(p["id"])
-		var m: StandardMaterial3D = p["material"]
-		m.albedo_color = Color.WHITE * (1.0 if feito or p["pronto"] else 0.32)
-		m.albedo_color.a = 1.0
-		m.emission_enabled = feito or p["pronto"]
-		m.emission = p["cor"]
-		m.emission_energy_multiplier = 0.4 if feito else 0.1
+		var m: ShaderMaterial = p["material"]
+		m.set_shader_parameter("vivo", 1.0 if feito or p["pronto"] else 0.0)
+		m.set_shader_parameter("aceso", 1.0 if feito else 0.0)
 		var cor_halo: StandardMaterial3D = p["halo"].material_override
-		cor_halo.albedo_color.a = 0.85 if feito else (0.55 if p["pronto"] else 0.12)
+		cor_halo.albedo_color.a = 0.8 if feito else (0.4 if p["pronto"] else 0.08)
 	for ponte in pontes:
 		var n := int(concluidos.has(ponte["a"])) + int(concluidos.has(ponte["b"]))
 		var m: StandardMaterial3D = ponte["linha"].material_override
@@ -220,7 +196,8 @@ func atualizar(dt: float, ativo: bool) -> void:
 	for p in planetas:
 		p["malha"].rotation.y += dt * 0.05
 		var d: float = nave.position.distance_to(p["pos"])
-		p["rotulo"].modulate.a = 1.0 if p == alvo() else clampf(1.15 - d / 420.0, 0.22, 1.0)
+		p["rotulo"].modulate.a = 1.0 if p == alvo() else clampf(1.5 - d / 260.0, 0.0, 1.0)
+		p["rotulo"].outline_modulate.a = 0.7 * p["rotulo"].modulate.a
 		# A nave contorna o planeta em vez de atravessá-lo.
 		if d < p["raio"] + 4.0:
 			nave.position = p["pos"] + (nave.position - p["pos"]).normalized() * (p["raio"] + 4.0)
@@ -237,3 +214,6 @@ func atualizar(dt: float, ativo: bool) -> void:
 func _aplicar_camera() -> void:
 	camera.position = cam_pos
 	camera.look_at_from_position(cam_pos, cam_olhar, Vector3.UP)
+	poeira.set_shader_parameter("nave", nave.position)
+	poeira.set_shader_parameter("rumo", frente())
+	poeira.set_shader_parameter("vel", vel)

@@ -44,6 +44,9 @@ func _texto(tamanho: int, cor := Color.WHITE, forte := false) -> Label:
 	l.add_theme_color_override("font_color", cor)
 	l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.8))
 	l.add_theme_constant_override("shadow_offset_y", 1)
+	# O contorno mantém o texto legível sobre os céus claros da superfície.
+	l.add_theme_color_override("font_outline_color", Color(0.02, 0.03, 0.08, 0.75))
+	l.add_theme_constant_override("outline_size", 4)
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return l
 
@@ -80,10 +83,10 @@ func _ready() -> void:
 	caixa_destino.offset_top = 12
 	caixa_destino.add_theme_constant_override("separation", 0)
 	caixa_destino.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	destino_pequeno = _texto(14, Color("#aeb6cf"))
+	destino_pequeno = _texto(14, Color("#dfe5f5"))
 	destino_pequeno.text = "Destino"
 	destino_nome = _texto(22, Color.WHITE, true)
-	destino_detalhe = _texto(14, Color("#aeb6cf"))
+	destino_detalhe = _texto(14, Color("#dfe5f5"))
 	for l in [destino_pequeno, destino_nome, destino_detalhe]:
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		caixa_destino.add_child(l)

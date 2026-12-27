@@ -3,12 +3,15 @@ extends Node3D
 ## A superfície de um planeta: você pousa, anda a pé e escolhe um tema em um dos portais.
 ## A lista de temas vem de conteudo/planetas/<planeta>.json. Este arquivo serve para qualquer planeta.
 
-const RAIO := 80.0
-const VELOCIDADE := 17.0
+## Com raio e velocidade maiores na mesma proporção, os tempos de caminhada não mudam.
+const RAIO := 120.0
+const VELOCIDADE := 25.5
 const CORRIDA := 2.0
-const ALCANCE := 0.17 ## Distância, em radianos, para interagir com um portal ou com a nave.
+const ALCANCE := 0.13 ## Distância, em radianos, para interagir com um portal ou com a nave.
 const IMPULSO_PULO := 15.0
 const GRAVIDADE := 38.0
+## De onde vem o sol, em relação ao céu: atrás do ombro, no meio da tarde.
+const SOL := Vector3(-0.62, 0.55, -0.42)
 const OURO := Color("#f2c14e")
 const CINZA := Color("#4c5268")
 
@@ -54,6 +57,12 @@ var cam_cima := Vector3.UP
 var ligacoes: Array[Dictionary] = []
 var pulsos: MultiMeshInstance3D
 var pontos_trilha: Array[Vector3] = []
+var relevo: Relevo
+var paleta: Dictionary
+var cupula: MeshInstance3D
+var luz_sol: DirectionalLight3D
+## A orientação do céu. Ela gira junto com quem anda, e o sol e os planetas ficam sempre à vista.
+var quadro := Basis()
 
 
 static func direcao_do_polo(azimute_graus: float, distancia: float) -> Vector3:
@@ -71,16 +80,23 @@ func _init(info_planeta: Dictionary, def: Dictionary, concluido: Callable) -> vo
 	tema_concluido = concluido
 	var cor: Color = planeta["cor"]
 
-	add_child(Kit.ambiente(cor, 0.16, 0.5))
-	add_child(Kit.sol(Vector3(-50, 30, 0), 1.6))
-	camera.fov = 55.0
+	paleta = Visual.paleta(planeta["id"], cor)
+	add_child(Visual.ambiente_de_superficie(paleta))
+	luz_sol = Kit.sol(Vector3.ZERO, 1.55)
+	luz_sol.light_color = paleta["sol"]
+	luz_sol.directional_shadow_max_distance = 110.0
+	luz_sol.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+	add_child(luz_sol)
+	cupula = Visual.cupula(paleta, SOL.normalized())
+	add_child(cupula)
+	camera.fov = 58.0
 	camera.far = 6000.0
 	add_child(camera)
 
-	var material_chao := Cosmos.material_planeta(cor, planeta["id"])
-	material_chao.albedo_color = Color(0.36, 0.36, 0.38)
-	add_child(Kit.esfera(RAIO, material_chao, Vector3.ZERO, 128))
-	add_child(Kit.brilho(RAIO * 3.5, cor, 0.16))
+	relevo = Relevo.new(RAIO, planeta["id"])
+	_aplainar_caminhos()
+	add_child(Visual.terreno(relevo, paleta))
+	Visual.vegetacao(self, relevo, paleta, planeta["id"])
 
 	var nave := Cosmos.criar_nave()
 	nave.scale = Vector3.ONE * 1.7
@@ -114,6 +130,20 @@ func _init(info_planeta: Dictionary, def: Dictionary, concluido: Callable) -> vo
 	pousar()
 
 
+## O chão fica plano na nave, nos portais e entre eles, para ninguém tropeçar em uma montanha.
+func _aplainar_caminhos() -> void:
+	relevo.aplainar(Vector3.UP, 19.0, 46.0)
+	var anterior := Vector3.UP
+	for tema in definicao["temas"]:
+		var d := direcao_do_polo(tema["azimute"], tema["distancia"])
+		relevo.aplainar(d, 13.0, 36.0)
+		var de := anterior if definicao.get("trilha", false) else Vector3.UP
+		var passos := maxi(int(de.angle_to(d) * RAIO / 6.0), 2)
+		for i in range(1, passos):
+			relevo.aplainar(de.slerp(d, float(i) / passos), 2.5, 20.0)
+		anterior = d
+
+
 func _criar_portal(tema: Dictionary, cor_planeta: Color) -> Node3D:
 	var pronto: bool = tema["jornada"] != null
 	var g := Node3D.new()
@@ -137,7 +167,7 @@ func _criar_portal(tema: Dictionary, cor_planeta: Color) -> Node3D:
 	luz.position.y = 8.0
 	g.add_child(luz)
 
-	var sinal := Placa.new(_linhas_do_sinal(tema, false), 21.0, {"altura": 330, "centro": true, "borda": Color(1, 1, 1, 0.55 if pronto else 0.2)})
+	var sinal := Placa.new(_linhas_do_sinal(tema, false), 21.0, {"altura": 330, "centro": true, "fundo": 1.0, "borda": Color(1, 1, 1, 0.55 if pronto else 0.2)})
 	sinal.position.y = 19.5
 	sinal.name = "Sinal"
 	g.add_child(sinal)
@@ -226,6 +256,7 @@ func _criar_livros(cor: Color) -> void:
 		if not livre:
 			continue
 		pilhas += 1
+		var chao := RAIO + relevo.altura(d) - 0.8
 		var altura := 0.0
 		for _n in sorteio.randi_range(2, 7):
 			var x := tangente(d, Vector3(0.3, 0.8, 0.5)).rotated(d, sorteio.randf_range(0.0, TAU))
@@ -233,7 +264,7 @@ func _criar_livros(cor: Color) -> void:
 			var largura := sorteio.randf_range(7.0, 11.0)
 			var fundo := sorteio.randf_range(5.0, 8.0)
 			var alto := sorteio.randf_range(1.0, 1.9)
-			var centro := d * (RAIO + altura + alto / 2.0)
+			var centro := d * (chao + altura + alto / 2.0)
 			por_capa[sorteio.randi_range(0, 3)].append(Transform3D(Basis(x * largura, d * alto, z * fundo), centro))
 			miolos.append(Transform3D(Basis(x * largura * 0.97, d * alto * 0.72, z * (fundo + 0.08)), centro))
 			altura += alto
@@ -268,7 +299,8 @@ func _criar_neuronios(cor: Color) -> void:
 	var topos: Array[Vector3] = []
 	for d in direcoes:
 		var altura := sorteio.randf_range(5.0, 9.5)
-		var topo := d * (RAIO + altura)
+		var chao := RAIO + relevo.altura(d)
+		var topo := d * (chao + altura)
 		var tam := sorteio.randf_range(0.7, 1.25)
 		somas.append(Transform3D(Basis().scaled(Vector3.ONE * tam), topo))
 		var halo := Kit.brilho(tam * 7.0, cor, 0.4)
@@ -278,7 +310,7 @@ func _criar_neuronios(cor: Color) -> void:
 		for _h in 5:
 			var lado := Vector3(sorteio.randf_range(-1, 1), sorteio.randf_range(-1, 1), sorteio.randf_range(-1, 1))
 			lado = (lado - d * lado.dot(d)).normalized()
-			var pe := d * RAIO + lado * sorteio.randf_range(2.0, 5.5)
+			var pe := d * (chao - 0.4) + lado * sorteio.randf_range(2.0, 5.5)
 			var v := topo - pe
 			var b := Basis(Quaternion(Vector3.UP, v.normalized())) * Basis().scaled(Vector3(1, v.length(), 1))
 			hastes.append(Transform3D(b, (pe + topo) * 0.5))
@@ -324,19 +356,38 @@ func _criar_neuronios(cor: Color) -> void:
 	add_child(pulsos)
 
 
+## O explorador: traje claro, detalhes na cor do planeta e uma mochila com luz de vida.
 func _criar_personagem(cor: Color) -> void:
 	personagem = Node3D.new()
-	var branco := Kit.solido(Color("#e8ecf5"), 0.0, 0.4, 0.2)
-	var destaque := Kit.solido(cor, 0.35, 0.4, 0.2)
-	personagem.add_child(Kit.capsula(0.62, 0.9, branco, Vector3(0, 1.95, 0)))
-	personagem.add_child(Kit.esfera(0.62, branco, Vector3(0, 3.3, 0)))
-	var viseira := Kit.esfera(0.45, Kit.solido(Color("#0c1830"), 0.35, 0.08, 0.9, Color("#2a6cff")), Vector3(0, 3.34, 0.36))
-	viseira.scale = Vector3(1, 0.72, 0.7)
+	var branco := Kit.solido(Color("#efe9de"), 0.0, 0.55, 0.05)
+	var destaque := Kit.solido(Color("#e8642c") if cor.s < 0.62 else cor.darkened(0.1), 0.0, 0.5, 0.1)
+	var escuro := Kit.solido(Color("#2b3345"), 0.0, 0.5, 0.4)
+	var tronco := Kit.capsula(0.6, 0.75, branco, Vector3(0, 2.05, 0))
+	tronco.scale = Vector3(1.0, 1.0, 0.82)
+	personagem.add_child(tronco)
+	personagem.add_child(Kit.cilindro(0.56, 0.6, 0.2, escuro, Vector3(0, 1.62, 0), 20))
+	personagem.add_child(Kit.cilindro(0.42, 0.5, 0.2, escuro, Vector3(0, 2.88, 0), 20))
+	personagem.add_child(Kit.esfera(0.56, branco, Vector3(0, 3.36, 0)))
+	var viseira := Kit.esfera(0.48, Kit.solido(Color("#f0a02c"), 0.15, 0.06, 0.95, Color("#ff9a2a")), Vector3(0, 3.38, 0.2))
+	viseira.scale = Vector3(1, 0.8, 0.9)
 	personagem.add_child(viseira)
-	personagem.add_child(Kit.caixa(0.85, 1.05, 0.42, destaque, Vector3(0, 2.1, -0.68)))
+	var faixa := Kit.anel(0.55, 0.05, destaque, Vector3(0, 3.36, 0), 32)
+	faixa.rotation = Vector3(0, 0, PI / 2.0)
+	personagem.add_child(faixa)
+	# Mochila: caixa, dois tanques e a luz de vida.
+	personagem.add_child(Kit.caixa(0.78, 1.0, 0.36, escuro, Vector3(0, 2.25, -0.62)))
+	personagem.add_child(Kit.caixa(0.5, 0.34, 0.12, destaque, Vector3(0, 2.52, -0.84)))
+	personagem.add_child(Kit.caixa(0.34, 0.07, 0.05, Kit.luz(Color("#7df5e0"), 2.0), Vector3(0, 2.12, -0.82)))
 	for lado in [-1.0, 1.0]:
-		pernas.append(_membro(personagem, lado * 0.3, 1.3, 0.72, branco))
-		bracos.append(_membro(personagem, lado * 0.8, 2.5, 0.62, destaque))
+		personagem.add_child(Kit.capsula(0.17, 0.75, branco, Vector3(lado * 0.44, 2.2, -0.74)))
+		personagem.add_child(Kit.esfera(0.3, destaque, Vector3(lado * 0.68, 2.62, 0), 16))
+		var perna := _membro(personagem, lado * 0.29, 1.4, 0.68, branco)
+		perna.add_child(Kit.caixa(0.42, 0.3, 0.66, escuro, Vector3(0, -1.22, 0.1)))
+		perna.add_child(Kit.esfera(0.23, destaque, Vector3(0, -0.52, 0.06), 14))
+		pernas.append(perna)
+		var braco := _membro(personagem, lado * 0.8, 2.55, 0.6, branco)
+		braco.add_child(Kit.esfera(0.22, escuro, Vector3(0, -0.98, 0), 14))
+		bracos.append(braco)
 	add_child(personagem)
 
 
@@ -378,8 +429,9 @@ func _colocar(novo_cima: Vector3, nova_frente: Vector3) -> void:
 	vel = 0.0
 	altura = 0.0
 	vel_altura = 0.0
-	cam_pos = cima * (RAIO + 7.5) - frente * 15.0
-	cam_olhar = cima * (RAIO + 2.5) + frente * 8.0
+	quadro = Basis(cima.cross(frente).normalized(), cima, frente)
+	cam_pos = _camera_desejada()
+	cam_olhar = cima * (_chao() + 5.0) + frente * 9.0
 	cam_cima = cima
 	_aplicar_personagem()
 	_aplicar_camera()
@@ -408,13 +460,34 @@ func voltar_do_tema(id_tema: String) -> void:
 	_colocar(inicio, Vector3.UP)
 
 
+func _chao() -> float:
+	return RAIO + relevo.altura(cima)
+
+
+## Atrás do personagem e acima do relevo. Se um morro ficar no meio, a câmera chega mais perto.
+func _camera_desejada() -> Vector3:
+	var cabeca := cima * (_chao() + 4.0)
+	var ideal := cima * (_chao() + 7.0) - frente * 14.0
+	var livre := 1.0
+	for i in range(1, 7):
+		var p := cabeca.lerp(ideal, i / 6.0)
+		if p.length() < RAIO + relevo.altura(p.normalized()) + 1.2:
+			livre = maxf((i - 1) / 6.0, 0.3)
+			break
+	var pos := cabeca.lerp(ideal, livre)
+	var d := pos.normalized()
+	return d * maxf(pos.length(), RAIO + relevo.altura(d) + 1.6)
+
+
 func _aplicar_personagem() -> void:
-	personagem.position = cima * (RAIO + altura)
+	personagem.position = cima * (_chao() + altura)
 	personagem.basis = Basis(cima.cross(frente).normalized(), cima, frente)
 
 
 func _aplicar_camera() -> void:
 	camera.look_at_from_position(cam_pos, cam_olhar, cam_cima)
+	cupula.transform = Transform3D(quadro, cam_pos)
+	luz_sol.basis = Basis.looking_at(-(quadro * SOL), quadro.y)
 
 
 func atualizar(dt: float, ativo: bool) -> void:
@@ -441,6 +514,7 @@ func atualizar(dt: float, ativo: bool) -> void:
 		var angulo := vel * dt / RAIO
 		cima = cima.rotated(eixo, angulo).normalized()
 		frente = frente.rotated(eixo, angulo)
+		quadro = (Basis(eixo, angulo) * quadro).orthonormalized()
 	frente = (frente - cima * frente.dot(cima)).normalized()
 	if altura > 0.0 or vel_altura > 0.0:
 		altura += vel_altura * dt
@@ -479,7 +553,7 @@ func atualizar(dt: float, ativo: bool) -> void:
 		var k := mini(int(u), pontos.size() - 2)
 		pulsos.multimesh.set_instance_transform(i, Transform3D(Basis(), pontos[k].lerp(pontos[k + 1], u - k)))
 
-	cam_pos = cam_pos.lerp(cima * (RAIO + 7.5) - frente * 15.0, minf(1.0, dt * 5.0))
-	cam_olhar = cam_olhar.lerp(cima * (RAIO + 2.5) + frente * 8.0, minf(1.0, dt * 6.0))
+	cam_pos = cam_pos.lerp(_camera_desejada(), minf(1.0, dt * 5.0))
+	cam_olhar = cam_olhar.lerp(cima * (_chao() + 5.0) + frente * 9.0, minf(1.0, dt * 6.0))
 	cam_cima = cam_cima.lerp(cima, minf(1.0, dt * 5.0)).normalized()
 	_aplicar_camera()

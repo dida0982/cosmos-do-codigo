@@ -94,3 +94,12 @@ Tom didático, frases curtas e pausas entre as ideias. Escreva números e siglas
 - O jogo precisa rodar bem em uma RTX 2060. Prefira poucas luzes e use `MultiMesh` para objetos repetidos.
 - GDScript, com tipos sempre que possível.
 - O jogo funciona sem conexão.
+
+## Visual (desde 27/12/2026)
+
+- **Onde fica:** `godot/nucleo/visual.gd` tem o céu, os planetas, o terreno, as plantas e a nave. `godot/nucleo/relevo.gd` tem as montanhas e deixa plano o chão dos portais e das trilhas.
+- **Cores de um planeta novo:** acrescente uma linha em `PALETAS`, em `visual.gd`. Sem ela, o jogo calcula uma paleta a partir da cor do planeta.
+- **Regra das cores:** o céu contrasta com o chão, e as plantas contrastam com os dois. O espaço nunca é preto puro.
+- **Dentro dos temas, o céu é escuro**, porque os textos e as placas precisam ser fáceis de ler.
+- **Leve para o PC:** a nebulosa é calculada uma vez, as plantas longe da câmera não são desenhadas, e o jogo tem limite de 60 quadros por segundo.
+- **Nada é copiado de outro jogo.** A direção de arte tem inspiração em capas de ficção científica e em No Man's Sky, mas formas, cores e código são próprios.

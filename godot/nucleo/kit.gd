@@ -125,6 +125,7 @@ static func brilho(tamanho: float, cor: Color, opacidade := 1.0) -> MeshInstance
 	m.albedo_texture = _textura_brilho
 	m.albedo_color = Color(cor.r, cor.g, cor.b, opacidade)
 	m.no_depth_test = false
+	m.disable_fog = true
 	var forma := QuadMesh.new()
 	forma.size = Vector2.ONE * tamanho
 	var q := malha(forma, m)
@@ -203,14 +204,18 @@ static func chao_em_grade(pos: Vector3) -> MeshInstance3D:
 	shader.code = """
 shader_type spatial;
 render_mode unshaded;
-uniform vec3 linha = vec3(0.5, 0.17, 0.26);
+uniform vec3 linha : source_color = vec3(0.42, 0.62, 0.85);
+uniform vec3 perto : source_color = vec3(0.10, 0.12, 0.17);
 varying vec3 mundo;
 void vertex() { mundo = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }
 void fragment() {
+	// Grade fina e discreta, com linhas mestras. Longe, o chão some na névoa e encontra as serras.
 	vec2 g = abs(fract(mundo.xz / 16.0 - 0.5) - 0.5) / fwidth(mundo.xz / 16.0);
-	float l = 1.0 - min(min(g.x, g.y), 1.0);
-	float d = smoothstep(900.0, 160.0, length(mundo - CAMERA_POSITION_WORLD));
-	ALBEDO = mix(vec3(0.012, 0.01, 0.02), linha, l * d);
+	vec2 m = abs(fract(mundo.xz / 80.0 - 0.5) - 0.5) / fwidth(mundo.xz / 80.0);
+	float l = (1.0 - min(min(g.x, g.y), 1.0)) * 0.22 + (1.0 - min(min(m.x, m.y) * 0.6, 1.0)) * 0.4;
+	float dist = length(mundo - CAMERA_POSITION_WORLD);
+	ALBEDO = mix(perto * 0.35, linha, l * smoothstep(700.0, 90.0, dist));
+	ALPHA = smoothstep(1100.0, 350.0, dist);
 }
 """
 	var material := ShaderMaterial.new()
@@ -267,47 +272,8 @@ static func base_olhando(frente: Vector3, cima := Vector3.UP) -> Basis:
 	return Basis(x, y, z)
 
 
-static func ambiente(cor_horizonte: Color, forca_horizonte := 0.2, luz_ambiente := 0.5) -> WorldEnvironment:
-	var material := ShaderMaterial.new()
-	var shader := Shader.new()
-	shader.code = """
-shader_type sky;
-uniform vec3 horizonte = vec3(0.1);
-void sky() {
-	vec3 d = normalize(EYEDIR);
-	float h = pow(1.0 - abs(d.y), 7.0);
-	vec3 cor = mix(vec3(0.004, 0.005, 0.016), horizonte, h);
-	vec3 c = floor(d * 240.0);
-	float r = fract(sin(dot(c, vec3(12.9898, 78.233, 45.164))) * 43758.5453);
-	if (r > 0.9965) {
-		vec3 centro = (c + 0.5) / 240.0;
-		float brilho = fract(r * 97.0);
-		cor += vec3(smoothstep(0.0035, 0.0, distance(d, normalize(centro)))) * (0.8 + 2.2 * brilho);
-	}
-	COLOR = cor;
-}
-"""
-	material.shader = shader
-	material.set_shader_parameter("horizonte", Vector3(cor_horizonte.r, cor_horizonte.g, cor_horizonte.b) * forca_horizonte)
-	var ceu := Sky.new()
-	ceu.sky_material = material
-	var amb := Environment.new()
-	amb.background_mode = Environment.BG_SKY
-	amb.sky = ceu
-	amb.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	amb.ambient_light_color = Color(0.8, 0.85, 1.0)
-	amb.ambient_light_energy = luz_ambiente
-	amb.tonemap_mode = Environment.TONE_MAPPER_ACES
-	amb.glow_enabled = true
-	amb.glow_intensity = 0.8
-	amb.glow_bloom = 0.0
-	amb.glow_hdr_threshold = 1.05
-	amb.glow_blend_mode = Environment.GLOW_BLEND_MODE_ADDITIVE
-	amb.ssao_enabled = true
-	amb.ssao_intensity = 1.5
-	var w := WorldEnvironment.new()
-	w.environment = amb
-	return w
+static func ambiente(cor_horizonte: Color, _forca_horizonte := 0.2, luz_ambiente := 0.5) -> WorldEnvironment:
+	return Visual.ambiente_de_tema(cor_horizonte, luz_ambiente)
 
 
 static func sol(direcao := Vector3(-55, 35, 0), energia := 1.5) -> DirectionalLight3D:
