@@ -2,7 +2,7 @@
 
 ## Livro
 
-Russell e Norvig, *Inteligência Artificial*, 3ª edição em português, capítulo 14 (páginas 599 a 659 do PDF). Lido inteiro antes do roteiro. A narração usa palavras próprias.
+Russell e Norvig, *Inteligência Artificial*, 3ª edição em português, capítulo 14 (páginas 599 a 659). Lido inteiro antes do roteiro. A narração usa palavras próprias.
 
 - 14.1 Rede bayesiana (bolhas, setas sem ciclo, uma tabela por bolha). O dentista e o alarme de Judea Pearl (Roubo, Terremoto, Alarme, JoãoLiga, MariaLiga).
 - 14.2 Semântica, construção na ordem causal, compacidade (30 bolhas com 5 pais: 960 números contra mais de um bilhão), a ordem ruim (13 e 31 números) e a cobertura de Markov.

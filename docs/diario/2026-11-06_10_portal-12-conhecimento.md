@@ -4,7 +4,7 @@ Segui o livro depois do portal 11, sem pedir aprovação, como o Guilherme autor
 
 ## Passo a passo
 
-1. **Leitura:** capítulo 12 inteiro (PDF, páginas 516 a 563), até os exercícios. O texto extraído vem com uma palavra por linha. Juntei as linhas em parágrafos num arquivo do rascunho (`cap12_junto.txt`), fora do Git, só para ler.
+1. **Leitura:** capítulo 12 inteiro (páginas 516 a 563), até os exercícios. Juntei as linhas em parágrafos num arquivo do rascunho (`cap12_junto.txt`), fora do Git, só para ler.
 2. **Conferência com hoje** (fontes em `livro-ia-12-conhecimento.fontes.md`):
    - Wikidata: cerca de 117 milhões de itens em 2025. A narração diz "mais de 115 milhões".
    - Grafo do Google: 500 bilhões de fatos sobre 5 bilhões de entidades, segundo o próprio Google em 2020.

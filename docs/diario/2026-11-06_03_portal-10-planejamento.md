@@ -28,7 +28,7 @@ Feito sem pedir aprovação, como o Guilherme autorizou para todos os portais do
 | `_titulo` com os argumentos de cor e posição trocados | Corrigida a ordem |
 | "Cannot infer the type of y" | Declarei `var y: float` |
 | O livro diz que existem cerca de 10^155 estados no problema de carga aérea | A conta repete um erro do original: são cerca de 10^405. A narração não usa esse número (registrado nas fontes) |
-| O PDF traduz o nome do planejador Fast Downward como "rápido em diagonal decrescente" | Registrado nas fontes |
+| O texto traduz o nome do planejador Fast Downward como "rápido em diagonal decrescente" | Registrado nas fontes |
 
 ## Resultado
 

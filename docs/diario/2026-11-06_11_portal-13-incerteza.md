@@ -2,7 +2,7 @@
 
 ## Passo a passo
 
-1. **Leitura:** capítulo 13 inteiro (PDF, páginas 565 a 598). Juntei as linhas num arquivo do rascunho (`cap13_junto.txt`), fora do Git.
+1. **Leitura:** capítulo 13 inteiro (páginas 565 a 598). Juntei as linhas num arquivo do rascunho (`cap13_junto.txt`), fora do Git.
 2. **Contas conferidas em Python** (`contas_cap13.py`, no rascunho):
    - **Meningite:** 0,7 × 1/50.000 ÷ 0,01 = 0,0014, ou seja, 1 em 714. A tradução diz "um em 5.000", que é o resultado de outra edição, com outros números. O original da 3ª edição diz "menos de 1 em 700". A narração usa 1 em 714 e conta a diferença.
    - **Wumpus:** 31% nas pontas e 86% no meio, como no livro.

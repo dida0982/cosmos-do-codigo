@@ -16,7 +16,7 @@ O Guilherme disse que o portal 2 está bom e autorizou o portal 3. Ele também p
 
 | Erro | Correção |
 |------|----------|
-| O PDF traduz LIFO como "last in, last out" | A narração diz que quem entrou por último sai primeiro, e a diferença está nas fontes |
+| O texto traduz LIFO como "last in, last out" | A narração diz que quem entrou por último sai primeiro, e a diferença está nas fontes |
 | A página da Nature sobre o DeepCubeA não abriu | Li o resumo em uma reprodução. O link anotado como preprint era de outro artigo: corrigido no diário seguinte |
 
 ## Limitações

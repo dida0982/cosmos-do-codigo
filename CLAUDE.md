@@ -37,11 +37,11 @@ O usuário é o Guilherme, brasileiro, programador (C#, .NET, Angular, PHP, Java
 - **O jogador controla o tempo.** A animação não depende da duração do áudio: cada estação fica parada até ele apertar a seta.
 - **Jogue o que você fez.** Antes de mostrar ao Guilherme, rode `ferramentas/teste/testar_godot.ps1` e olhe as capturas com a ferramenta Read. Teste automático não avalia a sensação de jogar nem a pronúncia: isso é com ele.
 - **Livro de IA, 4ª edição:** o Guilherme manda fotos de cada capítulo e do resumo. As fotos ficam em `referencias/livro-ia-4/` (fora do Git). Leia todas antes do roteiro, peça de novo as que faltarem ou estiverem ilegíveis, use palavras próprias e traga mecânicas diferentes das do portal equivalente da 3ª edição.
-- **Livro de IA:** usamos a 3ª edição do PDF, por decisão do Guilherme. O PDF e o texto extraído ficam fora do Git, e a narração usa palavras próprias. Leia o capítulo inteiro antes de propor o roteiro do portal e **confira sempre se a informação continua correta hoje**, corrigindo a narração e registrando a fonte.
+- **Livro de IA:** usamos a 3ª edição, por decisão do Guilherme. O material de consulta fica em `referencias/`, fora do Git, e a narração usa palavras próprias. Leia o capítulo inteiro antes de propor o roteiro do portal e **confira sempre se a informação continua correta hoje**, corrigindo a narração e registrando a fonte.
 - **Só ativos livres.** Nada sem licença clara. Vídeos do Branch Education são apenas referência: nunca copie cenas, textos ou modelos, e nunca os coloque no repositório.
 - **Pronúncia:** termos em inglês são corrigidos em `ferramentas/voz/pronuncia.json`.
 - **Documentação (pedido do Guilherme):** tudo que for feito precisa deixar o passo a passo em `docs/diario/AAAA-MM-DD_NN_descricao.md`, inclusive ações pequenas como um commit ou um push. Registre a ordem dos passos, os comandos, os erros com as correções e o resultado. Um resumo não basta.
-- **Repositório privado:** `dida0982/cosmos-do-codigo`. Faça commit ao terminar cada etapa e envie ao GitHub com `git push origin main`, como o Guilherme autorizou em 04/11/2026. Renders e modelos de voz ficam fora do Git (veja `.gitignore`).
+- **Repositório público (desde 27/12/2026):** `dida0982/cosmos-do-codigo`. Tudo que entra no Git pode ser lido por qualquer pessoa. Faça commit ao terminar cada etapa e envie ao GitHub com `git push origin main`, como o Guilherme autorizou em 04/11/2026. Renders e modelos de voz ficam fora do Git (veja `.gitignore`).
 
 ## Comandos
 

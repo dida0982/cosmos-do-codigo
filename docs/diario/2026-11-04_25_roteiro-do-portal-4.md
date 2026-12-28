@@ -17,12 +17,12 @@ O Guilherme aprovou as ideias 1, 3, 5 e 7 da pesquisa e pediu para ler o capítu
 
 | Erro | Correção |
 |------|----------|
-| O PDF diz que Aspirar, Direita, Esquerda chega ao estado 8 | Pelo modelo, termina no estado 5. O certo é Aspirar, Direita, Aspirar |
-| O PDF chama o método de têmpera e diz que ela endurece o metal | A narração usa "recozimento simulado" e avisa o nome usado no livro |
+| O texto diz que Aspirar, Direita, Esquerda chega ao estado 8 | Pelo modelo, termina no estado 5. O certo é Aspirar, Direita, Aspirar |
+| O texto chama o método de têmpera e diz que ela endurece o metal | A narração usa "recozimento simulado" e avisa o nome usado no livro |
 | A página da Britannica sobre recozimento bloqueou a leitura | Usei uma página de fornecedor de metais, que é uma fonte mais fraca, e a Wikipédia em português para o termo |
 
 ## Limitações
 
 - O portal 4 ainda não existe no jogo.
-- As equações do capítulo não vieram na extração, e não abri as imagens do PDF.
+- As equações do capítulo não foram lidas, e não abri as imagens do livro.
 - A afirmação de que algoritmos genéticos convergem mais devagar não foi conferida com estudos atuais. A narração a atribui ao livro.

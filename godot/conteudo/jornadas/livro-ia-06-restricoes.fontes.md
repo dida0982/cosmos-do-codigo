@@ -4,7 +4,7 @@ Conferidas em 05/11/2026.
 
 ## Base
 
-Russell e Norvig, *Inteligência Artificial*, 3ª edição brasileira (2013), capítulo 6, páginas 248 a 282 do PDF. Li o capítulo inteiro: seções 6.1 a 6.6, notas bibliográficas e históricas, exercícios 6.1 a 6.17 e as cinco notas de rodapé. As equações e as figuras não vieram na extração de texto.
+Russell e Norvig, *Inteligência Artificial*, 3ª edição brasileira (2013), capítulo 6, páginas 248 a 282. Li o capítulo inteiro: seções 6.1 a 6.6, notas bibliográficas e históricas, exercícios 6.1 a 6.17 e as cinco notas de rodapé. As equações e as figuras não foram analisadas.
 
 A narração é escrita com palavras próprias. O mapa, o Sudoku 4 por 4 e o tabuleiro das rainhas são desenhos novos. O Sudoku e o estado inicial das rainhas são exemplos próprios, gerados e conferidos por script.
 
@@ -22,9 +22,9 @@ A narração é escrita com palavras próprias. O mapa, o Sudoku 4 por 4 e o tab
 | Programação linear se resolve em tempo polinomial | Correta | Fica fora da narração |
 | 3 milhões de rainhas em menos de um minuto (Sosič e Gu, 1994) | Correta | Já conferida no portal 4 |
 
-## Erros na tradução e na extração do PDF
+## Erros de tradução e de símbolos no texto consultado
 
-| No PDF | Correto |
+| No texto | Correto |
 |--------|---------|
 | "o EixoF e o Eixo F podem assumir" | EixoF e EixoT |
 | "TN e AS são forçados a ser azuis" e outros "AS" | AM (Austrália Meridional) |

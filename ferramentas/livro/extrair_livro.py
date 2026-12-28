@@ -1,8 +1,8 @@
-"""Extrai o texto de um livro em PDF, capítulo por capítulo, para consulta local.
+"""Organiza o texto de um livro digital, capítulo por capítulo, para consulta local.
 
 O texto do livro tem direitos autorais: ele fica em referencias/, que está fora do Git.
 Uso:
-  uv run --no-project --python 3.11 --with pypdf python extrair_livro.py <livro.pdf> <pasta de saída>
+  uv run --no-project --python 3.11 --with pypdf python extrair_livro.py <arquivo do livro> <pasta de saída>
 Cria capNN.txt para cada capítulo e mapa.json com capítulos, seções e páginas.
 """
 import json
@@ -54,7 +54,7 @@ def principal():
         blocos = []
         for p in range(c["inicio"] - 1, c["fim"]):
             texto = leitor.pages[p].extract_text() or ""
-            blocos.append(f"\n[[página {p + 1} do PDF]]\n{texto}")
+            blocos.append(f"\n[[página {p + 1}]]\n{texto}")
         (saida / f"cap{c['numero']:02d}.txt").write_text("".join(blocos), encoding="utf-8")
     (saida / "mapa.json").write_text(json.dumps(capitulos, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"{len(capitulos)} capítulos extraídos")

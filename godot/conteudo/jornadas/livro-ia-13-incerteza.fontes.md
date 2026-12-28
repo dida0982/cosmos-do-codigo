@@ -2,7 +2,7 @@
 
 ## Livro
 
-Russell e Norvig, *Inteligência Artificial*, 3ª edição em português, capítulo 13 (páginas 565 a 598 do PDF). Lido inteiro antes do roteiro. A narração usa palavras próprias.
+Russell e Norvig, *Inteligência Artificial*, 3ª edição em português, capítulo 13 (páginas 565 a 598). Lido inteiro antes do roteiro. A narração usa palavras próprias.
 
 - 13.1 O táxi e o plano A90, o problema da qualificação, o dentista (preguiça, ignorância teórica e ignorância prática), a probabilidade como estado de conhecimento (0,8, depois 0,4, depois quase zero), a teoria da decisão e a utilidade esperada máxima.
 - 13.2 Mundos possíveis com peso, os dois dados (36 mundos, soma 11 = 1/18), probabilidade condicional (pares dado que o primeiro deu 5; cárie 0,2 e cárie dado dor de dente 0,6), os axiomas de Kolmogorov e o argumento das apostas de de Finetti (figura 13.2).

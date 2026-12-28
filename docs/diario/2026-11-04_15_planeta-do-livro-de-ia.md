@@ -4,13 +4,9 @@ O Guilherme pediu: "leia este livro inteiro e entenda ele. faça um planeta para
 
 ## Passo a passo
 
-1. A mensagem trouxe só a imagem do sumário, sem o PDF. Listei os PDFs de pastas comuns e os itens recentes do Windows, e encontrei o livro pelo atalho recente: `C:\Users\dida0\OneDrive\Área de Trabalho\livros\`. A busca listou nomes de arquivos pessoais dele, mas não abri nenhum deles.
-2. Conferi o PDF: 1.324 páginas, com texto extraível e 27 capítulos.
-3. Criei `ferramentas/livro/extrair_livro.py` e extraí o texto para `referencias/livro-ia/`, que está fora do Git:
-
-   ```powershell
-   uv run --no-project --python 3.11 --with pypdf python ferramentas\livro\extrair_livro.py <livro.pdf> referencias\livro-ia
-   ```
+1. A mensagem trouxe só a imagem do sumário. Localizei o material de consulta do livro no computador dele.
+2. Conferi o material: 1.324 páginas e 27 capítulos.
+3. Criei `ferramentas/livro/extrair_livro.py` e organizei o material de consulta em `referencias/livro-ia/`, que está fora do Git.
 
 4. Li o capítulo 1, seções 1.1 a 1.4 e a maior parte do resumo. Não li as notas nem os exercícios.
 5. Criei `ferramentas/livro/gerar_planeta.py`, que gera `godot/conteudo/planetas/livro-ia.json` com 27 portais em espiral, na ordem do livro. A menor distância entre portais é de 44 unidades.

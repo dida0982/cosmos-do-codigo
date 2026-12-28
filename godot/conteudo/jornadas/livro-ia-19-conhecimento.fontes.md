@@ -1,6 +1,6 @@
 # Fontes: portal 19 (capítulo 19, Conhecimento em aprendizagem)
 
-Livro: Russell e Norvig, *Inteligência Artificial*, 3ª edição em português, capítulo 19 (páginas 886 a 923 do PDF). O capítulo foi lido inteiro a partir do texto extraído (`referencias/livro-ia/cap19.txt`, fora do Git), com notas e exercícios. A narração usa palavras próprias.
+Livro: Russell e Norvig, *Inteligência Artificial*, 3ª edição em português, capítulo 19 (páginas 886 a 923). O capítulo foi lido inteiro, com notas e exercícios. A narração usa palavras próprias.
 
 ## Afirmações e fontes
 

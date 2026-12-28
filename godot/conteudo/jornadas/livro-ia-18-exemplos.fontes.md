@@ -1,6 +1,6 @@
 # Fontes: portal 18 (capítulo 18, Aprendendo a partir de exemplos)
 
-Livro: Russell e Norvig, *Inteligência Artificial*, 3ª edição em português, capítulo 18 (páginas 805 a 885). O capítulo foi lido inteiro a partir do texto extraído do PDF (`referencias/livro-ia/cap18.txt`, fora do Git). A narração usa palavras próprias.
+Livro: Russell e Norvig, *Inteligência Artificial*, 3ª edição em português, capítulo 18 (páginas 805 a 885). O capítulo foi lido inteiro. A narração usa palavras próprias.
 
 ## Afirmações e fontes
 

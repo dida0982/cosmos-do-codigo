@@ -9,7 +9,7 @@ Pedido do Guilherme: "faça um novo planeta de edição 4 (eu tenho físico aqui
 3. **Cosmos** (`planetas.json`): planeta 16, "Livro de IA, 4ª edição (Russell e Norvig)", verde-água, ligado aos planetas 14 e 15. O planeta 15 passou a se chamar "Livro de IA, 3ª edição". Como as posições dependem do número de planetas, todos se mexeram um pouco.
 4. **Jogo:** planeta 16 registrado em `PLANETAS_JOGAVEIS`.
 5. **Inglês:** os nomes dos dois planetas, os 28 títulos e as partes.
-6. **Fotos:** a pasta `referencias/livro-ia-4/` (com `cap01/` já criada) entrou no `.gitignore`, como o PDF da 3ª edição.
+6. **Fotos:** a pasta `referencias/livro-ia-4/` (com `cap01/` já criada) entrou no `.gitignore`, como o material da 3ª edição.
 7. **Teste:** confere que o planeta 16 tem 28 portais, que aparece no cosmos, que dá para pousar e que dá para decolar.
 8. **Documentação:**
    - `docs/PLANETA_LIVRO_IA_4.md`: o fluxo das fotos até o portal pronto, a lista dos 28 portais e a regra de não repetir as mecânicas da 3ª edição;

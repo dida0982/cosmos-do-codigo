@@ -4,7 +4,7 @@ O Guilherme saiu do computador e pediu para continuar o projeto sem pedir permis
 
 ## Passo a passo
 
-1. **Leitura:** capítulo 11 inteiro (PDF, páginas 476 a 515), lido antes nesta sessão. Anotações em `notas_cap11.md`, no rascunho.
+1. **Leitura:** capítulo 11 inteiro (páginas 476 a 515), lido antes nesta sessão. Anotações em `notas_cap11.md`, no rascunho.
 2. **Conferência com hoje** (fontes em `livro-ia-11-mundo-real.fontes.md`):
    - O ft10 tem 10 serviços com 10 tarefas cada. O livro diz 100 tarefas por serviço, o que está errado. O ótimo de 930 foi provado por Carlier e Pinson (1989), e hoje programas gratuitos o resolvem em segundos.
    - O SPIKE ainda é usado no Hubble, segundo o STScI.

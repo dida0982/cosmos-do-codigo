@@ -1,6 +1,6 @@
 # 04/11/2026: menu de música e edições do livro
 
-O Guilherme pediu "um menu para eu poder abaixar ou aumentar a musica ou tirar a musica" e perguntou se muda muita coisa entre o PDF da 3ª edição e o livro físico da 4ª edição, que é o que ele tem.
+O Guilherme pediu "um menu para eu poder abaixar ou aumentar a musica ou tirar a musica" e perguntou se muda muita coisa entre a 3ª edição e o livro físico da 4ª edição, que é o que ele tem.
 
 ## Passo a passo: menu
 
@@ -15,7 +15,7 @@ O Guilherme pediu "um menu para eu poder abaixar ou aumentar a musica ou tirar a
 
 ## Passo a passo: edições
 
-1. Li o sumário oficial da 4ª edição em aima.cs.berkeley.edu e comparei com o sumário do PDF da 3ª.
+1. Li o sumário oficial da 4ª edição em aima.cs.berkeley.edu e comparei com o sumário da 3ª.
 2. Registrei a comparação em `docs/PLANETA_LIVRO_IA.md`.
 3. Não mudei o planeta nem o roteiro. A decisão é do Guilherme.
 

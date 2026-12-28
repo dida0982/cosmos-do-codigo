@@ -5,7 +5,7 @@ Pedido do Guilherme em 04/11/2026: um planeta para o livro *Inteligência Artifi
 ## Como trabalhar
 
 1. **Um portal por vez**, na ordem do livro, ou na ordem que o Guilherme pedir.
-2. **Ler o capítulo inteiro antes de propor o roteiro.** O texto extraído fica em `referencias/livro-ia/capNN.txt`, fora do Git.
+2. **Ler o capítulo inteiro antes de propor o roteiro.** O material de consulta fica em `referencias/livro-ia/`, fora do Git.
 3. **As seções do capítulo viram estações.** Elas estão em `referencias/livro-ia/mapa.json`.
 4. **O Guilherme aprova o roteiro** antes da voz e do mundo.
 5. **Cada portal segue a Bíblia:** o jogador é parte do exemplo, ao menos um desafio e um quiz no fim.
@@ -15,7 +15,7 @@ Pedido do Guilherme em 04/11/2026: um planeta para o livro *Inteligência Artifi
 
 O livro tem direitos autorais. Por isso:
 
-- O PDF e o texto extraído **nunca entram no Git**.
+- O material de consulta **nunca entra no Git**.
 - A narração usa palavras próprias, sem copiar trechos longos.
 - Figuras do livro não entram no jogo. Tudo é redesenhado em 3D.
 - Os títulos dos capítulos são usados para orientar e o livro é citado como fonte. Se o jogo for publicado, vale rever esse ponto.
@@ -26,7 +26,7 @@ Os exemplos vão até por volta de 2009. Modelos como o do chatbot vieram depois
 
 ## Edição do livro: decidido
 
-**O Guilherme decidiu usar a edição do PDF, a 3ª, com 27 portais.** A condição é que cada portal seja **conferido com os dias de hoje**:
+**O Guilherme decidiu usar a 3ª edição, com 27 portais.** A condição é que cada portal seja **conferido com os dias de hoje**:
 
 1. Para cada afirmação marcante do capítulo, verificar se ela continua correta hoje.
 2. Se envelheceu, a narração diz o que mudou, com a fonte, e não repete o livro.
@@ -63,7 +63,7 @@ O capítulo 19 da 3ª, Conhecimento em aprendizagem, não aparece como capítulo
 
 "O jogador é" é só uma ideia inicial. **Os capítulos 1 a 11 já foram lidos**, e as demais ideias serão revistas ao ler cada capítulo.
 
-| Portal | Capítulo | Parte | Páginas do PDF | O jogador é (ideia inicial) | Situação |
+| Portal | Capítulo | Parte | Páginas (do arquivo consultado) | O jogador é (ideia inicial) | Situação |
 |--------|----------|-------|----------------|-----------------------------|----------|
 | 1 | Introdução | I | 23-60 | A pergunta "o que é IA?", que vira um agente | Pronto para jogar |
 | 2 | Agentes inteligentes | I | 61-94 | Uma percepção, que entra no agente e vira ação | Pronto para jogar |
@@ -95,9 +95,8 @@ O capítulo 19 da 3ª, Conhecimento em aprendizagem, não aparece como capítulo
 
 As páginas de 1209 em diante (apêndices e referências) não têm portal.
 
-## Como refazer a extração
+## Como gerar o planeta
 
 ```powershell
-uv run --no-project --python 3.11 --with pypdf python ferramentas\livro\extrair_livro.py <livro.pdf> referencias\livro-ia
 uv run --no-project --python 3.11 python ferramentas\livro\gerar_planeta.py
 ```

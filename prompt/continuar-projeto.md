@@ -9,7 +9,7 @@ Vamos continuar o Cosmos do Código de onde paramos. Responda sempre em portugu�
 ## Onde paramos
 
 - O jogo é um jogo 3D educativo em Godot 4. Ele não é uma série de vídeos.
-- O planeta do livro *Inteligência Artificial* (Russell e Norvig, 3ª edição do PDF) tem 4 de 27 portais prontos.
+- O planeta do livro *Inteligência Artificial* (Russell e Norvig, 3ª edição) tem 4 de 27 portais prontos.
 - Joguei o portal 4, "Além da busca clássica", e achei bons todos os desafios: montanha na névoa, botão de temperatura, plano com "e se" e mapa que se desenha ao andar.
 - O último commit do portal é `0cd2e08`. Confira com `git log` e `git status` se o repositório está limpo. Se aparecer commit ou arquivo de outro agente, pare e me avise.
 
@@ -18,8 +18,8 @@ Vamos continuar o Cosmos do Código de onde paramos. Responda sempre em portugu�
 Comece o **portal 5, "Busca competitiva"**, e pare antes da voz e do mundo:
 
 1. Leia `CLAUDE.md` e os documentos que ele lista, principalmente `universo/MAPA.md`, `universo/CANONE.md`, `docs/BIBLIA_DO_FORMATO.md`, `docs/PLANETA_LIVRO_IA.md` e `docs/PESQUISA_JOGOS_EDUCATIVOS.md`.
-2. Leia o capítulo 5 inteiro em `referencias/livro-ia/cap05.txt`, incluindo notas, exercícios e rodapés. O texto separa muitas palavras em linhas, então faça uma cópia compacta na pasta temporária da sessão, fora do repositório. O capítulo fica nas páginas 203 a 247 do PDF.
-3. Confira com os dias de hoje o que o capítulo afirma, em fontes primárias sempre que der. O livro é de 2013, então jogos como xadrez e Go precisam de atenção especial. Confira também as contas e fique atento a erros de tradução do PDF, porque já achamos alguns.
+2. Leia o capítulo 5 inteiro em `referencias/livro-ia/cap05.txt`, incluindo notas, exercícios e rodapés. O texto separa muitas palavras em linhas, então faça uma cópia compacta na pasta temporária da sessão, fora do repositório. O capítulo fica nas páginas 203 a 247.
+3. Confira com os dias de hoje o que o capítulo afirma, em fontes primárias sempre que der. O livro é de 2013, então jogos como xadrez e Go precisam de atenção especial. Confira também as contas e fique atento a erros de tradução, porque já achamos alguns.
 4. Proponha o roteiro em `godot/conteudo/jornadas/livro-ia-05-busca-competitiva.json` e as fontes em `godot/conteudo/jornadas/livro-ia-05-busca-competitiva.fontes.md`, no formato do portal 4.
 5. Atualize a situação em `docs/PLANETA_LIVRO_IA.md` e `universo/MAPA.md`, escreva o diário, faça o commit, envie ao GitHub e me mostre:
    - o que mudou até hoje;

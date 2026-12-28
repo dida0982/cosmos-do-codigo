@@ -16,7 +16,7 @@ O Guilherme pediu para começar o portal 5, "Busca competitiva", e parar antes d
    ```
    Ele refez as contas do livro, simulou a Figura 5.14, contou as partidas do jogo da velha, testou se uma IA de visão curta pode ser vencida e conferiu a árvore própria do minimax e da poda.
 7. Escrevi a proposta em `godot/conteudo/jornadas/livro-ia-05-busca-competitiva.json`, com 17 paradas, quatro desafios, cinco previsões, um quiz e uma revisão.
-8. Escrevi as fontes em `godot/conteudo/jornadas/livro-ia-05-busca-competitiva.fontes.md`, com a conferência de hoje, os erros do PDF, as contas e como cada interação vai funcionar.
+8. Escrevi as fontes em `godot/conteudo/jornadas/livro-ia-05-busca-competitiva.fontes.md`, com a conferência de hoje, os erros do texto, as contas e como cada interação vai funcionar.
 9. Conferi que o jogo só lê jornadas ligadas a um planeta (`godot/nucleo/principal.gd`, linha 67). Como o `cap05` ainda não está ligado, o arquivo novo não muda o jogo. Validei o JSON com `ConvertFrom-Json`.
 10. Atualizei a situação do portal 5 em `docs/PLANETA_LIVRO_IA.md` e o próximo passo em `universo/MAPA.md`, com `sed` no Bash.
 11. Fiz o commit e enviei ao GitHub, como autorizado.
@@ -26,8 +26,8 @@ O Guilherme pediu para começar o portal 5, "Busca competitiva", e parar antes d
 | Erro | Correção |
 |------|----------|
 | Meu primeiro exemplo dos dados, com (2, 3) contra (1, 4), dava empate de médias | Troquei por (3, 3) contra (1, 4), que dá 3 contra 2,5, e 3 contra 20,5 com o 40 |
-| O pseudocódigo do PDF tem três erros (−∞ no VALOR-MIN, VALOR-MIN chamando a si mesmo, "a" no lugar de α) | Registrados nas fontes. O jogo não mostra o pseudocódigo |
-| O PDF diz que o Go está em "nível proprietário" no 9×9 | É "nível profissional". Registrado nas fontes |
+| O pseudocódigo do texto tem três erros (−∞ no VALOR-MIN, VALOR-MIN chamando a si mesmo, "a" no lugar de α) | Registrados nas fontes. O jogo não mostra o pseudocódigo |
+| O texto diz que o Go está em "nível proprietário" no 9×9 | É "nível profissional". Registrado nas fontes |
 | A busca sobre o bridge (NooK, 2022) não trouxe resultados | Não conferi o bridge. A narração não fala dele |
 | A estimativa atual de posições do xadrez só aparece em fóruns | A narração não usa esse número |
 
@@ -39,6 +39,6 @@ O Guilherme pediu para começar o portal 5, "Busca competitiva", e parar antes d
 ## Limitações
 
 - O portal 5 ainda não existe no jogo.
-- As equações e as figuras do capítulo não vieram na extração, e não abri as imagens do PDF.
+- As equações e as figuras do capítulo não foram lidas, e não abri as imagens do livro.
 - A revanche ainda precisa ser simulada com a regra de desempate que o jogo usar, para garantir que dá para vencer e escolher as dicas.
 - Não li inteiros os artigos do AlphaGo, do Pluribus, do Cicero e da estratégia contra o KataGo: usei resumos e páginas oficiais.

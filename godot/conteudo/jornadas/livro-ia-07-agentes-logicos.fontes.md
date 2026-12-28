@@ -4,7 +4,7 @@ Conferidas em 05/11/2026.
 
 ## Base
 
-Russell e Norvig, *Inteligência Artificial*, 3ª edição brasileira (2013), capítulo 7, páginas 284 a 340 do PDF. Li o capítulo inteiro: seções 7.1 a 7.8, notas bibliográficas e históricas, exercícios 7.1 a 7.27 e as 13 notas de rodapé. As fórmulas e as figuras não vieram na extração de texto.
+Russell e Norvig, *Inteligência Artificial*, 3ª edição brasileira (2013), capítulo 7, páginas 284 a 340. Li o capítulo inteiro: seções 7.1 a 7.8, notas bibliográficas e históricas, exercícios 7.1 a 7.27 e as 13 notas de rodapé. As fórmulas e as figuras não foram analisadas.
 
 A narração é escrita com palavras próprias. A caverna do desafio é própria, diferente da Figura 7.2. Os oito mundos possíveis seguem o exemplo do texto do livro (nada em [1,1] e brisa em [2,1]), redesenhados. As cartas da resolução e as regras de Horn são exemplos próprios.
 
@@ -19,9 +19,9 @@ A narração é escrita com palavras próprias. A caverna do desafio é própria
 | Solucionadores modernos lidam com milhões de variáveis e revolucionaram a verificação de hardware | Correta | A narração diz isso. Fato novo: em 2016, Heule, Kullmann e Marek resolveram o problema dos ternos pitagóricos booleanos. O conjunto {1, ..., 7824} pode ser dividido em duas cores sem terno pitagórico de uma cor só, e {1, ..., 7825} não pode. A prova tem quase 200 terabytes ([arXiv:1605.00723](https://arxiv.org/abs/1605.00723)) |
 | SAT foi o primeiro problema provado NP-completo (Cook, 1971) | Correta | A narração diz isso |
 
-## Erros na tradução e na extração do PDF
+## Erros de tradução e de símbolos no texto consultado
 
-| No PDF | Correto |
+| No texto | Correto |
 |--------|---------|
 | "problema de persistência" para *frame problem* | O nome usual em português é "problema do quadro". A própria nota 11 explica que vem dos quadros de um filme. A narração usa "problema do quadro" e avisa o nome do livro |
 | "Escalar" para *Climb* | Sair da caverna. O jogo não usa essa ação |

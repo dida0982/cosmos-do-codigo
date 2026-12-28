@@ -19,7 +19,7 @@ A narração é escrita com palavras próprias. O mapa será redesenhado em 3D c
 
 ## Erro na tradução do livro
 
-O PDF escreve LIFO como "last in, last out". O certo é "last in, first out": o último a entrar é o primeiro a sair. A narração usa a forma correta.
+O texto escreve LIFO como "last in, last out". O certo é "last in, first out": o último a entrar é o primeiro a sair. A narração usa a forma correta.
 
 ## Conta da busca A*
 

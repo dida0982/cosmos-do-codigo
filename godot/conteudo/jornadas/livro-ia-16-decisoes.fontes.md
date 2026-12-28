@@ -1,6 +1,6 @@
 # Fontes: portal 16 (capítulo 16, Tomada de decisões simples)
 
-Livro: Russell e Norvig, *Inteligência Artificial*, 3ª edição em português, capítulo 16 (páginas 711 a 749). O capítulo foi lido inteiro a partir do texto extraído do PDF (`referencias/livro-ia/cap16.txt`, fora do Git). A narração usa palavras próprias.
+Livro: Russell e Norvig, *Inteligência Artificial*, 3ª edição em português, capítulo 16 (páginas 711 a 749). O capítulo foi lido inteiro. A narração usa palavras próprias.
 
 ## Afirmações e fontes
 

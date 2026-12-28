@@ -4,7 +4,7 @@ Conferidas em 05/11/2026.
 
 ## Base
 
-Russell e Norvig, *Inteligência Artificial*, 3ª edição brasileira (2013), capítulo 8, páginas 341 a 383 do PDF. Li o capítulo inteiro: seções 8.1 a 8.5, notas bibliográficas e históricas, exercícios 8.1 a 8.28 e as 11 notas de rodapé. As fórmulas maiores e as figuras não vieram na extração de texto.
+Russell e Norvig, *Inteligência Artificial*, 3ª edição brasileira (2013), capítulo 8, páginas 341 a 383. Li o capítulo inteiro: seções 8.1 a 8.5, notas bibliográficas e históricas, exercícios 8.1 a 8.28 e as 11 notas de rodapé. As fórmulas maiores e as figuras não foram analisadas.
 
 A narração é escrita com palavras próprias. O mundo de Ricardo e João é o exemplo do livro, redesenhado. A família, o circuito em 3D e as cenas são desenhos novos.
 
@@ -19,16 +19,16 @@ A narração é escrita com palavras próprias. O mundo de Ricardo e João é o 
 | A conjectura de Goldbach ainda não foi provada (exercício 8.20) | Continua aberta | A narração diz isso |
 | Aplicações práticas da lógica de primeira ordem | Cresceram | A Amazon usa solucionadores de lógica (o sistema Zelkova, com solucionadores SMT) para conferir regras de acesso na nuvem. Na palestra principal do CAV 2022, relatou cerca de um bilhão de consultas por dia ([Amazon Science](https://amazon.science/blog/a-billion-smt-queries-a-day)) |
 
-## Erros na tradução e na extração do PDF
+## Erros de tradução e de símbolos no texto consultado
 
-| No PDF | Correto |
+| No texto | Correto |
 |--------|---------|
 | "Begriffschrift" | Begriffsschrift |
 | "John ≠ Godofredo" | João ≠ Godofredo |
 | Axioma 6: "se quaisquer de suas saídas for 1" | entradas |
 | "colisão" para *smashed* | "espatifar", "arrebentar" |
 | "Entreteanto", "não omposicionalidade", "comoa", "se refe re", "Godofrredo", "signais", "C ircuito", "biconditionais", "Grndchild" | Erros de digitação |
-| "A Equação 8.4 na página 306" | Página da edição original, não do PDF |
+| "A Equação 8.4 na página 306" | Página da edição original, não da brasileira |
 
 ## Contas conferidas
 

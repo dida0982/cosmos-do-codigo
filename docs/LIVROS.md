@@ -31,7 +31,7 @@ São 15 livros da estante do Guilherme, registrados em 27/12/2026 a partir das f
 - **Capítulos:** só o livro de IA tem a lista de portais pronta (28, em [PLANETA_LIVRO_IA_4.md](PLANETA_LIVRO_IA_4.md)). Nos outros 14, o número de portais sai da foto do sumário de cada livro.
 - **Dois planetas novos:** *Introdução à Linguagem SQL* e *Algoritmos* (Manzano e Oliveira) ainda não têm planeta no jogo.
 - **HTML e CSS:** hoje são dois planetas, mas o livro é um só. Pela regra, eles virariam um planeta.
-- **Planetas sem foto de livro:** o 14 (Inteligência Artificial, com temas atuais) e o 15 (3ª edição do livro de IA, feita a partir do PDF) já existem e continuam no jogo.
+- **Planetas sem foto de livro:** o 14 (Inteligência Artificial, com temas atuais) e o 15 (3ª edição do livro de IA) já existem e continuam no jogo.
 
 ## Cuidados
 

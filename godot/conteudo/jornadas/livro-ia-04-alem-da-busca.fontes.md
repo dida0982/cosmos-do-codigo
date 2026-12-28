@@ -4,7 +4,7 @@ Conferidas em 04/11/2026.
 
 ## Base
 
-Russell e Norvig, *Inteligência Artificial*, 3ª edição brasileira (2013), capítulo 4. Li o capítulo inteiro: seções 4.1 a 4.6, notas bibliográficas, exercícios e notas de rodapé. As equações e o plano da Equação 4.3 não vieram na extração de texto.
+Russell e Norvig, *Inteligência Artificial*, 3ª edição brasileira (2013), capítulo 4. Li o capítulo inteiro: seções 4.1 a 4.6, notas bibliográficas, exercícios e notas de rodapé. As equações e o plano da Equação 4.3 não foram analisadas.
 
 A narração é escrita com palavras próprias. A montanha, o terreno, o labirinto e os mapas são desenhos novos, sem copiar as figuras.
 
@@ -22,8 +22,8 @@ A narração é escrita com palavras próprias. A montanha, o terreno, o labirin
 
 ## Erro na tradução do livro
 
-- **Aspirador:** o PDF diz que, no estado 1, a sequência [Aspirar, Direita, Esquerda] chega ao estado 8. Rodei o modelo, e ela termina no estado 5, com sujeira à direita. A sequência que chega ao 8 é [Aspirar, Direita, Aspirar]. O jogo usa a forma correta.
-- **Nome:** o PDF alterna entre "têmpera" e "têmpora simulada". Usamos "recozimento simulado".
+- **Aspirador:** o texto diz que, no estado 1, a sequência [Aspirar, Direita, Esquerda] chega ao estado 8. Rodei o modelo, e ela termina no estado 5, com sujeira à direita. A sequência que chega ao 8 é [Aspirar, Direita, Aspirar]. O jogo usa a forma correta.
+- **Nome:** o texto alterna entre "têmpera" e "têmpora simulada". Usamos "recozimento simulado".
 
 ## Contas conferidas
 

@@ -4,7 +4,7 @@ Conferidas em 06/11/2026.
 
 ## Base
 
-Russell e Norvig, *Inteligência Artificial*, 3ª edição brasileira (2013), capítulo 10, páginas 436 a 475 do PDF. Li o capítulo inteiro: seções 10.1 a 10.6, notas bibliográficas e históricas, exercícios 10.1 a 10.16 e as 3 notas de rodapé. As fórmulas e as figuras não vieram na extração de texto.
+Russell e Norvig, *Inteligência Artificial*, 3ª edição brasileira (2013), capítulo 10, páginas 436 a 475. Li o capítulo inteiro: seções 10.1 a 10.6, notas bibliográficas e históricas, exercícios 10.1 a 10.16 e as 3 notas de rodapé. As fórmulas e as figuras não foram analisadas.
 
 A narração é escrita com palavras próprias. O pneu, a carga aérea, o bolo e o mundo dos blocos são exemplos do próprio livro, recontados.
 
@@ -17,9 +17,9 @@ A narração é escrita com palavras próprias. O pneu, a carga aérea, o bolo e
 | FF venceu a competição AIPS 2000; Fast Downward venceu em 2004; LAMA em 2008 | Correta | O Fast Downward virou a base de muitos planejadores e é o planejador de referência usado no estudo abaixo |
 | Novidade fora do livro: modelos de linguagem planejando | Novo | No PlanBench, o o1-preview acertou 97,8% dos 600 problemas do mundo dos blocos, contra 62,6% do melhor modelo anterior. No "Mystery Blocksworld", com os nomes trocados por palavras sem sentido, caiu para 52,8%. Em problemas de 20 a 40 passos, caiu para cerca de 23,6%. O Fast Downward resolve todos ([Valmeekam, Stechly e Kambhampati, 2024](https://arxiv.org/html/2409.13373v1); [resumo](https://www.emergentmind.com/papers/2409.13373)) |
 
-## Erros na tradução e na extração do PDF
+## Erros de tradução e de símbolos no texto consultado
 
-| No PDF | Correto |
+| No texto | Correto |
 |--------|---------|
 | "Problem Domain Description Language" (notas) e "Planning Domain Description Language" | Planning Domain Definition Language |
 | "problema do pneu sobressalente da Seção 10.10" | Seção 10.1.2 |

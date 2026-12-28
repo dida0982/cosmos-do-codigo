@@ -2,7 +2,7 @@
 
 ## Livro
 
-Russell e Norvig, *Inteligência Artificial*, 3ª edição em português, capítulo 12 (páginas 516 a 563 do PDF). Lido inteiro antes do roteiro, até os exercícios. A narração usa palavras próprias.
+Russell e Norvig, *Inteligência Artificial*, 3ª edição em português, capítulo 12 (páginas 516 a 563). Lido inteiro antes do roteiro, até os exercícios. A narração usa palavras próprias.
 
 - 12.1 Engenharia ontológica, ontologia superior (figura 12.1), e os objetos físicos colocados embaixo de eventos generalizados. As quatro rotas para construir ontologias: CYC, DBpedia, TextRunner e OpenMind.
 - 12.2 Categorias, herança e taxonomias. Disjuntas, decomposição exaustiva e partição (o exemplo da dupla cidadania). Parte de, grupos (as maçãs de 900 g), medidas, materiais e coisas (a manteiga e o tamanduá), propriedades intrínsecas e extrínsecas, espécies naturais.

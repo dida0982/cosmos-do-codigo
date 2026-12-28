@@ -23,7 +23,7 @@ Feito sem pedir aprovação, como o Guilherme autorizou para todos os portais do
 | Na árvore de prova, o nome da raiz ficava atrás da caixa de dica, as arestas cruzavam os nomes e a letra das opções era pequena | A árvore desceu, as arestas começam e terminam fora dos nomes e a letra cresceu |
 | Na estação "frente", as cartas se sobrepunham | A carta ganhou largura ajustável, e as fileiras foram espaçadas |
 | Na estação Prolog, uma linha de código passava da placa. No "laço", as placas ficavam atrás da caixa da previsão | Letra menor no código, placas mais largas e mais baixas |
-| O PDF traz "x17/João" | O certo é z17/João (registrado nas fontes) |
+| O texto traz "x17/João" | O certo é z17/João (registrado nas fontes) |
 
 ## Resultado
 

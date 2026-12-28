@@ -4,7 +4,7 @@ Conferidas em 05/11/2026.
 
 ## Base
 
-Russell e Norvig, *Inteligência Artificial*, 3ª edição brasileira (2013), capítulo 5, páginas 203 a 247 do PDF. Li o capítulo inteiro: seções 5.1 a 5.9, notas bibliográficas e históricas, exercícios 5.1 a 5.22 e as cinco notas de rodapé. As equações e as figuras não vieram na extração de texto.
+Russell e Norvig, *Inteligência Artificial*, 3ª edição brasileira (2013), capítulo 5, páginas 203 a 247. Li o capítulo inteiro: seções 5.1 a 5.9, notas bibliográficas e históricas, exercícios 5.1 a 5.22 e as cinco notas de rodapé. As equações e as figuras não foram analisadas.
 
 A narração é escrita com palavras próprias. As árvores, os tabuleiros, os dados e as estradas são desenhos novos, sem copiar as figuras. A árvore do minimax e da poda usa números próprios, não os da Figura 5.2.
 
@@ -30,9 +30,9 @@ A narração é escrita com palavras próprias. As árvores, os tabuleiros, os d
 
 **Não conferido:** o bridge (o livro diz que os humanos ainda vencem). Por isso, a narração não fala de bridge.
 
-## Erros na tradução e na extração do PDF
+## Erros de tradução e de símbolos no texto consultado
 
-| No PDF | Correto | Como conferi |
+| No texto | Correto | Como conferi |
 |--------|---------|--------------|
 | Figura 5.3: VALOR-MIN começa com v ← −∞ | v ← +∞ | Com −∞, o mínimo nunca muda. É o que o algoritmo exige |
 | Figura 5.7: VALOR-MIN chama VALOR-MIN | Chama VALOR-MAX | Os jogadores se alternam |

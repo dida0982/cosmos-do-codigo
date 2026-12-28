@@ -2,12 +2,12 @@
 
 Pedido do Guilherme (06/11/2026): um planeta novo para a **4ª edição** de *Inteligência Artificial*, de Russell e Norvig, ao lado do planeta da 3ª edição. O cosmos passa a ter as duas edições. A 4ª edição tem **28 capítulos, então 28 portais**.
 
-O Guilherme tem o **livro físico**. Em vez de um PDF, ele fotografa cada capítulo e o resumo do capítulo. Cada capítulo fotografado vira o próximo portal, na ordem do livro.
+O Guilherme tem o **livro físico**. Ele fotografa cada capítulo e o resumo do capítulo. Cada capítulo fotografado vira o próximo portal, na ordem do livro.
 
 ## Como cada portal é feito
 
 1. **O Guilherme fotografa** as páginas do capítulo e o resumo do fim do capítulo, e as manda de um destes jeitos:
-   - salvando em `referencias/livro-ia-4/capNN/` (por exemplo `referencias/livro-ia-4/cap01/`), com nomes em ordem (`01.jpg`, `02.jpg`...). **Essa pasta fica fora do Git**, como o PDF da 3ª edição;
+   - salvando em `referencias/livro-ia-4/capNN/` (por exemplo `referencias/livro-ia-4/cap01/`), com nomes em ordem (`01.jpg`, `02.jpg`...). **Essa pasta fica fora do Git**, como o material da 3ª edição;
    - ou colando as fotos direto na conversa.
 2. **O Claude lê todas as fotos** e confere se alguma página falta ou está ilegível. Se estiver faltando ou ilegível, pede a foto de novo antes de seguir.
 3. **O Claude anota o capítulo** num arquivo de rascunho, fora do Git: as ideias principais, os exemplos, os números e as figuras. O texto do livro não é copiado para o projeto, e a narração usa palavras próprias.

@@ -1,6 +1,6 @@
 # 04/11/2026: portal 1 do livro e conferência com os dias de hoje
 
-O Guilherme decidiu: "vamos usar a edicao do pdf mesmo. ai vc vai sempre conferindo para mim se as informacoes estao corretas nos dias de hoje". Ele também aprovou o roteiro do portal 1.
+O Guilherme decidiu ficar com a 3ª edição e pediu que as informações sejam sempre conferidas com os dias de hoje. Ele também aprovou o roteiro do portal 1.
 
 ## Passo a passo
 

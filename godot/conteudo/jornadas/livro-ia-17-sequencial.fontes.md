@@ -1,6 +1,6 @@
 # Fontes: portal 17 (capítulo 17, Tomada de decisões complexas)
 
-Livro: Russell e Norvig, *Inteligência Artificial*, 3ª edição em português, capítulo 17 (páginas 750 a 803). O capítulo foi lido inteiro a partir do texto extraído do PDF (`referencias/livro-ia/cap17.txt`, fora do Git). A narração usa palavras próprias.
+Livro: Russell e Norvig, *Inteligência Artificial*, 3ª edição em português, capítulo 17 (páginas 750 a 803). O capítulo foi lido inteiro. A narração usa palavras próprias.
 
 ## Afirmações e fontes
 

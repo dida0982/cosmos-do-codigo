@@ -4,7 +4,7 @@ Conferidas em 06/11/2026.
 
 ## Base
 
-Russell e Norvig, *Inteligência Artificial*, 3ª edição brasileira (2013), capítulo 9, páginas 384 a 435 do PDF. Li o capítulo inteiro: seções 9.1 a 9.6, o quadro sobre o teorema da incompletude, notas bibliográficas e históricas, exercícios 9.1 a 9.26 e as 6 notas de rodapé. As fórmulas e as figuras não vieram na extração de texto.
+Russell e Norvig, *Inteligência Artificial*, 3ª edição brasileira (2013), capítulo 9, páginas 384 a 435. Li o capítulo inteiro: seções 9.1 a 9.6, o quadro sobre o teorema da incompletude, notas bibliográficas e históricas, exercícios 9.1 a 9.26 e as 6 notas de rodapé. As fórmulas e as figuras não foram analisadas.
 
 A narração é escrita com palavras próprias. O caso do Coronel West e a história do gato Atum são exemplos inventados do próprio livro, recontados. Os pares de unificação usam nomes próprios (Ana e Bia) no lugar dos do livro.
 
@@ -19,9 +19,9 @@ A narração é escrita com palavras próprias. O caso do Coronel West e a hist�
 | A consequência lógica em primeira ordem é semidecidível (Turing e Church, 1936) | Correta | A narração diz isso |
 | Gödel mostrou o teorema da incompletude | Correta | O livro cita Gödel (1930) para a completude da lógica de primeira ordem. A incompletude foi publicada em 1931. A narração diz 1931 |
 
-## Erros na tradução e na extração do PDF
+## Erros de tradução e de símbolos no texto consultado
 
-| No PDF | Correto |
+| No texto | Correto |
 |--------|---------|
 | "{ x / Elizabeth , x 17 / João }" | z17/João (a variável renomeada é z17) |
 | Muitas fórmulas com "θ" trocado por "q" ou com "θ" no lugar de "y" | Erro de extração do símbolo |
